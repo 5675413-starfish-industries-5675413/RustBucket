@@ -1,0 +1,15 @@
+node_modules/
+dist/
+target/
+.venv/
+.env
+.env.*
+!.env.example
+*.db
+*.db-wal
+*.db-shm
+*.sqlite*
+results/raw/
+work/
+.DS_Store
+__pycache__/

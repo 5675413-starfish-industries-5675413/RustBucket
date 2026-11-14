@@ -1,0 +1,866 @@
+{
+  "openapi": "3.1.0",
+  "info":
+    {
+      "title": "RustBucket",
+      "version": "1.0.0",
+      "description": "Strict bounded SQLite ingestion contract. See behavior.md for Unicode, atomicity, precedence and lifecycle.",
+    },
+  "servers": [{ "url": "http://127.0.0.1:3000" }],
+  "paths":
+    {
+      "/v1/logs":
+        {
+          "post":
+            {
+              "operationId": "ingestLogs",
+              "summary": "Atomically commit one batch",
+              "requestBody":
+                {
+                  "required": true,
+                  "content":
+                    {
+                      "application/json":
+                        {
+                          "schema": { "$ref": "#/components/schemas/Batch" },
+                          "example":
+                            {
+                              "events":
+                                [
+                                  {
+                                    "id": "evt-001",
+                                    "timestamp": "2026-11-13T12:00:00Z",
+                                    "service": "checkout",
+                                    "level": "error",
+                                    "message": "Synthetic example",
+                                  },
+                                ],
+                            },
+                        },
+                    },
+                },
+              "x-max-body-bytes": 262144,
+              "responses":
+                {
+                  "201":
+                    {
+                      "description": "Committed; never sent before commit.",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Accepted" },
+                            },
+                        },
+                    },
+                  "400":
+                    {
+                      "description": "Contract error; see errors.md.",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                {
+                                  "oneOf":
+                                    [
+                                      {
+                                        "$ref": "#/components/schemas/bad_request",
+                                      },
+                                    ],
+                                },
+                            },
+                        },
+                    },
+                  "422":
+                    {
+                      "description": "Contract error; see errors.md.",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                {
+                                  "oneOf":
+                                    [
+                                      {
+                                        "$ref": "#/components/schemas/invalid_event",
+                                      },
+                                      {
+                                        "$ref": "#/components/schemas/invalid_batch",
+                                      },
+                                    ],
+                                },
+                            },
+                        },
+                    },
+                  "413":
+                    {
+                      "description": "Contract error; see errors.md.",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                {
+                                  "oneOf":
+                                    [
+                                      {
+                                        "$ref": "#/components/schemas/payload_too_large",
+                                      },
+                                    ],
+                                },
+                            },
+                        },
+                    },
+                  "415":
+                    {
+                      "description": "Contract error; see errors.md.",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                {
+                                  "oneOf":
+                                    [
+                                      {
+                                        "$ref": "#/components/schemas/unsupported_media_type",
+                                      },
+                                    ],
+                                },
+                            },
+                        },
+                    },
+                  "409":
+                    {
+                      "description": "Contract error; see errors.md.",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                {
+                                  "oneOf":
+                                    [
+                                      {
+                                        "$ref": "#/components/schemas/duplicate_event_id",
+                                      },
+                                    ],
+                                },
+                            },
+                        },
+                    },
+                  "429":
+                    {
+                      "description": "Contract error; see errors.md.",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                {
+                                  "oneOf":
+                                    [
+                                      {
+                                        "$ref": "#/components/schemas/overloaded",
+                                      },
+                                    ],
+                                },
+                            },
+                        },
+                    },
+                  "503":
+                    {
+                      "description": "Contract error; see errors.md.",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                {
+                                  "oneOf":
+                                    [
+                                      {
+                                        "$ref": "#/components/schemas/service_unavailable",
+                                      },
+                                    ],
+                                },
+                            },
+                        },
+                    },
+                  "500":
+                    {
+                      "description": "Contract error; see errors.md.",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                {
+                                  "oneOf":
+                                    [
+                                      {
+                                        "$ref": "#/components/schemas/internal_error",
+                                      },
+                                    ],
+                                },
+                            },
+                        },
+                    },
+                },
+            },
+          "get":
+            {
+              "operationId": "queryLogs",
+              "summary": "Newest matching events, deterministically ordered",
+              "parameters":
+                [
+                  {
+                    "name": "service",
+                    "in": "query",
+                    "required": false,
+                    "schema":
+                      {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+                        "maxLength": 64,
+                      },
+                  },
+                  {
+                    "name": "level",
+                    "in": "query",
+                    "required": false,
+                    "schema":
+                      {
+                        "type": "string",
+                        "enum": ["debug", "info", "warn", "error"],
+                      },
+                  },
+                  {
+                    "name": "from",
+                    "in": "query",
+                    "required": false,
+                    "schema":
+                      {
+                        "type": "string",
+                        "pattern": "^(?:19[7-9][0-9]|[2-9][0-9]{3})-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]{1,3})?Z$",
+                        "description": "Valid Gregorian UTC date, 1970 through 9999; see behavior.md.",
+                      },
+                  },
+                  {
+                    "name": "to",
+                    "in": "query",
+                    "required": false,
+                    "schema":
+                      {
+                        "type": "string",
+                        "pattern": "^(?:19[7-9][0-9]|[2-9][0-9]{3})-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]{1,3})?Z$",
+                        "description": "Valid Gregorian UTC date, 1970 through 9999; see behavior.md.",
+                      },
+                  },
+                  {
+                    "name": "limit",
+                    "in": "query",
+                    "required": false,
+                    "schema":
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 500,
+                        "default": 100,
+                        "description": "Canonical unsigned decimal; no leading zeros.",
+                      },
+                  },
+                ],
+              "responses":
+                {
+                  "200":
+                    {
+                      "description": "Newest first; timestamp descending, then binary ID descending.",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Events" },
+                            },
+                        },
+                    },
+                  "400":
+                    {
+                      "description": "Contract error; see errors.md.",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                {
+                                  "oneOf":
+                                    [
+                                      {
+                                        "$ref": "#/components/schemas/bad_request",
+                                      },
+                                    ],
+                                },
+                            },
+                        },
+                    },
+                  "429":
+                    {
+                      "description": "Contract error; see errors.md.",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                {
+                                  "oneOf":
+                                    [
+                                      {
+                                        "$ref": "#/components/schemas/overloaded",
+                                      },
+                                    ],
+                                },
+                            },
+                        },
+                    },
+                  "503":
+                    {
+                      "description": "Contract error; see errors.md.",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                {
+                                  "oneOf":
+                                    [
+                                      {
+                                        "$ref": "#/components/schemas/service_unavailable",
+                                      },
+                                    ],
+                                },
+                            },
+                        },
+                    },
+                  "500":
+                    {
+                      "description": "Contract error; see errors.md.",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                {
+                                  "oneOf":
+                                    [
+                                      {
+                                        "$ref": "#/components/schemas/internal_error",
+                                      },
+                                    ],
+                                },
+                            },
+                        },
+                    },
+                },
+            },
+        },
+      "/health":
+        {
+          "get":
+            {
+              "operationId": "health",
+              "summary": "Readiness of storage, workers and admission",
+              "responses":
+                {
+                  "200":
+                    {
+                      "description": "Ready",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Health" },
+                            },
+                        },
+                    },
+                  "400":
+                    {
+                      "description": "Contract error; see errors.md.",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                {
+                                  "oneOf":
+                                    [
+                                      {
+                                        "$ref": "#/components/schemas/bad_request",
+                                      },
+                                    ],
+                                },
+                            },
+                        },
+                    },
+                  "429":
+                    {
+                      "description": "Contract error; see errors.md.",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                {
+                                  "oneOf":
+                                    [
+                                      {
+                                        "$ref": "#/components/schemas/overloaded",
+                                      },
+                                    ],
+                                },
+                            },
+                        },
+                    },
+                  "503":
+                    {
+                      "description": "Contract error; see errors.md.",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                {
+                                  "oneOf":
+                                    [
+                                      {
+                                        "$ref": "#/components/schemas/service_unavailable",
+                                      },
+                                    ],
+                                },
+                            },
+                        },
+                    },
+                  "500":
+                    {
+                      "description": "Contract error; see errors.md.",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                {
+                                  "oneOf":
+                                    [
+                                      {
+                                        "$ref": "#/components/schemas/internal_error",
+                                      },
+                                    ],
+                                },
+                            },
+                        },
+                    },
+                },
+            },
+        },
+    },
+  "components":
+    {
+      "schemas":
+        {
+          "Event":
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "timestamp", "service", "level", "message"],
+              "properties":
+                {
+                  "id":
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128,
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+                    },
+                  "timestamp":
+                    {
+                      "type": "string",
+                      "pattern": "^(?:19[7-9][0-9]|[2-9][0-9]{3})-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]{1,3})?Z$",
+                      "description": "Valid Gregorian UTC date, 1970 through 9999; see behavior.md.",
+                    },
+                  "service":
+                    {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+                      "maxLength": 64,
+                    },
+                  "level":
+                    {
+                      "type": "string",
+                      "enum": ["debug", "info", "warn", "error"],
+                    },
+                  "message":
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2048,
+                      "description": "1\u20132048 UTF-8 bytes; maxLength alone does not express byte limit.",
+                      "x-max-utf8-bytes": 2048,
+                    },
+                },
+            },
+          "StoredEvent":
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "timestamp", "service", "level", "message"],
+              "properties":
+                {
+                  "id":
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128,
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+                    },
+                  "timestamp":
+                    {
+                      "type": "string",
+                      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$",
+                    },
+                  "service":
+                    {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+                      "maxLength": 64,
+                    },
+                  "level":
+                    {
+                      "type": "string",
+                      "enum": ["debug", "info", "warn", "error"],
+                    },
+                  "message":
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2048,
+                      "description": "1\u20132048 UTF-8 bytes; maxLength alone does not express byte limit.",
+                      "x-max-utf8-bytes": 2048,
+                    },
+                },
+            },
+          "Batch":
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["events"],
+              "properties":
+                {
+                  "events":
+                    {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 100,
+                      "items": { "$ref": "#/components/schemas/Event" },
+                    },
+                },
+            },
+          "Accepted":
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["accepted"],
+              "properties":
+                {
+                  "accepted":
+                    { "type": "integer", "minimum": 1, "maximum": 100 },
+                },
+            },
+          "Events":
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["events"],
+              "properties":
+                {
+                  "events":
+                    {
+                      "type": "array",
+                      "maxItems": 500,
+                      "items": { "$ref": "#/components/schemas/StoredEvent" },
+                    },
+                },
+            },
+          "Health":
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["status"],
+              "properties": { "status": { "const": "ok" } },
+            },
+          "bad_request":
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["error"],
+              "properties":
+                {
+                  "error":
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["code", "message"],
+                      "properties":
+                        {
+                          "code": { "const": "bad_request" },
+                          "message": { "const": "Malformed request." },
+                        },
+                    },
+                },
+            },
+          "invalid_event":
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["error"],
+              "properties":
+                {
+                  "error":
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["code", "message"],
+                      "properties":
+                        {
+                          "code": { "const": "invalid_event" },
+                          "message": { "const": "Invalid event." },
+                        },
+                    },
+                },
+            },
+          "invalid_batch":
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["error"],
+              "properties":
+                {
+                  "error":
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["code", "message"],
+                      "properties":
+                        {
+                          "code": { "const": "invalid_batch" },
+                          "message": { "const": "Invalid event batch." },
+                        },
+                    },
+                },
+            },
+          "payload_too_large":
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["error"],
+              "properties":
+                {
+                  "error":
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["code", "message"],
+                      "properties":
+                        {
+                          "code": { "const": "payload_too_large" },
+                          "message":
+                            { "const": "Request body exceeds 262144 bytes." },
+                        },
+                    },
+                },
+            },
+          "unsupported_media_type":
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["error"],
+              "properties":
+                {
+                  "error":
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["code", "message"],
+                      "properties":
+                        {
+                          "code": { "const": "unsupported_media_type" },
+                          "message":
+                            {
+                              "const": "Unsupported content type or encoding.",
+                            },
+                        },
+                    },
+                },
+            },
+          "duplicate_event_id":
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["error"],
+              "properties":
+                {
+                  "error":
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["code", "message"],
+                      "properties":
+                        {
+                          "code": { "const": "duplicate_event_id" },
+                          "message":
+                            {
+                              "const": "Event ID already exists in batch or storage.",
+                            },
+                        },
+                    },
+                },
+            },
+          "overloaded":
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["error"],
+              "properties":
+                {
+                  "error":
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["code", "message"],
+                      "properties":
+                        {
+                          "code": { "const": "overloaded" },
+                          "message":
+                            { "const": "Service admission limit reached." },
+                        },
+                    },
+                },
+            },
+          "service_unavailable":
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["error"],
+              "properties":
+                {
+                  "error":
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["code", "message"],
+                      "properties":
+                        {
+                          "code": { "const": "service_unavailable" },
+                          "message": { "const": "Service unavailable." },
+                        },
+                    },
+                },
+            },
+          "internal_error":
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["error"],
+              "properties":
+                {
+                  "error":
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["code", "message"],
+                      "properties":
+                        {
+                          "code": { "const": "internal_error" },
+                          "message": { "const": "Internal server error." },
+                        },
+                    },
+                },
+            },
+          "not_found":
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["error"],
+              "properties":
+                {
+                  "error":
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["code", "message"],
+                      "properties":
+                        {
+                          "code": { "const": "not_found" },
+                          "message": { "const": "Route not found." },
+                        },
+                    },
+                },
+            },
+          "method_not_allowed":
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["error"],
+              "properties":
+                {
+                  "error":
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["code", "message"],
+                      "properties":
+                        {
+                          "code": { "const": "method_not_allowed" },
+                          "message": { "const": "Method not allowed." },
+                        },
+                    },
+                },
+            },
+        },
+      "responses":
+        {
+          "NotFound":
+            {
+              "description": "Unknown route, HTTP 404.",
+              "content":
+                {
+                  "application/json":
+                    { "schema": { "$ref": "#/components/schemas/not_found" } },
+                },
+            },
+          "MethodNotAllowed":
+            {
+              "description": "Unsupported method, HTTP 405.",
+              "content":
+                {
+                  "application/json":
+                    {
+                      "schema":
+                        { "$ref": "#/components/schemas/method_not_allowed" },
+                    },
+                },
+              "headers":
+                {
+                  "Allow":
+                    {
+                      "schema":
+                        { "type": "string", "enum": ["GET", "GET, POST"] },
+                    },
+                },
+            },
+        },
+    },
+}

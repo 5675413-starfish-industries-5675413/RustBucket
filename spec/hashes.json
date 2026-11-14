@@ -1,0 +1,8 @@
+{
+  "storage/schema.sql": "d785d4c31f13abd604f59be449fa9182b63aa171a9fb28708a189a4be6f6c6bc",
+  "spec/openapi.yaml": "32c11a870eafb656a93bfaf33d35a0dda4cbb73dd9515f7aaef7af3da141ae06",
+  "spec/behavior.md": "3eb7a5ebf7bd86d936c460ac64c367b2e1a988ce1cb34b08fb89507581035db1",
+  "spec/errors.md": "b9bd4f6c868a93f9d08cf9b9a7d0c1dcf04a978a287cee45213bdd078d5e889a",
+  "spec/error-catalog.json": "1207a586e45f263a59898fe775eb502ea2685ec90663cd3b22ef790fd52a92c7",
+  "spec/runtime-defaults.json": "56dad13dc97eed566d30a7ab60146a464bc8df32764705bbeacfed1cb314228a"
+}

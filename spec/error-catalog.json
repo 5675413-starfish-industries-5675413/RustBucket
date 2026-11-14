@@ -1,0 +1,25 @@
+{
+  "bad_request": { "status": 400, "message": "Malformed request." },
+  "invalid_event": { "status": 422, "message": "Invalid event." },
+  "invalid_batch": { "status": 422, "message": "Invalid event batch." },
+  "payload_too_large": {
+    "status": 413,
+    "message": "Request body exceeds 262144 bytes."
+  },
+  "unsupported_media_type": {
+    "status": 415,
+    "message": "Unsupported content type or encoding."
+  },
+  "duplicate_event_id": {
+    "status": 409,
+    "message": "Event ID already exists in batch or storage."
+  },
+  "overloaded": {
+    "status": 429,
+    "message": "Service admission limit reached."
+  },
+  "service_unavailable": { "status": 503, "message": "Service unavailable." },
+  "internal_error": { "status": 500, "message": "Internal server error." },
+  "not_found": { "status": 404, "message": "Route not found." },
+  "method_not_allowed": { "status": 405, "message": "Method not allowed." }
+}
