@@ -25,3 +25,17 @@ verify: check-spec test-harness test-ts
 	npm run lint
 	npm run format:check
 	git diff --check
+
+.PHONY: test-bench bench-smoke bench-ts report
+RUN_ID ?= local-smoke
+PROFILE ?= write-small
+PAIR ?= p0001
+PYTHON_BENCH ?= .venv/bin/python
+test-bench:
+	$(PYTHON_BENCH) bench/runner/test_runner.py
+bench-smoke:
+	$(PYTHON_BENCH) bench/runner/run.py --smoke --profile $(PROFILE) --run-id $(RUN_ID) --pair $(PAIR)
+bench-ts:
+	$(PYTHON_BENCH) bench/runner/run.py --profile $(PROFILE) --run-id $(RUN_ID) --pair $(PAIR)
+report:
+	$(PYTHON_BENCH) bench/report/summarize.py $(RUNS)

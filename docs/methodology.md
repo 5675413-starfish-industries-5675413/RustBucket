@@ -1,0 +1,53 @@
+# Measurement methodology — Phase 3 preliminary tooling
+
+A is frozen at baseline/typescript-v1 (041d5eaed0c1330e7dcde175afb576dc90ef49f0).
+The runner refuses changed/untracked production or normative contract files,
+rebuilds using the pinned compiler, and verifies every compiled JS hash against
+the verified baseline. It never launches test executables or passes fault env.
+
+Each run starts from its own offline-created SQLite file. Profiles declare
+seed=12345, fixture hash, batch sizes, write/read percentages, offered rate and
+preallocated VUs. The same pair ID/phase/profile/global iteration/event index
+constructs IDs for future A/B pairing. Read/mixed profiles seed 100,000 exact
+synthetic rows, checked after shutdown. No database is copied live.
+
+k6 constant-arrival-rate drives ordinary profiles. An initial real smoke run
+showed 201 iterations at 20/s for 10 seconds: k6 scheduled a boundary iteration
+at exactly 10 seconds. That run remains invalid. The generator now logs but does
+not send a request for indices outside [0, rate*seconds). The runner separately
+records these boundary iterations, requires exactly the intended HTTP count,
+reconciles all k6 iterations and http_reqs with its request ledger, and still
+requires zero dropped_iterations. This fixes input-stream determinism rather
+than accepting unmatched traffic. Ramping overload profiles report their actual
+schedule/drops separately and are not interpreted as equal-workload E1 evidence.
+
+Default preliminary run: 5s idle, 30s warmup, 120s measurement, 30s cooldown.
+Smoke: 1s idle, 2s warmup, 10s measurement, 2s cooldown; never publishable. Rates
+are provisional calibration inputs, not final capacity claims or frozen SLOs.
+Write-small begins at 20 requests/s, one event per transaction. Message templates
+include short, medium, 1800-byte and multibyte Unicode strings, 32 services,
+four levels and timestamp ties. No seeded randomness depends on VU assignment.
+
+A separate Python runner samples service, generator and itself every 200ms with
+psutil 7.2.2. RSS is bytes for the complete process including worker threads;
+CPU is cumulative user/system seconds, reported as cores-equivalent over the
+observed sample span. Max sample gap must be <=500ms; cost/missing samples are
+recorded. Sampled peak can miss transients. Generator headroom gate is <0.8 core
+(conservative for these low-rate pilots); runner overhead gate is <0.05 core.
+These gates do not prove a high-load generator is calibrated. Both must be
+revisited before final capacity experiments. Raw data retains all samples.
+
+Latency is client wall-clock duration (1ms resolution), separated by method and
+status. Successful latency excludes rejections but counts of every outcome are
+shown alongside it. Throughput is acknowledged events / declared measurement
+seconds; POST requests/s and GET requests/s are separate. Request-level raw
+ledgers retain every acknowledged ID and exact synthetic values. A separate
+Python SQLite connection after service stop checks integrity, exact accepted
+rows, seed rows, absence of 429 rows, and ambiguous outcomes separately.
+
+Manifests are atomic and initially invalid. All exceptions retain an invalid
+manifest and raw files. Artifacts have SHA256s. Actual commands, timestamps,
+monotonic phase offsets, binaries, native SQLite settings, host, power settings,
+workload, fixture and process metrics are captured. Local host load and thermals
+are uncontrolled: runs are preliminary macOS ARM64 evidence only. No A/B result,
+capacity ranking, statistically significant effect, or migration advice follows.

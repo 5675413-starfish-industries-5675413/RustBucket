@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "name": "write-small",
+  "seed": 12345,
+  "rate": 20,
+  "batchSize": 1,
+  "writePercent": 100,
+  "seedRows": 0,
+  "vus": 64,
+  "status": "preliminary calibration profile; not final A/B SLO",
+  "warmupSeconds": 30,
+  "measureSeconds": 120,
+  "cooldownSeconds": 30,
+  "idleSeconds": 5
+}

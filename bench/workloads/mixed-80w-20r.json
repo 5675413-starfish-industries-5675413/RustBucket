@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "name": "mixed-80w-20r",
+  "seed": 12345,
+  "rate": 20,
+  "batchSize": 10,
+  "writePercent": 80,
+  "seedRows": 100000,
+  "vus": 64,
+  "status": "preliminary calibration profile; not final A/B SLO",
+  "warmupSeconds": 30,
+  "measureSeconds": 120,
+  "cooldownSeconds": 30,
+  "idleSeconds": 5
+}

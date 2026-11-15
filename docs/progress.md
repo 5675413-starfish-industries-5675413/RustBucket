@@ -128,3 +128,81 @@ ZIP matched every candidate source byte. `git diff --no-index --check /dev/null
 untracked files). This found two trailing Markdown spaces in the imported master
 plan; only those spaces were removed, with no specification text changed. The
 per-file whitespace audit then passed. Source snapshot was regenerated.
+
+## Approved baseline freeze — Phase 2 PASS
+
+User authorized the local baseline commit/tag and continued execution. Executed
+`git add <reviewed files>`, `git diff --cached --check`,
+`git commit -m 'Implement verified TypeScript baseline and contract harness'`,
+and `git tag baseline/typescript-v1`, all exit 0. Tag resolves to
+`041d5eaed0c1330e7dcde175afb576dc90ef49f0`. Working tree was clean immediately
+after tagging. No push, deployment or history rewrite occurred. The preceding
+pending-authorization section describes the prior state, now resolved.
+
+Next: Phase 3 measurement tooling, calibration and two independently verified
+preliminary TypeScript runs against this frozen source. No Rust implementation
+is permitted until that gate passes.
+
+## Phase 3 — IN PROGRESS
+
+Added deterministic synthetic fixture generator, six workload profiles, k6
+arrival-rate script, Python process sampler/orchestrator, independent exact DB
+verification and raw-hash-verifying report parser. psutil 7.2.2 installed in
+.venv; tests use the standard library otherwise. Frozen baseline files unchanged.
+
+First real smoke `smoke-001` was retained INVALID: k6 scheduled 201 requests at
+20/s for a 10-second measure window (one exactly at the end), while the fixed
+workload expected 200. All 241 acknowledged warmup+measure events were persisted;
+zero generator drops. Updated generator to record-but-not-send boundary
+iterations, preserving exact input sequence for A/B. The invalid run is not
+retroactively declared valid. Methodology documents the correction.
+
+Six measurement-tool tests pass, including deterministic fixture regeneration,
+missing/altered acknowledged-row detection, 429-vs-ambiguous reconciliation,
+seed corruption, latency status separation and atomic manifests. Early tests
+reported Python SQLite connection ResourceWarnings; explicit closing fixed the
+runner, and all six passed with ResourceWarnings promoted to errors.
+
+Next: valid smoke, two complete preliminary runs with identical configuration,
+raw-data report regeneration and gate review. Rust remains unimplemented.
+
+## Phase 3 — PASS (preliminary measurement gate, 2026-11-15)
+
+Files: bench/requirements.txt, bench/README.md, bench/datasets/{generate.mjs,
+fixtures.json}, bench/k6/workload.js, bench/workloads/{write-small,write-batched,
+read-filtered,mixed-80w-20r,mixed-20w-80r,overload-step}.json,
+bench/runner/{run.py,test_runner.py}, bench/report/summarize.py,
+results/README.md, docs/methodology.md, docs/evidence/phase3-preliminary.json,
+docs/evidence/phase3-mixed-smoke.json; updated Makefile, README and progress.
+
+Commands/results:
+- `.venv/bin/python -W error::ResourceWarning bench/runner/test_runner.py`:
+  8 passed, 0 skipped. Includes missing-k6 retained failure and live process sampler.
+- `bench/runner/run.py --smoke --run-id smoke-002`: valid, 240 exact persisted
+  events (40 warmup, 200 measure); zero generator drops.
+- `bench/runner/run.py --profile write-small --run-id preliminary-a-001 --pair p0001`
+  and same command with preliminary-a-002: both valid, each 30s warmup + 120s
+  measure + 30s cooldown (+5s idle), 3000 exact persisted events, 2400 measured
+  201s, 20 committed events/s, zero errors/drops, POST p95 3ms. All samples and
+  CPU headroom/overhead checks passed. Median measured service RSS was
+  106.5703125 and 106.171875 MiB, respectively. These are low-rate local values,
+  not a sustainable capacity result or evidence that one language is better.
+- `bench/runner/run.py --smoke --profile mixed-80w-20r --run-id smoke-mixed-001
+  --pair p0001`: valid, exact seed-row and acknowledged-event reconciliation.
+- `bench/report/summarize.py results/raw/preliminary-a-001
+  results/raw/preliminary-a-002`: exit 0; all raw hashes match and recomputed
+  summaries equal stored values. Source/profile/fixture/request-sequence/initial
+  DB hashes match across runs. Same parser validates mixed smoke.
+- Frozen service, schema, contract, dependency and build files remain identical
+  to baseline/typescript-v1. No baseline test assertions changed in this phase.
+
+Raw artifacts retained under results/raw/<run-id>, including invalid smoke-001.
+The two full runs occurred 2026-11-14T03:31Z and 2026-11-15T08:13Z. They establish
+repeatability, not controlled cross-time comparison. Both use macOS ARM64 with
+uncontrolled local load/thermals and a co-located generator. No final A/B,
+capacity curve, Linux result or migration recommendation exists. Full ramping
+overload measurement remains a later campaign task; its profile is implemented.
+
+Next: Phase 4 equivalent Rust service, unchanged external contract/recovery tests,
+Rust native checks, then TS→Rust→TS interoperability on one stopped-between-handoffs
+SQLite file. Final A/B requires new interleaved runs of frozen A and verified B.

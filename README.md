@@ -62,5 +62,6 @@ it is not merely a harness self-check.
 Use `python3 scripts/inspect-db.py /absolute/path/to/logs.db` after stopping the
 service for independent row/schema/integrity inspection. It opens read-only and
 never initializes a database. Local bulk artifacts live under ignored work/;
-small reviewed evidence is under docs/evidence/. Benchmark commands will be
-added only with real runners; none currently report fabricated metrics.
+small reviewed evidence is under docs/evidence/. The real preliminary benchmark runner and reproduction commands are in
+[bench/README.md](bench/README.md). Results remain preliminary until matched A/B
+trials and all later gates pass.

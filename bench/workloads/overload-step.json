@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "overload-step",
+  "seed": 12345,
+  "rate": 20,
+  "batchSize": 10,
+  "writePercent": 80,
+  "seedRows": 100000,
+  "vus": 256,
+  "status": "preliminary calibration profile; not final A/B SLO",
+  "warmupSeconds": 30,
+  "measureSeconds": 120,
+  "cooldownSeconds": 30,
+  "idleSeconds": 5,
+  "stages": [
+    {
+      "duration": "30s",
+      "target": 20
+    },
+    {
+      "duration": "60s",
+      "target": 1000
+    },
+    {
+      "duration": "30s",
+      "target": 20
+    }
+  ]
+}
