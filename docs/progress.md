@@ -206,3 +206,54 @@ overload measurement remains a later campaign task; its profile is implemented.
 Next: Phase 4 equivalent Rust service, unchanged external contract/recovery tests,
 Rust native checks, then TS→Rust→TS interoperability on one stopped-between-handoffs
 SQLite file. Final A/B requires new interleaved runs of frozen A and verified B.
+
+## Phase 3 checkpoint — saved
+
+User explicitly approved the Phase 3 local checkpoint. Commit `3b1a657`
+(`Add verified preliminary TypeScript benchmark runner and evidence`) exists.
+The TypeScript baseline tag remains unchanged. No push or history rewrite.
+
+## Phase 4 — verification PASS; B freeze pending authorization
+
+Implemented equivalent Rust service with one asynchronous HTTP thread, one
+blocking SQLite writer, one blocking reader, bounded permit-owned operations,
+strict duplicate-aware iterative JSON parsing, transactional writes, deterministic
+queries, readiness/fatal states, and deadline-bounded graceful drain. Production
+build excludes fault hooks; the test feature uses a separate target directory.
+Added native checks and TS→Rust→TS database interoperability/production-isolation
+checks. Exact changed-file manifest: `docs/evidence/phase4-files.txt`.
+
+Commands executed (workspace-local pinned toolchains on PATH):
+- `make verify-rust`: exit 0. Release build, separate fault build, 9 Rust unit
+  tests, 117 unchanged external contract/failure tests, 2 interoperability and
+  production-isolation tests; all 128 passed, zero failed/skipped/ignored.
+- `cargo fmt --all --check`: exit 0.
+- `cargo clippy --locked --all-targets --all-features -- -D warnings`: exit 0.
+- `node dist/scripts/record-rust.js`: exit 0; runtime metadata, binary/toolchain,
+  lockfile/schema/spec hashes recorded.
+- `cargo metadata --locked --offline`: dependency inventory, 65 packages.
+- `npm run lint`, `npm run format:check`, `git diff --check`: exit 0.
+- `git diff baseline/typescript-v1 --exit-code -- services/typescript spec
+  storage tests/contract tests/harness package.json package-lock.json
+  tsconfig.json .node-version`: exit 0. Frozen implementation/contract/tests
+  remain unchanged.
+
+Evidence: `docs/evidence/phase4-verification.txt`, `rust-runtime.json`,
+`rust-dependencies.json`, `sqlite-comparison.json`; raw first failing and final
+passing logs retained in ignored `work/`. The first complete Rust run failed F09
+(graceful drain): the network future stopped being polled while waiting for
+storage, causing a racing request timeout. Fixed concurrent network/storage drain;
+focused F09 and then the complete unchanged suite passed. No assertion weakened.
+
+Both bindings report SQLite 3.54.1 and matching explicit runtime settings.
+Compile options differ (exact lists recorded); these are full-stack comparison
+confounders. No Rust-only tuning or contract amendment. macOS ARM64 verification
+does not establish Linux CI behavior or controlled benchmark performance.
+`cargo audit --version` failed because cargo-audit is unavailable; the inventory
+is not a vulnerability clearance. No A/B winner, capacity or power-failure claim.
+
+Next: obtain authorization for the concrete local B commit/tag, then freeze the
+verified source as B-equivalent. Phase 5 requires that checkpoint, calibrated
+matched workloads/SLO committed before final trials, and a controlled environment.
+The current local host can support exploratory measurements only. Phase 5 has
+not passed and no final A/B campaign has been run.

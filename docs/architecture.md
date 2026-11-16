@@ -38,3 +38,34 @@ Shared SQL defines four indexes. WAL/FULL, busy timeout, cache, checkpoint, page
 size and schema version are checked on actual connections; reader query_only=ON.
 Existing incompatible or non-writable writer DB files are refused. This is a
 single-writer SQLite architecture; no throughput or migration advantage is claimed.
+
+## Rust equivalent (verified candidate, Phase 4)
+
+`services/rust/src/main.rs` owns Axum handlers and shutdown coordination;
+`admission.rs` provides count/byte permits released by ownership drop;
+`lifecycle.rs` keeps fatal failure distinct from ordinary drain. The global
+permit lives with the response body or handler until completion/disconnect.
+A capped Tokio task transfers each accepted storage permit to a bounded worker
+job, so dropping the HTTP future cannot cancel or prematurely release an
+admitted transaction. Exactly one writer and one reader thread own their
+connections; blocking SQL never runs on the async HTTP thread.
+
+`json.rs` validates syntax and duplicate decoded keys using an iterative flat
+arena, avoiding recursive parse/drop overflow on deeply nested input.
+`validation.rs` enforces the same Gregorian/Unicode/byte/query rules. `storage.rs`
+verifies the common schema/settings before readiness, uses prepared inserts and
+BEGIN IMMEDIATE/COMMIT, and maps constraint failures to atomic rollback.
+
+Network shutdown and storage draining are polled concurrently. This matters:
+the first Rust full-suite run found that suspending the server future during
+drain left the listener bound but unserviced. The implementation was corrected;
+the original F09 assertion then passed. No shared test was relaxed.
+
+Rust's fault controller exists only behind `fault-injection`, built under
+`target/test-hooks`. The production release is built without that feature.
+The async HTTP runtime is current-thread; two blocking SQLite threads are always
+separate. Temporary blocking join tasks are used only during shutdown. Runtime
+threading, JSON and SQLite compile-option differences remain explicit parts of
+the complete-stack experiment. Both implementations log request outcome/counts
+without payloads; internal diagnostic duration points differ slightly, so
+benchmark latency is always measured externally by the common generator.

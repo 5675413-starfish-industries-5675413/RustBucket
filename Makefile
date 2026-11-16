@@ -39,3 +39,20 @@ bench-ts:
 	$(PYTHON_BENCH) bench/runner/run.py --profile $(PROFILE) --run-id $(RUN_ID) --pair $(PAIR)
 report:
 	$(PYTHON_BENCH) bench/report/summarize.py $(RUNS)
+
+.PHONY: build-rust build-rust-test run-rust test-rust test-interop verify-rust
+build-rust:
+	cargo build --locked --release
+build-rust-test:
+	cargo build --locked --features fault-injection --target-dir target/test-hooks
+run-rust: build-rust
+	./target/release/rustbucket
+test-rust: build-harness build-rust build-rust-test
+	cargo test --locked
+	RUSTBUCKET_TARGET=rust RUSTBUCKET_BINARY=target/release/rustbucket RUSTBUCKET_TEST_BINARY=target/test-hooks/debug/rustbucket npm run test:contract
+test-interop: build-harness build-ts build-rust
+	$(NODE) --test dist/tests/interop/*.test.js
+verify-rust: test-rust test-interop
+	cargo fmt --all --check
+	cargo clippy --locked --all-targets --all-features -- -D warnings
+	git diff --check

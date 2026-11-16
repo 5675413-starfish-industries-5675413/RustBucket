@@ -1,0 +1,64 @@
+[
+  {
+    "role": "writer",
+    "typescriptVersion": "3.54.1",
+    "rustVersion": "3.54.1",
+    "settingsEqual": true,
+    "onlyTypescript": [
+      "DEFAULT_CACHE_SIZE=-16000",
+      "DEFAULT_MEMSTATUS=0",
+      "DEFAULT_WAL_SYNCHRONOUS=1",
+      "DQS=0",
+      "ENABLE_FTS4",
+      "ENABLE_GEOPOLY",
+      "ENABLE_MATH_FUNCTIONS",
+      "ENABLE_PERCENTILE",
+      "ENABLE_UPDATE_DELETE_LIMIT",
+      "LIKE_DOESNT_MATCH_BLOBS",
+      "OMIT_DEPRECATED",
+      "OMIT_PROGRESS_CALLBACK",
+      "OMIT_SHARED_CACHE",
+      "OMIT_TCL_VARIABLE",
+      "THREADSAFE=2"
+    ],
+    "onlyRust": [
+      "DEFAULT_CACHE_SIZE=-2000",
+      "DEFAULT_WAL_SYNCHRONOUS=2",
+      "ENABLE_API_ARMOR",
+      "ENABLE_LOAD_EXTENSION",
+      "HAVE_ISNAN",
+      "THREADSAFE=1"
+    ]
+  },
+  {
+    "role": "reader",
+    "typescriptVersion": "3.54.1",
+    "rustVersion": "3.54.1",
+    "settingsEqual": true,
+    "onlyTypescript": [
+      "DEFAULT_CACHE_SIZE=-16000",
+      "DEFAULT_MEMSTATUS=0",
+      "DEFAULT_WAL_SYNCHRONOUS=1",
+      "DQS=0",
+      "ENABLE_FTS4",
+      "ENABLE_GEOPOLY",
+      "ENABLE_MATH_FUNCTIONS",
+      "ENABLE_PERCENTILE",
+      "ENABLE_UPDATE_DELETE_LIMIT",
+      "LIKE_DOESNT_MATCH_BLOBS",
+      "OMIT_DEPRECATED",
+      "OMIT_PROGRESS_CALLBACK",
+      "OMIT_SHARED_CACHE",
+      "OMIT_TCL_VARIABLE",
+      "THREADSAFE=2"
+    ],
+    "onlyRust": [
+      "DEFAULT_CACHE_SIZE=-2000",
+      "DEFAULT_WAL_SYNCHRONOUS=2",
+      "ENABLE_API_ARMOR",
+      "ENABLE_LOAD_EXTENSION",
+      "HAVE_ISNAN",
+      "THREADSAFE=1"
+    ]
+  }
+]

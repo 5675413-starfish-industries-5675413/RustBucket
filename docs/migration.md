@@ -1,0 +1,43 @@
+# Equivalent implementation status
+
+A is frozen at `baseline/typescript-v1`, commit
+`041d5eaed0c1330e7dcde175afb576dc90ef49f0`. Phase 3 tooling/evidence is saved in
+local commit `3b1a657`. No remote push has occurred. The verified Rust candidate
+has not yet received its local B checkpoint/tag.
+
+The Rust implementation replaces Fastify, JavaScript decoding and Node Workers
+with Axum, an iterative duplicate-aware JSON decoder, and two dedicated native
+SQLite threads. Tokio uses one async HTTP execution thread. Work remains bounded
+by identical global, write-count, raw-body-byte and read-count limits. A storage
+operation owns its permit independently of the client future; work can complete
+after disconnect, and no exactly-once transport guarantee is introduced.
+
+Unchanged: spec files, error catalog/messages, schema/indexes, body/field limits,
+query order and filters, one transaction per POST, acknowledgement after commit,
+connection count, WAL/FULL, page/cache settings, timeout, checkpoints, shutdown
+budget and all 117 shared contract/failure tests. Check with:
+
+```sh
+git diff baseline/typescript-v1 --exit-code -- services/typescript spec storage tests/contract tests/harness package.json package-lock.json tsconfig.json .node-version
+```
+
+Both native SQLite bindings report version 3.54.1 and identical explicitly
+verified runtime settings. Compile options differ, including THREADSAFE and
+optional extensions/defaults. The exact differences are in
+`docs/evidence/sqlite-comparison.json`; these are full-stack confounders, not
+hidden tuning. No frozen TypeScript library was rebuilt/replaced to align flags.
+
+The real I01 interoperability test starts TS, writes and stops; independently
+inspects; starts Rust on that same DB, reads/rejects duplicate TS IDs/writes and
+stops; independently inspects; restarts TS, reads both sets/rejects Rust IDs and
+checks rollback; stops and verifies exact rows/integrity/schema again. It includes
+Unicode/NUL, time ties, and the supported timestamp endpoints. Processes never
+share the file concurrently during handoff. I02 verifies production Rust ignores
+fault configuration; fault hooks are compiled only with the test feature into a
+separate target directory.
+
+Nine Rust unit tests, all 117 unchanged external tests, and both interop/isolation
+tests pass locally. This establishes the tested behavior on macOS ARM64, not a
+performance advantage, power-failure guarantee, Windows support or Linux CI pass.
+Final A/B measurements must use new interleaved trials of frozen A and frozen B.
+The earlier TypeScript-only runs are not substitutes for that comparison.

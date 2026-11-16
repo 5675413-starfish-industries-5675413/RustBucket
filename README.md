@@ -3,8 +3,8 @@
 One API. Two implementations. Measurable tradeoffs.
 
 A controlled TypeScript-to-Rust migration experiment for SQLite log ingestion.
-The TypeScript service is implemented; Rust and performance comparisons are
-pending. [Progress](docs/progress.md) records actual checks and gates. The
+Both services and database interoperability are implemented and locally tested;
+final performance comparisons are pending. [Progress](docs/progress.md) records actual checks and gates. The
 [master plan](docs/CODEX_MASTER_PLAN.md) controls the experiment; the
 [contract](spec/behavior.md) defines exact behavior. No migration advantage is
 claimed.
@@ -65,3 +65,20 @@ never initializes a database. Local bulk artifacts live under ignored work/;
 small reviewed evidence is under docs/evidence/. The real preliminary benchmark runner and reproduction commands are in
 [bench/README.md](bench/README.md). Results remain preliminary until matched A/B
 trials and all later gates pass.
+
+
+Rust verification (from the repository root with the pinned Rust toolchain):
+
+```sh
+make build-rust
+make test-rust
+make test-interop
+make verify-rust
+DB_PATH=/absolute/path/to/logs.db PORT=3000 make run-rust
+```
+
+Stop the other service before reusing its database. Both obey the same contract;
+see [migration status](docs/migration.md) for tested handoff and native SQLite
+compile-option differences. The production Rust executable is
+`target/release/rustbucket`; test-only fault binaries are built separately under
+`target/test-hooks`. A passing contract suite is not a benchmark result.
