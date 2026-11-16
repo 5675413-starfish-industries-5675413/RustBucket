@@ -39,10 +39,11 @@ listener is loopback. No public deployment is provided. See
 ```sh
 make build-ts       # production service and worker entrypoints
 make test-ts        # unit/production-isolation + unchanged HTTP/fault suite
-make test-recovery  # deterministic barrier/kill/drain/overload tests
+make test-contract  # unchanged external suite against both frozen implementations
+make test-recovery  # deterministic barrier/kill/drain/overload tests on both
 make test-harness   # subprocess mechanics only
 make check-spec     # OpenAPI, contract hashes, independent SQLite checks
-make verify         # all above acceptance checks, static lint, format, diff check
+make verify         # both services, interop, schema/harness, lint/format/diff checks
 ```
 
 To run the external suite against a supplied target:
@@ -50,10 +51,10 @@ To run the external suite against a supplied target:
 ```sh
 RUSTBUCKET_TARGET=typescript \
 RUSTBUCKET_BINARY=services/typescript/dist/main.js \
-RUSTBUCKET_TEST_BINARY=dist/tests/service/test-main.js make test-contract
+RUSTBUCKET_TEST_BINARY=dist/tests/service/test-main.js npm run test:contract
 ```
 
-For Rust (once implemented), use RUSTBUCKET_TARGET=rust and absolute executable
+For Rust, use RUSTBUCKET_TARGET=rust and absolute executable
 paths. Expected responses are never conditional on target. Missing binaries,
 barriers, prerequisites or tests fail rather than skip. Test hooks are unavailable
 from the production entrypoint. `make verify` now includes service acceptance;

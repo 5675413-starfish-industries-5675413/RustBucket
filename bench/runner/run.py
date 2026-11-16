@@ -22,6 +22,7 @@ import psutil
 
 ROOT = Path(__file__).resolve().parents[2]
 BASELINE = 'baseline/typescript-v1'
+RUST_BASELINE = 'baseline/rust-equivalent-v1'
 
 
 def digest(path):
@@ -42,15 +43,23 @@ def command(args, **kwargs):
     return subprocess.run(args, check=True, capture_output=True, text=True, cwd=ROOT, **kwargs).stdout.strip()
 
 
-def verify_frozen():
-    sha = command(['git', 'rev-parse', BASELINE])
+def service_command(variant):
+    return ['node', 'services/typescript/dist/main.js'] if variant == 'typescript' else ['target/release/rustbucket']
+
+
+def verify_frozen(variant='typescript'):
+    baseline = BASELINE if variant == 'typescript' else RUST_BASELINE
+    sha = command(['git', 'rev-parse', baseline])
     paths = ['services/typescript', 'spec', 'storage', 'package.json', 'package-lock.json', 'tsconfig.json', '.node-version']
-    command(['git', 'diff', '--exit-code', BASELINE, '--', *paths])
+    if variant == 'rust':
+        paths = ['services/rust', 'Cargo.toml', 'Cargo.lock', 'rust-toolchain.toml', 'spec', 'storage']
+    command(['git', 'diff', '--exit-code', baseline, '--', *paths])
     untracked = command(['git', 'ls-files', '--others', '--exclude-standard', '--', *paths])
     if untracked:
         raise RuntimeError('Untracked files in frozen source: ' + untracked)
-    command(['npm', 'run', 'build:ts'])
-    evidence = json.loads((ROOT / 'docs/evidence/typescript-runtime.json').read_text())
+    command(['npm', 'run', 'build:ts'] if variant == 'typescript' else ['cargo', 'build', '--locked', '--release'])
+    # Read evidence from the tag, not mutable working-tree documentation.
+    evidence = json.loads(command(['git', 'show', baseline + ':docs/evidence/' + variant + '-runtime.json']))
     for path, expected in evidence['hashes'].items():
         if digest(ROOT / path) != expected:
             raise RuntimeError('Frozen build hash mismatch: ' + path)
@@ -185,10 +194,10 @@ def terminate(process, sig=signal.SIGTERM, timeout=12):
             raise RuntimeError('Process missed shutdown deadline')
 
 
-def start_service(db, out):
+def start_service(db, out, variant='typescript'):
     env = {'PATH': os.environ['PATH'], 'HOST': '127.0.0.1', 'PORT': '0', 'DB_PATH': str(db.resolve())}
     errors = (out / 'service.ndjson').open('w')
-    process = subprocess.Popen(['node', 'services/typescript/dist/main.js'], cwd=ROOT, env=env,
+    process = subprocess.Popen(service_command(variant), cwd=ROOT, env=env,
                                stdout=subprocess.PIPE, stderr=errors, text=True, start_new_session=True)
     ready = queue.Queue()
     def read():
@@ -240,13 +249,14 @@ def summarize(records, samples, profile):
 
 def run(args):
     os.chdir(ROOT)
+    variant = getattr(args, 'variant', 'typescript')
     profile = json.loads((ROOT / 'bench/workloads' / (args.profile+'.json')).read_text())
     if args.smoke:
         profile.update(warmupSeconds=2, measureSeconds=10, cooldownSeconds=2, idleSeconds=1)
         profile.pop('stages', None)
     out = ROOT / 'results/raw' / args.run_id
     out.mkdir(parents=True, exist_ok=False)
-    manifest = {'status':'invalid','runId':args.run_id,'startedUtc':datetime.now(timezone.utc).isoformat(),'variant':'A-typescript','scope':'smoke-not-publishable' if args.smoke else 'preliminary-macos-or-local-only','experiment':'E3' if profile.get('stages') else 'E1','profile':profile,'pair':args.pair,'command':sys.argv,'validity':{'checksPassed':False,'reasons':['Run incomplete']}}
+    manifest = {'status':'invalid','runId':args.run_id,'startedUtc':datetime.now(timezone.utc).isoformat(),'variant':'A-typescript' if variant=='typescript' else 'B-rust-equivalent','scope':'smoke-not-publishable' if args.smoke else 'preliminary-macos-or-local-only','experiment':'E3' if profile.get('stages') else 'E1','profile':profile,'pair':args.pair,'command':sys.argv,'validity':{'checksPassed':False,'reasons':['Run incomplete']}}
     atomic(out/'manifest.json',manifest)
     process = generator = sampler = errors = None
     try:
@@ -259,20 +269,22 @@ def run(args):
         (out/'doctor.txt').write_text(doctor.stdout+doctor.stderr)
         if doctor.returncode:
             raise RuntimeError('Doctor failed')
-        sha, binaries = verify_frozen()
+        sha, binaries = verify_frozen(variant)
         manifest.update(gitSha=sha,runnerGitSha=command(['git','rev-parse','HEAD']),binaryHashes=binaries,
                         runnerFiles={str(p.relative_to(ROOT)):digest(p) for p in sorted((ROOT/'bench').rglob('*')) if p.is_file() and '__pycache__' not in p.parts},
                         fixtureSha256=digest(ROOT/'bench/datasets/fixtures.json'),contractSha256=digest(ROOT/'spec/hashes.json'),schemaSha256=digest(ROOT/'storage/schema.sql'),
                         platform={'os':platform.platform(),'arch':platform.machine(),'logicalCores':os.cpu_count(),'cpu':platform.processor(),'hostLoad':os.getloadavg(),'totalMemoryBytes':psutil.virtual_memory().total},
                         tools={'node':command(['node','--version']),'k6':command(['k6','version']),'python':sys.version,'psutil':psutil.__version__},
-                        caveats=['Exploratory local workstation; unrelated load, thermal and power conditions not controlled.','Load generator shares host; no A/B claim.','Client wall-time latency has 1ms resolution.'])
+                        caveats=['Exploratory local workstation; unrelated load, thermal and power conditions not controlled.','Load generator shares host; no general performance claim.','Client wall-time latency has 1ms resolution.'])
+        manifest['tools']['rustc'] = command(['rustc', '--version', '--verbose'])
+        manifest['hostIdSha256'] = hashlib.sha256(platform.node().encode()).hexdigest()
         if platform.system()=='Darwin':
             manifest['powerSettings']=command(['pmset','-g','custom'])
             manifest['cpuModel']=command(['sysctl','-n','machdep.cpu.brand_string'])
         db = out/'events.db'
         manifest['initialDatabase']=prepare_db(db,profile)
-        process, port, errors = start_service(db,out)
-        manifest['service']={'pid':process.pid,'command':['node','services/typescript/dist/main.js'],'environment':{'HOST':'127.0.0.1','PORT':0,'DB_PATH':'events.db'},'faultHooks':False}
+        process, port, errors = start_service(db,out,variant)
+        manifest['service']={'pid':process.pid,'command':service_command(variant),'environment':{'HOST':'127.0.0.1','PORT':0,'DB_PATH':'events.db'},'faultHooks':False}
         sampler=Sampler(out/'process-samples.csv',db,process)
         sampler.thread.start()
         offsets={}
@@ -377,6 +389,7 @@ if __name__=='__main__':
     parser.add_argument('--run-id',required=True)
     parser.add_argument('--pair',default='p0001')
     parser.add_argument('--smoke',action='store_true')
+    parser.add_argument('--variant', choices=['typescript', 'rust'], default='typescript')
     args=parser.parse_args()
     if not args.run_id or any(c not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_' for c in args.run_id):
         parser.error('run-id must be a simple unique identifier')

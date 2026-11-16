@@ -1,0 +1,16 @@
+{
+  "artifacts": {
+    "pair-summary.png": "135ea30ca671808af7a0e1b156439da3f53e704ad87c51c4df96d0d29b83544f",
+    "pair-summary.svg": "7d05b5779449331eca1ae00f59d3decc91092f6f7264e513686855d7ec9beb02",
+    "rss-timeline.png": "9eb2fc65eaba08afac57feabcfe67b402d990d63b71e1e9fd854f2a28beda7da",
+    "rss-timeline.svg": "f499c2343febb4992e2b294fe355d49fb9abf48b8992bd0d37c45fd23d83c37a",
+    "verified-pair.json": "c5c5e160bc9b973009537256f62e9e1364c605495be2024737277a40eed0ad58"
+  },
+  "inputs": {
+    "A": "f68ca4368181df2e4607bab0efe0491ed36dec1bbaaeea14ae1d9836e1e58070",
+    "B": "732f4b98f7145f0a4826bb1c575f928a4d7fccbc0889188d7ab5f696e87a0da5"
+  },
+  "matplotlib": "3.11.2",
+  "scope": "preliminary-macos-or-local-only",
+  "sourceSha256": "22267800b175dacf3639ea82804766506fabd28c07f3bdddc6c500125e8cbfab"
+}

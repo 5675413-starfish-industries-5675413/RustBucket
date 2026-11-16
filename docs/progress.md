@@ -257,3 +257,91 @@ verified source as B-equivalent. Phase 5 requires that checkpoint, calibrated
 matched workloads/SLO committed before final trials, and a controlled environment.
 The current local host can support exploratory measurements only. Phase 5 has
 not passed and no final A/B campaign has been run.
+
+## Phase 4 — PASS; approved B freeze
+
+User approved the local Rust baseline commit/tag. Executed `git add
+--pathspec-from-file=docs/evidence/phase4-files.txt`, `git diff --cached --check`,
+`git commit -m 'Implement verified equivalent Rust backend and interoperability'`
+and `git tag baseline/rust-equivalent-v1`, all exit 0. B-equivalent is
+`8d3aa36d30137a3dde5ec7de3c352c96a36438ed`; working tree clean immediately after
+tagging. A tag unchanged; no push, deployment or history rewrite.
+
+Phase 5 tooling now in progress. Added variant-aware frozen build verification
+and a fail-closed exploratory pair checker. Twelve tooling tests passed (eight
+runner, four pairing); actual fresh paired smoke checks are next. The final
+campaign gate remains unmet: workloads/SLO need calibration and a pre-results
+checkpoint; this workstation has no controlled load/thermal conditions.
+
+## Phase 5 — exploratory tooling verified; campaign incomplete
+
+User chose to continue explicitly exploratory Mac measurements. This is not a
+controlled Linux campaign. Both service baselines remain unchanged.
+
+Implemented `--variant` selection with tag-owned build evidence, pair checks
+that reject mismatched provenance/input/settings/overlapping runs, independent
+persisted-data reinspection, AB/BA pilot orchestration, and PNG/SVG pilot plots.
+`make test-bench`: 13 passed (8 runner + 5 pairing/report), zero failures/skips.
+The report regression verifies exact seed data even if corrupted files are
+rehashed. Fixed Python SQLite tuple vs persisted JSON array normalization during
+report reinspection; no database assertion removed.
+
+Actual commands/results:
+- `bench/runner/run.py --variant typescript --smoke --profile write-small
+  --run-id paired-smoke-a-001 --pair s0001`, then identical Rust variant/run ID
+  paired-smoke-b-001: both valid, 200 measured 201s and 240 exact rows each.
+- `bench/report/pair.py results/raw/paired-smoke-a-001
+  results/raw/paired-smoke-b-001`: matched-exploratory.
+- `bench/runner/pilot.py --campaign-id interleaved-mixed-smoke-001
+  --profile mixed-80w-20r --pairs 2 --smoke`: valid-exploratory, actual ABBA order.
+  All four runs: 164 measured POST 201s + 36 GET 200s, zero errors/drops;
+  100,000 exact seed rows + 1,970 exact acknowledged rows after warmup/measure.
+- `make bench-pilot CAMPAIGN_ID=matched-full-pilot-001 TRIAL_PAIRS=1 PILOT_FLAGS=`:
+  valid-exploratory. New A then B, each 30s warmup/120s measurement/30s cooldown.
+  Both: 2,400 measured POST 201s, 20 committed events/s, successful POST p95 3ms,
+  all 3,000 acknowledged events independently matched, zero drops/errors.
+  This is one low-rate pair, not an estimate of sustainable capacity.
+- `bench/report/plot_pair.py results/raw/matched-full-pilot-001-01-typescript
+  results/raw/matched-full-pilot-001-01-rust --output ../outputs/RustBucket-pilot-figures`:
+  exit 0; PNG/SVG summary and RSS timeline rendered and visually inspected.
+  Actual plotting dependencies installed locally and pinned from pip freeze.
+
+Evidence: docs/evidence/phase5-{paired-smoke,interleaved-smoke,full-pilot}.json;
+raw immutable run directories in results/raw, including per-run manifests,
+request ledgers, k6 metrics, process samples and persisted databases. The figure
+folder includes verified source data, input-manifest hashes and artifact hashes.
+
+Next in progress: actual overload-step calibration on A then B. Final Phase 5
+still requires calibrated/frozen workloads and SLO, at least five independent
+trials per implementation/profile, capacity/recovery evidence and complete
+figures. No final ranking or migration recommendation is supported yet.
+
+### Phase 5 calibration outcome and combined verification
+
+Both real `overload-step` runs are retained INVALID. Commands:
+`bench/runner/run.py --variant typescript --profile overload-step --run-id
+overload-pilot-a-001 --pair o0001`, followed by Rust variant/run ID
+overload-pilot-b-001. A: generator 0.870 cores exceeded the <0.8 gate, zero drops.
+B: 3,668 generator drops, 0.826 generator cores, sampling gaps up to 5.117s.
+Exact DB verification passed for every acknowledged event (374,050 A / 330,390 B)
+and all 100k seed rows per run. No comparison is accepted from these runs.
+Evidence: docs/evidence/phase5-overload-invalid.json plus retained raw manifests.
+
+Updated root `make verify`, `make test-contract`, and `make test-recovery` to
+cover both backends. Actual `make verify` exit 0: 265 checks passed (4 schema,
+7 harness, 9 TS native/production, 117 TS shared, 9 Rust native, 117 Rust shared,
+2 interoperability/isolation), zero failures/skips. Build, OpenAPI validation,
+format, lint and Clippy also pass. Log: docs/evidence/phase5-combined-verification.txt.
+Frozen A/B source/contract diffs remain empty. Plot artifacts and provenance are
+in docs/evidence/pilot-figures; review narrative is docs/phase5-pilot-report.md.
+
+Phase 5 remains PARTIAL. Next concrete step is generator/sampler calibration at
+lower rates and a sustained recovery tail, followed by a pre-results committed
+workload/SLO and replicated matched trials. Save the reviewed measurement tooling
+and evidence in a separately authorized local checkpoint first; no baseline tag
+needs moving, and no push or history rewrite is proposed.
+
+Checkpoint preflight caught trailing whitespace in previously untracked generated
+SVG paths. Plot export now normalizes line endings/trailing spaces before hashing.
+Regenerated figures parse as XML; PNGs remain byte-identical. No measurements or
+chart values changed. The initially attempted commit did not execute.

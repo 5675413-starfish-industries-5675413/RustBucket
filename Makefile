@@ -13,30 +13,38 @@ test-harness: build-harness
 check-spec: build-harness
 	npm run spec:check
 	python3 scripts/check-schema.py
-test-contract: build-harness
-	npm run test:contract
-test-recovery: build-harness build-ts
-	RUSTBUCKET_TARGET=typescript RUSTBUCKET_TEST_BINARY=dist/tests/service/test-main.js $(NODE) --test dist/tests/contract/failure.test.js
+test-contract: build-harness build-ts build-rust build-rust-test
+	RUSTBUCKET_TARGET=typescript RUSTBUCKET_BINARY=services/typescript/dist/main.js RUSTBUCKET_TEST_BINARY=dist/tests/service/test-main.js npm run test:contract
+	RUSTBUCKET_TARGET=rust RUSTBUCKET_BINARY=target/release/rustbucket RUSTBUCKET_TEST_BINARY=target/test-hooks/debug/rustbucket npm run test:contract
+test-recovery: build-harness build-ts build-rust build-rust-test
+	RUSTBUCKET_TARGET=typescript RUSTBUCKET_BINARY=services/typescript/dist/main.js RUSTBUCKET_TEST_BINARY=dist/tests/service/test-main.js $(NODE) --test dist/tests/contract/failure.test.js
+	RUSTBUCKET_TARGET=rust RUSTBUCKET_BINARY=target/release/rustbucket RUSTBUCKET_TEST_BINARY=target/test-hooks/debug/rustbucket $(NODE) --test dist/tests/contract/failure.test.js
 test-ts: build-harness build-ts
 	npm run test:unit
 	RUSTBUCKET_TARGET=typescript RUSTBUCKET_TEST_BINARY=dist/tests/service/test-main.js npm run test:contract
-verify: check-spec test-harness test-ts
+verify: check-spec test-harness test-ts verify-rust
 	npm run check
 	npm run lint
 	npm run format:check
 	git diff --check
 
-.PHONY: test-bench bench-smoke bench-ts report
+.PHONY: test-bench bench-smoke bench-ts bench-pilot report
 RUN_ID ?= local-smoke
 PROFILE ?= write-small
 PAIR ?= p0001
 PYTHON_BENCH ?= .venv/bin/python
+CAMPAIGN_ID ?= local-pilot
+TRIAL_PAIRS ?= 2
+PILOT_FLAGS ?= --smoke
 test-bench:
 	$(PYTHON_BENCH) bench/runner/test_runner.py
+	$(PYTHON_BENCH) bench/report/test_pair.py
 bench-smoke:
 	$(PYTHON_BENCH) bench/runner/run.py --smoke --profile $(PROFILE) --run-id $(RUN_ID) --pair $(PAIR)
 bench-ts:
 	$(PYTHON_BENCH) bench/runner/run.py --profile $(PROFILE) --run-id $(RUN_ID) --pair $(PAIR)
+bench-pilot:
+	$(PYTHON_BENCH) bench/runner/pilot.py --campaign-id $(CAMPAIGN_ID) --profile $(PROFILE) --pairs $(TRIAL_PAIRS) $(PILOT_FLAGS)
 report:
 	$(PYTHON_BENCH) bench/report/summarize.py $(RUNS)
 

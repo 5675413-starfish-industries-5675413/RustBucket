@@ -29,6 +29,9 @@ def review(directory):
     report=r.summarize(records,samples,manifest['profile'])
     if report!=manifest['summary']:
         raise RuntimeError('Summary differs from raw data')
+    verified=r.inspect_db(directory/'events.db',records,manifest['profile']['seedRows'])
+    if json.loads(json.dumps(verified))!=manifest['databaseVerification']:
+        raise RuntimeError('Persisted database differs from recorded verification')
     return {'runId':manifest['runId'],'status':'valid','scope':manifest['scope'],'gitSha':manifest['gitSha'],
             'startedUtc':manifest['startedUtc'],'finishedUtc':manifest['finishedUtc'],'platform':manifest['platform'],'caveats':manifest['caveats'],
             'profile':manifest['profile'],'fixtureSha256':manifest['fixtureSha256'],'requestSequenceSha256':manifest['requestSequenceSha256'],

@@ -2,8 +2,9 @@
 
 A is frozen at `baseline/typescript-v1`, commit
 `041d5eaed0c1330e7dcde175afb576dc90ef49f0`. Phase 3 tooling/evidence is saved in
-local commit `3b1a657`. No remote push has occurred. The verified Rust candidate
-has not yet received its local B checkpoint/tag.
+local commit `3b1a657`. No remote push has occurred. B-equivalent is frozen at
+`baseline/rust-equivalent-v1`, commit
+`8d3aa36d30137a3dde5ec7de3c352c96a36438ed`.
 
 The Rust implementation replaces Fastify, JavaScript decoding and Node Workers
 with Axum, an iterative duplicate-aware JSON decoder, and two dedicated native

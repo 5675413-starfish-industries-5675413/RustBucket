@@ -1,4 +1,4 @@
-# Measurement methodology — Phase 3 preliminary tooling
+# Measurement methodology — preliminary and paired tooling
 
 A is frozen at baseline/typescript-v1 (041d5eaed0c1330e7dcde175afb576dc90ef49f0).
 The runner refuses changed/untracked production or normative contract files,
@@ -49,5 +49,26 @@ Manifests are atomic and initially invalid. All exceptions retain an invalid
 manifest and raw files. Artifacts have SHA256s. Actual commands, timestamps,
 monotonic phase offsets, binaries, native SQLite settings, host, power settings,
 workload, fixture and process metrics are captured. Local host load and thermals
-are uncontrolled: runs are preliminary macOS ARM64 evidence only. No A/B result,
-capacity ranking, statistically significant effect, or migration advice follows.
+are uncontrolled: runs are preliminary macOS ARM64 evidence only. Paired smoke/pilot results validate the comparison method; no capacity ranking,
+statistically significant effect, or migration advice follows.
+
+
+B is frozen at baseline/rust-equivalent-v1
+(8d3aa36d30137a3dde5ec7de3c352c96a36438ed). The runner verifies Rust source,
+lockfile, toolchain and contract against that tag, rebuilds release mode without
+the fault feature, and checks the binary hash recorded in the tagged evidence.
+This hash is host/build specific; a different host needs its own verified build
+provenance before measurements. A mismatch fails instead of accepting a new binary.
+
+The pair checker reopens both stopped databases, verifies raw artifact hashes,
+recomputes summaries and input-sequence hashes, and compares profile, fixture,
+schema, initial database, host identity, tools, power settings, runner files and
+SQLite settings/version. It rejects overlapping runs and fault-enabled services.
+Compile-option differences remain explicit. This catches mismatched conditions;
+it cannot establish that local thermal state or unrelated workload stayed fixed.
+
+The exploratory orchestrator alternates AB then BA for each pair. Every run has
+a unique directory, fresh DB and retained valid/invalid manifest. Pair IDs are
+identical within each A/B pair and distinct across repeats. A failed run stops
+the pilot; it is never silently replaced. A smoke pilot is not a full experiment,
+and even five local pairs do not establish a controlled Linux result.
