@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "name": "recovery-tail",
+  "seed": 12345,
+  "rate": 20,
+  "batchSize": 10,
+  "writePercent": 80,
+  "seedRows": 100000,
+  "vus": 256,
+  "status": "exploratory recovery probe; overload must be observed, never assumed",
+  "warmupSeconds": 10,
+  "measureSeconds": 90,
+  "cooldownSeconds": 5,
+  "idleSeconds": 2,
+  "stages": [
+    {"duration": "10s", "target": 20},
+    {"duration": "10s", "target": 1000},
+    {"duration": "30s", "target": 1000},
+    {"duration": "10s", "target": 20},
+    {"duration": "30s", "target": 20}
+  ],
+  "recoveryTailSeconds": 30,
+  "expectedMeasureRequests": 41000,
+  "recoveryBinSeconds": 5,
+  "recoverySustainSeconds": 10,
+  "recoveryPostP95Ms": 500,
+  "recoveryGetP95Ms": 250
+}

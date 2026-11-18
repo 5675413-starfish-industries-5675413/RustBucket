@@ -1,0 +1,111 @@
+[
+  {
+    "rate": 100,
+    "variants": {
+      "typescript": {
+        "runId": "rate-calibration-001-100-typescript",
+        "status": "valid",
+        "validity": {
+          "checksPassed": true,
+          "reasons": []
+        },
+        "generatorCores": 0.26168168851830925,
+        "outcomes": {
+          "GET:200": 597,
+          "POST:201": 2403
+        },
+        "acknowledgedExactMatches": 32050,
+        "requestSequenceSha256": "9398befcba56c9aa0b070db29542eb47ab090f1f22b9f246ceb1dafa9418482e"
+      },
+      "rust": {
+        "runId": "rate-calibration-001-100-rust",
+        "status": "valid",
+        "validity": {
+          "checksPassed": true,
+          "reasons": []
+        },
+        "generatorCores": 0.2693417828779323,
+        "outcomes": {
+          "GET:200": 597,
+          "POST:201": 2403
+        },
+        "acknowledgedExactMatches": 32050,
+        "requestSequenceSha256": "9398befcba56c9aa0b070db29542eb47ab090f1f22b9f246ceb1dafa9418482e"
+      }
+    }
+  },
+  {
+    "rate": 250,
+    "variants": {
+      "typescript": {
+        "runId": "rate-calibration-001-250-typescript",
+        "status": "valid",
+        "validity": {
+          "checksPassed": true,
+          "reasons": []
+        },
+        "generatorCores": 0.5522476235051144,
+        "outcomes": {
+          "GET:200": 1498,
+          "POST:201": 6002
+        },
+        "acknowledgedExactMatches": 80020,
+        "requestSequenceSha256": "201fa9acbde7f511cace10371fc6b50ad234d6229ceac347c25246ca5d380349"
+      },
+      "rust": {
+        "runId": "rate-calibration-001-250-rust",
+        "status": "valid",
+        "validity": {
+          "checksPassed": true,
+          "reasons": []
+        },
+        "generatorCores": 0.5504771193521798,
+        "outcomes": {
+          "GET:200": 1498,
+          "POST:201": 6002
+        },
+        "acknowledgedExactMatches": 80020,
+        "requestSequenceSha256": "201fa9acbde7f511cace10371fc6b50ad234d6229ceac347c25246ca5d380349"
+      }
+    }
+  },
+  {
+    "rate": 500,
+    "variants": {
+      "typescript": {
+        "runId": "rate-calibration-001-500-typescript",
+        "status": "invalid",
+        "validity": {
+          "checksPassed": false,
+          "reasons": [
+            "Generator CPU headroom not established (<0.8 core conservative gate)"
+          ]
+        },
+        "generatorCores": 1.0474253737968255,
+        "outcomes": {
+          "GET:200": 3005,
+          "POST:201": 11995
+        },
+        "acknowledgedExactMatches": 159920,
+        "requestSequenceSha256": "4177d9322877732d90211d768f6002275aa4cb0f4516951398b07b77a539dcdf"
+      },
+      "rust": {
+        "runId": "rate-calibration-001-500-rust",
+        "status": "invalid",
+        "validity": {
+          "checksPassed": false,
+          "reasons": [
+            "Generator CPU headroom not established (<0.8 core conservative gate)"
+          ]
+        },
+        "generatorCores": 1.0525918751148189,
+        "outcomes": {
+          "GET:200": 3005,
+          "POST:201": 11995
+        },
+        "acknowledgedExactMatches": 159920,
+        "requestSequenceSha256": "4177d9322877732d90211d768f6002275aa4cb0f4516951398b07b77a539dcdf"
+      }
+    }
+  }
+]

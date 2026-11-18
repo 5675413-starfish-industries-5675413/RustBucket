@@ -17,12 +17,14 @@ def require_equal(a, b, name):
 
 
 def sequence(directory):
+    manifest = json.loads((directory/'manifest.json').read_text())
     records = []
     for phase in ['warmup', 'measure']:
         for line in (directory / (phase + '-requests.ndjson')).read_text().splitlines():
             row = json.loads(line)
             if row.get('kind') != 'schedulerBoundary':
                 records.append(row)
+    records = summaries.r.expand_records(records, manifest['profile'], manifest['pair'])
     inputs = [{k: row[k] for k in ['phase', 'iteration', 'method', 'path', 'events']}
               for row in sorted(records, key=lambda x: (x['phase'], x['iteration']))]
     return hashlib.sha256(json.dumps(inputs, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
@@ -38,7 +40,7 @@ def match(a, b):
         require_equal(a[key], b[key], key)
     for key in ['os', 'arch', 'logicalCores', 'cpu', 'totalMemoryBytes']:
         require_equal(a['platform'][key], b['platform'][key], 'platform.' + key)
-    for key in ['powerSettings', 'cpuModel']:
+    for key in ['powerSettings', 'powerSource', 'cpuModel']:
         require_equal(a.get(key), b.get(key), key)
     require_equal(a['initialDatabase'], b['initialDatabase'], 'initial database')
     require_equal(a['service']['environment'], b['service']['environment'], 'service environment')

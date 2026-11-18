@@ -1,0 +1,78 @@
+[
+  {
+    "profile": "write-small",
+    "status": "valid-exploratory",
+    "order": [
+      "typescript",
+      "rust"
+    ],
+    "pairs": [
+      {
+        "pair": "p0001",
+        "report": "pair-01.json",
+        "reportSha256": "381b6b805fd0337f0446f30f90389b01ca3b2666248f4f90aee8a49a1c8b10f8",
+        "runs": {
+          "rust": "v3-preflight-write-small-01-rust",
+          "typescript": "v3-preflight-write-small-01-typescript"
+        }
+      }
+    ]
+  },
+  {
+    "profile": "write-batched",
+    "status": "valid-exploratory",
+    "order": [
+      "typescript",
+      "rust"
+    ],
+    "pairs": [
+      {
+        "pair": "p0001",
+        "report": "pair-01.json",
+        "reportSha256": "4995b92ce680337ef42d8bd41d1dbad4a2cf4480c1418b9041953b285dc31000",
+        "runs": {
+          "rust": "v3-preflight-write-batched-01-rust",
+          "typescript": "v3-preflight-write-batched-01-typescript"
+        }
+      }
+    ]
+  },
+  {
+    "profile": "read-filtered",
+    "status": "valid-exploratory",
+    "order": [
+      "typescript",
+      "rust"
+    ],
+    "pairs": [
+      {
+        "pair": "p0001",
+        "report": "pair-01.json",
+        "reportSha256": "42525d9cea90802877ca048ab664488bcac0bdbc2d79de13e6941b8b314f22c1",
+        "runs": {
+          "rust": "v3-preflight-read-filtered-01-rust",
+          "typescript": "v3-preflight-read-filtered-01-typescript"
+        }
+      }
+    ]
+  },
+  {
+    "profile": "mixed-20w-80r",
+    "status": "valid-exploratory",
+    "order": [
+      "typescript",
+      "rust"
+    ],
+    "pairs": [
+      {
+        "pair": "p0001",
+        "report": "pair-01.json",
+        "reportSha256": "e8e6e002eb7792c061ccb3fd1729028e319799d09b758821b7679bc80100cfea",
+        "runs": {
+          "rust": "v3-preflight-mixed-20w-80r-01-rust",
+          "typescript": "v3-preflight-mixed-20w-80r-01-typescript"
+        }
+      }
+    ]
+  }
+]

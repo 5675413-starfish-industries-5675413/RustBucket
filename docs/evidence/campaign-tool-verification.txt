@@ -1,0 +1,46 @@
+.venv/bin/python bench/runner/test_runner.py
+test_atomic_manifest_replacement (__main__.RunnerTests.test_atomic_manifest_replacement) ... ok
+test_compact_ledger_checks_actual_utf8_payload_and_metadata (__main__.RunnerTests.test_compact_ledger_checks_actual_utf8_payload_and_metadata) ... ok
+test_fixture_generation_reproduces_bytes (__main__.RunnerTests.test_fixture_generation_reproduces_bytes) ... ok
+test_independent_verifier_detects_changed_or_missing_ack (__main__.RunnerTests.test_independent_verifier_detects_changed_or_missing_ack) ... ok
+test_legacy_ledger_is_preserved (__main__.RunnerTests.test_legacy_ledger_is_preserved) ... ok
+test_missing_k6_is_failure_with_retained_manifest (__main__.RunnerTests.test_missing_k6_is_failure_with_retained_manifest) ... {"run": "missing-k6", "status": "invalid", "reasons": ["RuntimeError: Missing prerequisite: k6"]}
+ok
+test_rejection_and_ambiguous_outcome_distinguished (__main__.RunnerTests.test_rejection_and_ambiguous_outcome_distinguished) ... ok
+test_sampler_records_known_live_process_and_stops (__main__.RunnerTests.test_sampler_records_known_live_process_and_stops) ... ok
+test_seed_corruption_detected (__main__.RunnerTests.test_seed_corruption_detected) ... ok
+test_success_latency_not_mixed_with_rejection (__main__.RunnerTests.test_success_latency_not_mixed_with_rejection) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.778s
+
+OK
+.venv/bin/python bench/report/test_pair.py
+test_compile_option_difference_is_explicit (__main__.PairTests.test_compile_option_difference_is_explicit) ... ok
+test_durability_difference_and_enabled_faults_fail (__main__.PairTests.test_durability_difference_and_enabled_faults_fail) ... ok
+test_overlap_and_absent_provenance_fail (__main__.PairTests.test_overlap_and_absent_provenance_fail) ... ok
+test_report_reopens_database_and_detects_rehashed_corruption (__main__.PairTests.test_report_reopens_database_and_detects_rehashed_corruption) ... ok
+test_workload_input_host_build_and_power_mismatches_fail (__main__.PairTests.test_workload_input_host_build_and_power_mismatches_fail) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.022s
+
+OK
+.venv/bin/python bench/report/test_recovery.py
+test_does_not_invent_overload (__main__.RecoveryTests.test_does_not_invent_overload) ... ok
+test_recovery_requires_sustained_nonempty_success (__main__.RecoveryTests.test_recovery_requires_sustained_nonempty_success) ... ok
+test_tail_latency_failure_prevents_recovery (__main__.RecoveryTests.test_tail_latency_failure_prevents_recovery) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+.venv/bin/python bench/report/test_capacity.py
+test_invalid_measurement_is_not_a_capacity_failure (__main__.CapacityTests.test_invalid_measurement_is_not_a_capacity_failure) ... ok
+test_success_boundary_and_rejections (__main__.CapacityTests.test_success_boundary_and_rejections) ... ok
+test_unexpected_status_latency_memory_and_persistence_fail (__main__.CapacityTests.test_unexpected_status_latency_memory_and_persistence_fail) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK

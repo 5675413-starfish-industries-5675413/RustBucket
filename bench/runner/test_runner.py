@@ -1,5 +1,6 @@
 from contextlib import closing
 import argparse
+import hashlib
 import os
 import shutil
 import sys
@@ -18,6 +19,30 @@ r = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(r)
 
 class RunnerTests(unittest.TestCase):
+    def test_compact_ledger_checks_actual_utf8_payload_and_metadata(self):
+        fixture={'timestamp':'1970-01-01T00:00:00.000Z','service':'s','level':'info','message':'😀\x00\n'}
+        profile={'seed':12345,'writePercent':100,'batchSize':1,'name':'test'}
+        body='{"events":[{"id":"p-measure-test-0-0","timestamp":"1970-01-01T00:00:00.000Z","service":"s","level":"info","message":"😀\\u0000\\n"}]}'.encode()
+        record={'ledgerVersion':2,'iteration':0,'phase':'measure','method':'POST','path':'/v1/logs',
+                'bodyBytes':len(body),'bodySha256':hashlib.sha256(body).hexdigest()}
+        result=r.expand_records([record],profile,'p',[fixture])
+        self.assertEqual(result[0]['events'][0],{'id':'p-measure-test-0-0',**fixture})
+        v3={k:v for k,v in record.items() if k!='bodyBytes'};v3['ledgerVersion']=3
+        self.assertEqual(r.expand_records([v3],profile,'p',[fixture])[0]['bodyBytes'],len(body))
+        with self.assertRaisesRegex(RuntimeError,'differs'):
+            r.expand_records([{**v3,'bodySha256':'0'*64}],profile,'p',[fixture])
+        for key,value in [('bodySha256','0'*64),('bodyBytes',1),('method','GET'),('path','/health'),('iteration',1)]:
+            with self.subTest(key=key),self.assertRaisesRegex(RuntimeError,'differs'):
+                r.expand_records([{**record,key:value}],profile,'p',[fixture])
+        with self.assertRaisesRegex(RuntimeError,'differs'):
+            r.expand_records([record],profile,'other-pair',[fixture])
+        with self.assertRaisesRegex(RuntimeError,'differs'):
+            r.expand_records([record],profile,'p',[{**fixture,'message':'corrupt'}])
+
+    def test_legacy_ledger_is_preserved(self):
+        rows=[{'events':[{'id':'legacy'}]}]
+        self.assertEqual(r.expand_records(rows,{},None),rows)
+
     def test_fixture_generation_reproduces_bytes(self):
         path=r.ROOT/'bench/datasets/fixtures.json'
         before=path.read_bytes()
@@ -93,6 +118,7 @@ class RunnerTests(unittest.TestCase):
                 samples=[x for x in sampler.rows if x['role']=='service']
                 self.assertGreaterEqual(len(samples),3)
                 self.assertTrue(all(x['rssBytes']>0 for x in samples))
+                self.assertTrue(all(x['wallTimeSeconds']>1_000_000_000 for x in samples))
                 self.assertEqual(sampler.errors,[])
                 self.assertFalse(sampler.thread.is_alive())
             finally:

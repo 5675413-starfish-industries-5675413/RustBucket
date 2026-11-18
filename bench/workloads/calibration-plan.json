@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "scope": "exploratory local calibration, not a final SLO or capacity search",
+  "profile": "mixed-80w-20r",
+  "rates": [100, 250, 500],
+  "order": [["typescript", "rust"], ["rust", "typescript"], ["typescript", "rust"]],
+  "durations": {"idleSeconds": 2, "warmupSeconds": 10, "measureSeconds": 30, "cooldownSeconds": 5},
+  "policy": "Keep existing validity gates; retain failures; inspect both variants at every predeclared rate. Do not infer a sustainable capacity from short probes."
+}

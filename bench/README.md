@@ -67,3 +67,42 @@ The PNG/SVG figures state n=1 and exploratory scope. Their directory includes
 the verified pair data, input manifest hashes and generated-artifact hashes.
 See docs/phase5-pilot-report.md for actual runs, including invalid high-load
 calibration evidence that must not be used for a capacity ranking.
+
+## Calibrated recorder and pre-results campaign
+
+The current recorder stores actual request-body SHA-256 hashes. Python independently
+reconstructs the deterministic payload, verifies its hash, derives UTF-8 byte
+length, then checks every acknowledged event in SQLite. This removes an expensive
+interpreted byte-count loop without weakening persistence checks. Old ledger
+formats remain readable; failed old runs remain invalid. New samples include both
+wall and monotonic clocks for aligned timelines, and clock discontinuities fail
+the run. Post-load ledger verification is excluded from the measured phase.
+
+```sh
+.venv/bin/python bench/runner/calibrate.py --campaign-id unique-calibration
+.venv/bin/python bench/report/recovery.py results/raw/RECOVERY_RUN
+.venv/bin/python bench/runner/campaign.py --campaign-id unique-campaign --dry-run
+# Only after reviewing/committing the configuration, on AC power:
+make bench-ab CAMPAIGN_ID=unique-campaign
+```
+
+The campaign is configured but **has not run**. Read docs/campaign-review.md and
+bench/experiments/mac-exploratory-v1.json first. Its maximum is 76 full trials,
+14,060 scheduled seconds (~3h54m), plus correctness checks, DB verification and
+reporting. It runs five alternating A/B pairs per equal-load workload, a separate
+SLO-governed capacity search/confirmation, and five recovery pairs. Invalid trials
+are retained without automatic replacement. An invalid E1/E3 measurement stops
+the campaign; SLO failures are legitimate capacity outcomes, not tool successes.
+
+The controller rejects uncommitted benchmark code/configuration, changed tags or
+cross-trial environment/binary/SQLite settings, and non-AC power. It runs the full
+correctness preflight first and holds a temporary idle-sleep assertion for its own
+lifetime. No persistent power settings are changed. Actual thermal telemetry is
+unavailable here, so even completed repetitions remain exploratory Mac evidence.
+
+`run.py --capacity` records E2 outcomes without treating legitimate 429/timeouts
+as E1 equality success; the separate fixed SLO evaluator decides whether a tested
+rate passes. `--rate N` explicitly overrides a constant rate and is recorded in
+the manifest; it cannot override a ramp. `--calibration` uses short windows that
+are never accepted as full trials. Final rates and SLO must be committed before
+the full campaign, never selected after seeing its results.

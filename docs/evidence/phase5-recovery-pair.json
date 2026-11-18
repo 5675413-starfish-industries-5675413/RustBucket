@@ -1,0 +1,643 @@
+{
+  "status": "matched-exploratory",
+  "pair": "r0001",
+  "scope": "preliminary-macos-or-local-only",
+  "independentTrialsPerVariant": 1,
+  "limitations": [
+    "One pair is not a replicated campaign or a migration recommendation.",
+    "Host load/thermal conditions are not controlled.",
+    "Native SQLite compile options differ; complete stacks are compared."
+  ],
+  "nativeDifferences": [
+    {
+      "role": "writer",
+      "onlyA": [
+        "DEFAULT_CACHE_SIZE=-16000",
+        "DEFAULT_MEMSTATUS=0",
+        "DEFAULT_WAL_SYNCHRONOUS=1",
+        "DQS=0",
+        "ENABLE_FTS4",
+        "ENABLE_GEOPOLY",
+        "ENABLE_MATH_FUNCTIONS",
+        "ENABLE_PERCENTILE",
+        "ENABLE_UPDATE_DELETE_LIMIT",
+        "LIKE_DOESNT_MATCH_BLOBS",
+        "OMIT_DEPRECATED",
+        "OMIT_PROGRESS_CALLBACK",
+        "OMIT_SHARED_CACHE",
+        "OMIT_TCL_VARIABLE",
+        "THREADSAFE=2"
+      ],
+      "onlyB": [
+        "DEFAULT_CACHE_SIZE=-2000",
+        "DEFAULT_WAL_SYNCHRONOUS=2",
+        "ENABLE_API_ARMOR",
+        "ENABLE_LOAD_EXTENSION",
+        "HAVE_ISNAN",
+        "THREADSAFE=1"
+      ]
+    },
+    {
+      "role": "reader",
+      "onlyA": [
+        "DEFAULT_CACHE_SIZE=-16000",
+        "DEFAULT_MEMSTATUS=0",
+        "DEFAULT_WAL_SYNCHRONOUS=1",
+        "DQS=0",
+        "ENABLE_FTS4",
+        "ENABLE_GEOPOLY",
+        "ENABLE_MATH_FUNCTIONS",
+        "ENABLE_PERCENTILE",
+        "ENABLE_UPDATE_DELETE_LIMIT",
+        "LIKE_DOESNT_MATCH_BLOBS",
+        "OMIT_DEPRECATED",
+        "OMIT_PROGRESS_CALLBACK",
+        "OMIT_SHARED_CACHE",
+        "OMIT_TCL_VARIABLE",
+        "THREADSAFE=2"
+      ],
+      "onlyB": [
+        "DEFAULT_CACHE_SIZE=-2000",
+        "DEFAULT_WAL_SYNCHRONOUS=2",
+        "ENABLE_API_ARMOR",
+        "ENABLE_LOAD_EXTENSION",
+        "HAVE_ISNAN",
+        "THREADSAFE=1"
+      ]
+    }
+  ],
+  "A": {
+    "runId": "recovery-v3-a-001",
+    "status": "valid",
+    "scope": "preliminary-macos-or-local-only",
+    "gitSha": "041d5eaed0c1330e7dcde175afb576dc90ef49f0",
+    "startedUtc": "2026-11-16T06:48:48.633230+00:00",
+    "finishedUtc": "2026-11-16T06:50:41.058615+00:00",
+    "platform": {
+      "arch": "arm64",
+      "cpu": "arm",
+      "hostLoad": [
+        1.38671875,
+        1.91064453125,
+        2.49755859375
+      ],
+      "logicalCores": 14,
+      "os": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+      "totalMemoryBytes": 51539607552
+    },
+    "caveats": [
+      "Exploratory local workstation; unrelated load, thermal and power conditions not controlled.",
+      "Load generator shares host; no general performance claim.",
+      "Client wall-time latency has 1ms resolution."
+    ],
+    "profile": {
+      "batchSize": 10,
+      "cooldownSeconds": 5,
+      "expectedMeasureRequests": 41000,
+      "idleSeconds": 2,
+      "measureSeconds": 90,
+      "name": "recovery-tail",
+      "rate": 20,
+      "recoveryBinSeconds": 5,
+      "recoveryGetP95Ms": 250,
+      "recoveryPostP95Ms": 500,
+      "recoverySustainSeconds": 10,
+      "recoveryTailSeconds": 30,
+      "seed": 12345,
+      "seedRows": 100000,
+      "stages": [
+        {
+          "duration": "10s",
+          "target": 20
+        },
+        {
+          "duration": "10s",
+          "target": 1000
+        },
+        {
+          "duration": "30s",
+          "target": 1000
+        },
+        {
+          "duration": "10s",
+          "target": 20
+        },
+        {
+          "duration": "30s",
+          "target": 20
+        }
+      ],
+      "status": "exploratory recovery probe; overload must be observed, never assumed",
+      "version": 2,
+      "vus": 256,
+      "warmupSeconds": 10,
+      "writePercent": 80
+    },
+    "fixtureSha256": "e8dc8c2a7f8744d88cca07cb377aa9fe4da43b00e6b7e5771a0d49f34249a181",
+    "requestSequenceSha256": "150cd6f9005e2e67dcc6cb747635502ef79e69d1b074374b5de5e5a125c73b57",
+    "initialDatabaseSha256": "089d66599b886d9ecae66febbb2eddbfb12a4a1f6536c7f4ea0bede0bc4c1edf",
+    "summary": {
+      "measurementSeconds": 90,
+      "startedRequests": 41000,
+      "outcomes": {
+        "POST:201": 32724,
+        "GET:200": 8201,
+        "POST:429": 75
+      },
+      "latencyByMethodStatus": {
+        "POST:201": {
+          "n": 32724,
+          "p50Ms": 9.0,
+          "p95Ms": 70.0,
+          "p99Ms": 78.0
+        },
+        "GET:200": {
+          "n": 8201,
+          "p50Ms": 1.0,
+          "p95Ms": 1.0,
+          "p99Ms": 3.0
+        },
+        "POST:429": {
+          "n": 75,
+          "p50Ms": 0.0,
+          "p95Ms": 15.599999999999994,
+          "p99Ms": 19.260000000000005
+        }
+      },
+      "successfulEventsPerSecond": 3636.0,
+      "successfulGetRequestsPerSecond": 91.12222222222222,
+      "samples": {
+        "idle:service": {
+          "samples": 10,
+          "medianRssBytes": 100007936.0,
+          "peakRssBytes": 100007936.0,
+          "observedSeconds": 1.8049667910017888,
+          "cpu": {
+            "userSeconds": 0.000639703999999991,
+            "systemSeconds": 2.4082999999997662e-05
+          },
+          "coresEquivalent": 0.0003677557965659717,
+          "maxGapSeconds": 0.20493620799970813,
+          "maxSampleCostSeconds": 0.0018658330009202473
+        },
+        "idle:runner": {
+          "samples": 10,
+          "medianRssBytes": 45154304.0,
+          "peakRssBytes": 45154304.0,
+          "observedSeconds": 1.8049667910017888,
+          "cpu": {
+            "userSeconds": 0.006029184000000076,
+            "systemSeconds": 0.004214304000000002
+          },
+          "coresEquivalent": 0.005675167017513247,
+          "maxGapSeconds": 0.20493620799970813,
+          "maxSampleCostSeconds": 0.0020903750009892974
+        },
+        "warmup:service": {
+          "samples": 51,
+          "medianRssBytes": 113344512.0,
+          "peakRssBytes": 114917376.0,
+          "observedSeconds": 10.002158541999961,
+          "cpu": {
+            "userSeconds": 0.47932552800000006,
+            "systemSeconds": 0.30449911999999996
+          },
+          "coresEquivalent": 0.0783655492670557,
+          "maxGapSeconds": 0.20242862500163028,
+          "maxSampleCostSeconds": 0.0010898750006163027
+        },
+        "warmup:generator": {
+          "samples": 50,
+          "medianRssBytes": 109600768.0,
+          "peakRssBytes": 112984064.0,
+          "observedSeconds": 9.79976304199954,
+          "cpu": {
+            "userSeconds": 0.45077134399999996,
+            "systemSeconds": 0.15186491600000002
+          },
+          "coresEquivalent": 0.06149498282940505,
+          "maxGapSeconds": 0.20242862500163028,
+          "maxSampleCostSeconds": 0.0013916670031903777
+        },
+        "warmup:runner": {
+          "samples": 51,
+          "medianRssBytes": 45268992.0,
+          "peakRssBytes": 45334528.0,
+          "observedSeconds": 10.002158541999961,
+          "cpu": {
+            "userSeconds": 0.039434623999999974,
+            "systemSeconds": 0.030183903999999984
+          },
+          "coresEquivalent": 0.006960350379137214,
+          "maxGapSeconds": 0.20242862500163028,
+          "maxSampleCostSeconds": 0.0013312920018506702
+        },
+        "measure:service": {
+          "samples": 450,
+          "medianRssBytes": 172711936.0,
+          "peakRssBytes": 207814656.0,
+          "observedSeconds": 89.80319379199864,
+          "cpu": {
+            "userSeconds": 10.240615552,
+            "systemSeconds": 19.72421296
+          },
+          "coresEquivalent": 0.3336721918978101,
+          "maxGapSeconds": 0.20489979100238997,
+          "maxSampleCostSeconds": 0.002229499998065876
+        },
+        "measure:generator": {
+          "samples": 450,
+          "medianRssBytes": 150716416.0,
+          "peakRssBytes": 156598272.0,
+          "observedSeconds": 89.80319379199864,
+          "cpu": {
+            "userSeconds": 19.871945439999998,
+            "systemSeconds": 4.243481324
+          },
+          "coresEquivalent": 0.26853640439399,
+          "maxGapSeconds": 0.20489979100238997,
+          "maxSampleCostSeconds": 0.0025392499992449302
+        },
+        "measure:runner": {
+          "samples": 450,
+          "medianRssBytes": 47087616.0,
+          "peakRssBytes": 47579136.0,
+          "observedSeconds": 89.80319379199864,
+          "cpu": {
+            "userSeconds": 0.17805657600000002,
+            "systemSeconds": 0.14361824
+          },
+          "coresEquivalent": 0.0035819975038422396,
+          "maxGapSeconds": 0.20489979100238997,
+          "maxSampleCostSeconds": 0.002396541000052821
+        },
+        "cooldown:service": {
+          "samples": 25,
+          "medianRssBytes": 199147520.0,
+          "peakRssBytes": 199147520.0,
+          "observedSeconds": 4.798738417001005,
+          "cpu": {
+            "userSeconds": 0.0001413120000002266,
+            "systemSeconds": 4.300799999867877e-05
+          },
+          "coresEquivalent": 3.8410095317114004e-05,
+          "maxGapSeconds": 0.20351674999983516,
+          "maxSampleCostSeconds": 0.000834624999697553
+        },
+        "cooldown:runner": {
+          "samples": 25,
+          "medianRssBytes": 250085376.0,
+          "peakRssBytes": 250085376.0,
+          "observedSeconds": 4.798738417001005,
+          "cpu": {
+            "userSeconds": 0.013355263999999867,
+            "systemSeconds": 0.009932032000000035
+          },
+          "coresEquivalent": 0.004852795459218511,
+          "maxGapSeconds": 0.20351674999983516,
+          "maxSampleCostSeconds": 0.0010556660017755348
+        }
+      }
+    },
+    "phases": [
+      {
+        "boundaryIterations": [],
+        "completedIterations": 200,
+        "droppedIterations": 0,
+        "phase": "warmup",
+        "requestCount": 200
+      },
+      {
+        "boundaryIterations": [],
+        "completedIterations": 41000,
+        "droppedIterations": 0,
+        "phase": "measure",
+        "requestCount": 41000
+      }
+    ],
+    "databaseVerification": {
+      "acknowledgedEvents": 328880,
+      "acknowledgedExactMatches": 328880,
+      "ambiguousEvents": 0,
+      "ambiguousPersisted": 0,
+      "indexes": [
+        [
+          "idx_logs_level_time_id",
+          "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+        ],
+        [
+          "idx_logs_service_level_time_id",
+          "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+        ],
+        [
+          "idx_logs_service_time_id",
+          "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+        ],
+        [
+          "idx_logs_time_id",
+          "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+        ],
+        [
+          "sqlite_autoindex_logs_1",
+          null
+        ]
+      ],
+      "integrity": "ok",
+      "persistedRows": 428880,
+      "rejectedEventsAbsent": 750,
+      "sqliteInspectorVersion": "3.54.1",
+      "userVersion": 1
+    },
+    "manifestSha256": "31d16a4d03a2b79952e2d1dd21bcc08b759e6dd666ae6629a4c1ff99cab3d9e8"
+  },
+  "B": {
+    "runId": "recovery-v3-b-001",
+    "status": "valid",
+    "scope": "preliminary-macos-or-local-only",
+    "gitSha": "8d3aa36d30137a3dde5ec7de3c352c96a36438ed",
+    "startedUtc": "2026-11-16T06:51:42.262984+00:00",
+    "finishedUtc": "2026-11-16T06:53:34.693491+00:00",
+    "platform": {
+      "arch": "arm64",
+      "cpu": "arm",
+      "hostLoad": [
+        1.5390625,
+        1.7841796875,
+        2.3349609375
+      ],
+      "logicalCores": 14,
+      "os": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+      "totalMemoryBytes": 51539607552
+    },
+    "caveats": [
+      "Exploratory local workstation; unrelated load, thermal and power conditions not controlled.",
+      "Load generator shares host; no general performance claim.",
+      "Client wall-time latency has 1ms resolution."
+    ],
+    "profile": {
+      "batchSize": 10,
+      "cooldownSeconds": 5,
+      "expectedMeasureRequests": 41000,
+      "idleSeconds": 2,
+      "measureSeconds": 90,
+      "name": "recovery-tail",
+      "rate": 20,
+      "recoveryBinSeconds": 5,
+      "recoveryGetP95Ms": 250,
+      "recoveryPostP95Ms": 500,
+      "recoverySustainSeconds": 10,
+      "recoveryTailSeconds": 30,
+      "seed": 12345,
+      "seedRows": 100000,
+      "stages": [
+        {
+          "duration": "10s",
+          "target": 20
+        },
+        {
+          "duration": "10s",
+          "target": 1000
+        },
+        {
+          "duration": "30s",
+          "target": 1000
+        },
+        {
+          "duration": "10s",
+          "target": 20
+        },
+        {
+          "duration": "30s",
+          "target": 20
+        }
+      ],
+      "status": "exploratory recovery probe; overload must be observed, never assumed",
+      "version": 2,
+      "vus": 256,
+      "warmupSeconds": 10,
+      "writePercent": 80
+    },
+    "fixtureSha256": "e8dc8c2a7f8744d88cca07cb377aa9fe4da43b00e6b7e5771a0d49f34249a181",
+    "requestSequenceSha256": "150cd6f9005e2e67dcc6cb747635502ef79e69d1b074374b5de5e5a125c73b57",
+    "initialDatabaseSha256": "089d66599b886d9ecae66febbb2eddbfb12a4a1f6536c7f4ea0bede0bc4c1edf",
+    "summary": {
+      "measurementSeconds": 90,
+      "startedRequests": 41000,
+      "outcomes": {
+        "POST:201": 32764,
+        "GET:200": 8201,
+        "POST:429": 35
+      },
+      "latencyByMethodStatus": {
+        "POST:201": {
+          "n": 32764,
+          "p50Ms": 8.0,
+          "p95Ms": 62.0,
+          "p99Ms": 77.0
+        },
+        "GET:200": {
+          "n": 8201,
+          "p50Ms": 0.0,
+          "p95Ms": 1.0,
+          "p99Ms": 3.0
+        },
+        "POST:429": {
+          "n": 35,
+          "p50Ms": 0.0,
+          "p95Ms": 0.29999999999999716,
+          "p99Ms": 1.0
+        }
+      },
+      "successfulEventsPerSecond": 3640.4444444444443,
+      "successfulGetRequestsPerSecond": 91.12222222222222,
+      "samples": {
+        "idle:service": {
+          "samples": 10,
+          "medianRssBytes": 4767744.0,
+          "peakRssBytes": 4767744.0,
+          "observedSeconds": 1.802338208999572,
+          "cpu": {
+            "userSeconds": 0.0,
+            "systemSeconds": 0.0
+          },
+          "coresEquivalent": 0.0,
+          "maxGapSeconds": 0.20490733399856254,
+          "maxSampleCostSeconds": 0.00034375000177533366
+        },
+        "idle:runner": {
+          "samples": 10,
+          "medianRssBytes": 47251456.0,
+          "peakRssBytes": 47251456.0,
+          "observedSeconds": 1.802338208999572,
+          "cpu": {
+            "userSeconds": 0.0013506560000000611,
+            "systemSeconds": 0.0016456960000000298
+          },
+          "coresEquivalent": 0.0016624804296099802,
+          "maxGapSeconds": 0.20490733399856254,
+          "maxSampleCostSeconds": 0.0003713330006576143
+        },
+        "warmup:service": {
+          "samples": 51,
+          "medianRssBytes": 12795904.0,
+          "peakRssBytes": 15712256.0,
+          "observedSeconds": 10.000055583001085,
+          "cpu": {
+            "userSeconds": 0.15975829,
+            "systemSeconds": 0.303534287
+          },
+          "coresEquivalent": 0.04632900018951322,
+          "maxGapSeconds": 0.20465712499935762,
+          "maxSampleCostSeconds": 0.000800082998466678
+        },
+        "warmup:generator": {
+          "samples": 50,
+          "medianRssBytes": 107241472.0,
+          "peakRssBytes": 111755264.0,
+          "observedSeconds": 9.802310500002932,
+          "cpu": {
+            "userSeconds": 0.414157072,
+            "systemSeconds": 0.131722828
+          },
+          "coresEquivalent": 0.05568890110141244,
+          "maxGapSeconds": 0.20465712499935762,
+          "maxSampleCostSeconds": 0.001205249998747604
+        },
+        "warmup:runner": {
+          "samples": 51,
+          "medianRssBytes": 47316992.0,
+          "peakRssBytes": 47382528.0,
+          "observedSeconds": 10.000055583001085,
+          "cpu": {
+            "userSeconds": 0.025517568000000046,
+            "systemSeconds": 0.020529855999999957
+          },
+          "coresEquivalent": 0.00460471680560208,
+          "maxGapSeconds": 0.20465712499935762,
+          "maxSampleCostSeconds": 0.001018750001094304
+        },
+        "measure:service": {
+          "samples": 450,
+          "medianRssBytes": 21889024.0,
+          "peakRssBytes": 22626304.0,
+          "observedSeconds": 89.79941958299969,
+          "cpu": {
+            "userSeconds": 6.875492752,
+            "systemSeconds": 22.575757984
+          },
+          "coresEquivalent": 0.3279670500406613,
+          "maxGapSeconds": 0.20501100000183214,
+          "maxSampleCostSeconds": 0.0013881250015401747
+        },
+        "measure:generator": {
+          "samples": 450,
+          "medianRssBytes": 150880256.0,
+          "peakRssBytes": 157696000.0,
+          "observedSeconds": 89.79941958299969,
+          "cpu": {
+            "userSeconds": 19.762260816,
+            "systemSeconds": 4.0922187580000005
+          },
+          "coresEquivalent": 0.2656418013030899,
+          "maxGapSeconds": 0.20501100000183214,
+          "maxSampleCostSeconds": 0.001473292002629023
+        },
+        "measure:runner": {
+          "samples": 450,
+          "medianRssBytes": 49315840.0,
+          "peakRssBytes": 49807360.0,
+          "observedSeconds": 89.79941958299969,
+          "cpu": {
+            "userSeconds": 0.18634316800000006,
+            "systemSeconds": 0.146656544
+          },
+          "coresEquivalent": 0.0037082612955222447,
+          "maxGapSeconds": 0.20501100000183214,
+          "maxSampleCostSeconds": 0.0014435830016736872
+        },
+        "cooldown:service": {
+          "samples": 25,
+          "medianRssBytes": 22626304.0,
+          "peakRssBytes": 22626304.0,
+          "observedSeconds": 4.7999887080004555,
+          "cpu": {
+            "userSeconds": 0.0,
+            "systemSeconds": 0.0
+          },
+          "coresEquivalent": 0.0,
+          "maxGapSeconds": 0.20297991600091336,
+          "maxSampleCostSeconds": 0.0009063750003406312
+        },
+        "cooldown:runner": {
+          "samples": 25,
+          "medianRssBytes": 252379136.0,
+          "peakRssBytes": 252379136.0,
+          "observedSeconds": 4.7999887080004555,
+          "cpu": {
+            "userSeconds": 0.013334783999999988,
+            "systemSeconds": 0.009810496000000057
+          },
+          "coresEquivalent": 0.004821944676957738,
+          "maxGapSeconds": 0.20297991600091336,
+          "maxSampleCostSeconds": 0.0012981250001757871
+        }
+      }
+    },
+    "phases": [
+      {
+        "boundaryIterations": [
+          {
+            "iteration": 200,
+            "kind": "schedulerBoundary",
+            "phase": "warmup"
+          }
+        ],
+        "completedIterations": 201,
+        "droppedIterations": 0,
+        "phase": "warmup",
+        "requestCount": 200
+      },
+      {
+        "boundaryIterations": [],
+        "completedIterations": 41000,
+        "droppedIterations": 0,
+        "phase": "measure",
+        "requestCount": 41000
+      }
+    ],
+    "databaseVerification": {
+      "acknowledgedEvents": 329280,
+      "acknowledgedExactMatches": 329280,
+      "ambiguousEvents": 0,
+      "ambiguousPersisted": 0,
+      "indexes": [
+        [
+          "idx_logs_level_time_id",
+          "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+        ],
+        [
+          "idx_logs_service_level_time_id",
+          "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+        ],
+        [
+          "idx_logs_service_time_id",
+          "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+        ],
+        [
+          "idx_logs_time_id",
+          "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+        ],
+        [
+          "sqlite_autoindex_logs_1",
+          null
+        ]
+      ],
+      "integrity": "ok",
+      "persistedRows": 429280,
+      "rejectedEventsAbsent": 350,
+      "sqliteInspectorVersion": "3.54.1",
+      "userVersion": 1
+    },
+    "manifestSha256": "c41f70eb26a2b45340ee1ed6768c0310b550c37f0e6a6c022220bd33e876e0c3"
+  }
+}

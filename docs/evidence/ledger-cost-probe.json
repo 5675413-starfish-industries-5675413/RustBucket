@@ -1,0 +1,52 @@
+{
+  "scope": "isolated generator diagnostic, not service performance",
+  "command": "k6 run --no-usage-report --quiet --log-format=raw --console-output work/ledger-cost-probe.ndjson work/ledger-cost-probe.js",
+  "sourceSha256": "fc4da8be75e3f08e8faf923ae2e1220773f6df78f7f3d6501580550a0a0ff973",
+  "bodyBytes": 9411,
+  "bodySha256": "6e6415294895dfd6cd20390380e6e6b57b29d1d84bb6d58de5ddce9d6f44ee6f",
+  "independentlyVerified": true,
+  "observations": [
+    {
+      "round": 0,
+      "mode": "byte-loop",
+      "iterations": 1000,
+      "elapsedMs": 1735,
+      "result": 9411
+    },
+    {
+      "round": 0,
+      "mode": "sha256",
+      "iterations": 1000,
+      "elapsedMs": 5,
+      "result": "6e6415294895dfd6cd20390380e6e6b57b29d1d84bb6d58de5ddce9d6f44ee6f"
+    },
+    {
+      "round": 1,
+      "mode": "sha256",
+      "iterations": 1000,
+      "elapsedMs": 5,
+      "result": "6e6415294895dfd6cd20390380e6e6b57b29d1d84bb6d58de5ddce9d6f44ee6f"
+    },
+    {
+      "round": 1,
+      "mode": "byte-loop",
+      "iterations": 1000,
+      "elapsedMs": 1740,
+      "result": 9411
+    },
+    {
+      "round": 2,
+      "mode": "byte-loop",
+      "iterations": 1000,
+      "elapsedMs": 1745,
+      "result": 9411
+    },
+    {
+      "round": 2,
+      "mode": "sha256",
+      "iterations": 1000,
+      "elapsedMs": 4,
+      "result": "6e6415294895dfd6cd20390380e6e6b57b29d1d84bb6d58de5ddce9d6f44ee6f"
+    }
+  ]
+}

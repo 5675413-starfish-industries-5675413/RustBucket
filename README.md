@@ -83,3 +83,9 @@ see [migration status](docs/migration.md) for tested handoff and native SQLite
 compile-option differences. The production Rust executable is
 `target/release/rustbucket`; test-only fault binaries are built separately under
 `target/test-hooks`. A passing contract suite is not a benchmark result.
+
+The calibrated, replicated Mac campaign is prepared but has not run. Its reviewed
+rates, SLO, remaining approval/power prerequisites and approximately four-hour
+maximum schedule are in [the campaign review](docs/campaign-review.md).
+`make bench-ab CAMPAIGN_ID=unique-campaign` enforces the committed configuration
+and correctness preflight before measurement. No final migration verdict exists.

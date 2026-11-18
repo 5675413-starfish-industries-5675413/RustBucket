@@ -1,0 +1,440 @@
+npm run build
+
+> rustbucket@0.1.0 build
+> tsc -p tsconfig.json
+
+npm run spec:check
+
+> rustbucket@0.1.0 spec:check
+> node dist/scripts/validate-spec.js
+
+OpenAPI 3.1 valid; 6 contract hashes verified.
+python3 scripts/check-schema.py
+test_connection_settings_and_read_only (__main__.SchemaTests.test_connection_settings_and_read_only) ... ok
+test_constraints_rollback_and_binary_order (__main__.SchemaTests.test_constraints_rollback_and_binary_order) ... ok
+test_schema_hash (__main__.SchemaTests.test_schema_hash) ... ok
+test_version_columns_indexes (__main__.SchemaTests.test_version_columns_indexes) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.005s
+
+OK
+npm run test:harness
+
+> rustbucket@0.1.0 test:harness
+> node --test dist/tests/harness/*.test.js
+
+✔ H01 ready handshake, HTTP, graceful stop and scratch cleanup (78.192917ms)
+✔ H02 early process death fails instead of reporting ready (33.284666ms)
+✔ H03 readiness timeout kills child and removes scratch directory (125.506709ms)
+✔ H04 ignored SIGTERM is forcibly killed and reported as failure (106.779167ms)
+✔ H05 nonexistent executable fails and cleans up (12.170333ms)
+✔ H06 target validation cannot silently choose a backend (0.186625ms)
+✔ H07 fixture byte boundaries and deterministic encoding (0.618917ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 390.802334
+npm run build:ts
+
+> rustbucket@0.1.0 build:ts
+> tsc -p services/typescript/tsconfig.json
+
+npm run test:unit
+
+> rustbucket@0.1.0 test:unit
+> node --test dist/tests/service/*.test.js
+
+✔ P01 production ignores fault configuration and has no test worker artifacts (134.06975ms)
+✔ P02 read-only database refuses writer startup (93.956667ms)
+✔ U01 permits cover count and aggregate bytes and reject double release (0.503ms)
+✔ U02 repeated admission cycles do not leak permits (1.251917ms)
+✔ U03 duplicate scan is decoded, nested and safe for prototype keys (0.507542ms)
+✔ U04 dates reject normalization and suffix newlines (0.656167ms)
+✔ U05 query SQL binds every supplied value (0.27525ms)
+✔ U06 config rejects invalid ports, memory DB, and non-loopback binding (0.19425ms)
+✔ U07 existing incompatible schema is refused without repair (4.787416ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 265.496875
+RUSTBUCKET_TARGET=typescript RUSTBUCKET_TEST_BINARY=dist/tests/service/test-main.js npm run test:contract
+
+> rustbucket@0.1.0 test:contract
+> node --test dist/tests/contract/*.test.js
+
+✔ C01 single commit, Unicode, canonical timestamps and independently persisted values (184.754458ms)
+✔ C02 maximum batch and distinct concurrent commits (124.792334ms)
+✔ C03.0 invalid batch shape is atomic (114.612834ms)
+✔ C03.1 invalid batch shape is atomic (117.460917ms)
+✔ C03.2 invalid batch shape is atomic (113.737917ms)
+✔ C03.3 invalid batch shape is atomic (116.258708ms)
+✔ C03.4 invalid batch shape is atomic (117.554041ms)
+✔ C03.5 invalid batch shape is atomic (116.9505ms)
+✔ C03.6 invalid batch shape is atomic (115.509125ms)
+✔ C03.7 invalid batch shape is atomic (117.999833ms)
+✔ C04.0 invalid event in middle leaves no rows (116.118667ms)
+✔ C04.1 invalid event in middle leaves no rows (114.916541ms)
+✔ C04.2 invalid event in middle leaves no rows (105.243875ms)
+✔ C04.3 invalid event in middle leaves no rows (106.515458ms)
+✔ C04.4 invalid event in middle leaves no rows (105.580792ms)
+✔ C04.5 invalid event in middle leaves no rows (105.856458ms)
+✔ C04.6 invalid event in middle leaves no rows (102.621417ms)
+✔ C04.7 invalid event in middle leaves no rows (104.857583ms)
+✔ C04.8 invalid event in middle leaves no rows (116.573584ms)
+✔ C04.9 invalid event in middle leaves no rows (114.833709ms)
+✔ C04.10 invalid event in middle leaves no rows (104.835417ms)
+✔ C04.11 invalid event in middle leaves no rows (114.894417ms)
+✔ C04.12 invalid event in middle leaves no rows (105.13ms)
+✔ C04.13 invalid event in middle leaves no rows (116.599584ms)
+✔ C04.14 invalid event in middle leaves no rows (113.980041ms)
+✔ C04.15 invalid event in middle leaves no rows (104.447375ms)
+✔ C04.16 invalid event in middle leaves no rows (105.273917ms)
+✔ C04.17 invalid event in middle leaves no rows (103.370166ms)
+✔ C04.18 invalid event in middle leaves no rows (113.537291ms)
+✔ C04.19 invalid event in middle leaves no rows (104.825792ms)
+✔ C04.20 invalid event in middle leaves no rows (103.365125ms)
+✔ C04.21 invalid event in middle leaves no rows (105.771708ms)
+✔ C04.22 invalid event in middle leaves no rows (105.916667ms)
+✔ C04.23 invalid event in middle leaves no rows (104.202458ms)
+✔ C04.24 invalid event in middle leaves no rows (106.1645ms)
+✔ C04.25 invalid event in middle leaves no rows (104.448041ms)
+✔ C04.26 invalid event in middle leaves no rows (104.064834ms)
+✔ C04.27 invalid event in middle leaves no rows (105.375458ms)
+✔ C04.28 invalid event in middle leaves no rows (106.197917ms)
+✔ C04.29 invalid event in middle leaves no rows (104.247208ms)
+✔ C04.30 invalid event in middle leaves no rows (103.136125ms)
+✔ C04.31 invalid event in middle leaves no rows (103.811333ms)
+✔ C04.32 invalid event in middle leaves no rows (103.940167ms)
+✔ C04.33 invalid event in middle leaves no rows (104.967833ms)
+✔ C05 exact ID/service/UTF-8 byte limits are accepted (104.536292ms)
+✔ C06 exact raw body boundary and one byte over (108.228375ms)
+✔ C07.0 rejects malformed calendar timestamp (104.265667ms)
+✔ C07.1 rejects malformed calendar timestamp (102.375ms)
+✔ C07.2 rejects malformed calendar timestamp (103.126375ms)
+✔ C07.3 rejects malformed calendar timestamp (103.42575ms)
+✔ C07.4 rejects malformed calendar timestamp (102.911833ms)
+✔ C07.5 rejects malformed calendar timestamp (113.401667ms)
+✔ C07.6 rejects malformed calendar timestamp (112.715208ms)
+✔ C07.7 rejects malformed calendar timestamp (113.965208ms)
+✔ C07.8 rejects malformed calendar timestamp (112.940292ms)
+✔ C07.9 rejects malformed calendar timestamp (115.54425ms)
+✔ C07.10 rejects malformed calendar timestamp (115.689625ms)
+✔ C07.11 rejects malformed calendar timestamp (115.808416ms)
+✔ C07.12 rejects malformed calendar timestamp (112.94675ms)
+✔ C07.13 rejects malformed calendar timestamp (114.031292ms)
+✔ C07.14 rejects malformed calendar timestamp (115.40075ms)
+✔ C07.15 rejects malformed calendar timestamp (115.813708ms)
+✔ C08 date range endpoints and fractional normalization (113.688083ms)
+✔ C09 duplicate inside batch and failed unique constraint after earlier insert roll back (160.863791ms)
+✔ C10 concurrent duplicate race has exactly one committed winner (118.531667ms)
+✔ C11 filters, inclusive/exclusive time and binary tie order (118.055417ms)
+✔ C12 default and maximum query limit (114.208292ms)
+✔ C13.0 invalid query rejected (103.084459ms)
+✔ C13.1 invalid query rejected (103.037ms)
+✔ C13.2 invalid query rejected (103.709333ms)
+✔ C13.3 invalid query rejected (114.299333ms)
+✔ C13.4 invalid query rejected (102.576917ms)
+✔ C13.5 invalid query rejected (110.787084ms)
+✔ C13.6 invalid query rejected (104.519833ms)
+✔ C13.7 invalid query rejected (101.244708ms)
+✔ C13.8 invalid query rejected (103.305375ms)
+✔ C13.9 invalid query rejected (104.010667ms)
+✔ C13.10 invalid query rejected (101.616167ms)
+✔ C13.11 invalid query rejected (102.138292ms)
+✔ C13.12 invalid query rejected (102.247959ms)
+✔ C13.13 invalid query rejected (104.309791ms)
+✔ C13.14 invalid query rejected (104.036125ms)
+✔ C13.15 invalid query rejected (104.027833ms)
+✔ C13.16 invalid query rejected (104.483292ms)
+✔ C13.17 invalid query rejected (102.5975ms)
+✔ C13.18 invalid query rejected (103.637958ms)
+✔ C13.19 invalid query rejected (113.803792ms)
+✔ C13.20 invalid query rejected (112.752167ms)
+✔ C13.21 invalid query rejected (117.673667ms)
+✔ C14.0 malformed JSON, decoded duplicate keys or Unicode (115.170125ms)
+✔ C14.1 malformed JSON, decoded duplicate keys or Unicode (102.113584ms)
+✔ C14.2 malformed JSON, decoded duplicate keys or Unicode (105.673833ms)
+✔ C14.3 malformed JSON, decoded duplicate keys or Unicode (113.419208ms)
+✔ C14.4 malformed JSON, decoded duplicate keys or Unicode (105.274625ms)
+✔ C14.5 malformed JSON, decoded duplicate keys or Unicode (104.239917ms)
+✔ C14.6 malformed JSON, decoded duplicate keys or Unicode (103.77925ms)
+✔ C14.7 malformed JSON, decoded duplicate keys or Unicode (116.870375ms)
+✔ C14.8 malformed JSON, decoded duplicate keys or Unicode (103.196041ms)
+✔ C14.9 malformed JSON, decoded duplicate keys or Unicode (114.666208ms)
+✔ C15 raw malformed UTF-8 rejected; escaped surrogate pair accepted (115.87275ms)
+✔ C16 media precedence, unsupported encodings, unknown routes and methods (109.963417ms)
+✔ C17 simultaneous reads and writes retain deterministic ordering (124.0845ms)
+✔ C18 clean restart uses exact same database and retains commit (301.735084ms)
+✔ F01 after_admission SIGKILL has atomic persisted outcome (302.639791ms)
+✔ F01 during_transaction SIGKILL has atomic persisted outcome (284.779875ms)
+✔ F01 after_commit SIGKILL has atomic persisted outcome (285.026166ms)
+✔ F02 unavailable database path fails startup without fallback (88.636333ms)
+✔ F03 writer_failure settles pending work and exits nonzero (166.04525ms)
+✔ F03 reader_failure settles pending work and exits nonzero (166.02075ms)
+✔ F04 write count saturation rejects before mutation (876.363125ms)
+✔ F05 byte budget includes running work and releases after completion (525.532542ms)
+✔ F06 read admission is bounded and tokens return (487.203917ms)
+✔ F07 global guard precedes malformed JSON at saturation (2987.141875ms)
+✔ F08 pre-admission kill produces no mutation (167.051916ms)
+✔ F09 graceful drain commits admitted operations before exit (201.275ms)
+✔ F10 client disconnect retains admitted byte permit until storage settles (521.290416ms)
+✔ F11 worker failure during drain is fatal, not graceful success (135.918041ms)
+ℹ tests 117
+ℹ suites 0
+ℹ pass 117
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11599.852542
+cargo build --locked --release
+    Finished `release` profile [optimized] target(s) in 0.02s
+cargo build --locked --features fault-injection --target-dir target/test-hooks
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.05s
+cargo test --locked
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.05s
+     Running unittests src/lib.rs (target/debug/build/rustbucket/ef96560b4904502a/out/rustbucket-ef96560b4904502a)
+
+running 9 tests
+test lifecycle::tests::repeated_drain_cannot_clear_fatal_failure ... ok
+test admission::tests::count_and_bytes_cover_owned_work ... ok
+test admission::tests::owned_permit_outlives_caller ... ok
+test validation::tests::queries_reject_encoded_duplicates_and_noncanonical_limits ... ok
+test validation::tests::calendar_boundaries ... ok
+test json::tests::duplicate_decoded_nested_keys ... ok
+test json::tests::rejects_invalid_grammar_and_unicode ... ok
+test storage::tests::incompatible_version_does_not_change_journal_mode ... ok
+test json::tests::deep_nesting_does_not_recurse_or_overflow_on_drop ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/main.rs (target/debug/build/rustbucket/ff8a23f560fea613/out/rustbucket-ff8a23f560fea613)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests rustbucket
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+RUSTBUCKET_TARGET=rust RUSTBUCKET_BINARY=target/release/rustbucket RUSTBUCKET_TEST_BINARY=target/test-hooks/debug/rustbucket npm run test:contract
+
+> rustbucket@0.1.0 test:contract
+> node --test dist/tests/contract/*.test.js
+
+✔ C01 single commit, Unicode, canonical timestamps and independently persisted values (542.821625ms)
+✔ C02 maximum batch and distinct concurrent commits (31.856792ms)
+✔ C03.0 invalid batch shape is atomic (25.254584ms)
+✔ C03.1 invalid batch shape is atomic (25.477667ms)
+✔ C03.2 invalid batch shape is atomic (25.244834ms)
+✔ C03.3 invalid batch shape is atomic (24.407208ms)
+✔ C03.4 invalid batch shape is atomic (24.19425ms)
+✔ C03.5 invalid batch shape is atomic (24.045167ms)
+✔ C03.6 invalid batch shape is atomic (24.74975ms)
+✔ C03.7 invalid batch shape is atomic (25.222083ms)
+✔ C04.0 invalid event in middle leaves no rows (23.78125ms)
+✔ C04.1 invalid event in middle leaves no rows (25.564291ms)
+✔ C04.2 invalid event in middle leaves no rows (25.550917ms)
+✔ C04.3 invalid event in middle leaves no rows (23.815417ms)
+✔ C04.4 invalid event in middle leaves no rows (25.218042ms)
+✔ C04.5 invalid event in middle leaves no rows (25.082583ms)
+✔ C04.6 invalid event in middle leaves no rows (26.267208ms)
+✔ C04.7 invalid event in middle leaves no rows (25.659833ms)
+✔ C04.8 invalid event in middle leaves no rows (24.917958ms)
+✔ C04.9 invalid event in middle leaves no rows (24.974583ms)
+✔ C04.10 invalid event in middle leaves no rows (25.760416ms)
+✔ C04.11 invalid event in middle leaves no rows (25.308291ms)
+✔ C04.12 invalid event in middle leaves no rows (25.955333ms)
+✔ C04.13 invalid event in middle leaves no rows (25.983083ms)
+✔ C04.14 invalid event in middle leaves no rows (25.088458ms)
+✔ C04.15 invalid event in middle leaves no rows (23.967666ms)
+✔ C04.16 invalid event in middle leaves no rows (24.96825ms)
+✔ C04.17 invalid event in middle leaves no rows (24.071041ms)
+✔ C04.18 invalid event in middle leaves no rows (23.715083ms)
+✔ C04.19 invalid event in middle leaves no rows (25.346125ms)
+✔ C04.20 invalid event in middle leaves no rows (24.232584ms)
+✔ C04.21 invalid event in middle leaves no rows (24.969125ms)
+✔ C04.22 invalid event in middle leaves no rows (23.687417ms)
+✔ C04.23 invalid event in middle leaves no rows (24.008792ms)
+✔ C04.24 invalid event in middle leaves no rows (24.489542ms)
+✔ C04.25 invalid event in middle leaves no rows (26.086166ms)
+✔ C04.26 invalid event in middle leaves no rows (24.293459ms)
+✔ C04.27 invalid event in middle leaves no rows (25.159166ms)
+✔ C04.28 invalid event in middle leaves no rows (23.234208ms)
+✔ C04.29 invalid event in middle leaves no rows (24.977667ms)
+✔ C04.30 invalid event in middle leaves no rows (25.529833ms)
+✔ C04.31 invalid event in middle leaves no rows (24.185125ms)
+✔ C04.32 invalid event in middle leaves no rows (24.530583ms)
+✔ C04.33 invalid event in middle leaves no rows (24.452083ms)
+✔ C05 exact ID/service/UTF-8 byte limits are accepted (23.773334ms)
+✔ C06 exact raw body boundary and one byte over (25.123709ms)
+✔ C07.0 rejects malformed calendar timestamp (24.032083ms)
+✔ C07.1 rejects malformed calendar timestamp (25.18875ms)
+✔ C07.2 rejects malformed calendar timestamp (25.911041ms)
+✔ C07.3 rejects malformed calendar timestamp (24.273125ms)
+✔ C07.4 rejects malformed calendar timestamp (26.09325ms)
+✔ C07.5 rejects malformed calendar timestamp (24.295083ms)
+✔ C07.6 rejects malformed calendar timestamp (22.989ms)
+✔ C07.7 rejects malformed calendar timestamp (23.445541ms)
+✔ C07.8 rejects malformed calendar timestamp (24.63575ms)
+✔ C07.9 rejects malformed calendar timestamp (23.098458ms)
+✔ C07.10 rejects malformed calendar timestamp (26.168416ms)
+✔ C07.11 rejects malformed calendar timestamp (25.695166ms)
+✔ C07.12 rejects malformed calendar timestamp (24.635666ms)
+✔ C07.13 rejects malformed calendar timestamp (23.140708ms)
+✔ C07.14 rejects malformed calendar timestamp (23.997917ms)
+✔ C07.15 rejects malformed calendar timestamp (24.635583ms)
+✔ C08 date range endpoints and fractional normalization (23.238042ms)
+✔ C09 duplicate inside batch and failed unique constraint after earlier insert roll back (66.075042ms)
+✔ C10 concurrent duplicate race has exactly one committed winner (26.068791ms)
+✔ C11 filters, inclusive/exclusive time and binary tie order (27.672959ms)
+✔ C12 default and maximum query limit (30.981125ms)
+✔ C13.0 invalid query rejected (23.759333ms)
+✔ C13.1 invalid query rejected (24.754542ms)
+✔ C13.2 invalid query rejected (24.433083ms)
+✔ C13.3 invalid query rejected (23.380375ms)
+✔ C13.4 invalid query rejected (24.154292ms)
+✔ C13.5 invalid query rejected (23.791708ms)
+✔ C13.6 invalid query rejected (24.391916ms)
+✔ C13.7 invalid query rejected (24.249584ms)
+✔ C13.8 invalid query rejected (23.513958ms)
+✔ C13.9 invalid query rejected (24.646917ms)
+✔ C13.10 invalid query rejected (25.079458ms)
+✔ C13.11 invalid query rejected (23.53ms)
+✔ C13.12 invalid query rejected (23.983125ms)
+✔ C13.13 invalid query rejected (23.688667ms)
+✔ C13.14 invalid query rejected (23.869875ms)
+✔ C13.15 invalid query rejected (24.161ms)
+✔ C13.16 invalid query rejected (23.893709ms)
+✔ C13.17 invalid query rejected (23.814917ms)
+✔ C13.18 invalid query rejected (24.233291ms)
+✔ C13.19 invalid query rejected (23.962292ms)
+✔ C13.20 invalid query rejected (23.748042ms)
+✔ C13.21 invalid query rejected (24.591875ms)
+✔ C14.0 malformed JSON, decoded duplicate keys or Unicode (25.457709ms)
+✔ C14.1 malformed JSON, decoded duplicate keys or Unicode (23.868625ms)
+✔ C14.2 malformed JSON, decoded duplicate keys or Unicode (23.827542ms)
+✔ C14.3 malformed JSON, decoded duplicate keys or Unicode (24.804875ms)
+✔ C14.4 malformed JSON, decoded duplicate keys or Unicode (23.751833ms)
+✔ C14.5 malformed JSON, decoded duplicate keys or Unicode (25.063208ms)
+✔ C14.6 malformed JSON, decoded duplicate keys or Unicode (23.161292ms)
+✔ C14.7 malformed JSON, decoded duplicate keys or Unicode (24.528ms)
+✔ C14.8 malformed JSON, decoded duplicate keys or Unicode (22.999125ms)
+✔ C14.9 malformed JSON, decoded duplicate keys or Unicode (23.579917ms)
+✔ C15 raw malformed UTF-8 rejected; escaped surrogate pair accepted (25.822958ms)
+✔ C16 media precedence, unsupported encodings, unknown routes and methods (29.144041ms)
+✔ C17 simultaneous reads and writes retain deterministic ordering (29.216708ms)
+✔ C18 clean restart uses exact same database and retains commit (135.698083ms)
+✔ F01 after_admission SIGKILL has atomic persisted outcome (474.889125ms)
+✔ F01 during_transaction SIGKILL has atomic persisted outcome (102.427709ms)
+✔ F01 after_commit SIGKILL has atomic persisted outcome (102.988958ms)
+✔ F02 unavailable database path fails startup without fallback (12.583083ms)
+✔ F03 writer_failure settles pending work and exits nonzero (67.607875ms)
+✔ F03 reader_failure settles pending work and exits nonzero (68.175125ms)
+✔ F04 write count saturation rejects before mutation (788.575542ms)
+✔ F05 byte budget includes running work and releases after completion (444.347958ms)
+✔ F06 read admission is bounded and tokens return (395.499958ms)
+✔ F07 global guard precedes malformed JSON at saturation (2951.408167ms)
+✔ F08 pre-admission kill produces no mutation (84.309208ms)
+✔ F09 graceful drain commits admitted operations before exit (112.040375ms)
+✔ F10 client disconnect retains admitted byte permit until storage settles (444.568458ms)
+✔ F11 worker failure during drain is fatal, not graceful success (46.774292ms)
+ℹ tests 117
+ℹ suites 0
+ℹ pass 117
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6133.967791
+node --test dist/tests/interop/*.test.js
+✔ I01 TS -> Rust -> TS handoff preserves exact rows, schema and uniqueness (373.99575ms)
+✔ I02 Rust production entrypoint cannot activate fault hooks through environment (24.26925ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 433.4855
+cargo fmt --all --check
+cargo clippy --locked --all-targets --all-features -- -D warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.08s
+git diff --check
+npm run check
+
+> rustbucket@0.1.0 check
+> tsc -p tsconfig.json --noEmit
+
+npm run lint
+
+> rustbucket@0.1.0 lint
+> tsc -p tsconfig.json --noEmit --noUnusedLocals --noUnusedParameters --noFallthroughCasesInSwitch
+
+npm run format:check
+
+> rustbucket@0.1.0 format:check
+> prettier --check "scripts/**/*.ts" "services/**/*.ts" "services/**/tsconfig.json" "tests/**/*.ts" "spec/**/*.{json,yaml,md}" package.json tsconfig.json --no-error-on-unmatched-pattern
+
+Checking formatting...
+All matched files use Prettier code style!
+git diff --check
+.venv/bin/python bench/runner/test_runner.py
+test_atomic_manifest_replacement (__main__.RunnerTests.test_atomic_manifest_replacement) ... ok
+test_compact_ledger_checks_actual_utf8_payload_and_metadata (__main__.RunnerTests.test_compact_ledger_checks_actual_utf8_payload_and_metadata) ... ok
+test_fixture_generation_reproduces_bytes (__main__.RunnerTests.test_fixture_generation_reproduces_bytes) ... ok
+test_independent_verifier_detects_changed_or_missing_ack (__main__.RunnerTests.test_independent_verifier_detects_changed_or_missing_ack) ... ok
+test_legacy_ledger_is_preserved (__main__.RunnerTests.test_legacy_ledger_is_preserved) ... ok
+test_missing_k6_is_failure_with_retained_manifest (__main__.RunnerTests.test_missing_k6_is_failure_with_retained_manifest) ... {"run": "missing-k6", "status": "invalid", "reasons": ["RuntimeError: Missing prerequisite: k6"]}
+ok
+test_rejection_and_ambiguous_outcome_distinguished (__main__.RunnerTests.test_rejection_and_ambiguous_outcome_distinguished) ... ok
+test_sampler_records_known_live_process_and_stops (__main__.RunnerTests.test_sampler_records_known_live_process_and_stops) ... ok
+test_seed_corruption_detected (__main__.RunnerTests.test_seed_corruption_detected) ... ok
+test_success_latency_not_mixed_with_rejection (__main__.RunnerTests.test_success_latency_not_mixed_with_rejection) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.775s
+
+OK
+.venv/bin/python bench/report/test_pair.py
+test_compile_option_difference_is_explicit (__main__.PairTests.test_compile_option_difference_is_explicit) ... ok
+test_durability_difference_and_enabled_faults_fail (__main__.PairTests.test_durability_difference_and_enabled_faults_fail) ... ok
+test_overlap_and_absent_provenance_fail (__main__.PairTests.test_overlap_and_absent_provenance_fail) ... ok
+test_report_reopens_database_and_detects_rehashed_corruption (__main__.PairTests.test_report_reopens_database_and_detects_rehashed_corruption) ... ok
+test_workload_input_host_build_and_power_mismatches_fail (__main__.PairTests.test_workload_input_host_build_and_power_mismatches_fail) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.024s
+
+OK
+.venv/bin/python bench/report/test_recovery.py
+test_does_not_invent_overload (__main__.RecoveryTests.test_does_not_invent_overload) ... ok
+test_recovery_requires_sustained_nonempty_success (__main__.RecoveryTests.test_recovery_requires_sustained_nonempty_success) ... ok
+test_tail_latency_failure_prevents_recovery (__main__.RecoveryTests.test_tail_latency_failure_prevents_recovery) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+.venv/bin/python bench/report/test_capacity.py
+test_invalid_measurement_is_not_a_capacity_failure (__main__.CapacityTests.test_invalid_measurement_is_not_a_capacity_failure) ... ok
+test_success_boundary_and_rejections (__main__.CapacityTests.test_success_boundary_and_rejections) ... ok
+test_unexpected_status_latency_memory_and_persistence_fail (__main__.CapacityTests.test_unexpected_status_latency_memory_and_persistence_fail) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK

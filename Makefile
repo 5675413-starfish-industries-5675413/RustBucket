@@ -28,7 +28,7 @@ verify: check-spec test-harness test-ts verify-rust
 	npm run format:check
 	git diff --check
 
-.PHONY: test-bench bench-smoke bench-ts bench-pilot report
+.PHONY: test-bench bench-smoke bench-ts bench-pilot bench-ab report
 RUN_ID ?= local-smoke
 PROFILE ?= write-small
 PAIR ?= p0001
@@ -39,12 +39,16 @@ PILOT_FLAGS ?= --smoke
 test-bench:
 	$(PYTHON_BENCH) bench/runner/test_runner.py
 	$(PYTHON_BENCH) bench/report/test_pair.py
+	$(PYTHON_BENCH) bench/report/test_recovery.py
+	$(PYTHON_BENCH) bench/report/test_capacity.py
 bench-smoke:
 	$(PYTHON_BENCH) bench/runner/run.py --smoke --profile $(PROFILE) --run-id $(RUN_ID) --pair $(PAIR)
 bench-ts:
 	$(PYTHON_BENCH) bench/runner/run.py --profile $(PROFILE) --run-id $(RUN_ID) --pair $(PAIR)
 bench-pilot:
 	$(PYTHON_BENCH) bench/runner/pilot.py --campaign-id $(CAMPAIGN_ID) --profile $(PROFILE) --pairs $(TRIAL_PAIRS) $(PILOT_FLAGS)
+bench-ab:
+	$(PYTHON_BENCH) bench/runner/campaign.py --campaign-id $(CAMPAIGN_ID)
 report:
 	$(PYTHON_BENCH) bench/report/summarize.py $(RUNS)
 

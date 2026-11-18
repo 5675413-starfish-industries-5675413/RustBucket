@@ -20,6 +20,10 @@ def review(directory):
     records=[]
     for phase in ['warmup','measure']:
         records.extend(x for x in (json.loads(line) for line in (directory/(phase+'-requests.ndjson')).read_text().splitlines()) if x.get('kind')!='schedulerBoundary')
+    if any(x.get('ledgerVersion') in (2, 3) for x in records):
+        if r.digest(r.ROOT/'bench/datasets/fixtures.json') != manifest['fixtureSha256']:
+            raise RuntimeError('Fixture changed; cannot reconstruct request ledger')
+        records = r.expand_records(records, manifest['profile'], manifest['pair'])
     with (directory/'process-samples.csv').open() as f:
         samples=list(csv.DictReader(f))
     for sample in samples:

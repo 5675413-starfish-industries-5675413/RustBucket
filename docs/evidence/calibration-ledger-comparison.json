@@ -1,0 +1,166 @@
+[
+  {
+    "runId": "rate-calibration-001-100-typescript",
+    "status": "valid",
+    "validity": {
+      "checksPassed": true,
+      "reasons": []
+    },
+    "rate": 100,
+    "variant": "typescript",
+    "generatorCores": 0.26168168851830925,
+    "requestLedgerBytes": 18612656,
+    "acknowledgedExactMatches": 32050
+  },
+  {
+    "runId": "rate-calibration-001-100-rust",
+    "status": "valid",
+    "validity": {
+      "checksPassed": true,
+      "reasons": []
+    },
+    "rate": 100,
+    "variant": "rust",
+    "generatorCores": 0.2693417828779323,
+    "requestLedgerBytes": 18612594,
+    "acknowledgedExactMatches": 32050
+  },
+  {
+    "runId": "rate-calibration-001-250-typescript",
+    "status": "valid",
+    "validity": {
+      "checksPassed": true,
+      "reasons": []
+    },
+    "rate": 250,
+    "variant": "typescript",
+    "generatorCores": 0.5522476235051144,
+    "requestLedgerBytes": 46757856,
+    "acknowledgedExactMatches": 80020
+  },
+  {
+    "runId": "rate-calibration-001-250-rust",
+    "status": "valid",
+    "validity": {
+      "checksPassed": true,
+      "reasons": []
+    },
+    "rate": 250,
+    "variant": "rust",
+    "generatorCores": 0.5504771193521798,
+    "requestLedgerBytes": 46757925,
+    "acknowledgedExactMatches": 80020
+  },
+  {
+    "runId": "rate-calibration-001-500-typescript",
+    "status": "invalid",
+    "validity": {
+      "checksPassed": false,
+      "reasons": [
+        "Generator CPU headroom not established (<0.8 core conservative gate)"
+      ]
+    },
+    "rate": 500,
+    "variant": "typescript",
+    "generatorCores": 1.0474253737968255,
+    "requestLedgerBytes": 88856747,
+    "acknowledgedExactMatches": 159920
+  },
+  {
+    "runId": "rate-calibration-001-500-rust",
+    "status": "invalid",
+    "validity": {
+      "checksPassed": false,
+      "reasons": [
+        "Generator CPU headroom not established (<0.8 core conservative gate)"
+      ]
+    },
+    "rate": 500,
+    "variant": "rust",
+    "generatorCores": 1.0525918751148189,
+    "requestLedgerBytes": 88856199,
+    "acknowledgedExactMatches": 159920
+  },
+  {
+    "runId": "rate-calibration-compact-001-100-typescript",
+    "status": "valid",
+    "validity": {
+      "checksPassed": true,
+      "reasons": []
+    },
+    "rate": 100,
+    "variant": "typescript",
+    "generatorCores": 0.262725784037265,
+    "requestLedgerBytes": 789715,
+    "acknowledgedExactMatches": 32050
+  },
+  {
+    "runId": "rate-calibration-compact-001-100-rust",
+    "status": "valid",
+    "validity": {
+      "checksPassed": true,
+      "reasons": []
+    },
+    "rate": 100,
+    "variant": "rust",
+    "generatorCores": 0.2772658405689131,
+    "requestLedgerBytes": 789777,
+    "acknowledgedExactMatches": 32050
+  },
+  {
+    "runId": "rate-calibration-compact-001-250-typescript",
+    "status": "valid",
+    "validity": {
+      "checksPassed": true,
+      "reasons": []
+    },
+    "rate": 250,
+    "variant": "typescript",
+    "generatorCores": 0.5316245867747842,
+    "requestLedgerBytes": 1976307,
+    "acknowledgedExactMatches": 80020
+  },
+  {
+    "runId": "rate-calibration-compact-001-250-rust",
+    "status": "valid",
+    "validity": {
+      "checksPassed": true,
+      "reasons": []
+    },
+    "rate": 250,
+    "variant": "rust",
+    "generatorCores": 0.5314402295627096,
+    "requestLedgerBytes": 1976232,
+    "acknowledgedExactMatches": 80020
+  },
+  {
+    "runId": "rate-calibration-compact-001-500-typescript",
+    "status": "invalid",
+    "validity": {
+      "checksPassed": false,
+      "reasons": [
+        "Generator CPU headroom not established (<0.8 core conservative gate)"
+      ]
+    },
+    "rate": 500,
+    "variant": "typescript",
+    "generatorCores": 1.0031274209900378,
+    "requestLedgerBytes": 3959051,
+    "acknowledgedExactMatches": 159920
+  },
+  {
+    "runId": "rate-calibration-compact-001-500-rust",
+    "status": "invalid",
+    "validity": {
+      "checksPassed": false,
+      "reasons": [
+        "Generator CPU headroom not established (<0.8 core conservative gate)"
+      ]
+    },
+    "rate": 500,
+    "variant": "rust",
+    "generatorCores": 1.0067354295836508,
+    "requestLedgerBytes": 3959048,
+    "acknowledgedExactMatches": 159920
+  }
+]

@@ -39,6 +39,36 @@ def atomic(path, data):
     temp.replace(path)
 
 
+def expand_records(records, profile, pair, fixtures=None):
+    """Reconstruct v2/v3 inputs and match the hash of actual sent bytes."""
+    if not any(x.get('ledgerVersion') in (2, 3) for x in records):
+        return records
+    if fixtures is None:
+        fixtures = json.loads((ROOT/'bench/datasets/fixtures.json').read_text())['fixtures']
+    expanded = []
+    for record in records:
+        if record.get('kind') == 'schedulerBoundary':
+            expanded.append(record); continue
+        if record.get('ledgerVersion') not in (2, 3):
+            raise RuntimeError('Mixed or unsupported ledger versions')
+        i = record['iteration']; phase = record['phase']
+        if type(i) is not int or i < 0 or phase not in ['warmup', 'measure']:
+            raise RuntimeError('Invalid ledger iteration/phase')
+        value = (i + profile['seed']) & 0xffffffff
+        write = ((value * 2654435761) & 0xffffffff) % 100 < profile['writePercent']
+        base = ((value * 1664525) & 0xffffffff) % len(fixtures)
+        events = [{'id': f"{pair}-{phase}-{profile['name']}-{i}-{j}", **fixtures[(base+j)%len(fixtures)]}
+                  for j in range(profile['batchSize'])] if write else []
+        path = '/v1/logs' if write else f"/v1/logs?service={fixtures[base]['service']}&level={fixtures[base]['level']}&limit=100"
+        body = json.dumps({'events': events}, ensure_ascii=False, separators=(',', ':')).encode() if write else b''
+        expected = hashlib.sha256(body).hexdigest() if write else None
+        if (record['method'] != ('POST' if write else 'GET') or record['path'] != path or
+                (record['ledgerVersion'] == 2 and record['bodyBytes'] != len(body)) or record['bodySha256'] != expected):
+            raise RuntimeError('Reconstructed input differs from actual request hash or metadata')
+        expanded.append({**record, 'events': events, 'bodyBytes': len(body)})
+    return expanded
+
+
 def command(args, **kwargs):
     return subprocess.run(args, check=True, capture_output=True, text=True, cwd=ROOT, **kwargs).stdout.strip()
 
@@ -52,7 +82,8 @@ def verify_frozen(variant='typescript'):
     sha = command(['git', 'rev-parse', baseline])
     paths = ['services/typescript', 'spec', 'storage', 'package.json', 'package-lock.json', 'tsconfig.json', '.node-version']
     if variant == 'rust':
-        paths = ['services/rust', 'Cargo.toml', 'Cargo.lock', 'rust-toolchain.toml', 'spec', 'storage']
+        paths = ['services/rust', 'Cargo.toml', 'Cargo.lock', 'rust-toolchain.toml', 'spec', 'storage', 'tests/interop']
+    paths += ['tests/contract','tests/harness','tests/fixtures','tests/service','scripts/inspect-db.py','scripts/check-schema.py','scripts/validate-spec.ts']
     command(['git', 'diff', '--exit-code', baseline, '--', *paths])
     untracked = command(['git', 'ls-files', '--others', '--exclude-standard', '--', *paths])
     if untracked:
@@ -63,7 +94,13 @@ def verify_frozen(variant='typescript'):
     for path, expected in evidence['hashes'].items():
         if digest(ROOT / path) != expected:
             raise RuntimeError('Frozen build hash mismatch: ' + path)
-    return sha, evidence['hashes']
+    hashes=dict(evidence['hashes'])
+    if variant=='typescript':
+        loaded=json.loads(command(['node','--input-type=commonjs','-e',"const DB=require('better-sqlite3');const db=new DB(':memory:');const paths=Object.keys(require.cache).filter(p=>p.endsWith('.node'));db.close();process.stdout.write(JSON.stringify(paths));"]))
+        if len(loaded)!=1:raise RuntimeError('Could not identify the loaded SQLite native module')
+        native=str(Path(loaded[0]).relative_to(ROOT))
+        hashes[native]=digest(ROOT/native)
+    return sha, hashes
 
 
 def prepare_db(path, profile):
@@ -144,11 +181,12 @@ class Sampler:
     def run(self):
         target = time.monotonic()
         with self.output.open('w', newline='') as f:
-            fields = ['monotonic', 'offset', 'phase', 'role', 'pid', 'rssBytes', 'userSeconds', 'systemSeconds', 'dbBytes', 'walBytes', 'shmBytes', 'sampleCostSeconds']
+            fields = ['monotonic', 'wallTimeSeconds', 'offset', 'phase', 'role', 'pid', 'rssBytes', 'userSeconds', 'systemSeconds', 'dbBytes', 'walBytes', 'shmBytes', 'sampleCostSeconds']
             writer = csv.DictWriter(f, fieldnames=fields)
             writer.writeheader()
             while not self.stop_event.is_set():
                 began = time.monotonic()
+                wall_time = time.time()
                 processes = [('service', self.service), ('runner', psutil.Process())]
                 generator = self.generator
                 if generator is not None:
@@ -164,7 +202,7 @@ class Sampler:
                                 sizes.append(file.stat().st_size)
                             except FileNotFoundError:
                                 sizes.append(0)
-                        row = dict(zip(fields, [began, began-self.start, self.phase, role, process.pid, rss, cpu.user, cpu.system, *sizes, time.monotonic()-began]))
+                        row = dict(zip(fields, [began, wall_time, began-self.start, self.phase, role, process.pid, rss, cpu.user, cpu.system, *sizes, time.monotonic()-began]))
                         self.rows.append(row)
                         writer.writerow(row)
                     except (psutil.NoSuchProcess, psutil.ZombieProcess):
@@ -251,12 +289,27 @@ def run(args):
     os.chdir(ROOT)
     variant = getattr(args, 'variant', 'typescript')
     profile = json.loads((ROOT / 'bench/workloads' / (args.profile+'.json')).read_text())
+    calibration = getattr(args, 'calibration', False)
+    if calibration:
+        profile.update(warmupSeconds=10, measureSeconds=30, cooldownSeconds=5, idleSeconds=2)
+        if profile.get('stages'):
+            raise ValueError('Short calibration is only supported for constant-rate profiles')
+    if getattr(args, 'rate', None) is not None:
+        if args.rate < 1 or profile.get('stages'):
+            raise ValueError('Rate override requires a positive constant rate')
+        profile['rate'] = args.rate
     if args.smoke:
         profile.update(warmupSeconds=2, measureSeconds=10, cooldownSeconds=2, idleSeconds=1)
         profile.pop('stages', None)
     out = ROOT / 'results/raw' / args.run_id
     out.mkdir(parents=True, exist_ok=False)
     manifest = {'status':'invalid','runId':args.run_id,'startedUtc':datetime.now(timezone.utc).isoformat(),'variant':'A-typescript' if variant=='typescript' else 'B-rust-equivalent','scope':'smoke-not-publishable' if args.smoke else 'preliminary-macos-or-local-only','experiment':'E3' if profile.get('stages') else 'E1','profile':profile,'pair':args.pair,'command':sys.argv,'validity':{'checksPassed':False,'reasons':['Run incomplete']}}
+    if calibration:
+        manifest['scope'] = 'short-calibration-not-final'
+    if getattr(args, 'capacity', False):
+        if profile.get('stages'):
+            raise ValueError('Capacity uses constant-rate profiles')
+        manifest['experiment'] = 'E2'
     atomic(out/'manifest.json',manifest)
     process = generator = sampler = errors = None
     try:
@@ -280,6 +333,7 @@ def run(args):
         manifest['hostIdSha256'] = hashlib.sha256(platform.node().encode()).hexdigest()
         if platform.system()=='Darwin':
             manifest['powerSettings']=command(['pmset','-g','custom'])
+            manifest['powerSource']=command(['pmset','-g','batt']).splitlines()[0]
             manifest['cpuModel']=command(['sysctl','-n','machdep.cpu.brand_string'])
         db = out/'events.db'
         manifest['initialDatabase']=prepare_db(db,profile)
@@ -314,11 +368,12 @@ def run(args):
                 if code:
                     raise RuntimeError('k6 exited '+str(code)+' in '+phase)
             offsets[phase]['end']=time.monotonic()-sampler.start
+            sampler.phase='ledger-verification'
             data=json.loads((out/(phase+'-summary.json')).read_text())
             # k6 legacy summary shape is verified by smoke runs, not guessed.
             metrics=data['metrics']
             dropped=metrics.get('dropped_iterations',{}).get('count',0)
-            ledger=[json.loads(line) for line in (out/(phase+'-requests.ndjson')).read_text().splitlines() if line.strip()]
+            ledger=expand_records([json.loads(line) for line in (out/(phase+'-requests.ndjson')).read_text().splitlines() if line.strip()],profile,args.pair)
             phase_records=[r for r in ledger if r.get('kind')!='schedulerBoundary']
             boundaries=[r for r in ledger if r.get('kind')=='schedulerBoundary']
             iterations=metrics['iterations']['count']
@@ -335,6 +390,8 @@ def run(args):
         if process.returncode!=0:
             raise RuntimeError('Service shutdown nonzero')
         errors.close()
+        if platform.system()=='Darwin':
+            manifest['powerSourceEnd']=command(['pmset','-g','batt']).splitlines()[0]
         manifest['phases']=phases;manifest['phaseOffsetsSeconds']=offsets
         sequence=[{k:r[k] for k in ['phase','iteration','method','path','events']} for r in sorted(records,key=lambda r:(r['phase'],r['iteration']))]
         manifest['requestSequenceSha256']=hashlib.sha256(json.dumps(sequence,sort_keys=True,separators=(',',':')).encode()).hexdigest()
@@ -344,11 +401,19 @@ def run(args):
         verified=inspect_db(db,records,profile['seedRows']);atomic(out/'db-verification.json',verified)
         report=summarize(records,sampler.rows,profile);atomic(out/'summary.json',report)
         reasons=list(sampler.errors)
+        clock_rows=[x for x in sampler.rows if x['role']=='service']
+        clock_delta=max((abs((b['wallTimeSeconds']-a['wallTimeSeconds'])-(b['monotonic']-a['monotonic'])) for a,b in zip(clock_rows,clock_rows[1:])),default=0)
+        manifest['maximumWallMonotonicDeltaSeconds']=clock_delta
+        if clock_delta>.1:reasons.append('Wall clock discontinuity exceeds 100ms')
+        if manifest.get('powerSource') != manifest.get('powerSourceEnd'):
+            reasons.append('Power source changed during run')
         for phase in phases:
             if phase['droppedIterations']:
                 reasons.append('Generator dropped iterations: '+phase['phase'])
             if not profile.get('stages') and phase['requestCount']!=profile['rate']*profile[phase['phase']+'Seconds']:
                 reasons.append('Offered schedule incomplete: '+phase['phase'])
+            if phase['phase']=='measure' and profile.get('expectedMeasureRequests') is not None and phase['requestCount']!=profile['expectedMeasureRequests']:
+                reasons.append('Offered ramp schedule incomplete')
         for key,value in report['samples'].items():
             if value['maxGapSeconds']>0.5:
                 reasons.append('Sampling gap >500ms: '+key)
@@ -358,7 +423,7 @@ def run(args):
             reasons.append('Generator CPU headroom not established (<0.8 core conservative gate)')
         if report['samples'].get('measure:runner',{}).get('coresEquivalent',999)>=0.05:
             reasons.append('Sampler/runner overhead exceeds 0.05 core')
-        if any(r['status']!=(201 if r['method']=='POST' else 200) for r in records) and not profile.get('stages'):
+        if any(r['status']!=(201 if r['method']=='POST' else 200) for r in records) and not profile.get('stages') and not getattr(args,'capacity',False):
             reasons.append('Non-success HTTP outcome in equal-load run')
         if any(r['status']==201 and r['accepted']!=len(r['events']) for r in records):
             reasons.append('Incorrect acceptance count')
@@ -385,12 +450,21 @@ def run(args):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
-    parser.add_argument('--profile',choices=['write-small','write-batched','read-filtered','mixed-80w-20r','mixed-20w-80r','overload-step'],default='write-small')
+    parser.add_argument('--profile',choices=['write-small','write-batched','read-filtered','mixed-80w-20r','mixed-20w-80r','overload-step','recovery-tail','recovery-final','capacity-mixed'],default='write-small')
     parser.add_argument('--run-id',required=True)
     parser.add_argument('--pair',default='p0001')
     parser.add_argument('--smoke',action='store_true')
     parser.add_argument('--variant', choices=['typescript', 'rust'], default='typescript')
+    parser.add_argument('--calibration', action='store_true')
+    parser.add_argument('--rate', type=int)
+    parser.add_argument('--capacity', action='store_true')
     args=parser.parse_args()
+    if args.smoke and args.calibration:
+        parser.error('Choose smoke or calibration, not both')
+    if args.rate is not None and args.rate < 1:
+        parser.error('--rate requires a positive value')
+    if (args.rate is not None or args.capacity or args.calibration) and args.profile in ['overload-step','recovery-tail','recovery-final']:
+        parser.error('Rate overrides, capacity and short calibration require constant-rate profiles')
     if not args.run_id or any(c not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_' for c in args.run_id):
         parser.error('run-id must be a simple unique identifier')
     if not args.pair or len(args.pair)>16 or any(c not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_' for c in args.pair):

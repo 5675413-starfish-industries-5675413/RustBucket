@@ -72,3 +72,45 @@ a unique directory, fresh DB and retained valid/invalid manifest. Pair IDs are
 identical within each A/B pair and distinct across repeats. A failed run stops
 the pilot; it is never silently replaced. A smoke pilot is not a full experiment,
 and even five local pairs do not establish a controlled Linux result.
+
+
+Calibration continuation uses the explicit 100/250/500 requests/s plan and short
+10s warmup / 30s measurement windows. These are calibration probes, not final
+trials. The original full-payload ledgers remain readable and immutable. The
+first sweep passed both variants at 100 and 250; both 500 runs failed the existing
+generator CPU gate. Failed runs are never relabeled after instrumentation changes.
+
+Ledger version 2 tests a measurement-overhead hypothesis: avoid writing every
+synthetic message twice (HTTP body and request ledger). k6 records SHA-256 of the
+actual serialized request body, byte length, method, path, phase and iteration.
+An independent Python implementation reconstructs each deterministic event and
+UTF-8 body, checks that hash/length/method/path, then checks exact rows directly
+in SQLite after process stop. It rejects a changed fixture, pair ID, payload,
+route or schedule metadata. Response status/accepted count/latency remain raw.
+This changes measurement tooling only; fresh A/B runs use the same recorder.
+Old and new instrumentation runs are not silently pooled. Existing HTTP,
+persistence, drop, sampling and CPU validity thresholds are unchanged.
+
+
+Recorder v3 removes the per-character UTF-8 counting loop as well. The byte count
+is derived from the independently reconstructed body only after its SHA-256
+matches the body actually passed to k6 HTTP. A fresh 500 requests/s pair passed
+with identical input sequences to the earlier failed probes and generator CPU
+below 0.28 cores for each variant. This is a recorder calibration finding; no
+old measurement is promoted to valid or pooled with the new instrumentation.
+
+The final prepared protocol is bench/experiments/mac-exploratory-v1.json. Its
+five E1 workload rates, capacity search/confirmation rules, SLO and repeated
+recovery profile are fixed before the full campaign. See docs/campaign-review.md
+for the complete proposal and runtime estimate. It is not yet committed or run.
+Campaign setup verifies all shared tests/fixtures and inspectors against frozen
+sources, hashes the actual loaded TypeScript SQLite native module, and rejects
+changed common or per-variant environment/build settings across repetitions.
+It requires AC power before each trial. Current thermal telemetry is unavailable;
+this control does not turn the Mac into a controlled Linux benchmark host.
+
+New process samples record wall and monotonic timestamps together, permitting
+HTTP/RSS timeline alignment on this same-host experiment. A wall/monotonic step
+above 100ms fails validity. Active power source is captured at both ends of each
+run; changing source fails it. Earlier pilots recorded custom power settings but
+not active source, another reason to keep them separate from the final campaign.

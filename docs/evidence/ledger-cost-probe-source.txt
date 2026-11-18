@@ -1,0 +1,14 @@
+import crypto from 'k6/crypto';
+const fixtures=JSON.parse(open('../bench/datasets/fixtures.json')).fixtures;
+export const options={vus:1,iterations:1};
+const body=JSON.stringify({events:fixtures.slice(0,10).map((e,i)=>({id:`cost-probe-${i}`,...e}))});
+const bytes=(text)=>{let n=0;for(const c of text){const x=c.codePointAt(0);n+=x<128?1:x<2048?2:x<65536?3:4;}return n;};
+export default function(){
+ for(let round=0;round<3;round++){
+  for(const mode of round%2?['sha256','byte-loop']:['byte-loop','sha256']){
+   let result;const start=Date.now();
+   for(let i=0;i<1000;i++)result=mode==='byte-loop'?bytes(body):crypto.sha256(body,'hex');
+   console.log(JSON.stringify({round,mode,iterations:1000,elapsedMs:Date.now()-start,result}));
+  }
+ }
+}
