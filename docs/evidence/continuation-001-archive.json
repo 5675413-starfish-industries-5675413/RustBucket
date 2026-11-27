@@ -1,0 +1,8 @@
+{
+  "archive": "RustBucket-continuation-001-raw-evidence.zip",
+  "sha256": "776c44e855696ae80bdc17a728a1388b925b2ae665ad02b102e3b2921bcd8fca",
+  "bytes": 1477933914,
+  "directories": 29,
+  "files": 517,
+  "verification": "Every archive entry and source file matched its SHA-256; input evidence unchanged"
+}

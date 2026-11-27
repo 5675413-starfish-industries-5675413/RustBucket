@@ -1,0 +1,1748 @@
+{
+  "status": "evidence-verified",
+  "auditScriptSha256": "5994e348c514093019460a0c11e3c11c487434f37bf6cf7bff554b33633f76ed",
+  "controller": null,
+  "counts": {
+    "valid": 36,
+    "invalid": 7
+  },
+  "runs": [
+    {
+      "runId": "campaign-preflight-a-001",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "smoke-not-publishable",
+      "variant": "A-typescript",
+      "manifestSha256": "438c7a316129f627b5ab047a3d5bf05f7db47f4af16c52362e7618d207a98cc7",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 1970,
+        "acknowledgedExactMatches": 1970,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 101970,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "campaign-preflight-b-001",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "smoke-not-publishable",
+      "variant": "B-rust-equivalent",
+      "manifestSha256": "6d7bed3bbd85306f48b053ef6e329c1b09dba34b60b475713fd677dc68cfb493",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 1970,
+        "acknowledgedExactMatches": 1970,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 101970,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "compact-ledger-smoke-001-01-rust",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "smoke-not-publishable",
+      "variant": "B-rust-equivalent",
+      "manifestSha256": "1e5d89f0b2afd4e9f48746295bed24be83226fcd1dc5e55604665addb2b83677",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 1970,
+        "acknowledgedExactMatches": 1970,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 101970,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "compact-ledger-smoke-001-01-typescript",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "smoke-not-publishable",
+      "variant": "A-typescript",
+      "manifestSha256": "2990d58dc08fe932339cfc1c847045dd810e739aa60b237e9462248d34e0122c",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 1970,
+        "acknowledgedExactMatches": 1970,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 101970,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "interleaved-mixed-smoke-001-01-rust",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "smoke-not-publishable",
+      "variant": "B-rust-equivalent",
+      "manifestSha256": "017c19737ef8f8da3deee8b3e8bbed87033d16070f81b153e6ed0a52abd62781",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 1970,
+        "acknowledgedExactMatches": 1970,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 101970,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "interleaved-mixed-smoke-001-01-typescript",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "smoke-not-publishable",
+      "variant": "A-typescript",
+      "manifestSha256": "96c46973aff16a8af72ba1e5db5d661c4f093ade20dc433babec63a86ee613d4",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 1970,
+        "acknowledgedExactMatches": 1970,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 101970,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "interleaved-mixed-smoke-001-02-rust",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "smoke-not-publishable",
+      "variant": "B-rust-equivalent",
+      "manifestSha256": "2950d3a5003a349e301a1347685391d7647a79d48ac59b39e6cd5d423f5769f9",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 1970,
+        "acknowledgedExactMatches": 1970,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 101970,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "interleaved-mixed-smoke-001-02-typescript",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "smoke-not-publishable",
+      "variant": "A-typescript",
+      "manifestSha256": "0b33bb4a73bd3bc9c6478ccf40518ee0973c042f8575598e5b887a6c99b78d67",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 1970,
+        "acknowledgedExactMatches": 1970,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 101970,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "matched-full-pilot-001-01-rust",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "B-rust-equivalent",
+      "manifestSha256": "732f4b98f7145f0a4826bb1c575f928a4d7fccbc0889188d7ab5f696e87a0da5",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 3000,
+        "acknowledgedExactMatches": 3000,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 3000,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "matched-full-pilot-001-01-typescript",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "A-typescript",
+      "manifestSha256": "f68ca4368181df2e4607bab0efe0491ed36dec1bbaaeea14ae1d9836e1e58070",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 3000,
+        "acknowledgedExactMatches": 3000,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 3000,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "overload-pilot-a-001",
+      "auditStatus": "verified",
+      "measurementStatus": "invalid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "A-typescript",
+      "manifestSha256": "a2cde49496e499825d585524eca00bafc77d57bad4b4644715d8f9fa9caa2e8a",
+      "artifactsChecked": 16,
+      "invalidReasons": [
+        "Generator CPU headroom not established (<0.8 core conservative gate)"
+      ],
+      "databaseRechecked": false,
+      "databaseVerification": null,
+      "limitation": "Invalid measurement retained; artifact integrity checked, no fresh database assertion."
+    },
+    {
+      "runId": "overload-pilot-b-001",
+      "auditStatus": "verified",
+      "measurementStatus": "invalid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "B-rust-equivalent",
+      "manifestSha256": "d8394411e9ac33e60cbc709cd8466826d0100ccebb2a72f0e1715e49d34546f0",
+      "artifactsChecked": 16,
+      "invalidReasons": [
+        "Generator dropped iterations: measure",
+        "Sampling gap >500ms: measure:service",
+        "Sampling gap >500ms: measure:generator",
+        "Sampling gap >500ms: measure:runner",
+        "Sampling gap >500ms: cooldown:service",
+        "Sampling gap >500ms: cooldown:runner",
+        "Generator CPU headroom not established (<0.8 core conservative gate)"
+      ],
+      "databaseRechecked": false,
+      "databaseVerification": null,
+      "limitation": "Invalid measurement retained; artifact integrity checked, no fresh database assertion."
+    },
+    {
+      "runId": "paired-smoke-a-001",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "smoke-not-publishable",
+      "variant": "A-typescript",
+      "manifestSha256": "3bc4227fec7a34f2e06021cb133f3ff806365dea51ef53ca3121f33eb9dafc34",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 240,
+        "acknowledgedExactMatches": 240,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 240,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "paired-smoke-b-001",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "smoke-not-publishable",
+      "variant": "B-rust-equivalent",
+      "manifestSha256": "cf18c26bc46d8958850cd9829cf82e78366dc170a6ca658cec28cc071f61d9db",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 240,
+        "acknowledgedExactMatches": 240,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 240,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "preliminary-a-001",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "A-typescript",
+      "manifestSha256": "3b7f28e84c2acfef905eea13cfd8e750109dd0325e31405b2aa64872acc72262",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 3000,
+        "acknowledgedExactMatches": 3000,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 3000,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "preliminary-a-002",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "A-typescript",
+      "manifestSha256": "eb3e4b69a0b1d2b26113d4e288cef3a83777c4785aee2785001787da44845669",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 3000,
+        "acknowledgedExactMatches": 3000,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 3000,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "rate-calibration-001-100-rust",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "short-calibration-not-final",
+      "variant": "B-rust-equivalent",
+      "manifestSha256": "7b0d7bec62e7a2be5c724cf262d7824644c2427b794318c572e8f4f1ec11d748",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 32050,
+        "acknowledgedExactMatches": 32050,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 132050,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "rate-calibration-001-100-typescript",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "short-calibration-not-final",
+      "variant": "A-typescript",
+      "manifestSha256": "61c1e3c10ed3c81acfcf982ae0dc7b4b24cd1c7ee802c5900eb982b4b5eb6ffe",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 32050,
+        "acknowledgedExactMatches": 32050,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 132050,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "rate-calibration-001-250-rust",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "short-calibration-not-final",
+      "variant": "B-rust-equivalent",
+      "manifestSha256": "85c2d830b96793c4a8d34ef6274a7d8fc643a3b00100d48258ab06dd2346b6ab",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 80020,
+        "acknowledgedExactMatches": 80020,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 180020,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "rate-calibration-001-250-typescript",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "short-calibration-not-final",
+      "variant": "A-typescript",
+      "manifestSha256": "67a960ca4df774719c5582644ebf634ca0bcc0a4752cafe4c2103ac165bc1b79",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 80020,
+        "acknowledgedExactMatches": 80020,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 180020,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "rate-calibration-001-500-rust",
+      "auditStatus": "verified",
+      "measurementStatus": "invalid",
+      "scope": "short-calibration-not-final",
+      "variant": "B-rust-equivalent",
+      "manifestSha256": "adb23c8c8ae36d0e9ea8cb610eb6911612cafb6c6463943975641de87cf0645f",
+      "artifactsChecked": 16,
+      "invalidReasons": [
+        "Generator CPU headroom not established (<0.8 core conservative gate)"
+      ],
+      "databaseRechecked": false,
+      "databaseVerification": null,
+      "limitation": "Invalid measurement retained; artifact integrity checked, no fresh database assertion."
+    },
+    {
+      "runId": "rate-calibration-001-500-typescript",
+      "auditStatus": "verified",
+      "measurementStatus": "invalid",
+      "scope": "short-calibration-not-final",
+      "variant": "A-typescript",
+      "manifestSha256": "47e2409e90c3f503dae48e7d97b38b53bf083e13edd02c9912538b0bdad9f805",
+      "artifactsChecked": 16,
+      "invalidReasons": [
+        "Generator CPU headroom not established (<0.8 core conservative gate)"
+      ],
+      "databaseRechecked": false,
+      "databaseVerification": null,
+      "limitation": "Invalid measurement retained; artifact integrity checked, no fresh database assertion."
+    },
+    {
+      "runId": "rate-calibration-compact-001-100-rust",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "short-calibration-not-final",
+      "variant": "B-rust-equivalent",
+      "manifestSha256": "03de650c05d07409786f602068d74846cdc9128953ca0797a24098215def1119",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 32050,
+        "acknowledgedExactMatches": 32050,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 132050,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "rate-calibration-compact-001-100-typescript",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "short-calibration-not-final",
+      "variant": "A-typescript",
+      "manifestSha256": "5126c3088b68b7bb4c85527ea3505f8124bb4b7079f13f6f571841f01763353a",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 32050,
+        "acknowledgedExactMatches": 32050,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 132050,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "rate-calibration-compact-001-250-rust",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "short-calibration-not-final",
+      "variant": "B-rust-equivalent",
+      "manifestSha256": "f0c3bff4f5a4592772923bf2dbcb896fd9ef63b113c0117a3873f2f18adf30c6",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 80020,
+        "acknowledgedExactMatches": 80020,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 180020,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "rate-calibration-compact-001-250-typescript",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "short-calibration-not-final",
+      "variant": "A-typescript",
+      "manifestSha256": "e370be9e903142e729335f1aefdf07bef1d976aa5fe86f951cea8ee9ed23ade4",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 80020,
+        "acknowledgedExactMatches": 80020,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 180020,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "rate-calibration-compact-001-500-rust",
+      "auditStatus": "verified",
+      "measurementStatus": "invalid",
+      "scope": "short-calibration-not-final",
+      "variant": "B-rust-equivalent",
+      "manifestSha256": "349fd38f7f65ab9adb3b0a64e5a125f173327f258a99c124eac10b013681d5cf",
+      "artifactsChecked": 16,
+      "invalidReasons": [
+        "Generator CPU headroom not established (<0.8 core conservative gate)"
+      ],
+      "databaseRechecked": false,
+      "databaseVerification": null,
+      "limitation": "Invalid measurement retained; artifact integrity checked, no fresh database assertion."
+    },
+    {
+      "runId": "rate-calibration-compact-001-500-typescript",
+      "auditStatus": "verified",
+      "measurementStatus": "invalid",
+      "scope": "short-calibration-not-final",
+      "variant": "A-typescript",
+      "manifestSha256": "363fbb5bf7968e5a8cccfe67474ce984cb52332ef338f20fb40ac3f593599c0d",
+      "artifactsChecked": 16,
+      "invalidReasons": [
+        "Generator CPU headroom not established (<0.8 core conservative gate)"
+      ],
+      "databaseRechecked": false,
+      "databaseVerification": null,
+      "limitation": "Invalid measurement retained; artifact integrity checked, no fresh database assertion."
+    },
+    {
+      "runId": "rate-v3-500-a-001",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "short-calibration-not-final",
+      "variant": "A-typescript",
+      "manifestSha256": "047da2b348967cc7d52a00e34c83ef4a231909d08766eb6a82169108848b816e",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 159920,
+        "acknowledgedExactMatches": 159920,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 259920,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "rate-v3-500-b-001",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "short-calibration-not-final",
+      "variant": "B-rust-equivalent",
+      "manifestSha256": "23c70feb8d088a7813ba82988e64af15c8be86d78278cdf43b93c7a20d73b02d",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 159920,
+        "acknowledgedExactMatches": 159920,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 259920,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "recovery-v3-a-001",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "A-typescript",
+      "manifestSha256": "31d16a4d03a2b79952e2d1dd21bcc08b759e6dd666ae6629a4c1ff99cab3d9e8",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 328880,
+        "acknowledgedExactMatches": 328880,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 428880,
+        "rejectedEventsAbsent": 750,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "recovery-v3-b-001",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "B-rust-equivalent",
+      "manifestSha256": "c41f70eb26a2b45340ee1ed6768c0310b550c37f0e6a6c022220bd33e876e0c3",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 329280,
+        "acknowledgedExactMatches": 329280,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 429280,
+        "rejectedEventsAbsent": 350,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "smoke-001",
+      "auditStatus": "verified",
+      "measurementStatus": "invalid",
+      "scope": "smoke-not-publishable",
+      "variant": "A-typescript",
+      "manifestSha256": "97034a1840966865daf87d6a02469b6b57bd8dfa1dc0bd309e9053890b71ae6d",
+      "artifactsChecked": 16,
+      "invalidReasons": [
+        "Offered schedule incomplete: measure"
+      ],
+      "databaseRechecked": false,
+      "databaseVerification": null,
+      "limitation": "Invalid measurement retained; artifact integrity checked, no fresh database assertion."
+    },
+    {
+      "runId": "smoke-002",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "smoke-not-publishable",
+      "variant": "A-typescript",
+      "manifestSha256": "69ab31b4fc87d0a52b96eb4d229b4f4d7016410e4ebfdfd1a658827b7e76bbe5",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 240,
+        "acknowledgedExactMatches": 240,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 240,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "smoke-mixed-001",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "smoke-not-publishable",
+      "variant": "A-typescript",
+      "manifestSha256": "8cbc59a0fc1791000f633c025194722ecfafbbd8561ed6c7a955b68edd8ee81d",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 1970,
+        "acknowledgedExactMatches": 1970,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 101970,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "v3-preflight-mixed-20w-80r-01-rust",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "smoke-not-publishable",
+      "variant": "B-rust-equivalent",
+      "manifestSha256": "578dba02c82c66927df321eecdce65dd61c31e4a23866c19998b25b6a2127465",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 520,
+        "acknowledgedExactMatches": 520,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 100520,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "v3-preflight-mixed-20w-80r-01-typescript",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "smoke-not-publishable",
+      "variant": "A-typescript",
+      "manifestSha256": "3ba8e8178e12066a4dfb5eaf8d0ad5ecc7753d436317336b25c74e2ecea9c944",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 520,
+        "acknowledgedExactMatches": 520,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 100520,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "v3-preflight-read-filtered-01-rust",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "smoke-not-publishable",
+      "variant": "B-rust-equivalent",
+      "manifestSha256": "dee1f11e175a81f72abfe2b188a45a2b6c95d51788220902e52dbd481baebdc4",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 0,
+        "acknowledgedExactMatches": 0,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 100000,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "v3-preflight-read-filtered-01-typescript",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "smoke-not-publishable",
+      "variant": "A-typescript",
+      "manifestSha256": "387df5a2f0fcd8c05c147be947aeaa08e86e264f838805cdd8ab2955b6e752c9",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 0,
+        "acknowledgedExactMatches": 0,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 100000,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "v3-preflight-write-batched-01-rust",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "smoke-not-publishable",
+      "variant": "B-rust-equivalent",
+      "manifestSha256": "50318bb6ecd46348777af8c5fcd0c46a0de8e716ce029fa02cc355ea0c55f3af",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 6000,
+        "acknowledgedExactMatches": 6000,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 6000,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "v3-preflight-write-batched-01-typescript",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "smoke-not-publishable",
+      "variant": "A-typescript",
+      "manifestSha256": "199de10c1c148b863a42cbc347b7b8d9aab4708c4d7a15fea5403157e70fce65",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 6000,
+        "acknowledgedExactMatches": 6000,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 6000,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "v3-preflight-write-small-01-rust",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "smoke-not-publishable",
+      "variant": "B-rust-equivalent",
+      "manifestSha256": "89f33cc279f245fc43bad515f0dc71b04e38fbfacb97463ad95433f12e7007fc",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 240,
+        "acknowledgedExactMatches": 240,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 240,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "v3-preflight-write-small-01-typescript",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "smoke-not-publishable",
+      "variant": "A-typescript",
+      "manifestSha256": "665e89f7bb76d074036afaec468890c1d1ed01b1e318885590d29db0d9096ad1",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 240,
+        "acknowledgedExactMatches": 240,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 240,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    }
+  ],
+  "limitations": [
+    "This checks selected evidence, not campaign completeness, pairing, SLO or statistical sufficiency.",
+    "Invalid measurements remain invalid even when their artifacts verify.",
+    "Hashes detect inconsistency, not coordinated rewriting of both evidence and manifests.",
+    "Historical provenance is recorded, not a fresh build or thermal-control claim."
+  ]
+}

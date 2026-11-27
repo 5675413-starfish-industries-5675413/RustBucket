@@ -1,0 +1,32 @@
+{
+  "status": "report-tool-verified-on-existing-smoke-pairs",
+  "scope": "smoke-not-publishable",
+  "independentPairs": 2,
+  "newMeasurements": 0,
+  "unitTestsPassed": 6,
+  "outputDirectory": "outputs/RustBucket-replicated-pilot-002",
+  "provenance": {
+    "artifacts": {
+      "replicated-summary.png": "10c3a4948bd07fd50610aac53b2009dc73b1cd3ff4b12c4703cf04ec8c0cf77f",
+      "replicated-summary.svg": "ede8381f3847d58ff46ec29fbf15ecc69f2ea844f8de4d8c4216aa82dbaf7132",
+      "report.json": "63aabce172847d41f80a18090c5effbfdeb5091c3eb2be7c87badc54c9c20bb5",
+      "trials.csv": "9a8c3754549b8eaa57ee42b5cef85312f4639d0c6fae62cd4924ba1a60d9a646"
+    },
+    "matplotlib": "3.11.2",
+    "scriptSha256": "87485f6a793b46a41fce7ce2c4c4a42e279dd1d534e525d8447499c1b54f9098"
+  },
+  "runIds": [
+    "interleaved-mixed-smoke-001-01-typescript",
+    "interleaved-mixed-smoke-001-01-rust",
+    "interleaved-mixed-smoke-001-02-typescript",
+    "interleaved-mixed-smoke-001-02-rust"
+  ],
+  "verification": [
+    "Raw pair review and persisted database checks passed",
+    "CSV contains four trials",
+    "PNG visually inspected",
+    "SVG parsed",
+    "Source and all output hashes verified"
+  ],
+  "fullCampaignAcceptance": "not-assessed"
+}

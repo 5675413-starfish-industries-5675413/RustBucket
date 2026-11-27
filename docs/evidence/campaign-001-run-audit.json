@@ -1,0 +1,1636 @@
+{
+  "status": "evidence-verified",
+  "auditScriptSha256": "5994e348c514093019460a0c11e3c11c487434f37bf6cf7bff554b33633f76ed",
+  "controller": null,
+  "counts": {
+    "valid": 36
+  },
+  "runs": [
+    {
+      "runId": "mac-exploratory-001-e1-01-01-typescript",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "A-typescript",
+      "manifestSha256": "fa9d53ad7f96b06893c4c11b58f8f126775f69c3d7f4d4af44d445054d2e5a57",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 3000,
+        "acknowledgedExactMatches": 3000,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 3000,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "mac-exploratory-001-e1-01-01-rust",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "B-rust-equivalent",
+      "manifestSha256": "9d978892f0bcc7af859ff26e1e67f9e26482582369d8ee022713057c082049fb",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 3000,
+        "acknowledgedExactMatches": 3000,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 3000,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "mac-exploratory-001-e1-01-02-rust",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "B-rust-equivalent",
+      "manifestSha256": "1636c574d8db66418f8cf0e72dd7ab0cef3c5ac85afc43a4fe3b143fa031a738",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 3000,
+        "acknowledgedExactMatches": 3000,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 3000,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "mac-exploratory-001-e1-01-02-typescript",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "A-typescript",
+      "manifestSha256": "0d3fd9ca343c91e69278cb50f759fb6811577698a37777e689b64474513fff0c",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 3000,
+        "acknowledgedExactMatches": 3000,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 3000,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "mac-exploratory-001-e1-01-03-typescript",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "A-typescript",
+      "manifestSha256": "ff844e62005cf58788744ebe5ae7abdc2b28f05dd73dd0d21b8bb333cd1e84a8",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 3000,
+        "acknowledgedExactMatches": 3000,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 3000,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "mac-exploratory-001-e1-01-03-rust",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "B-rust-equivalent",
+      "manifestSha256": "ed32e0db6d259326548f06430df25a2a4ac165e261db7b2a13710a75074e7f75",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 3000,
+        "acknowledgedExactMatches": 3000,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 3000,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "mac-exploratory-001-e1-01-04-rust",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "B-rust-equivalent",
+      "manifestSha256": "4ccb24d6e9d14ba35f5b33b3606e817e754def3b01aa612d878483be5f21c4c9",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 3000,
+        "acknowledgedExactMatches": 3000,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 3000,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "mac-exploratory-001-e1-01-04-typescript",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "A-typescript",
+      "manifestSha256": "0218e1882c5357c2512cf0ab88631d45a82186bbad8c1a7c7a18e5e77a7007cf",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 3000,
+        "acknowledgedExactMatches": 3000,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 3000,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "mac-exploratory-001-e1-01-05-typescript",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "A-typescript",
+      "manifestSha256": "583fbccf5bc5c8a0c839c9f937398c4bb3dfd40593664694e0870a71b10b83ee",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 3000,
+        "acknowledgedExactMatches": 3000,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 3000,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "mac-exploratory-001-e1-01-05-rust",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "B-rust-equivalent",
+      "manifestSha256": "538883b5140e35c32dc0005f2f9441dfd8ef484132ce29fca27ee29e3760d54e",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 3000,
+        "acknowledgedExactMatches": 3000,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 3000,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "mac-exploratory-001-e1-02-01-typescript",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "A-typescript",
+      "manifestSha256": "c68fa85c5358a5ca56124f4d6e3b188f6e7df68060fee905c34496ceaea9d951",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 75000,
+        "acknowledgedExactMatches": 75000,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 75000,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "mac-exploratory-001-e1-02-01-rust",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "B-rust-equivalent",
+      "manifestSha256": "b7fd8e7b1abc28978027f67eedcf2dd2d14c91e7296ac17ec4d3748d8178425b",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 75000,
+        "acknowledgedExactMatches": 75000,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 75000,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "mac-exploratory-001-e1-02-02-rust",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "B-rust-equivalent",
+      "manifestSha256": "4a0eddfb9441b178fdf5f64b807024d5ad370c716910a81d7e55f372fb4534b4",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 75000,
+        "acknowledgedExactMatches": 75000,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 75000,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "mac-exploratory-001-e1-02-02-typescript",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "A-typescript",
+      "manifestSha256": "ae143dfcfea3795e0973c849b2226c3f9f3c4b2fb83af23ed02b0a68adc38584",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 75000,
+        "acknowledgedExactMatches": 75000,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 75000,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "mac-exploratory-001-e1-02-03-typescript",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "A-typescript",
+      "manifestSha256": "e750b986d194ad32f1155bb9daa0f769668c165394e9da050969d681fb372ed9",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 75000,
+        "acknowledgedExactMatches": 75000,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 75000,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "mac-exploratory-001-e1-02-03-rust",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "B-rust-equivalent",
+      "manifestSha256": "7b24d48a300e57e3a1504839d5be21d5aa43af946ba546f5ae856ee9a3d6729e",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 75000,
+        "acknowledgedExactMatches": 75000,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 75000,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "mac-exploratory-001-e1-02-04-rust",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "B-rust-equivalent",
+      "manifestSha256": "a2eec583e21291c21f695adb504fb194a4aec7aea01d73cfd2f38190d3872f63",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 75000,
+        "acknowledgedExactMatches": 75000,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 75000,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "mac-exploratory-001-e1-02-04-typescript",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "A-typescript",
+      "manifestSha256": "1f7720898600debf349bae20d37d308a335edaf6fb077952bcd38b9db004452f",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 75000,
+        "acknowledgedExactMatches": 75000,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 75000,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "mac-exploratory-001-e1-02-05-typescript",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "A-typescript",
+      "manifestSha256": "1f2e8f9505692434e18e5ac83ab4997f5687c31a348f1e5ac307c52fbe6a0a8e",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 75000,
+        "acknowledgedExactMatches": 75000,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 75000,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "mac-exploratory-001-e1-02-05-rust",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "B-rust-equivalent",
+      "manifestSha256": "c6f9f06d231ad4a627ac64af268d7295895406c9c2fb199302d9d3186d11e76f",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 75000,
+        "acknowledgedExactMatches": 75000,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 75000,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "mac-exploratory-001-e1-03-01-typescript",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "A-typescript",
+      "manifestSha256": "ce10ff7135ee8ac459351286dd3b4c5c38c02f7dc02067fefebf17c3e5038c0f",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 0,
+        "acknowledgedExactMatches": 0,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 100000,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "mac-exploratory-001-e1-03-01-rust",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "B-rust-equivalent",
+      "manifestSha256": "7da396bfef163462f6358709b268d91cd89fa3535bf56cad1b03b53f08ce9814",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 0,
+        "acknowledgedExactMatches": 0,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 100000,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "mac-exploratory-001-e1-03-02-rust",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "B-rust-equivalent",
+      "manifestSha256": "952dec468a44c0c938e674a0ebe0f12cf5ff0b5109de0e97f016a79af3f0107d",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 0,
+        "acknowledgedExactMatches": 0,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 100000,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "mac-exploratory-001-e1-03-02-typescript",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "A-typescript",
+      "manifestSha256": "79db595d81e48c7999bbbd928716e8f576cfc468ef3b15b941935d686d3f32ae",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 0,
+        "acknowledgedExactMatches": 0,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 100000,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "mac-exploratory-001-e1-03-03-typescript",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "A-typescript",
+      "manifestSha256": "2c6abb0538b30d8a1d384312536a22979cbc71ee7f338ebcbfcccbb52a210a5d",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 0,
+        "acknowledgedExactMatches": 0,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 100000,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "mac-exploratory-001-e1-03-03-rust",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "B-rust-equivalent",
+      "manifestSha256": "e910fc60de22df7f008e6dc6dcec70ff6ea3a8c1ab1590e35bb2bb8ea7371d90",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 0,
+        "acknowledgedExactMatches": 0,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 100000,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "mac-exploratory-001-e1-03-04-rust",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "B-rust-equivalent",
+      "manifestSha256": "f007a7e13529305d2cac7890885fddc091d42247cb857b73dedd340dc12257b2",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 0,
+        "acknowledgedExactMatches": 0,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 100000,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "mac-exploratory-001-e1-03-04-typescript",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "A-typescript",
+      "manifestSha256": "19d72362598725c48e70f1c3db6ef25e9fe7f93f16ebe8eac6824e94cc7d278b",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 0,
+        "acknowledgedExactMatches": 0,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 100000,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "mac-exploratory-001-e1-03-05-typescript",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "A-typescript",
+      "manifestSha256": "6d4f7600f04576b8e79ac7b9a3e7c13e173f61b44cd7b1fa2db314379569033f",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 0,
+        "acknowledgedExactMatches": 0,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 100000,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "mac-exploratory-001-e1-03-05-rust",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "B-rust-equivalent",
+      "manifestSha256": "0fcdea6549a35ef408c8b13b62b788594960b5d9cffc742453213773b85de049",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 0,
+        "acknowledgedExactMatches": 0,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 100000,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "mac-exploratory-001-e1-04-01-typescript",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "A-typescript",
+      "manifestSha256": "0777ffe237afa514f104c9d39aa2b811df098567f38ef98cd9ed49546cd8aa32",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 300030,
+        "acknowledgedExactMatches": 300030,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 400030,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "mac-exploratory-001-e1-04-01-rust",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "B-rust-equivalent",
+      "manifestSha256": "c7ba3f7874abe1f29181bedf3d30c0d2d626b2447c585940779fd2bf5fed7fe0",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 300030,
+        "acknowledgedExactMatches": 300030,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 400030,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "mac-exploratory-001-e1-04-02-rust",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "B-rust-equivalent",
+      "manifestSha256": "63354428c136caf3b749b161c13b6a2a090c1e12597338e26f27843714453e66",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 300030,
+        "acknowledgedExactMatches": 300030,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 400030,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "mac-exploratory-001-e1-04-02-typescript",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "A-typescript",
+      "manifestSha256": "909c7e23a598b60f7942b9e1b0a2560b3722e28877efebd2b2d7e5992aeb6f1d",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 300030,
+        "acknowledgedExactMatches": 300030,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 400030,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "mac-exploratory-001-e1-04-03-typescript",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "A-typescript",
+      "manifestSha256": "bdee89fc83162ee1f38512d1078095efdf1ed238f02c7475fde686e752ca8492",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 300030,
+        "acknowledgedExactMatches": 300030,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 400030,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    },
+    {
+      "runId": "mac-exploratory-001-e1-04-03-rust",
+      "auditStatus": "verified",
+      "measurementStatus": "valid",
+      "scope": "preliminary-macos-or-local-only",
+      "variant": "B-rust-equivalent",
+      "manifestSha256": "aeefd09f6984139ec21c895bc32e2e74f65facd0c1b91d6d789fdd6ad7d4ca38",
+      "artifactsChecked": 16,
+      "invalidReasons": [],
+      "databaseRechecked": true,
+      "databaseVerification": {
+        "acknowledgedEvents": 300030,
+        "acknowledgedExactMatches": 300030,
+        "ambiguousEvents": 0,
+        "ambiguousPersisted": 0,
+        "indexes": [
+          [
+            "idx_logs_level_time_id",
+            "CREATE INDEX idx_logs_level_time_id ON logs(level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_level_time_id",
+            "CREATE INDEX idx_logs_service_level_time_id ON logs(service, level, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_service_time_id",
+            "CREATE INDEX idx_logs_service_time_id ON logs(service, timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "idx_logs_time_id",
+            "CREATE INDEX idx_logs_time_id ON logs(timestamp_ms DESC, id DESC)"
+          ],
+          [
+            "sqlite_autoindex_logs_1",
+            null
+          ]
+        ],
+        "integrity": "ok",
+        "persistedRows": 400030,
+        "rejectedEventsAbsent": 0,
+        "sqliteInspectorVersion": "3.54.1",
+        "userVersion": 1
+      },
+      "limitation": null
+    }
+  ],
+  "limitations": [
+    "This checks selected evidence, not campaign completeness, pairing, SLO or statistical sufficiency.",
+    "Invalid measurements remain invalid even when their artifacts verify.",
+    "Hashes detect inconsistency, not coordinated rewriting of both evidence and manifests.",
+    "Historical provenance is recorded, not a fresh build or thermal-control claim."
+  ]
+}

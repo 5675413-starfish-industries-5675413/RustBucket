@@ -1,0 +1,53 @@
+{
+  "version": 2,
+  "name": "recovery-final-v2",
+  "seed": 12345,
+  "rate": 20,
+  "batchSize": 10,
+  "writePercent": 80,
+  "seedRows": 100000,
+  "vus": 256,
+  "status": "Pre-results candidate: unchanged 120s offered load with 1s zero-arrival executor guard",
+  "warmupSeconds": 30,
+  "measureSeconds": 120,
+  "cooldownSeconds": 30,
+  "idleSeconds": 5,
+  "stages": [
+    {
+      "duration": "10s",
+      "target": 20
+    },
+    {
+      "duration": "10s",
+      "target": 1000
+    },
+    {
+      "duration": "60s",
+      "target": 1000
+    },
+    {
+      "duration": "10s",
+      "target": 20
+    },
+    {
+      "duration": "30s",
+      "target": 20
+    },
+    {
+      "duration": "0s",
+      "target": 0
+    },
+    {
+      "duration": "1s",
+      "target": 0
+    }
+  ],
+  "expectedMeasureRequests": 71000,
+  "recoveryTailSeconds": 30,
+  "recoveryBinSeconds": 5,
+  "recoverySustainSeconds": 10,
+  "recoveryPostP95Ms": 500,
+  "recoveryGetP95Ms": 250,
+  "schedulerGuardSeconds": 1,
+  "executorSeconds": 121
+}

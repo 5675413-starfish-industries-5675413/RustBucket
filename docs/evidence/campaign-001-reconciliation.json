@@ -1,0 +1,235 @@
+{
+  "status": "verified-partial-campaign",
+  "sourceCampaign": "mac-exploratory-001",
+  "sourceManifestSha256": "73062a37126b72ded5f72df32080560bb77ea4a1a2b7c6ff06ee509d924ddace",
+  "originalControllerStatus": "incomplete",
+  "auditSha256": "ac1e35598fa09f94dc516b327318c01a6c776cde3a0a664c7bc67c17448e29ea",
+  "reconcilerSha256": "28d1578c6beb799f085ffa90048bb39ec72ee6c7e47c681b80e7ea51fce356a7",
+  "campaignGitSha": "ea34d099fa2a88adf40d03e12afb74ddc314ea3e",
+  "planSha256": "21a1d6d0eae57ef23ea84acbfaf5a9d8ac80e4fd1159fe14032eb42208109317",
+  "verifiedRuns": 36,
+  "controllerGaps": [
+    {
+      "runId": "mac-exploratory-001-e1-04-03-rust",
+      "controllerStatus": "incomplete",
+      "independentlyVerifiedRunStatus": "valid",
+      "controllerExitCode": null,
+      "note": "Run finished; controller completion record is absent. Cause unknown."
+    }
+  ],
+  "capacity": "not-started",
+  "recovery": "not-started",
+  "maximumRemainingTrials": 40,
+  "limitations": [
+    "Original controller and run artifacts were not changed.",
+    "Independent verification does not recover an unrecorded process exit code.",
+    "Continuation must preserve settings, AC power and run order, rerun correctness preflight, and disclose the time gap.",
+    "This document does not execute trials or mark the campaign complete."
+  ],
+  "matchedPairs": [
+    {
+      "pair": "e1c1t1",
+      "A": "mac-exploratory-001-e1-01-01-typescript",
+      "B": "mac-exploratory-001-e1-01-01-rust"
+    },
+    {
+      "pair": "e1c1t2",
+      "A": "mac-exploratory-001-e1-01-02-typescript",
+      "B": "mac-exploratory-001-e1-01-02-rust"
+    },
+    {
+      "pair": "e1c1t3",
+      "A": "mac-exploratory-001-e1-01-03-typescript",
+      "B": "mac-exploratory-001-e1-01-03-rust"
+    },
+    {
+      "pair": "e1c1t4",
+      "A": "mac-exploratory-001-e1-01-04-typescript",
+      "B": "mac-exploratory-001-e1-01-04-rust"
+    },
+    {
+      "pair": "e1c1t5",
+      "A": "mac-exploratory-001-e1-01-05-typescript",
+      "B": "mac-exploratory-001-e1-01-05-rust"
+    },
+    {
+      "pair": "e1c2t1",
+      "A": "mac-exploratory-001-e1-02-01-typescript",
+      "B": "mac-exploratory-001-e1-02-01-rust"
+    },
+    {
+      "pair": "e1c2t2",
+      "A": "mac-exploratory-001-e1-02-02-typescript",
+      "B": "mac-exploratory-001-e1-02-02-rust"
+    },
+    {
+      "pair": "e1c2t3",
+      "A": "mac-exploratory-001-e1-02-03-typescript",
+      "B": "mac-exploratory-001-e1-02-03-rust"
+    },
+    {
+      "pair": "e1c2t4",
+      "A": "mac-exploratory-001-e1-02-04-typescript",
+      "B": "mac-exploratory-001-e1-02-04-rust"
+    },
+    {
+      "pair": "e1c2t5",
+      "A": "mac-exploratory-001-e1-02-05-typescript",
+      "B": "mac-exploratory-001-e1-02-05-rust"
+    },
+    {
+      "pair": "e1c3t1",
+      "A": "mac-exploratory-001-e1-03-01-typescript",
+      "B": "mac-exploratory-001-e1-03-01-rust"
+    },
+    {
+      "pair": "e1c3t2",
+      "A": "mac-exploratory-001-e1-03-02-typescript",
+      "B": "mac-exploratory-001-e1-03-02-rust"
+    },
+    {
+      "pair": "e1c3t3",
+      "A": "mac-exploratory-001-e1-03-03-typescript",
+      "B": "mac-exploratory-001-e1-03-03-rust"
+    },
+    {
+      "pair": "e1c3t4",
+      "A": "mac-exploratory-001-e1-03-04-typescript",
+      "B": "mac-exploratory-001-e1-03-04-rust"
+    },
+    {
+      "pair": "e1c3t5",
+      "A": "mac-exploratory-001-e1-03-05-typescript",
+      "B": "mac-exploratory-001-e1-03-05-rust"
+    },
+    {
+      "pair": "e1c4t1",
+      "A": "mac-exploratory-001-e1-04-01-typescript",
+      "B": "mac-exploratory-001-e1-04-01-rust"
+    },
+    {
+      "pair": "e1c4t2",
+      "A": "mac-exploratory-001-e1-04-02-typescript",
+      "B": "mac-exploratory-001-e1-04-02-rust"
+    },
+    {
+      "pair": "e1c4t3",
+      "A": "mac-exploratory-001-e1-04-03-typescript",
+      "B": "mac-exploratory-001-e1-04-03-rust"
+    }
+  ],
+  "remainingEqualLoadTrials": [
+    {
+      "runId": "mac-exploratory-001-e1-04-04-rust",
+      "label": "e1-04-04",
+      "variant": "rust",
+      "profile": "mixed-80w-20r",
+      "rate": 250,
+      "pair": "e1c4t4"
+    },
+    {
+      "runId": "mac-exploratory-001-e1-04-04-typescript",
+      "label": "e1-04-04",
+      "variant": "typescript",
+      "profile": "mixed-80w-20r",
+      "rate": 250,
+      "pair": "e1c4t4"
+    },
+    {
+      "runId": "mac-exploratory-001-e1-04-05-typescript",
+      "label": "e1-04-05",
+      "variant": "typescript",
+      "profile": "mixed-80w-20r",
+      "rate": 250,
+      "pair": "e1c4t5"
+    },
+    {
+      "runId": "mac-exploratory-001-e1-04-05-rust",
+      "label": "e1-04-05",
+      "variant": "rust",
+      "profile": "mixed-80w-20r",
+      "rate": 250,
+      "pair": "e1c4t5"
+    },
+    {
+      "runId": "mac-exploratory-001-e1-05-01-typescript",
+      "label": "e1-05-01",
+      "variant": "typescript",
+      "profile": "mixed-20w-80r",
+      "rate": 20,
+      "pair": "e1c5t1"
+    },
+    {
+      "runId": "mac-exploratory-001-e1-05-01-rust",
+      "label": "e1-05-01",
+      "variant": "rust",
+      "profile": "mixed-20w-80r",
+      "rate": 20,
+      "pair": "e1c5t1"
+    },
+    {
+      "runId": "mac-exploratory-001-e1-05-02-rust",
+      "label": "e1-05-02",
+      "variant": "rust",
+      "profile": "mixed-20w-80r",
+      "rate": 20,
+      "pair": "e1c5t2"
+    },
+    {
+      "runId": "mac-exploratory-001-e1-05-02-typescript",
+      "label": "e1-05-02",
+      "variant": "typescript",
+      "profile": "mixed-20w-80r",
+      "rate": 20,
+      "pair": "e1c5t2"
+    },
+    {
+      "runId": "mac-exploratory-001-e1-05-03-typescript",
+      "label": "e1-05-03",
+      "variant": "typescript",
+      "profile": "mixed-20w-80r",
+      "rate": 20,
+      "pair": "e1c5t3"
+    },
+    {
+      "runId": "mac-exploratory-001-e1-05-03-rust",
+      "label": "e1-05-03",
+      "variant": "rust",
+      "profile": "mixed-20w-80r",
+      "rate": 20,
+      "pair": "e1c5t3"
+    },
+    {
+      "runId": "mac-exploratory-001-e1-05-04-rust",
+      "label": "e1-05-04",
+      "variant": "rust",
+      "profile": "mixed-20w-80r",
+      "rate": 20,
+      "pair": "e1c5t4"
+    },
+    {
+      "runId": "mac-exploratory-001-e1-05-04-typescript",
+      "label": "e1-05-04",
+      "variant": "typescript",
+      "profile": "mixed-20w-80r",
+      "rate": 20,
+      "pair": "e1c5t4"
+    },
+    {
+      "runId": "mac-exploratory-001-e1-05-05-typescript",
+      "label": "e1-05-05",
+      "variant": "typescript",
+      "profile": "mixed-20w-80r",
+      "rate": 20,
+      "pair": "e1c5t5"
+    },
+    {
+      "runId": "mac-exploratory-001-e1-05-05-rust",
+      "label": "e1-05-05",
+      "variant": "rust",
+      "profile": "mixed-20w-80r",
+      "rate": 20,
+      "pair": "e1c5t5"
+    }
+  ]
+}

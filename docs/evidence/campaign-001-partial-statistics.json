@@ -1,0 +1,998 @@
+[
+  {
+    "profile": "write-small",
+    "independentPairs": 5,
+    "scope": "preliminary-macos-or-local-only",
+    "provenance": {
+      "artifacts": {
+        "replicated-summary.png": "3461c10b68c4499bd743c2137886d73d86ab51785551ed58c9d9be9eb96a498b",
+        "replicated-summary.svg": "943fe1f3afef0d41b670b0b277cc1f4dfe2244f7ff897ac59dbc637d095324ee",
+        "report.json": "c1a814869cae4e372a011679b1c391cd0ef1c88b246325cd3a014fa75a04f016",
+        "trials.csv": "16501f4f2032eb49a6ceb646647a6e4c392ad7bdb11504769708f15073cba3af"
+      },
+      "matplotlib": "3.11.2",
+      "scriptSha256": "fbd25b013028c6a9c5c2cda8fc7a881e535cb2c13305104090c9d1e46dc98809"
+    },
+    "statistics": {
+      "A": {
+        "droppedIterations": {
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "n": 5
+        },
+        "generatorCores": {
+          "max": 0.034309434350749485,
+          "median": 0.0313620833351122,
+          "min": 0.02610736550473452,
+          "n": 5
+        },
+        "getP50Ms": {
+          "max": null,
+          "median": null,
+          "min": null,
+          "n": 0
+        },
+        "getP95Ms": {
+          "max": null,
+          "median": null,
+          "min": null,
+          "n": 0
+        },
+        "getP99Ms": {
+          "max": null,
+          "median": null,
+          "min": null,
+          "n": 0
+        },
+        "idleRssMiB": {
+          "max": 96.09375,
+          "median": 95.796875,
+          "min": 95.328125,
+          "n": 5
+        },
+        "nonSuccessPercent": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 5
+        },
+        "peakRssMiB": {
+          "max": 108.375,
+          "median": 108.1875,
+          "min": 107.265625,
+          "n": 5
+        },
+        "postP50Ms": {
+          "max": 2.0,
+          "median": 1.0,
+          "min": 1.0,
+          "n": 5
+        },
+        "postP95Ms": {
+          "max": 3.0,
+          "median": 2.0,
+          "min": 2.0,
+          "n": 5
+        },
+        "postP99Ms": {
+          "max": 3.0,
+          "median": 3.0,
+          "min": 3.0,
+          "n": 5
+        },
+        "rejections": {
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "n": 5
+        },
+        "requests": {
+          "max": 2400,
+          "median": 2400,
+          "min": 2400,
+          "n": 5
+        },
+        "serviceCores": {
+          "max": 0.028742000906708504,
+          "median": 0.024142495690017318,
+          "min": 0.021519357760757325,
+          "n": 5
+        },
+        "steadyRssMiB": {
+          "max": 106.59375,
+          "median": 106.359375,
+          "min": 105.75,
+          "n": 5
+        },
+        "successfulEventsPerSecond": {
+          "max": 20.0,
+          "median": 20.0,
+          "min": 20.0,
+          "n": 5
+        },
+        "successfulGetRequestsPerSecond": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 5
+        },
+        "timeoutsOrNetworkErrors": {
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "n": 5
+        },
+        "unexpected5xx": {
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "n": 5
+        }
+      },
+      "B": {
+        "droppedIterations": {
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "n": 5
+        },
+        "generatorCores": {
+          "max": 0.033102382237199406,
+          "median": 0.030155165073487086,
+          "min": 0.029671713859910843,
+          "n": 5
+        },
+        "getP50Ms": {
+          "max": null,
+          "median": null,
+          "min": null,
+          "n": 0
+        },
+        "getP95Ms": {
+          "max": null,
+          "median": null,
+          "min": null,
+          "n": 0
+        },
+        "getP99Ms": {
+          "max": null,
+          "median": null,
+          "min": null,
+          "n": 0
+        },
+        "idleRssMiB": {
+          "max": 4.75,
+          "median": 4.734375,
+          "min": 4.65625,
+          "n": 5
+        },
+        "nonSuccessPercent": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 5
+        },
+        "peakRssMiB": {
+          "max": 10.15625,
+          "median": 10.046875,
+          "min": 9.984375,
+          "n": 5
+        },
+        "postP50Ms": {
+          "max": 2.0,
+          "median": 1.0,
+          "min": 1.0,
+          "n": 5
+        },
+        "postP95Ms": {
+          "max": 2.0,
+          "median": 2.0,
+          "min": 2.0,
+          "n": 5
+        },
+        "postP99Ms": {
+          "max": 3.0,
+          "median": 3.0,
+          "min": 3.0,
+          "n": 5
+        },
+        "rejections": {
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "n": 5
+        },
+        "requests": {
+          "max": 2400,
+          "median": 2400,
+          "min": 2400,
+          "n": 5
+        },
+        "serviceCores": {
+          "max": 0.02208442177803319,
+          "median": 0.020279482224928,
+          "min": 0.019721550388895958,
+          "n": 5
+        },
+        "steadyRssMiB": {
+          "max": 9.34375,
+          "median": 9.234375,
+          "min": 9.09375,
+          "n": 5
+        },
+        "successfulEventsPerSecond": {
+          "max": 20.0,
+          "median": 20.0,
+          "min": 20.0,
+          "n": 5
+        },
+        "successfulGetRequestsPerSecond": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 5
+        },
+        "timeoutsOrNetworkErrors": {
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "n": 5
+        },
+        "unexpected5xx": {
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "n": 5
+        }
+      }
+    }
+  },
+  {
+    "profile": "write-batched",
+    "independentPairs": 5,
+    "scope": "preliminary-macos-or-local-only",
+    "provenance": {
+      "artifacts": {
+        "replicated-summary.png": "32ea92635f684408e15eefa52e62c1b99af59320cd1bbb10649e9b0b9a2b0af4",
+        "replicated-summary.svg": "c5803f42e7172228414d8525387ed8e27a344f6a96ef2dc9e00e16cfa17438ad",
+        "report.json": "e24ac110b48e85591fce05da1d1d47b87a125aecb709265112f5c5ec6ccc0a5e",
+        "trials.csv": "b2031ebe9a6c2ba26a75671bb33f7eb83ce08e4745cb97692410b455a583bb4d"
+      },
+      "matplotlib": "3.11.2",
+      "scriptSha256": "fbd25b013028c6a9c5c2cda8fc7a881e535cb2c13305104090c9d1e46dc98809"
+    },
+    "statistics": {
+      "A": {
+        "droppedIterations": {
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "n": 5
+        },
+        "generatorCores": {
+          "max": 0.05436263996961137,
+          "median": 0.05362927334174851,
+          "min": 0.053354032937576,
+          "n": 5
+        },
+        "getP50Ms": {
+          "max": null,
+          "median": null,
+          "min": null,
+          "n": 0
+        },
+        "getP95Ms": {
+          "max": null,
+          "median": null,
+          "min": null,
+          "n": 0
+        },
+        "getP99Ms": {
+          "max": null,
+          "median": null,
+          "min": null,
+          "n": 0
+        },
+        "idleRssMiB": {
+          "max": 96.046875,
+          "median": 95.984375,
+          "min": 95.328125,
+          "n": 5
+        },
+        "nonSuccessPercent": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 5
+        },
+        "peakRssMiB": {
+          "max": 114.703125,
+          "median": 111.265625,
+          "min": 110.28125,
+          "n": 5
+        },
+        "postP50Ms": {
+          "max": 6.0,
+          "median": 5.0,
+          "min": 5.0,
+          "n": 5
+        },
+        "postP95Ms": {
+          "max": 33.0,
+          "median": 29.0,
+          "min": 29.0,
+          "n": 5
+        },
+        "postP99Ms": {
+          "max": 36.0,
+          "median": 32.0,
+          "min": 32.0,
+          "n": 5
+        },
+        "rejections": {
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "n": 5
+        },
+        "requests": {
+          "max": 1200,
+          "median": 1200,
+          "min": 1200,
+          "n": 5
+        },
+        "serviceCores": {
+          "max": 0.06483735971861179,
+          "median": 0.06360674888389355,
+          "min": 0.06207229847859075,
+          "n": 5
+        },
+        "steadyRssMiB": {
+          "max": 113.71875,
+          "median": 110.5859375,
+          "min": 109.265625,
+          "n": 5
+        },
+        "successfulEventsPerSecond": {
+          "max": 500.0,
+          "median": 500.0,
+          "min": 500.0,
+          "n": 5
+        },
+        "successfulGetRequestsPerSecond": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 5
+        },
+        "timeoutsOrNetworkErrors": {
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "n": 5
+        },
+        "unexpected5xx": {
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "n": 5
+        }
+      },
+      "B": {
+        "droppedIterations": {
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "n": 5
+        },
+        "generatorCores": {
+          "max": 0.05517667284512379,
+          "median": 0.05432964238252673,
+          "min": 0.051589852320997186,
+          "n": 5
+        },
+        "getP50Ms": {
+          "max": null,
+          "median": null,
+          "min": null,
+          "n": 0
+        },
+        "getP95Ms": {
+          "max": null,
+          "median": null,
+          "min": null,
+          "n": 0
+        },
+        "getP99Ms": {
+          "max": null,
+          "median": null,
+          "min": null,
+          "n": 0
+        },
+        "idleRssMiB": {
+          "max": 4.765625,
+          "median": 4.734375,
+          "min": 4.671875,
+          "n": 5
+        },
+        "nonSuccessPercent": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 5
+        },
+        "peakRssMiB": {
+          "max": 16.140625,
+          "median": 15.890625,
+          "min": 15.421875,
+          "n": 5
+        },
+        "postP50Ms": {
+          "max": 5.0,
+          "median": 5.0,
+          "min": 4.0,
+          "n": 5
+        },
+        "postP95Ms": {
+          "max": 36.0,
+          "median": 29.0,
+          "min": 28.0,
+          "n": 5
+        },
+        "postP99Ms": {
+          "max": 39.0,
+          "median": 32.0,
+          "min": 31.0,
+          "n": 5
+        },
+        "rejections": {
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "n": 5
+        },
+        "requests": {
+          "max": 1200,
+          "median": 1200,
+          "min": 1200,
+          "n": 5
+        },
+        "serviceCores": {
+          "max": 0.06439507195472106,
+          "median": 0.055102859943856865,
+          "min": 0.05296450025507901,
+          "n": 5
+        },
+        "steadyRssMiB": {
+          "max": 15.734375,
+          "median": 15.625,
+          "min": 15.15625,
+          "n": 5
+        },
+        "successfulEventsPerSecond": {
+          "max": 500.0,
+          "median": 500.0,
+          "min": 500.0,
+          "n": 5
+        },
+        "successfulGetRequestsPerSecond": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 5
+        },
+        "timeoutsOrNetworkErrors": {
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "n": 5
+        },
+        "unexpected5xx": {
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "n": 5
+        }
+      }
+    }
+  },
+  {
+    "profile": "read-filtered",
+    "independentPairs": 5,
+    "scope": "preliminary-macos-or-local-only",
+    "provenance": {
+      "artifacts": {
+        "replicated-summary.png": "469ae7982b9cd6beb48380df36c3057d31555d6019a1a43b72711b95ef382a82",
+        "replicated-summary.svg": "6404278fc88ee640704581813634554dff237d9a81ac32194fe8a52ce402e0fa",
+        "report.json": "b65b011a26d5839bf58f548ea93115634877fe0ab68833bcb520657e9c57bc9c",
+        "trials.csv": "43c2c6e7ff9213f92413efb44b9548d7fc566da2f87385e1ba27ec723a304061"
+      },
+      "matplotlib": "3.11.2",
+      "scriptSha256": "fbd25b013028c6a9c5c2cda8fc7a881e535cb2c13305104090c9d1e46dc98809"
+    },
+    "statistics": {
+      "A": {
+        "droppedIterations": {
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "n": 5
+        },
+        "generatorCores": {
+          "max": 0.12376652789901475,
+          "median": 0.12167544168655321,
+          "min": 0.1198083113180291,
+          "n": 5
+        },
+        "getP50Ms": {
+          "max": 2.0,
+          "median": 2.0,
+          "min": 2.0,
+          "n": 5
+        },
+        "getP95Ms": {
+          "max": 3.0,
+          "median": 3.0,
+          "min": 3.0,
+          "n": 5
+        },
+        "getP99Ms": {
+          "max": 4.0,
+          "median": 3.0,
+          "min": 3.0,
+          "n": 5
+        },
+        "idleRssMiB": {
+          "max": 96.140625,
+          "median": 96.078125,
+          "min": 95.328125,
+          "n": 5
+        },
+        "nonSuccessPercent": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 5
+        },
+        "peakRssMiB": {
+          "max": 125.3125,
+          "median": 124.65625,
+          "min": 122.734375,
+          "n": 5
+        },
+        "postP50Ms": {
+          "max": null,
+          "median": null,
+          "min": null,
+          "n": 0
+        },
+        "postP95Ms": {
+          "max": null,
+          "median": null,
+          "min": null,
+          "n": 0
+        },
+        "postP99Ms": {
+          "max": null,
+          "median": null,
+          "min": null,
+          "n": 0
+        },
+        "rejections": {
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "n": 5
+        },
+        "requests": {
+          "max": 6000,
+          "median": 6000,
+          "min": 6000,
+          "n": 5
+        },
+        "serviceCores": {
+          "max": 0.09813038488970253,
+          "median": 0.0939511480805001,
+          "min": 0.0931954670709963,
+          "n": 5
+        },
+        "steadyRssMiB": {
+          "max": 122.359375,
+          "median": 120.703125,
+          "min": 118.140625,
+          "n": 5
+        },
+        "successfulEventsPerSecond": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 5
+        },
+        "successfulGetRequestsPerSecond": {
+          "max": 50.0,
+          "median": 50.0,
+          "min": 50.0,
+          "n": 5
+        },
+        "timeoutsOrNetworkErrors": {
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "n": 5
+        },
+        "unexpected5xx": {
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "n": 5
+        }
+      },
+      "B": {
+        "droppedIterations": {
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "n": 5
+        },
+        "generatorCores": {
+          "max": 0.12322630222379832,
+          "median": 0.11874452906472932,
+          "min": 0.1183669060033899,
+          "n": 5
+        },
+        "getP50Ms": {
+          "max": 2.0,
+          "median": 2.0,
+          "min": 2.0,
+          "n": 5
+        },
+        "getP95Ms": {
+          "max": 3.0,
+          "median": 3.0,
+          "min": 3.0,
+          "n": 5
+        },
+        "getP99Ms": {
+          "max": 3.0,
+          "median": 3.0,
+          "min": 3.0,
+          "n": 5
+        },
+        "idleRssMiB": {
+          "max": 4.75,
+          "median": 4.734375,
+          "min": 4.703125,
+          "n": 5
+        },
+        "nonSuccessPercent": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 5
+        },
+        "peakRssMiB": {
+          "max": 10.984375,
+          "median": 10.859375,
+          "min": 10.71875,
+          "n": 5
+        },
+        "postP50Ms": {
+          "max": null,
+          "median": null,
+          "min": null,
+          "n": 0
+        },
+        "postP95Ms": {
+          "max": null,
+          "median": null,
+          "min": null,
+          "n": 0
+        },
+        "postP99Ms": {
+          "max": null,
+          "median": null,
+          "min": null,
+          "n": 0
+        },
+        "rejections": {
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "n": 5
+        },
+        "requests": {
+          "max": 6000,
+          "median": 6000,
+          "min": 6000,
+          "n": 5
+        },
+        "serviceCores": {
+          "max": 0.08922263040403486,
+          "median": 0.08601320456138313,
+          "min": 0.08482363157556297,
+          "n": 5
+        },
+        "steadyRssMiB": {
+          "max": 10.234375,
+          "median": 10.140625,
+          "min": 10.046875,
+          "n": 5
+        },
+        "successfulEventsPerSecond": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 5
+        },
+        "successfulGetRequestsPerSecond": {
+          "max": 50.0,
+          "median": 50.0,
+          "min": 50.0,
+          "n": 5
+        },
+        "timeoutsOrNetworkErrors": {
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "n": 5
+        },
+        "unexpected5xx": {
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "n": 5
+        }
+      }
+    }
+  },
+  {
+    "profile": "mixed-80w-20r",
+    "independentPairs": 3,
+    "scope": "preliminary-macos-or-local-only",
+    "provenance": {
+      "artifacts": {
+        "replicated-summary.png": "c8ea09a04713ea6db2da1cd1d60105aa19d19cb484d9261a65457691db82c743",
+        "replicated-summary.svg": "d653c420e32ea75641691bc2afadee33ca7bc3a56049164e40f3e2b2ef3c7279",
+        "report.json": "e474f20bc4ac5c4dafeff2c1dedcf9184f831ee3a77d698ec1eab23425d48ad8",
+        "trials.csv": "63b997ea0359b0e7690d4ee65c0ca7cec627bef8f46329f9eebc5dafa43e64f2"
+      },
+      "matplotlib": "3.11.2",
+      "scriptSha256": "fbd25b013028c6a9c5c2cda8fc7a881e535cb2c13305104090c9d1e46dc98809"
+    },
+    "statistics": {
+      "A": {
+        "droppedIterations": {
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "n": 3
+        },
+        "generatorCores": {
+          "max": 0.1735799506576131,
+          "median": 0.17158649022931896,
+          "min": 0.1698546478600309,
+          "n": 3
+        },
+        "getP50Ms": {
+          "max": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "n": 3
+        },
+        "getP95Ms": {
+          "max": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "n": 3
+        },
+        "getP99Ms": {
+          "max": 2.0,
+          "median": 1.0,
+          "min": 1.0,
+          "n": 3
+        },
+        "idleRssMiB": {
+          "max": 96.125,
+          "median": 95.234375,
+          "min": 95.203125,
+          "n": 3
+        },
+        "nonSuccessPercent": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "peakRssMiB": {
+          "max": 142.65625,
+          "median": 137.0,
+          "min": 136.640625,
+          "n": 3
+        },
+        "postP50Ms": {
+          "max": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "n": 3
+        },
+        "postP95Ms": {
+          "max": 17.0,
+          "median": 17.0,
+          "min": 17.0,
+          "n": 3
+        },
+        "postP99Ms": {
+          "max": 20.0,
+          "median": 20.0,
+          "min": 20.0,
+          "n": 3
+        },
+        "rejections": {
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "n": 3
+        },
+        "requests": {
+          "max": 30000,
+          "median": 30000,
+          "min": 30000,
+          "n": 3
+        },
+        "serviceCores": {
+          "max": 0.2282245492683648,
+          "median": 0.22421911168447975,
+          "min": 0.2237430381183337,
+          "n": 3
+        },
+        "steadyRssMiB": {
+          "max": 134.484375,
+          "median": 134.390625,
+          "min": 131.359375,
+          "n": 3
+        },
+        "successfulEventsPerSecond": {
+          "max": 2000.0833333333333,
+          "median": 2000.0833333333333,
+          "min": 2000.0833333333333,
+          "n": 3
+        },
+        "successfulGetRequestsPerSecond": {
+          "max": 49.99166666666667,
+          "median": 49.99166666666667,
+          "min": 49.99166666666667,
+          "n": 3
+        },
+        "timeoutsOrNetworkErrors": {
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "n": 3
+        },
+        "unexpected5xx": {
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "n": 3
+        }
+      },
+      "B": {
+        "droppedIterations": {
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "n": 3
+        },
+        "generatorCores": {
+          "max": 0.17084590640878755,
+          "median": 0.17016822201645135,
+          "min": 0.16986242087412204,
+          "n": 3
+        },
+        "getP50Ms": {
+          "max": 1.0,
+          "median": 1.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "getP95Ms": {
+          "max": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "n": 3
+        },
+        "getP99Ms": {
+          "max": 2.0,
+          "median": 1.0,
+          "min": 1.0,
+          "n": 3
+        },
+        "idleRssMiB": {
+          "max": 4.765625,
+          "median": 4.75,
+          "min": 4.65625,
+          "n": 3
+        },
+        "nonSuccessPercent": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "peakRssMiB": {
+          "max": 13.8125,
+          "median": 13.203125,
+          "min": 12.96875,
+          "n": 3
+        },
+        "postP50Ms": {
+          "max": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "n": 3
+        },
+        "postP95Ms": {
+          "max": 18.0,
+          "median": 17.0,
+          "min": 17.0,
+          "n": 3
+        },
+        "postP99Ms": {
+          "max": 21.0,
+          "median": 19.0,
+          "min": 19.0,
+          "n": 3
+        },
+        "rejections": {
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "n": 3
+        },
+        "requests": {
+          "max": 30000,
+          "median": 30000,
+          "min": 30000,
+          "n": 3
+        },
+        "serviceCores": {
+          "max": 0.23173066112414134,
+          "median": 0.2295129737537308,
+          "min": 0.2252915782613175,
+          "n": 3
+        },
+        "steadyRssMiB": {
+          "max": 13.796875,
+          "median": 12.96875,
+          "min": 12.953125,
+          "n": 3
+        },
+        "successfulEventsPerSecond": {
+          "max": 2000.0833333333333,
+          "median": 2000.0833333333333,
+          "min": 2000.0833333333333,
+          "n": 3
+        },
+        "successfulGetRequestsPerSecond": {
+          "max": 49.99166666666667,
+          "median": 49.99166666666667,
+          "min": 49.99166666666667,
+          "n": 3
+        },
+        "timeoutsOrNetworkErrors": {
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "n": 3
+        },
+        "unexpected5xx": {
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "n": 3
+        }
+      }
+    }
+  }
+]

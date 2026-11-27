@@ -1,0 +1,8 @@
+{
+  "archive": "RustBucket-campaign-001-raw-evidence.zip",
+  "sha256": "ffa119242305b5d59a8a7f20c89dbab4d5ad7fe37814533be63e29452b7d3b93",
+  "bytes": 374874139,
+  "directories": 37,
+  "files": 667,
+  "verification": "ZIP integrity and all archived bytes match source; original incomplete controller retained"
+}

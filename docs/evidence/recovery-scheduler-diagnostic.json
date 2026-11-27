@@ -1,0 +1,52 @@
+{
+  "scope": "scheduler-only diagnostic; no backend or performance measurement",
+  "k6": "k6 v2.4.0 (commit/dd9395906d, go1.26.11, darwin/arm64)",
+  "scriptSha256": "f7c58ed75859fc558b0fe4f57992acbdbc4a49ebb4966de304cb393853567538",
+  "profileSha256": "ac7c77cfb179612df0566eace1315f62f5f637d3f8df7f45f8d0d41b0484f3ed",
+  "startedUtc": "2026-11-27T05:57:38.075582+00:00",
+  "finishedUtc": "2026-11-27T06:07:09.454670+00:00",
+  "sourceUrl": "https://github.com/grafana/k6/blob/dd9395906d/lib/executor/ramping_arrival_rate.go",
+  "sourceSha256": "0093984dd5b4fc578ebf075f3bd3cb28117060af0246ed18805ab909209cffb8",
+  "runs": [
+    {
+      "mode": "original",
+      "exitCode": 99,
+      "iterations": 70999,
+      "droppedIterations": 0
+    },
+    {
+      "mode": "zero-rate-guard",
+      "exitCode": 0,
+      "iterations": 71000,
+      "droppedIterations": 0
+    },
+    {
+      "mode": "zero-rate-guard-repeat-2",
+      "exitCode": 0,
+      "iterations": 71000,
+      "droppedIterations": 0
+    },
+    {
+      "mode": "zero-rate-guard-repeat-3",
+      "exitCode": 0,
+      "iterations": 71000,
+      "droppedIterations": 0
+    }
+  ],
+  "manifestSha256": "0a5f724e28ce9942c134e19130ab44e41d9bfeecfeb5cd03c891402d017bc544",
+  "rawArtifacts": {
+    "original-boundary.ndjson": "0f35eeb3c8ac15bc76329bbd279e7961eebdfa25218209905fe988bf15139e74",
+    "original-summary.json": "81283f82bd817929abc55695184ba969c958bbc7dc4d10749827879119324996",
+    "original.log": "987f6a063d078221156cb15f9cf22ee68ea6d1c6a34ca4f459f67cf2e15bb89e",
+    "probe.js": "f7c58ed75859fc558b0fe4f57992acbdbc4a49ebb4966de304cb393853567538",
+    "zero-rate-guard-boundary.ndjson": "070de144cfad2a41e19794f6e35d91e780093690bad61d28da0fb7662621ab15",
+    "zero-rate-guard-repeat-2-boundary.ndjson": "81cf70aa045932c56b5f27f173c17c5266e6270adfd74845bdf5941a0b3e14f8",
+    "zero-rate-guard-repeat-2-summary.json": "89eec441b40d795864e627df6730ae9e363d7d423f333e7b7dd62a88f4b456a3",
+    "zero-rate-guard-repeat-2.log": "fdef00abff02d3b9de7256f05c8dc783169eef3a7a4b99851cc4291f2213e583",
+    "zero-rate-guard-repeat-3-boundary.ndjson": "b4d538ee1c3064f721c0071019b08adb941ebab38cc7a1233242ce35a6971ad0",
+    "zero-rate-guard-repeat-3-summary.json": "ccfda4647654752d9349e84bdad514f3165517bedc02886501e8f694ec902fef",
+    "zero-rate-guard-repeat-3.log": "d53b72771714a4c750affe1748986692445c15c58f41148fbd69f8de28bfe338",
+    "zero-rate-guard-summary.json": "f15bf4e9b6333e3a26683e0e7ad44d9ab1191a59653b43038b6b445ceca15c2b",
+    "zero-rate-guard.log": "867ed5651965d73bc6182a0f1f6d64f7dfac34190176be567cf688294b50d30c"
+  }
+}

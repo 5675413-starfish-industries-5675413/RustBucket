@@ -1,0 +1,33 @@
+{
+  "scope": "replicated exploratory macOS ARM64 campaign; uncontrolled thermals; no general language-speed claim",
+  "baselineA": "041d5eaed0c1330e7dcde175afb576dc90ef49f0",
+  "baselineB": "8d3aa36d30137a3dde5ec7de3c352c96a36438ed",
+  "order": "AB for odd trial indices, BA for even indices",
+  "retryPolicy": "No automatic replacement of invalid or failed trials; retain every attempt",
+  "slo": {
+    "minimumHttpSuccessRate": 0.99,
+    "postP95BelowMs": 500,
+    "getP95BelowMs": 250,
+    "maximumUnexpected5xx": 0,
+    "maximumUnexpectedStatuses": 0,
+    "maximumSampledServiceRssBytes": 536870912,
+    "resourceNote": "Shared 512 MiB trial safety ceiling, not a universal performance or public-traffic guarantee; sampled peaks can miss transients"
+  },
+  "measurementGates": {
+    "generatorDroppedIterations": 0,
+    "maximumSampleGapSeconds": 0.5,
+    "maximumWallMonotonicDeltaSeconds": 0.1,
+    "generatorMeanCoresBelow": 0.8,
+    "runnerMeanCoresBelow": 0.05,
+    "persistence": "Independently match every acknowledged row and seed row; rejected rows absent",
+    "power": "Require AC Power at campaign start on this Mac; record and compare source at both ends of every run"
+  },
+  "version": 2,
+  "experiment": "E3",
+  "profile": "recovery-final-v2",
+  "repetitions": 5,
+  "priorCampaign": "mac-exploratory-001",
+  "priorContinuation": "mac-exploratory-001-continuation-001",
+  "priorContinuationSha256": "f587acf44f23e1493e5a4623e54b74d498c593f8722ea6eccf67ddd1a58030e6",
+  "amendment": "Original E3 stays invalid. Same 120s rate curve and 71000 requests; executor deadline is extended by 1s of zero arrivals. This is a distinct E3 protocol; no pooling with v1 recovery pilots or failure."
+}

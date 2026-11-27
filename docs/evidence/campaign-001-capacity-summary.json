@@ -1,0 +1,554 @@
+{
+  "status": "verified-exploratory-capacity-evidence",
+  "controllerSha256": "f587acf44f23e1493e5a4623e54b74d498c593f8722ea6eccf67ddd1a58030e6",
+  "auditSha256": "26b883c87b8555b25354c6d0c2812ce06412a3a2bcecba9f98fb6b987dfae16d",
+  "slo": {
+    "getP95BelowMs": 250,
+    "maximumSampledServiceRssBytes": 536870912,
+    "maximumUnexpected5xx": 0,
+    "maximumUnexpectedStatuses": 0,
+    "minimumHttpSuccessRate": 0.99,
+    "postP95BelowMs": 500,
+    "resourceNote": "Shared 512 MiB trial safety ceiling, not a universal performance or public-traffic guarantee; sampled peaks can miss transients"
+  },
+  "variants": {
+    "typescript": {
+      "confirmedTestedRate": 750,
+      "passingTrialsAtCandidate": 5,
+      "searchStoppedAt": 1000,
+      "stopClassification": "slo-fail",
+      "exactCapacityCeilingEstablished": false
+    },
+    "rust": {
+      "confirmedTestedRate": 500,
+      "passingTrialsAtCandidate": 5,
+      "searchStoppedAt": 750,
+      "stopClassification": "measurement-invalid",
+      "exactCapacityCeilingEstablished": false
+    }
+  },
+  "trials": [
+    {
+      "runId": "mac-exploratory-001-e2-search-500-typescript",
+      "variant": "typescript",
+      "label": "e2-search-500",
+      "rate": 500,
+      "manifestSha256": "516d9fb56a07a3d74b4c2077495d840b64232b1a9db3147b4008aa96de257797",
+      "measurementStatus": "valid",
+      "verdict": {
+        "pass": true,
+        "classification": "slo-pass",
+        "httpSuccessRate": 1.0,
+        "unexpected5xx": 0,
+        "unexpectedStatuses": 0,
+        "peakRssBytes": 176668672,
+        "reasons": []
+      },
+      "measuredRequests": 60000,
+      "droppedIterations": 0,
+      "outcomes": {
+        "GET:200": 12004,
+        "POST:201": 47996
+      },
+      "successfulEventsPerSecond": 3999.6666666666665,
+      "latencyByMethodStatus": {
+        "GET:200": {
+          "n": 12004,
+          "p50Ms": 0.0,
+          "p95Ms": 1.0,
+          "p99Ms": 1.0
+        },
+        "POST:201": {
+          "n": 47996,
+          "p50Ms": 2.0,
+          "p95Ms": 18.0,
+          "p99Ms": 19.0
+        }
+      }
+    },
+    {
+      "runId": "mac-exploratory-001-e2-search-500-rust",
+      "variant": "rust",
+      "label": "e2-search-500",
+      "rate": 500,
+      "manifestSha256": "d547ae328030016b96f91c4386aeb278062197153b41d4d099143d1e18995435",
+      "measurementStatus": "valid",
+      "verdict": {
+        "pass": true,
+        "classification": "slo-pass",
+        "httpSuccessRate": 1.0,
+        "unexpected5xx": 0,
+        "unexpectedStatuses": 0,
+        "peakRssBytes": 21086208,
+        "reasons": []
+      },
+      "measuredRequests": 60000,
+      "droppedIterations": 0,
+      "outcomes": {
+        "GET:200": 12004,
+        "POST:201": 47996
+      },
+      "successfulEventsPerSecond": 3999.6666666666665,
+      "latencyByMethodStatus": {
+        "GET:200": {
+          "n": 12004,
+          "p50Ms": 1.0,
+          "p95Ms": 1.0,
+          "p99Ms": 1.0
+        },
+        "POST:201": {
+          "n": 47996,
+          "p50Ms": 2.0,
+          "p95Ms": 18.0,
+          "p99Ms": 19.0
+        }
+      }
+    },
+    {
+      "runId": "mac-exploratory-001-e2-search-750-rust",
+      "variant": "rust",
+      "label": "e2-search-750",
+      "rate": 750,
+      "manifestSha256": "74d85bb0969c9ec7e52382acb36bb72d060761f4bf9c367b038475e108effa15",
+      "measurementStatus": "invalid",
+      "verdict": {
+        "pass": false,
+        "classification": "measurement-invalid",
+        "reasons": [
+          "Generator dropped iterations: measure",
+          "Offered schedule incomplete: measure"
+        ]
+      },
+      "measuredRequests": 89935,
+      "droppedIterations": 65,
+      "outcomes": {
+        "GET:200": 17990,
+        "GET:429": 2,
+        "POST:201": 70686,
+        "POST:429": 1257
+      },
+      "successfulEventsPerSecond": 5890.5,
+      "latencyByMethodStatus": {
+        "GET:200": {
+          "n": 17990,
+          "p50Ms": 1.0,
+          "p95Ms": 1.0,
+          "p99Ms": 2.0
+        },
+        "GET:429": {
+          "n": 2,
+          "p50Ms": 198.0,
+          "p95Ms": 201.6,
+          "p99Ms": 201.92
+        },
+        "POST:201": {
+          "n": 70686,
+          "p50Ms": 7.0,
+          "p95Ms": 57.0,
+          "p99Ms": 160.0
+        },
+        "POST:429": {
+          "n": 1257,
+          "p50Ms": 0.0,
+          "p95Ms": 248.0,
+          "p99Ms": 300.32000000000016
+        }
+      }
+    },
+    {
+      "runId": "mac-exploratory-001-e2-search-750-typescript",
+      "variant": "typescript",
+      "label": "e2-search-750",
+      "rate": 750,
+      "manifestSha256": "70e084b74d52cdea8d9aa68b0eb6d288cb2ba7af0e6933f72bacc9e64d09f2e4",
+      "measurementStatus": "valid",
+      "verdict": {
+        "pass": true,
+        "classification": "slo-pass",
+        "httpSuccessRate": 1.0,
+        "unexpected5xx": 0,
+        "unexpectedStatuses": 0,
+        "peakRssBytes": 213204992,
+        "reasons": []
+      },
+      "measuredRequests": 90000,
+      "droppedIterations": 0,
+      "outcomes": {
+        "GET:200": 18004,
+        "POST:201": 71996
+      },
+      "successfulEventsPerSecond": 5999.666666666667,
+      "latencyByMethodStatus": {
+        "GET:200": {
+          "n": 18004,
+          "p50Ms": 0.0,
+          "p95Ms": 1.0,
+          "p99Ms": 1.0
+        },
+        "POST:201": {
+          "n": 71996,
+          "p50Ms": 5.0,
+          "p95Ms": 14.0,
+          "p99Ms": 16.0
+        }
+      }
+    },
+    {
+      "runId": "mac-exploratory-001-e2-search-1000-typescript",
+      "variant": "typescript",
+      "label": "e2-search-1000",
+      "rate": 1000,
+      "manifestSha256": "a6199b0d6af9e23c98a07c9f6a557c3d531d4450e2b39f7478a5e87f2dfbd138",
+      "measurementStatus": "valid",
+      "verdict": {
+        "pass": false,
+        "classification": "slo-fail",
+        "httpSuccessRate": 0.980025,
+        "unexpected5xx": 0,
+        "unexpectedStatuses": 0,
+        "peakRssBytes": 232849408,
+        "reasons": [
+          "HTTP success rate below SLO"
+        ]
+      },
+      "measuredRequests": 120000,
+      "droppedIterations": 0,
+      "outcomes": {
+        "GET:200": 24000,
+        "POST:201": 93603,
+        "POST:429": 2397
+      },
+      "successfulEventsPerSecond": 7800.25,
+      "latencyByMethodStatus": {
+        "GET:200": {
+          "n": 24000,
+          "p50Ms": 0.0,
+          "p95Ms": 0.0,
+          "p99Ms": 1.0
+        },
+        "POST:201": {
+          "n": 93603,
+          "p50Ms": 68.0,
+          "p95Ms": 83.0,
+          "p99Ms": 89.0
+        },
+        "POST:429": {
+          "n": 2397,
+          "p50Ms": 0.0,
+          "p95Ms": 0.0,
+          "p99Ms": 23.0
+        }
+      }
+    },
+    {
+      "runId": "mac-exploratory-001-e2-confirm-02-rust",
+      "variant": "rust",
+      "label": "e2-confirm-02",
+      "rate": 500,
+      "manifestSha256": "a366d9b239c9e7f0b120b0e5bfc975046007facadff92ec58d3b0b3dd906bc0e",
+      "measurementStatus": "valid",
+      "verdict": {
+        "pass": true,
+        "classification": "slo-pass",
+        "httpSuccessRate": 1.0,
+        "unexpected5xx": 0,
+        "unexpectedStatuses": 0,
+        "peakRssBytes": 22102016,
+        "reasons": []
+      },
+      "measuredRequests": 60000,
+      "droppedIterations": 0,
+      "outcomes": {
+        "GET:200": 12004,
+        "POST:201": 47996
+      },
+      "successfulEventsPerSecond": 3999.6666666666665,
+      "latencyByMethodStatus": {
+        "GET:200": {
+          "n": 12004,
+          "p50Ms": 1.0,
+          "p95Ms": 1.0,
+          "p99Ms": 1.0
+        },
+        "POST:201": {
+          "n": 47996,
+          "p50Ms": 1.0,
+          "p95Ms": 14.0,
+          "p99Ms": 16.0
+        }
+      }
+    },
+    {
+      "runId": "mac-exploratory-001-e2-confirm-02-typescript",
+      "variant": "typescript",
+      "label": "e2-confirm-02",
+      "rate": 750,
+      "manifestSha256": "0d9b336763cbd84d376be34d342be552ebae7a5168c27dc97666d20b13f0730c",
+      "measurementStatus": "valid",
+      "verdict": {
+        "pass": true,
+        "classification": "slo-pass",
+        "httpSuccessRate": 1.0,
+        "unexpected5xx": 0,
+        "unexpectedStatuses": 0,
+        "peakRssBytes": 210845696,
+        "reasons": []
+      },
+      "measuredRequests": 90000,
+      "droppedIterations": 0,
+      "outcomes": {
+        "GET:200": 18004,
+        "POST:201": 71996
+      },
+      "successfulEventsPerSecond": 5999.666666666667,
+      "latencyByMethodStatus": {
+        "GET:200": {
+          "n": 18004,
+          "p50Ms": 0.0,
+          "p95Ms": 1.0,
+          "p99Ms": 1.0
+        },
+        "POST:201": {
+          "n": 71996,
+          "p50Ms": 4.0,
+          "p95Ms": 14.0,
+          "p99Ms": 15.0
+        }
+      }
+    },
+    {
+      "runId": "mac-exploratory-001-e2-confirm-03-typescript",
+      "variant": "typescript",
+      "label": "e2-confirm-03",
+      "rate": 750,
+      "manifestSha256": "0c1d5d2a193b2d2a887315d4864be2918e397682d039e475d54bb03976e828a6",
+      "measurementStatus": "valid",
+      "verdict": {
+        "pass": true,
+        "classification": "slo-pass",
+        "httpSuccessRate": 1.0,
+        "unexpected5xx": 0,
+        "unexpectedStatuses": 0,
+        "peakRssBytes": 216350720,
+        "reasons": []
+      },
+      "measuredRequests": 90000,
+      "droppedIterations": 0,
+      "outcomes": {
+        "GET:200": 18004,
+        "POST:201": 71996
+      },
+      "successfulEventsPerSecond": 5999.666666666667,
+      "latencyByMethodStatus": {
+        "GET:200": {
+          "n": 18004,
+          "p50Ms": 1.0,
+          "p95Ms": 1.0,
+          "p99Ms": 1.0
+        },
+        "POST:201": {
+          "n": 71996,
+          "p50Ms": 4.0,
+          "p95Ms": 14.0,
+          "p99Ms": 16.0
+        }
+      }
+    },
+    {
+      "runId": "mac-exploratory-001-e2-confirm-03-rust",
+      "variant": "rust",
+      "label": "e2-confirm-03",
+      "rate": 500,
+      "manifestSha256": "c98a6ef1125ca5d6cafb526b55bb16dca623f0e9a403d442a28bac39464741f3",
+      "measurementStatus": "valid",
+      "verdict": {
+        "pass": true,
+        "classification": "slo-pass",
+        "httpSuccessRate": 1.0,
+        "unexpected5xx": 0,
+        "unexpectedStatuses": 0,
+        "peakRssBytes": 21676032,
+        "reasons": []
+      },
+      "measuredRequests": 60000,
+      "droppedIterations": 0,
+      "outcomes": {
+        "GET:200": 12004,
+        "POST:201": 47996
+      },
+      "successfulEventsPerSecond": 3999.6666666666665,
+      "latencyByMethodStatus": {
+        "GET:200": {
+          "n": 12004,
+          "p50Ms": 0.0,
+          "p95Ms": 1.0,
+          "p99Ms": 1.0
+        },
+        "POST:201": {
+          "n": 47996,
+          "p50Ms": 1.0,
+          "p95Ms": 14.0,
+          "p99Ms": 15.0
+        }
+      }
+    },
+    {
+      "runId": "mac-exploratory-001-e2-confirm-04-rust",
+      "variant": "rust",
+      "label": "e2-confirm-04",
+      "rate": 500,
+      "manifestSha256": "d648f3574be29d9769dbf2933109094987ce317494f250e3641b2aac99bd480a",
+      "measurementStatus": "valid",
+      "verdict": {
+        "pass": true,
+        "classification": "slo-pass",
+        "httpSuccessRate": 1.0,
+        "unexpected5xx": 0,
+        "unexpectedStatuses": 0,
+        "peakRssBytes": 21233664,
+        "reasons": []
+      },
+      "measuredRequests": 60000,
+      "droppedIterations": 0,
+      "outcomes": {
+        "GET:200": 12004,
+        "POST:201": 47996
+      },
+      "successfulEventsPerSecond": 3999.6666666666665,
+      "latencyByMethodStatus": {
+        "GET:200": {
+          "n": 12004,
+          "p50Ms": 0.0,
+          "p95Ms": 1.0,
+          "p99Ms": 1.0
+        },
+        "POST:201": {
+          "n": 47996,
+          "p50Ms": 1.0,
+          "p95Ms": 14.0,
+          "p99Ms": 15.0
+        }
+      }
+    },
+    {
+      "runId": "mac-exploratory-001-e2-confirm-04-typescript",
+      "variant": "typescript",
+      "label": "e2-confirm-04",
+      "rate": 750,
+      "manifestSha256": "ded301b04da33179ca53647cca41be16c09554ebc8fd770ea12c0264e44f10c6",
+      "measurementStatus": "valid",
+      "verdict": {
+        "pass": true,
+        "classification": "slo-pass",
+        "httpSuccessRate": 1.0,
+        "unexpected5xx": 0,
+        "unexpectedStatuses": 0,
+        "peakRssBytes": 208994304,
+        "reasons": []
+      },
+      "measuredRequests": 90000,
+      "droppedIterations": 0,
+      "outcomes": {
+        "GET:200": 18004,
+        "POST:201": 71996
+      },
+      "successfulEventsPerSecond": 5999.666666666667,
+      "latencyByMethodStatus": {
+        "GET:200": {
+          "n": 18004,
+          "p50Ms": 0.0,
+          "p95Ms": 1.0,
+          "p99Ms": 1.0
+        },
+        "POST:201": {
+          "n": 71996,
+          "p50Ms": 4.0,
+          "p95Ms": 14.0,
+          "p99Ms": 15.0
+        }
+      }
+    },
+    {
+      "runId": "mac-exploratory-001-e2-confirm-05-typescript",
+      "variant": "typescript",
+      "label": "e2-confirm-05",
+      "rate": 750,
+      "manifestSha256": "2a92f08f8b4c715fbf43876f6d0df030b73183c9d3c71ca1c1e2f21a2a40ba98",
+      "measurementStatus": "valid",
+      "verdict": {
+        "pass": true,
+        "classification": "slo-pass",
+        "httpSuccessRate": 1.0,
+        "unexpected5xx": 0,
+        "unexpectedStatuses": 0,
+        "peakRssBytes": 209223680,
+        "reasons": []
+      },
+      "measuredRequests": 90000,
+      "droppedIterations": 0,
+      "outcomes": {
+        "GET:200": 18004,
+        "POST:201": 71996
+      },
+      "successfulEventsPerSecond": 5999.666666666667,
+      "latencyByMethodStatus": {
+        "GET:200": {
+          "n": 18004,
+          "p50Ms": 0.0,
+          "p95Ms": 1.0,
+          "p99Ms": 1.0
+        },
+        "POST:201": {
+          "n": 71996,
+          "p50Ms": 4.0,
+          "p95Ms": 14.0,
+          "p99Ms": 15.0
+        }
+      }
+    },
+    {
+      "runId": "mac-exploratory-001-e2-confirm-05-rust",
+      "variant": "rust",
+      "label": "e2-confirm-05",
+      "rate": 500,
+      "manifestSha256": "5854142dde9bfc7124fc7c9512477038b9d03158fa0815bd472573eaf33fe7fc",
+      "measurementStatus": "valid",
+      "verdict": {
+        "pass": true,
+        "classification": "slo-pass",
+        "httpSuccessRate": 1.0,
+        "unexpected5xx": 0,
+        "unexpectedStatuses": 0,
+        "peakRssBytes": 21757952,
+        "reasons": []
+      },
+      "measuredRequests": 60000,
+      "droppedIterations": 0,
+      "outcomes": {
+        "GET:200": 12004,
+        "POST:201": 47996
+      },
+      "successfulEventsPerSecond": 3999.6666666666665,
+      "latencyByMethodStatus": {
+        "GET:200": {
+          "n": 12004,
+          "p50Ms": 0.0,
+          "p95Ms": 1.0,
+          "p99Ms": 1.0
+        },
+        "POST:201": {
+          "n": 47996,
+          "p50Ms": 1.0,
+          "p95Ms": 14.0,
+          "p99Ms": 16.0
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Confirmed tested rates are not equal-load comparisons.",
+    "Rust 750 requests/s measurement is invalid: no service capacity ceiling or relative ranking follows.",
+    "TypeScript failed the SLO at tested 1000 requests/s; no finer boundary was searched.",
+    "Mac exploratory measurements; native SQLite compile flags differ; thermals uncontrolled."
+  ]
+}
