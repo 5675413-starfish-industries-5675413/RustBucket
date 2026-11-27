@@ -74,7 +74,8 @@ extra second of zero-arrival executor headroom each produced exactly 71,000
 iterations and zero drops. The new E3-only candidate preserves the original
 120-second offered load and all thresholds. See
 `docs/recovery-scheduler-amendment.md`. It requires a new authorized local
-checkpoint, actual host AC, and ten fresh interleaved trials. It is not yet run.
+checkpoint, actual host AC, and ten fresh interleaved trials. No v2 backend measurements
+have run; the launch update below records the CLI failure.
 
 ## Independent evidence and verification
 
@@ -115,6 +116,16 @@ bulk raw files and personal local paths remain outside Git.
 
 Run and independently review the amended E3 experiment; finish capacity/recovery
 figures and Phase 5 analysis; decide optional optimization; then finish CI,
-final report, AI workflow, clean-checkout reproduction and claims audit. Actual
-host power most recently reported Battery Power (100%, discharging); the user's
-AC requirement remains mandatory. No pushes, deployment or new commits occurred.
+final report, AI workflow, clean-checkout reproduction and claims audit. Actual host AC was recognized for the amended launch; the user's AC requirement
+remains mandatory. No pushes or deployment occurred.
+
+## Guarded campaign launch update
+
+The user authorized the prepared checkpoint/campaign; commit `e09b560` was created
+and actual host AC recognized. `mac-recovery-v2-001` passed both preflights but
+failed before starting a service because the shared runner CLI did not list the
+new profile. This is a controller launch failure, not another measured trial.
+The CLI correction and failure diagnostics are tested: 21 benchmark-tool and
+27 offline checks pass. The user instructed “continue”; create the follow-up checkpoint before launching
+`mac-recovery-v2-002`. The old controller record is preserved; see
+`docs/evidence/recovery-v2-launch-001.json`. No source history was rewritten.

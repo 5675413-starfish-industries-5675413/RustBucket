@@ -99,6 +99,10 @@ def run(campaign_id, plan, profile, schedule):
                 print(json.dumps({'event': 'trial-start', 'runId': run_id}), flush=True)
                 code = c.child_run(cmd, out/(run_id+'.log'), 900)
                 path = ROOT/'results/raw'/run_id
+                row['exitCode'] = code
+                if not (path/'manifest.json').is_file():
+                    row['status'] = 'launch-failed'; save()
+                    raise RuntimeError(f'Runner exited {code} without a measurement manifest; see {run_id}.log')
                 data = json.loads((path/'manifest.json').read_text())
                 row.update(exitCode=code, status=data['status'], manifestSha256=r.digest(path/'manifest.json'))
                 save()

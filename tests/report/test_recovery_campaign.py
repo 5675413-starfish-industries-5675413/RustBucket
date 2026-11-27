@@ -2,6 +2,9 @@
 import copy
 import importlib.util
 import json
+import os
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -62,7 +65,7 @@ class RecoveryCampaignTests(unittest.TestCase):
             with self.subTest(key=key), self.assertRaises(RuntimeError):
                 c.compare_invariants(altered, prior, 'rust')
 
-    def test_invalid_first_trial_is_retained_and_never_retried(self):
+    def failed_launch(self, missing_manifest):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp); raw = root/'results/raw'; raw.mkdir(parents=True)
             prior = raw/self.plan['priorContinuation']; prior.mkdir()
@@ -73,9 +76,10 @@ class RecoveryCampaignTests(unittest.TestCase):
                 calls.append(cmd); log.write_text('synthetic controller test\n')
                 if '--run-id' in cmd:
                     run_id = cmd[cmd.index('--run-id')+1]
-                    path = raw/run_id; path.mkdir()
-                    (path/'manifest.json').write_text(json.dumps({'status': 'invalid'}))
-                    return 1
+                    if not missing_manifest:
+                        path = raw/run_id; path.mkdir()
+                        (path/'manifest.json').write_text(json.dumps({'status': 'invalid'}))
+                    return 2 if missing_manifest else 1
                 return 0
             awake = Mock(); awake.poll.return_value = None
             with patch.object(c, 'ROOT', root), patch.object(c, 'PLAN', ROOT/'bench/experiments/mac-recovery-v2.json'), \
@@ -89,11 +93,50 @@ class RecoveryCampaignTests(unittest.TestCase):
                 manifest = json.loads((raw/'synthetic/manifest.json').read_text())
                 self.assertEqual(manifest['status'], 'stopped')
                 self.assertEqual(len(manifest['runs']), 1)
-                self.assertEqual(manifest['runs'][0]['status'], 'invalid')
+                self.assertEqual(manifest['runs'][0]['status'], 'launch-failed' if missing_manifest else 'invalid')
+                self.assertEqual(manifest['runs'][0]['exitCode'], 2 if missing_manifest else 1)
+                if missing_manifest:
+                    self.assertIn('Runner exited 2 without a measurement manifest', manifest['error'])
                 self.assertEqual(sum('--run-id' in cmd for cmd in calls), 1)
                 with self.assertRaises(FileExistsError):
                     c.run('synthetic', plan, self.profile, {})
             awake.terminate.assert_called_once()
+
+    def test_invalid_first_trial_is_retained_and_never_retried(self):
+        self.failed_launch(False)
+
+    def test_cli_launch_failure_retains_exit_code_and_stops_without_retry(self):
+        self.failed_launch(True)
+
+    def cli(self, root, *extra):
+        runner = root/'bench/runner/run.py'; runner.parent.mkdir(parents=True)
+        shutil.copyfile(ROOT/'bench/runner/run.py', runner)
+        profiles = root/'bench/workloads'; profiles.mkdir()
+        shutil.copyfile(ROOT/'bench/workloads/recovery-final-v2.json', profiles/'recovery-final-v2.json')
+        # Exercise the actual __main__ parser/dispatch in a clean scratch repo.
+        # Removing tools guarantees fail-fast before any service or load starts.
+        return subprocess.run([sys.executable, str(runner), '--profile', 'recovery-final-v2',
+                               '--run-id', 'cli-test', '--pair', 'e3v2t1', *extra],
+                              env={**os.environ, 'PATH': str(root/'no-tools')},
+                              capture_output=True, text=True, timeout=10)
+
+    def test_real_cli_dispatches_v2_for_both_backends_before_tool_gate(self):
+        for variant in ['typescript', 'rust']:
+            with self.subTest(variant=variant), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp); result = self.cli(root, '--variant', variant)
+                self.assertEqual(result.returncode, 1, result.stderr)
+                manifest = json.loads((root/'results/raw/cli-test/manifest.json').read_text())
+                self.assertEqual(manifest['profile']['name'], 'recovery-final-v2')
+                self.assertEqual(manifest['status'], 'invalid')
+                self.assertEqual(manifest['validity']['reasons'], ['RuntimeError: Missing prerequisite: node'])
+
+    def test_real_cli_rejects_constant_rate_options_for_v2(self):
+        for args in [('--rate', '50'), ('--capacity',), ('--calibration',)]:
+            with self.subTest(args=args), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp); result = self.cli(root, *args)
+                self.assertEqual(result.returncode, 2)
+                self.assertIn('require constant-rate profiles', result.stderr)
+                self.assertFalse((root/'results/raw').exists())
 
 
 if __name__ == '__main__':

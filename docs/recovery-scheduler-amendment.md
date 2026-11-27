@@ -1,7 +1,7 @@
 # E3 scheduler amendment, version 2
 
-Status: tested scheduler fix and reviewed-code candidate; no v2 backend campaign
-has run. The v1 E3 trial remains invalid and is excluded from valid comparisons.
+Status: authorized and committed at `e09b560`; first launch failed CLI dispatch
+after passing preflight. The tested registration correction is authorized for a follow-up checkpoint. The v1 E3 trial remains invalid and is excluded from valid comparisons.
 
 ## Observed failure and diagnosis
 
@@ -45,7 +45,9 @@ seed, seed database, 30-second recovery tail, 5-second bins, 10-second sustained
 recovery, latency limits, zero-drop and exact-count gates are unchanged. The last
 boundary request retains its actual recorded offset; the existing binning and
 predeclared per-bin minimum are unchanged. No tolerance was added to the total
-request count. The existing workload JS, runner and classifier are unchanged.
+request count. The workload JS, measurement/persistence logic and classifier are unchanged.
+The runner CLI allowlist and ramp-option restriction list must include
+`recovery-final-v2`; that follow-up correction is now tested.
 
 The new profile name generates distinct request IDs. Both backends get identical
 IDs and payloads within each new pair. Old E3 pilots/failures are not pooled with
@@ -69,17 +71,29 @@ stopped continuation hash, unchanged SLO and AC requirement. The new
 Validate the prepared schedule:
 
 ```sh
-.venv/bin/python bench/runner/recovery_campaign.py --campaign-id mac-recovery-v2-001 --dry-run
+.venv/bin/python bench/runner/recovery_campaign.py --campaign-id mac-recovery-v2-002 --dry-run
 ```
 
 After the new local checkpoint is explicitly authorized/created and actual host
 AC is recognized:
 
 ```sh
-.venv/bin/python bench/runner/recovery_campaign.py --campaign-id mac-recovery-v2-001
+.venv/bin/python bench/runner/recovery_campaign.py --campaign-id mac-recovery-v2-002
 ```
 
 Ten trials have at most 1,860 scheduled seconds, plus correctness preflight,
 startup, response completion and independent verification. The original stopped
 campaign is not resumed. Reusing the new campaign ID after any start is refused.
-The user has not yet authorized this new checkpoint or amended campaign.
+The user instructed “continue” after the concrete checkpoint/campaign approval
+request. The verified candidate was committed at `e09b560`, actual host AC was
+recognized, and `mac-recovery-v2-001` was launched. Both preflights passed, then
+the runner CLI rejected the unregistered profile before creating a measurement
+directory. The controller and logs remain immutable. No backend trial ran.
+
+The follow-up correction registers the profile, applies the existing ramp-option
+restrictions, and records a nonzero child exit/missing-manifest failure clearly.
+Actual CLI tests for both variants now reach the deliberate missing-tool gate;
+invalid rate/capacity/calibration overrides are rejected before creating output.
+All 21 benchmark-tool tests and 27 offline tests pass after the correction. The
+new launch will use `mac-recovery-v2-002` after its follow-up checkpoint. The user instructed “continue” after the
+correction and need for that checkpoint were explained.

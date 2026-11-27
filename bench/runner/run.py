@@ -450,7 +450,7 @@ def run(args):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
-    parser.add_argument('--profile',choices=['write-small','write-batched','read-filtered','mixed-80w-20r','mixed-20w-80r','overload-step','recovery-tail','recovery-final','capacity-mixed'],default='write-small')
+    parser.add_argument('--profile',choices=['write-small','write-batched','read-filtered','mixed-80w-20r','mixed-20w-80r','overload-step','recovery-tail','recovery-final','recovery-final-v2','capacity-mixed'],default='write-small')
     parser.add_argument('--run-id',required=True)
     parser.add_argument('--pair',default='p0001')
     parser.add_argument('--smoke',action='store_true')
@@ -463,7 +463,7 @@ if __name__=='__main__':
         parser.error('Choose smoke or calibration, not both')
     if args.rate is not None and args.rate < 1:
         parser.error('--rate requires a positive value')
-    if (args.rate is not None or args.capacity or args.calibration) and args.profile in ['overload-step','recovery-tail','recovery-final']:
+    if (args.rate is not None or args.capacity or args.calibration) and args.profile in ['overload-step','recovery-tail','recovery-final','recovery-final-v2']:
         parser.error('Rate overrides, capacity and short calibration require constant-rate profiles')
     if not args.run_id or any(c not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_' for c in args.run_id):
         parser.error('run-id must be a simple unique identifier')

@@ -1,0 +1,50 @@
+{
+  "status": "controller-launch-failed-before-measurement",
+  "campaignId": "mac-recovery-v2-001",
+  "campaignGitSha": "e09b5602aae19d71e4944096f44f00af96f440af",
+  "controllerManifestSha256": "bd2f5681bb05c462e56630df1ab3c672c0af008e76d4d0c1bc23585058c828c9",
+  "recordedError": "FileNotFoundError: [Errno 2] No such file or directory: '<repository>/results/raw/mac-recovery-v2-001-e3-01-typescript/manifest.json'",
+  "childDirectoryPresent": false,
+  "childExitCode": null,
+  "childExitCodeNote": "Original controller did not record the child exit code before attempting to read its absent manifest.",
+  "diagnosis": "The runner CLI allowlist rejected recovery-final-v2 before entering run(); no service or benchmark was started.",
+  "preflights": [
+    {
+      "command": [
+        "make",
+        "verify",
+        "test-bench"
+      ],
+      "exitCode": 0,
+      "log": "preflight-0.log",
+      "sha256": "ce8a5d74637ecf592314953e52ede5e361fd511672e57dabe0d3b08521b12a25"
+    },
+    {
+      "command": [
+        "<repository>/.venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/report",
+        "-v"
+      ],
+      "exitCode": 0,
+      "log": "preflight-1.log",
+      "sha256": "2be01abd91b604d7e53c91d45e9aa2c7ae76eac4ccacaa1579c0650ec5c2d270"
+    }
+  ],
+  "artifacts": {
+    "mac-recovery-v2-001-e3-01-typescript.log": "dd1935ab1f76411f6716126221aa17b6971534ecfa85c6cad592c526f1cb6a49",
+    "manifest.json": "bd2f5681bb05c462e56630df1ab3c672c0af008e76d4d0c1bc23585058c828c9",
+    "preflight-0.log": "ce8a5d74637ecf592314953e52ede5e361fd511672e57dabe0d3b08521b12a25",
+    "preflight-1.log": "2be01abd91b604d7e53c91d45e9aa2c7ae76eac4ccacaa1579c0650ec5c2d270"
+  },
+  "correction": "Register the v2 profile and apply existing ramp-only option restrictions; preserve launch exit codes/missing-manifest failures; test actual CLI for both variants.",
+  "measurementCountsUnchanged": {
+    "valid": 62,
+    "invalid": 2,
+    "controllerLaunchFailures": 1
+  },
+  "nextCampaignId": "mac-recovery-v2-002"
+}

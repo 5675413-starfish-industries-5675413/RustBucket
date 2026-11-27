@@ -1,18 +1,22 @@
 # Verified progress
 
-## Current state — November 26, 2026
+## Current state — November 27, 2026
 
-Phase 5 is **PARTIAL; E3 collection stopped**. The original campaign and its
+Phase 5 is **PARTIAL; E3 launch correction ready**. The original campaign and its
 continuation contain **64 attempted trials: 62 valid, two invalid**. E1 is complete
 at 25 matched pairs (five pairs for every profile). E2 search and confirmations
 are complete under the predeclared stop rules. The first E3 trial is invalid:
 70,999 of 71,000 scheduled requests, with zero dropped iterations. No failed trial
-has been replaced, relabeled, or retried. No benchmark is running.
+has been replaced, relabeled, or retried. The separately versioned E3 campaign
+`mac-recovery-v2-001` passed both preflights but failed CLI dispatch before any
+service or measurement started. Its failed controller record is retained.
 
-HEAD remains `ea34d099fa2a88adf40d03e12afb74ddc314ea3e` on `main`. Both baseline tags
+The authorized local checkpoint is `e09b5602aae19d71e4944096f44f00af96f440af`
+on `main`. Both baseline tags
 are unchanged. The services, contract, shared assertions, original workloads and
-existing benchmark code are unchanged. New audit/report files and a separately
-versioned E3 amendment are uncommitted. No push or deployment has occurred.
+existing benchmark code are unchanged. The 29-file analysis/amendment candidate
+was verified byte-for-byte against its reviewed source ZIP and committed after
+the user instructed “continue”. No push or deployment has occurred.
 
 | Phase | Status | Evidence |
 |---|---|---|
@@ -21,7 +25,7 @@ versioned E3 amendment are uncommitted. No push or deployment has occurred.
 | 2 TypeScript A | PASS | 137 checks; baseline/typescript-v1 at 041d5ea |
 | 3 preliminary A | PASS | Actual repeated measurements; checkpoint 3b1a657 |
 | 4 equivalent Rust B | PASS | 128 checks and interoperability; baseline/rust-equivalent-v1 at 8d3aa36 |
-| 5 matched A/B | PARTIAL | E1/E2 collected and audited; E3 scheduler amendment awaits checkpoint and AC |
+| 5 matched A/B | PARTIAL | E1/E2 collected and audited; E3 launch failed before measurement; tested CLI correction awaits checkpoint |
 | 6 optional C | NOT STARTED | Decide after equivalent A/B evidence |
 | 7 final delivery | INCOMPLETE | CI, final report, clean-checkout reproduction and claims audit remain |
 
@@ -60,12 +64,19 @@ This is scheduler diagnostics, not service performance evidence; see
 Candidate `recovery-final-v2` preserves the original 120-second rate curve,
 71,000 requests, payloads, VUs, seed, recovery bins and thresholds. An instantaneous
 transition to zero arrivals followed by one second of zero arrivals extends the
-executor deadline to 121 seconds; the load window remains 120 seconds. The existing
-runner, workload JS and recovery classifier require no edits. A new E3-only
+executor deadline to 121 seconds; the load window remains 120 seconds. The workload JS, measurement/persistence logic and recovery classifier remain
+unchanged. The runner CLI needs the new profile registered in its allowlist and
+in its existing ramp-option restrictions; that correction is now tested. A new E3-only
 controller runs five fresh interleaved pairs, checks the original backend/host
 invariants, requires committed settings and AC, and stops on invalid measurement.
 Six new tests reject changed loads/gates/invariants and verify failure retention.
-Dry-run validation passed; **the amended service campaign has not run**.
+Dry-run validation passed but did not exercise the child CLI. The first amended
+controller launch exposed that missing integration: argparse rejected the new
+profile. A follow-up test now invokes the real CLI for both variants in a scratch
+repository with tools intentionally absent, proving dispatch reaches the tool gate
+without starting a service. Other tests verify forbidden ramp overrides and
+retention of a child launch failure/exit code. Post-fix checks: **21 benchmark-tool
+tests and 27 offline tests pass**. No threshold or service behavior changed.
 
 ## Evidence and commands
 
@@ -83,12 +94,26 @@ Dry-run validation passed; **the amended service campaign has not run**.
 
 ## Blockers and next concrete step
 
-The actual host most recently reported **Battery Power, 100%, discharging**.
-The user's explicit AC requirement remains in force. A new local checkpoint also
-needs authorization under the user's Git-history restriction; Phase 5 requires
-settings committed before trials. Prepare/review the candidate, then create only
-that authorized checkpoint and run the ten new E3 trials after actual AC is verified.
-Do not resume the stopped v1 controller or reuse any existing run directory.
+Actual host AC was recognized at 100% charged before launch. The exact approved
+29-file candidate was committed as `e09b560`; no baseline tags moved. Both fresh
+preflights passed (286 checks plus 24 offline tests). CLI dispatch then failed
+before creating a measurement directory. The original controller lacked a child
+exit code in that failure path; its immutable error/log evidence is summarized in
+`docs/evidence/recovery-v2-launch-001.json` and archived in delivery outputs.
+
+The CLI registration and missing-manifest handling are corrected, with actual
+CLI regression tests. Commands: `make test-bench` (21 tests) and
+`.venv/bin/python -m unittest discover -s tests/report -v` (27 tests), both exit 0.
+Logs: `work/recovery-v2-cli-fix-bench-tests.log` and
+`work/recovery-v2-cli-fix-tests.log`. Dry-run for `mac-recovery-v2-002` also passed.
+These are post-fix tooling checks; the full preflight preceded the CLI correction.
+
+The user instructed “continue” after the CLI correction and need for a follow-up
+checkpoint were explained. Next: create the follow-up local commit
+`Register guarded recovery profile with runner CLI`, verify actual host AC, then
+launch `mac-recovery-v2-002` under the pinned environment. The amended E3 campaign
+and the follow-up checkpoint are authorized by the user's continuation instruction. Never reuse or modify the stopped `-001`
+controller. No service measurement was performed by that failed launch.
 
 After E3: independently audit, generate capacity/recovery timelines and complete
 Phase 5 analysis. Then decide optional C and finish CI/documentation/reproduction.
