@@ -1,5 +1,7 @@
 # Exploratory Mac pilot — no migration verdict
 
+> Historical record. The completed campaign is documented in [Phase 5 results](phase5-results.md); current delivery status is in [progress](progress.md).
+
 The question is whether the equivalent Rust stack changes resource cost while
 preserving the frozen TypeScript API, persistence and admission behavior. Both
 implementations pass the shared correctness suite. These measurements are local

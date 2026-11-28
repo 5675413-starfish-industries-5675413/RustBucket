@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "steps": 8,
+  "equalLoadProfileReportJsonIdentical": 5,
+  "equalLoadComparisonRowsIdentical": 55,
+  "capacityReportJsonIdentical": true,
+  "recoveryReportJsonIdentical": true,
+  "allNinePngsByteIdenticalToReviewedFigures": true,
+  "artifactHashesVerified": 51,
+  "csvRows": {
+    "e1-overview/comparison.csv": 55,
+    "recovery/trials.csv": 10,
+    "recovery/timeline.csv": 240,
+    "e1-mixed-80w-20r/trials.csv": 10,
+    "capacity/trials.csv": 13,
+    "e1-mixed-20w-80r/trials.csv": 10,
+    "e1-write-small/trials.csv": 10,
+    "e1-write-batched/trials.csv": 10,
+    "e1-read-filtered/trials.csv": 10
+  },
+  "svgFilesParsed": 9,
+  "reproductionManifestSha256": "2525079237af2154eea8d3a293a39e2bfb1eac34f8a40b7eaf730619f60b61b8"
+}

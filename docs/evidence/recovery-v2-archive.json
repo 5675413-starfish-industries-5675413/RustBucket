@@ -1,0 +1,10 @@
+{
+  "archive": "RustBucket-recovery-v2-raw-evidence.zip",
+  "sha256": "c22909e3871ea6671110c821e70920e1ac6421030b8ae5e7545b44ed6a58cd04",
+  "bytes": 647576062,
+  "directories": 13,
+  "files": 201,
+  "measuredRuns": 10,
+  "scope": "Ten guarded recovery runs plus failed-launch, AC-stopped and continuation controller provenance",
+  "verification": "Every archive entry and unchanged source file matched its SHA-256"
+}

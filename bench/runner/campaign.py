@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PLAN = 'bench/experiments/mac-exploratory-v1.json'
+PLAN = 'bench/experiments/mac-exploratory-v2.json'
 
 def module(name, path):
     spec=importlib.util.spec_from_file_location(name, ROOT/path)
@@ -38,17 +38,23 @@ def validate(plan):
         if [p[k] for k in ['idleSeconds','warmupSeconds','measureSeconds','cooldownSeconds']] != [5,30,120,30]:
             raise ValueError('Campaign durations must be 5/30/120/30 seconds')
         if p.get('stages'):
+            guard=p.get('schedulerGuardSeconds',0)
+            if guard:
+                if guard!=1 or p['stages'][-2:]!=[{'duration':'0s','target':0},{'duration':'1s','target':0}]:
+                    raise ValueError('Only the verified one-second zero-arrival guard is supported')
+                if p.get('executorSeconds')!=121:
+                    raise ValueError('Guarded executor must last 121 seconds')
             previous=p['rate']; count=0; seconds=0
             for stage in p['stages']:
                 length=int(stage['duration'].removesuffix('s'));seconds+=length
                 count+=(previous+stage['target'])*length/2;previous=stage['target']
-            if seconds!=120 or int(count)!=p['expectedMeasureRequests']:
+            if seconds!=120+guard or count!=p['expectedMeasureRequests']:
                 raise ValueError('Ramp duration/count mismatch')
     e1=len(plan['equalLoad'])*plan['repetitions']*2
     e2=2*(len(plan['capacity']['rates'])+plan['capacity']['confirmationTrials']-1)
     e3=plan['recovery']['repetitions']*2
     return {'maximumTrials':e1+e2+e3,'e1Trials':e1,'maximumE2Trials':e2,'e3Trials':e3,
-            'maximumScheduledSeconds':(e1+e2+e3)*185,
+            'maximumScheduledSeconds':(e1+e2+e3)*185+e3*json.loads((ROOT/'bench/workloads'/f"{plan['recovery']['profile']}.json").read_text()).get('schedulerGuardSeconds',0),
             'excludes':'Builds, test preflight, independent DB verification and report regeneration'}
 
 
@@ -75,14 +81,14 @@ def child_run(command, log, timeout):
                 except subprocess.TimeoutExpired:os.killpg(child.pid,signal.SIGKILL);child.wait()
 
 
-def run(campaign_id, plan):
+def run(campaign_id, plan, plan_path=PLAN):
     sha=frozen_campaign(plan)
     if platform.system()!='Darwin' or platform.machine()!='arm64':
         raise RuntimeError('This reviewed campaign targets macOS ARM64 only')
     if 'AC Power' not in r.command(['pmset','-g','batt']).splitlines()[0]:
         raise RuntimeError('The reviewed campaign requires AC Power')
     out=ROOT/'results/raw'/campaign_id;out.mkdir(parents=True,exist_ok=False)
-    manifest={'status':'incomplete','scope':plan['scope'],'plan':plan,'planSha256':r.digest(ROOT/PLAN),
+    manifest={'status':'incomplete','scope':plan['scope'],'plan':plan,'planPath':plan_path,'planSha256':r.digest(ROOT/plan_path),
               'campaignGitSha':sha,'startedUtc':datetime.now(timezone.utc).isoformat(),
               'runs':[],'equalLoadPairs':[],'capacity':{},'recoveryPairs':[],'schedule':validate(plan)}
     awake=None
@@ -102,8 +108,14 @@ def run(campaign_id, plan):
         manifest['runs'].append(item);save()
         code=child_run(cmd,out/(run_id+'.log'),900)
         directory=ROOT/'results/raw'/run_id
+        item['exitCode']=code;save()
+        if not (directory/'manifest.json').is_file():
+            item['status']='launch-failed';save()
+            raise RuntimeError(f'Runner exited {code} without a measurement manifest: {run_id}')
         data=json.loads((directory/'manifest.json').read_text())
         item.update(exitCode=code,status=data['status'],manifestSha256=r.digest(directory/'manifest.json'))
+        if code and data['status']=='valid':
+            save();raise RuntimeError('Runner returned nonzero for a valid manifest: '+run_id)
         if data['status']=='valid':
             common={k:data[k] for k in ['tools','hostIdSha256','fixtureSha256','schemaSha256','contractSha256','powerSource','powerSettings']}
             common['platform']={k:v for k,v in data['platform'].items() if k!='hostLoad'}
@@ -120,6 +132,8 @@ def run(campaign_id, plan):
         manifest['idleSleepAssertion']={'command':['caffeinate','-i','-w','campaign-pid'],'pid':awake.pid};save()
         if child_run(['make','verify','test-bench'],out/'correctness-preflight.log',900):
             raise RuntimeError('Correctness preflight failed')
+        if child_run([sys.executable,'-m','unittest','discover','-s','tests/report','-v'],out/'report-preflight.log',300):
+            raise RuntimeError('Report/controller preflight failed')
         for case_index,case in enumerate(plan['equalLoad'],1):
             for index in range(1,plan['repetitions']+1):
                 paths={}
@@ -171,12 +185,13 @@ def run(campaign_id, plan):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--campaign-id',required=True);parser.add_argument('--dry-run',action='store_true')
+    parser.add_argument('--plan',choices=['bench/experiments/mac-exploratory-v1.json',PLAN],default=PLAN)
     args=parser.parse_args()
     if not re.fullmatch('[A-Za-z0-9_-]{1,64}',args.campaign_id):parser.error('Use a safe unique campaign identifier')
-    plan=json.loads((ROOT/PLAN).read_text());schedule=validate(plan)
+    plan=json.loads((ROOT/args.plan).read_text());schedule=validate(plan)
     if args.dry_run:
         print(json.dumps({'status':'not-executed','requiresCommittedConfiguration':True,'plan':plan,'schedule':schedule},indent=2))
     else:
         def interrupted(_signal,_frame):raise KeyboardInterrupt('Campaign interrupted')
         signal.signal(signal.SIGTERM,interrupted)
-        raise SystemExit(run(args.campaign_id,plan))
+        raise SystemExit(run(args.campaign_id,plan,args.plan))

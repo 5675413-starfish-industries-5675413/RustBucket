@@ -1,0 +1,67 @@
+{
+  "version": 2,
+  "scope": "replicated exploratory macOS ARM64 campaign; uncontrolled thermals; no general language-speed claim",
+  "baselineA": "041d5eaed0c1330e7dcde175afb576dc90ef49f0",
+  "baselineB": "8d3aa36d30137a3dde5ec7de3c352c96a36438ed",
+  "repetitions": 5,
+  "order": "AB for odd trial indices, BA for even indices",
+  "retryPolicy": "No automatic replacement of invalid or failed trials; retain every attempt",
+  "equalLoad": [
+    {
+      "profile": "write-small",
+      "rate": 20
+    },
+    {
+      "profile": "write-batched",
+      "rate": 10
+    },
+    {
+      "profile": "read-filtered",
+      "rate": 50
+    },
+    {
+      "profile": "mixed-80w-20r",
+      "rate": 250
+    },
+    {
+      "profile": "mixed-20w-80r",
+      "rate": 20
+    }
+  ],
+  "capacity": {
+    "profile": "capacity-mixed",
+    "rates": [
+      500,
+      750,
+      1000,
+      1250
+    ],
+    "stop": "Per variant at the first invalid measurement or SLO failure; highest passing tested rate is a candidate only",
+    "confirmationTrials": 5,
+    "confirmationPolicy": "Initial passing trial plus four fresh trials; all must pass; no fallback selection after failed confirmation",
+    "upperBoundPolicy": "If every listed rate passes, report a tested lower bound; do not claim the capacity ceiling was found"
+  },
+  "recovery": {
+    "profile": "recovery-final-v2",
+    "repetitions": 5
+  },
+  "slo": {
+    "minimumHttpSuccessRate": 0.99,
+    "postP95BelowMs": 500,
+    "getP95BelowMs": 250,
+    "maximumUnexpected5xx": 0,
+    "maximumUnexpectedStatuses": 0,
+    "maximumSampledServiceRssBytes": 536870912,
+    "resourceNote": "Shared 512 MiB trial safety ceiling, not a universal performance or public-traffic guarantee; sampled peaks can miss transients"
+  },
+  "measurementGates": {
+    "generatorDroppedIterations": 0,
+    "maximumSampleGapSeconds": 0.5,
+    "maximumWallMonotonicDeltaSeconds": 0.1,
+    "generatorMeanCoresBelow": 0.8,
+    "runnerMeanCoresBelow": 0.05,
+    "persistence": "Independently match every acknowledged row and seed row; rejected rows absent",
+    "power": "Require AC Power at campaign start on this Mac; record and compare source at both ends of every run"
+  },
+  "amendment": "Future full reproduction: E1/E2 unchanged; verified one-second zero-arrival E3 executor guard. Does not relabel the completed historical campaign."
+}

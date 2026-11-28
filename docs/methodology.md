@@ -1,4 +1,4 @@
-# Measurement methodology — preliminary and paired tooling
+# Measurement methodology
 
 A is frozen at baseline/typescript-v1 (041d5eaed0c1330e7dcde175afb576dc90ef49f0).
 The runner refuses changed/untracked production or normative contract files,
@@ -22,8 +22,8 @@ than accepting unmatched traffic. Ramping overload profiles report their actual
 schedule/drops separately and are not interpreted as equal-workload E1 evidence.
 
 Default preliminary run: 5s idle, 30s warmup, 120s measurement, 30s cooldown.
-Smoke: 1s idle, 2s warmup, 10s measurement, 2s cooldown; never publishable. Rates
-are provisional calibration inputs, not final capacity claims or frozen SLOs.
+Smoke: 1s idle, 2s warmup, 10s measurement, 2s cooldown; never publishable. The historical preliminary rates were calibration inputs. Final rates and SLOs
+were frozen separately before the replicated campaign.
 Write-small begins at 20 requests/s, one event per transaction. Message templates
 include short, medium, 1800-byte and multibyte Unicode strings, 32 services,
 four levels and timestamp ties. No seeded randomness depends on VU assignment.
@@ -34,8 +34,8 @@ CPU is cumulative user/system seconds, reported as cores-equivalent over the
 observed sample span. Max sample gap must be <=500ms; cost/missing samples are
 recorded. Sampled peak can miss transients. Generator headroom gate is <0.8 core
 (conservative for these low-rate pilots); runner overhead gate is <0.05 core.
-These gates do not prove a high-load generator is calibrated. Both must be
-revisited before final capacity experiments. Raw data retains all samples.
+These gates do not prove a high-load generator is calibrated. Final calibration validated these gates with the recorder used for the campaign.
+Raw data retains all samples.
 
 Latency is client wall-clock duration (1ms resolution), separated by method and
 status. Successful latency excludes rejections but counts of every outcome are
@@ -49,8 +49,9 @@ Manifests are atomic and initially invalid. All exceptions retain an invalid
 manifest and raw files. Artifacts have SHA256s. Actual commands, timestamps,
 monotonic phase offsets, binaries, native SQLite settings, host, power settings,
 workload, fixture and process metrics are captured. Local host load and thermals
-are uncontrolled: runs are preliminary macOS ARM64 evidence only. Paired smoke/pilot results validate the comparison method; no capacity ranking,
-statistically significant effect, or migration advice follows.
+are uncontrolled. Historical smoke/pilot runs validate the comparison method and
+remain preliminary; the completed campaign remains exploratory Mac evidence.
+No statistical-significance or capacity-ranking claim follows from either.
 
 
 B is frozen at baseline/rust-equivalent-v1
@@ -102,7 +103,7 @@ old measurement is promoted to valid or pooled with the new instrumentation.
 The final prepared protocol is bench/experiments/mac-exploratory-v1.json. Its
 five E1 workload rates, capacity search/confirmation rules, SLO and repeated
 recovery profile are fixed before the full campaign. See docs/campaign-review.md
-for the complete proposal and runtime estimate. It is not yet committed or run.
+for the complete proposal and runtime estimate. It was committed at ea34d09 and the completed evidence is in phase5-results.md.
 Campaign setup verifies all shared tests/fixtures and inspectors against frozen
 sources, hashes the actual loaded TypeScript SQLite native module, and rejects
 changed common or per-variant environment/build settings across repetitions.
@@ -114,3 +115,32 @@ HTTP/RSS timeline alignment on this same-host experiment. A wall/monotonic step
 above 100ms fails validity. Active power source is captured at both ends of each
 run; changing source fails it. Earlier pilots recorded custom power settings but
 not active source, another reason to keep them separate from the final campaign.
+
+## Completed campaign and future reproduction
+
+The final equal-load/capacity runs used recorder v3 and the committed v1 plan.
+The original E3 deadline produced 70,999 of 71,000 intended requests and remains
+invalid. Guarded E3 v2 appends a one-second zero-arrival executor stage while
+retaining the 120-second offered schedule and all acceptance limits. Ten fresh
+v2 runs passed, with five matched pairs. See recovery-scheduler-amendment.md
+and phase5-results.md for launch failure, AC interruption and continuation.
+
+Future full reproduction defaults to mac-exploratory-v2.json: E1/E2 unchanged,
+E3 uses the verified guarded profile. This is a new orchestration version, not
+a relabeling of historical measurements. Maximum scheduled time is 14,070 s
+plus tests, builds, independent verification and analysis.
+
+E1 summaries use medians and full ranges across five independent trials per
+variant, not confidence intervals over individual requests. The percent delta
+is 100*(B-A)/A; RSS lower is better. No percentile benefit is claimed when both
+values are at the client clock resolution. E2 stops at first invalid/SLO failure
+per variant, confirms the candidate with four more passes, and never substitutes
+a lower candidate after a failed confirmation. E3 recovery is first qualifying
+5-second tail bin sustained through the end, not instantaneous recovery.
+
+Exact runtime/compiler/native metadata, source hashes, run order, UTC dates and
+artifact inventories are in the raw manifests and phase5-results.md. The host
+was M4 Pro/14 logical cores/48 GiB/macOS 26.6.2 ARM64; Node 26.13.1, npm 11.20.0,
+Rust/Cargo 1.100.0, k6 2.4.0, Python 3.15.2. These whole-stack observations do not
+prove an fsync bottleneck: comparable internal commit/queue traces were not
+collected. See limitations.md for scope and uncertainty.

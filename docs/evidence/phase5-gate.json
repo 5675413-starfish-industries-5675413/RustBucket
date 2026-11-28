@@ -1,0 +1,62 @@
+{
+  "phase": 5,
+  "status": "PASS-exploratory-Mac-scope",
+  "canonicalLinux": "not-run",
+  "relativeCapacityRanking": "inconclusive",
+  "sourceCheckpoint": "95eb7020ce707212a86966eed7dea24e6946a3fb",
+  "changedFilesSinceCheckpoint": [
+    "docs/evidence/equal-load-comparison.json",
+    "docs/evidence/phase5-complete-summary.json",
+    "docs/evidence/phase5-gate.json",
+    "docs/evidence/progress-through-recovery.md",
+    "docs/evidence/recovery-v2-archive.json",
+    "docs/evidence/recovery-v2-complete-audit.json",
+    "docs/figures/capacity.png",
+    "docs/figures/capacity.svg",
+    "docs/figures/equal-load-latency.png",
+    "docs/figures/equal-load-latency.svg",
+    "docs/figures/equal-load-memory.png",
+    "docs/figures/equal-load-memory.svg",
+    "docs/figures/equal-load-mixed-20w-80r.png",
+    "docs/figures/equal-load-mixed-80w-20r.png",
+    "docs/figures/equal-load-read-filtered.png",
+    "docs/figures/equal-load-write-batched.png",
+    "docs/figures/equal-load-write-small.png",
+    "docs/figures/recovery-timeline.png",
+    "docs/figures/recovery-timeline.svg",
+    "docs/phase5-results.md",
+    "docs/progress.md",
+    "scripts/report-capacity-campaign.py",
+    "scripts/report-equal-load-overview.py",
+    "scripts/report-recovery-campaign.py",
+    "tests/report/test_campaign_reports.py"
+  ],
+  "commands": [
+    {
+      "shellCommand": ".venv/bin/python scripts/report-capacity-campaign.py --controller results/raw/mac-exploratory-001-continuation-001 --output ../outputs/RustBucket-capacity-complete-002 > work/phase5-report-0.log 2>&1",
+      "exitCode": 0
+    },
+    {
+      "shellCommand": ".venv/bin/python scripts/report-recovery-campaign.py --controller results/raw/mac-recovery-v2-002-continuation-001 --output ../outputs/RustBucket-recovery-complete-002 > work/phase5-report-1.log 2>&1",
+      "exitCode": 0
+    },
+    {
+      "shellCommand": ".venv/bin/python scripts/report-equal-load-overview.py --input ../outputs/RustBucket-e1-complete-write-small --input ../outputs/RustBucket-e1-complete-write-batched --input ../outputs/RustBucket-e1-complete-read-filtered --input ../outputs/RustBucket-e1-complete-mixed-80w-20r --input ../outputs/RustBucket-e1-complete-mixed-20w-80r --output ../outputs/RustBucket-equal-load-overview-002 > work/phase5-report-2.log 2>&1",
+      "exitCode": 0
+    }
+  ],
+  "tests": {
+    "freshContinuationPreflight": 286,
+    "freshContinuationOfflineTests": 27,
+    "postCollectionOfflineTests": 35,
+    "continuationChecks": 7
+  },
+  "artifacts": {
+    "docs/evidence/phase5-complete-summary.json": "595147ccb1c84c336e896d9a570cb24a54768a32720bd43244e23ad22517f96e",
+    "docs/evidence/recovery-v2-complete-audit.json": "dc1b792e03d0045c0b38cfe7b7ee4cab7f604d7903287f94b8201ece18bcf723",
+    "docs/evidence/recovery-v2-archive.json": "bc813bf12cdbbbbf572d1d9faa0025c2ff178864e65231750b5c49f8aa4b7e47",
+    "docs/phase5-results.md": "652dbe8265f2696c04befa5f1cfc7481104dde3fff8b150166d077cc13d14666"
+  },
+  "nextPhase": "6 explicitly skipped; 7 final delivery",
+  "noPushOrDeployment": true
+}

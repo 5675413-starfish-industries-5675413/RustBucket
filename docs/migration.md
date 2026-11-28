@@ -40,5 +40,6 @@ separate target directory.
 Nine Rust unit tests, all 117 unchanged external tests, and both interop/isolation
 tests pass locally. This establishes the tested behavior on macOS ARM64, not a
 performance advantage, power-failure guarantee, Windows support or Linux CI pass.
-Final A/B measurements must use new interleaved trials of frozen A and frozen B.
-The earlier TypeScript-only runs are not substitutes for that comparison.
+The completed exploratory campaign used new interleaved frozen A/B trials; see
+[final report](final-report.md). Earlier TypeScript-only runs remain preliminary
+and were not pooled with the final comparison. No optimized C variant was run.

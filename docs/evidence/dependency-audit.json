@@ -1,0 +1,42 @@
+{
+  "reviewDate": "2026-11-28",
+  "npm": {
+    "command": "npm audit --json",
+    "exitCode": 0,
+    "result": {
+      "auditReportVersion": 2,
+      "vulnerabilities": {},
+      "metadata": {
+        "vulnerabilities": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        },
+        "dependencies": {
+          "prod": 54,
+          "dev": 35,
+          "optional": 20,
+          "peer": 1,
+          "peerOptional": 0,
+          "total": 88
+        }
+      }
+    }
+  },
+  "cargo": {
+    "status": "not-run",
+    "reason": "cargo-audit unavailable; locked inventory and licenses inspected, no vulnerability-clearance claim"
+  },
+  "license": {
+    "project": "Apache-2.0",
+    "authority": "Explicit user selection on 2026-11-28",
+    "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+  },
+  "inventoryCounts": {
+    "npmLockEntries": 86,
+    "cargoPackages": 65
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "status": "phase5-exploratory-campaign-reviewed",
+  "scope": "macOS ARM64 only; canonical Linux not run",
+  "equalLoad": {
+    "profiles": 5,
+    "pairsPerProfile": 5,
+    "validTrials": 50,
+    "nonSuccessRequests": 0,
+    "generatorDrops": 0
+  },
+  "capacity": {
+    "validTrials": 12,
+    "invalidTrials": 1,
+    "variants": {
+      "rust": {
+        "candidateRate": 500,
+        "confirmations": [
+          "mac-exploratory-001-e2-confirm-02-rust",
+          "mac-exploratory-001-e2-confirm-03-rust",
+          "mac-exploratory-001-e2-confirm-04-rust",
+          "mac-exploratory-001-e2-confirm-05-rust"
+        ],
+        "confirmed": true,
+        "confirmedTestedRate": 500,
+        "exactCapacityCeilingEstablished": false,
+        "search": [
+          "mac-exploratory-001-e2-search-500-rust",
+          "mac-exploratory-001-e2-search-750-rust"
+        ],
+        "stopClassification": "measurement-invalid"
+      },
+      "typescript": {
+        "candidateRate": 750,
+        "confirmations": [
+          "mac-exploratory-001-e2-confirm-02-typescript",
+          "mac-exploratory-001-e2-confirm-03-typescript",
+          "mac-exploratory-001-e2-confirm-04-typescript",
+          "mac-exploratory-001-e2-confirm-05-typescript"
+        ],
+        "confirmed": true,
+        "confirmedTestedRate": 750,
+        "exactCapacityCeilingEstablished": false,
+        "search": [
+          "mac-exploratory-001-e2-search-500-typescript",
+          "mac-exploratory-001-e2-search-750-typescript",
+          "mac-exploratory-001-e2-search-1000-typescript"
+        ],
+        "stopClassification": "slo-fail"
+      }
+    },
+    "relativeCapacityRanking": "inconclusive"
+  },
+  "recovery": {
+    "validTrials": 10,
+    "pairs": 5,
+    "requestsPerTrial": 71000,
+    "generatorDrops": 0,
+    "allRecovered": true,
+    "resolutionSeconds": 5,
+    "acknowledgedExactMatches": 5297890,
+    "variants": {
+      "A": {
+        "peakRssMiB": {
+          "median": 207.03125,
+          "min": 206.828125,
+          "max": 209.21875
+        },
+        "nonSuccessPercent": {
+          "median": 3.473239436619718,
+          "min": 2.8845070422535213,
+          "max": 9.219718309859156
+        },
+        "sustainedRecoverySeconds": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "max5sGeneratorCores": {
+          "median": 0.5567992453040517,
+          "min": 0.5546233477797535,
+          "max": 0.5614094190602326
+        }
+      },
+      "B": {
+        "peakRssMiB": {
+          "median": 23.34375,
+          "min": 22.15625,
+          "max": 26.234375
+        },
+        "nonSuccessPercent": {
+          "median": 7.146478873239436,
+          "min": 3.6098591549295773,
+          "max": 10.653521126760563
+        },
+        "sustainedRecoverySeconds": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "max5sGeneratorCores": {
+          "median": 0.5440130623663506,
+          "min": 0.5366893234157247,
+          "max": 0.5581388860437387
+        }
+      }
+    }
+  },
+  "measuredTrialCounts": {
+    "total": 74,
+    "valid": 72,
+    "invalid": 2
+  },
+  "validRunAcknowledgedExactMatches": 18413260,
+  "invalidRunAcknowledgedExactMatches": 1453740,
+  "unmeasuredLaunchFailures": 1,
+  "evidence": {
+    "capacity": {
+      "directory": "RustBucket-capacity-complete-002",
+      "provenanceSha256": "d02a19223c810fff1a5b2b9ef85afe29420917716152039abcd5dda6f7dc71bf"
+    },
+    "recovery": {
+      "directory": "RustBucket-recovery-complete-002",
+      "provenanceSha256": "e51d48f0ad1dd1d9b791800e617157ffcf8fcca18f92931004c579d6cab7644b"
+    },
+    "equalLoad": {
+      "directory": "RustBucket-equal-load-overview-002",
+      "provenanceSha256": "222cdb5f1f148ecc2733ee5e0e9893eab59824489c66a04deb7d55af2531978e"
+    }
+  },
+  "limitations": [
+    "No pure-language or general performance claim.",
+    "Rust 750 requests/s capacity measurement invalid; no service ceiling inferred.",
+    "v1 incomplete recovery and failed launch retained; v2 is separately versioned.",
+    "Original parent interruption and AC stop/continuation disclosed; timestamps preserved.",
+    "Uncontrolled thermals/load, native SQLite compile-option differences, 1ms client timing, sampled peaks."
+  ],
+  "auditInputs": [
+    {
+      "file": "campaign-001-run-audit.json",
+      "sha256": "ac1e35598fa09f94dc516b327318c01a6c776cde3a0a664c7bc67c17448e29ea"
+    },
+    {
+      "file": "continuation-001-audit-028.json",
+      "sha256": "26b883c87b8555b25354c6d0c2812ce06412a3a2bcecba9f98fb6b987dfae16d"
+    },
+    {
+      "file": "recovery-v2-complete-audit.json",
+      "sha256": "dc1b792e03d0045c0b38cfe7b7ee4cab7f604d7903287f94b8201ece18bcf723"
+    }
+  ]
+}

@@ -1,123 +1,130 @@
 # Verified progress
 
-## Current state — November 27, 2026
+## Current state — November 28, 2026
 
-Phase 5 is **PARTIAL; E3 launch correction ready**. The original campaign and its
-continuation contain **64 attempted trials: 62 valid, two invalid**. E1 is complete
-at 25 matched pairs (five pairs for every profile). E2 search and confirmations
-are complete under the predeclared stop rules. The first E3 trial is invalid:
-70,999 of 71,000 scheduled requests, with zero dropped iterations. No failed trial
-has been replaced, relabeled, or retried. The separately versioned E3 campaign
-`mac-recovery-v2-001` passed both preflights but failed CLI dispatch before any
-service or measurement started. Its failed controller record is retained.
+**Phase 5 PASS for the authorized exploratory Mac campaign; Phase 6 skipped by
+explicit evidence-based decision; Phase 7 local delivery PASS.** Canonical Linux testing
+has not run. No general language-speed or capacity-winner claim is supported.
+See [Phase 5 results](phase5-results.md) for commands, files, figures and caveats.
 
-The authorized local checkpoint is `e09b5602aae19d71e4944096f44f00af96f440af`
-on `main`. Both baseline tags
-are unchanged. The services, contract, shared assertions, original workloads and
-existing benchmark code are unchanged. The 29-file analysis/amendment candidate
-was verified byte-for-byte against its reviewed source ZIP and committed after
-the user instructed “continue”. No push or deployment has occurred.
+The pre-delivery base is `95eb7020ce707212a86966eed7dea24e6946a3fb` on `main`. Authorized checkpoints
+`e09b560` and `95eb702` added analysis/guarded E3 and fixed CLI registration.
+Both baseline tags remain unchanged: TypeScript `041d5ea`, equivalent Rust
+`8d3aa36`. Frozen services, schema and shared expected behavior are unchanged.
+This user-approved final delivery checkpoint adds reporting sources, figures, CI,
+final documentation, guarded future reproduction tooling and Apache-2.0.
+Its exact commit is the Git commit containing this completed progress record.
+No push, deployment or history rewrite occurred. No benchmark remains running.
 
 | Phase | Status | Evidence |
 |---|---|---|
-| 0 environment | PASS | Pinned toolchains, locks, doctor checks |
-| 1 contract/harness | PASS | Frozen schema/specification/external tests |
-| 2 TypeScript A | PASS | 137 checks; baseline/typescript-v1 at 041d5ea |
-| 3 preliminary A | PASS | Actual repeated measurements; checkpoint 3b1a657 |
-| 4 equivalent Rust B | PASS | 128 checks and interoperability; baseline/rust-equivalent-v1 at 8d3aa36 |
-| 5 matched A/B | PARTIAL | E1/E2 collected and audited; E3 launch failed before measurement; tested CLI correction awaits checkpoint |
-| 6 optional C | NOT STARTED | Decide after equivalent A/B evidence |
-| 7 final delivery | INCOMPLETE | CI, final report, clean-checkout reproduction and claims audit remain |
+| 0 environment | PASS | Pinned tools, locks, doctor |
+| 1 contract/harness | PASS | Frozen contract/schema, independent external suite |
+| 2 TypeScript A | PASS | Verified tag 041d5ea; original 137-check gate |
+| 3 preliminary A | PASS | Actual measurements before Rust; checkpoint 3b1a657 |
+| 4 equivalent Rust B | PASS | Verified tag 8d3aa36; original 128-check gate and interop |
+| 5 matched A/B | PASS, exploratory scope | 25 E1 pairs; frozen E2 search/confirmations; five guarded E3 pairs; independent audits/figures |
+| 6 optional C | SKIPPED | No justified optimization experiment before resolving capacity/environment uncertainty |
+| 7 final delivery | LOCAL PASS | CI/config/docs/clean-source/API/smoke/raw-report reproduction checked; local checkpoint authorized |
 
-## Latest verified results
+## Verified campaign outcome
 
-- Fresh `make verify test-bench` passed: **286 checks**, production builds,
-  OpenAPI, lint, formatting and Clippy. Log: `work/recovery-v2-candidate-preflight.log`.
-  Separately, `.venv/bin/python -m unittest discover -s tests/report -v` passed
-  **24 tests** (including six new amendment/controller checks).
-- Original audit: 36 valid runs, 576 artifact hashes, 2,580,180 exact acknowledged
-  events. Continuation audit: 28 runs, 448 artifact hashes, 26 valid and two invalid;
-  fresh DB inspections matched 10,535,190 acknowledged events in its valid runs.
-  Combined valid-run total: **13,115,370 exact acknowledged events**.
-- Separate fresh DB inspections of both invalid runs matched another 1,453,740
-  acknowledged events and their recorded rejected-row/integrity checks. Persistence
-  verification does not repair their measurement validity.
-- Five full E1 reports regenerated from 50 raw runs. CSV counts, artifact hashes
-  and SVG syntax verified. Both newly completed mixed-profile figures inspected.
-  All E1 requests succeeded; no generator drops. Medians/ranges and provenance:
-  `docs/evidence/campaign-001-e1-complete-statistics.json` and delivery report folders.
-- E2 confirmed TypeScript at **750 requests/s**, Rust at **500 requests/s**, with
-  five passing trials each. TypeScript's valid 1,000 requests/s run failed the
-  99% HTTP-success SLO (98.0025%). Rust's 750 requests/s run was invalid because
-  of 65 dropped iterations. **A capacity ranking is not established.**
-- E3 v1 stopped after its first invalid TypeScript trial. All 566,910 acknowledged
-  events in that run persisted exactly. No valid E3 pair exists.
+- 74 measured attempts: **72 valid, two retained invalid**. One additional CLI
+  launch failed before measurement and is counted separately.
+- E1: five matched pairs for each of five profiles; zero HTTP failures/drops.
+  Rust's median steady RSS is 85.87–91.60% lower on this host; successful p95
+  latency medians mostly match. Mixed-read POST p95: A 27 ms / B 28.85 ms.
+- E2: confirmed tested rates A 750 / B 500 requests/s, five SLO passes each.
+  A's valid 1,000 run failed the success SLO. B's 750 run had 65 generator drops
+  and is invalid. **No relative capacity ranking or exact ceiling is established.**
+- E3 v2: ten valid runs, each 71,000 requests and zero drops; all recovered in the
+  first 5-second tail bin and stayed within recovery limits. Median non-success
+  percentages were A 3.47% / B 7.15%, with wide overlapping per-trial ranges.
+- Valid-run DB audits matched **18,413,260 acknowledged events**; separate invalid
+  inspections matched 1,453,740 more without changing validity. E3's share is
+  5,297,890 acknowledgments, independently checked across ten databases.
+- Final continuation preflight: **286 checks** plus builds/spec/lint/format/Clippy;
+  27 offline checks. Subsequent report work: **35 offline tests passed**. Seven
+  continuation checks passed separately. Figure hashes, CSV counts, SVG syntax
+  and rendered PNGs verified. Detailed checks are in `docs/phase5-results.md`.
 
-## Scheduler diagnosis and concrete amendment
+## Provenance and limitations
 
-Pinned k6 v2.4.0 source schedules the last arrival at the executor deadline, then
-can cancel before dispatch. A no-HTTP, no-backend probe reproduced 70,999 iterations
-and zero drops. Adding a zero-rate executor guard produced 71,000 and zero drops in three separate probes.
-This is scheduler diagnostics, not service performance evidence; see
-`docs/recovery-scheduler-amendment.md` and its diagnostic artifact manifest.
+The original E1 parent interruption remains unexplained and preserved. Original
+E3 v1 missed one scheduled request and remains invalid. A separately versioned
+zero-arrival executor guard fixed the boundary without relaxing the count gate.
+The first guarded launch failed CLI registration before measuring; that record
+is retained. The corrected E3 campaign stopped before pair five at its AC gate;
+a reviewed continuation audited eight runs and executed only the last two after
+AC returned and fresh preflight passed. All gaps/timestamps remain visible.
 
-Candidate `recovery-final-v2` preserves the original 120-second rate curve,
-71,000 requests, payloads, VUs, seed, recovery bins and thresholds. An instantaneous
-transition to zero arrivals followed by one second of zero arrivals extends the
-executor deadline to 121 seconds; the load window remains 120 seconds. The workload JS, measurement/persistence logic and recovery classifier remain
-unchanged. The runner CLI needs the new profile registered in its allowlist and
-in its existing ramp-option restrictions; that correction is now tested. A new E3-only
-controller runs five fresh interleaved pairs, checks the original backend/host
-invariants, requires committed settings and AC, and stops on invalid measurement.
-Six new tests reject changed loads/gates/invariants and verify failure retention.
-Dry-run validation passed but did not exercise the child CLI. The first amended
-controller launch exposed that missing integration: argparse rejected the new
-profile. A follow-up test now invokes the real CLI for both variants in a scratch
-repository with tools intentionally absent, proving dispatch reaches the tool gate
-without starting a service. Other tests verify forbidden ramp overrides and
-retention of a child launch failure/exit code. Post-fix checks: **21 benchmark-tool
-tests and 27 offline tests pass**. No threshold or service behavior changed.
+The E3 archive contains 201 verified files/13 directories. Original campaign and
+continuation archives remain separate. Source and raw hashes are in
+`docs/evidence/phase5-complete-summary.json` and archive manifests. Bulk raw data
+and personal local paths remain outside Git. Earlier progress is preserved in
+`docs/evidence/progress-through-recovery.md` and preceding history files.
 
-## Evidence and commands
+Limits: Apple M4 Pro/macOS ARM64 only; differing native SQLite compile flags;
+uncontrolled thermals/load and charging state; AC checked at boundaries, not
+continuously; sampled peaks; 1 ms client timing; five independent repetitions;
+censored capacity search. These data compare whole implementations, not languages.
 
-- `scripts/audit-benchmark-evidence.py --controller results/raw/mac-exploratory-001-continuation-001 --output ../outputs/RustBucket-continuation-001-audit-028.json` (with `.venv/bin/python`): exit 0.
-- `scripts/report-replicated-pairs.py` (with `.venv/bin/python`), five invocations
-  selecting five pairs each: exit 0. Exact argument arrays and exit codes:
-  `outputs/RustBucket-e1-complete-report-commands.json` outside the repository.
-- `.venv/bin/python bench/runner/recovery_campaign.py --campaign-id mac-recovery-v2-001 --dry-run`: exit 0; ten trials, at most 1,860 scheduled seconds plus preflight/verification.
-- Fresh full-suite and report-suite logs above; raw independent audits and
-  capacity decisions under `docs/evidence`. Earlier implementation/calibration
-  history remains in `docs/evidence/progress-through-*.md`.
-- Original parent interruption remains unexplained and explicitly reconciled;
-  the original manifest and its missing final completion record remain immutable.
-  Continuation timestamps disclose the multi-day gap.
+## Phase 7 local acceptance
 
-## Blockers and next concrete step
+- Added correctness-only Linux CI with pinned official action commits, read-only
+  permissions, finite timeout, locked installs, shared failure/interop tests,
+  report tests and API/restart demo. YAML structure checked locally; no remote
+  execution or performance claim.
+- Added a guarded full-campaign v2 plan and CLI default; E1/E2 unchanged, E3 uses
+  the verified zero-arrival guard. Offline tests verify schedule preservation,
+  launch failure/no-retry behavior and default dispatch. It has not been measured
+  as a new full campaign and must be committed before any future collection.
+- Added README, final report, reproduction, claims matrix, AI workflow and
+  dependency review; updated architecture/migration/methodology/limitations.
+  Apache-2.0 was explicitly selected by the user; official text added as LICENSE.
+- Fresh `caffeinate -i make verify test-bench test-report demo`: exit 0,
+  **286 service/benchmark checks + 39 offline report/controller tests**, plus
+  real TS → Rust → TS API/restart/independent DB demo. Builds, OpenAPI, lint,
+  formatting and Clippy passed.
+- First verification attempt was retained as failed: three TS readiness timeouts.
+  Host log records 437 s of sleep during that run. The unchanged tests passed
+  after temporary idle-sleep prevention; no timeout/assertion was relaxed.
+- Separate clean source copy: no copied node_modules/dist/target/venv; locked npm
+  install from local cache, new Python venv, fresh Rust/TS builds. `make doctor
+  verify test-bench test-report demo` passed with the same 325 checks and demo.
+  This was a local clone plus candidate overlay, not a committed release checkout
+  or empty-machine network install. Both clean TS/Rust smoke runs passed; each
+  used 10 s measured load and was explicitly non-publishable (battery power).
+- npm audit exited 0 with zero known advisories; cargo-audit unavailable. Inventory
+  records 86 npm dependency entries and 65 Cargo packages with declared licenses.
+  Physical source lines: TS 786 / Rust 1,496; not productivity evidence.
+- Frozen services/contracts and both baseline tags remain unchanged. Source scan
+  found no personal absolute paths, private-key/token patterns or files >2 MB in
+  the candidate. This bounded scan is not a security clearance.
 
-Actual host AC was recognized at 100% charged before launch. The exact approved
-29-file candidate was committed as `e09b560`; no baseline tags moved. Both fresh
-preflights passed (286 checks plus 24 offline tests). CLI dispatch then failed
-before creating a measurement directory. The original controller lacked a child
-exit code in that failure path; its immutable error/log evidence is summarized in
-`docs/evidence/recovery-v2-launch-001.json` and archived in delivery outputs.
+- Raw-to-report regeneration completed from the clean source copy: eight steps
+  exited 0. Five E1 reports, capacity and recovery JSON exactly match the reviewed
+  reports; 55 E1 comparison rows match; all nine PNGs are byte-identical to the
+  previously visually reviewed figures. Verified 51 artifact hashes, CSV row
+  counts and nine SVG documents. No measurements were rerun or relabeled.
+- README curl flags/routes/payload passed against a temporary production service
+  on an unused loopback port. The clean smoke pair passed independent comparison.
+  No benchmark/test/report process remains running.
 
-The CLI registration and missing-manifest handling are corrected, with actual
-CLI regression tests. Commands: `make test-bench` (21 tests) and
-`.venv/bin/python -m unittest discover -s tests/report -v` (27 tests), both exit 0.
-Logs: `work/recovery-v2-cli-fix-bench-tests.log` and
-`work/recovery-v2-cli-fix-tests.log`. Dry-run for `mac-recovery-v2-002` also passed.
-These are post-fix tooling checks; the full preflight preceded the CLI correction.
+## Phase boundary evidence and next step
 
-The user instructed “continue” after the CLI correction and need for a follow-up
-checkpoint were explained. Next: create the follow-up local commit
-`Register guarded recovery profile with runner CLI`, verify actual host AC, then
-launch `mac-recovery-v2-002` under the pinned environment. The amended E3 campaign
-and the follow-up checkpoint are authorized by the user's continuation instruction. Never reuse or modify the stopped `-001`
-controller. No service measurement was performed by that failed launch.
+Exact changed files, commands/results, log hashes and remaining limits are in
+`docs/evidence/phase7-gate.json`. Source/delivery inventories and raw verification
+logs are supplied outside Git in the outputs delivery packages. The final report
+is `docs/final-report.md`; the claims matrix is `docs/claims-to-evidence.md`.
 
-After E3: independently audit, generate capacity/recovery timelines and complete
-Phase 5 analysis. Then decide optional C and finish CI/documentation/reproduction.
-All results remain exploratory Mac evidence: uncontrolled thermals/load, differing
-native SQLite compile flags, sampled peaks, 1ms client timing and time gaps.
-No migration recommendation, Linux performance result, or final-delivery pass is
-claimed. Cargo audit was unavailable; dependency inventory is not clearance.
+The user explicitly approved the final local checkpoint on November 28, 2026.
+Delivery packages include the verified source and complete local Git history;
+both baseline tags remain fixed. No push, deployment, tag movement or history
+rewrite was authorized or performed.
+
+**Next external step, if authorized:** push the reviewed repository and execute
+its Linux correctness workflow. Remote GitHub Actions and controlled Linux
+measurements remain unexecuted, not secretly labeled as passed. Cargo audit is
+still unavailable. The future full v2 campaign has offline orchestration tests,
+not another measured run; no new campaign is required to deliver this evidence.

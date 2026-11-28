@@ -1,0 +1,189 @@
+{
+  "phase": 7,
+  "status": "local-delivery-verified-checkpoint-authorized",
+  "reviewDate": "2026-11-28",
+  "baseCommit": "95eb7020ce707212a86966eed7dea24e6946a3fb",
+  "changedFiles": [
+    ".github/workflows/ci.yml",
+    "LICENSE",
+    "Makefile",
+    "README.md",
+    "bench/README.md",
+    "bench/experiments/mac-exploratory-v2.json",
+    "bench/runner/campaign.py",
+    "docs/ai-workflow.md",
+    "docs/architecture.md",
+    "docs/campaign-review.md",
+    "docs/claims-to-evidence.md",
+    "docs/decisions.md",
+    "docs/dependencies.md",
+    "docs/evidence/dependency-audit.json",
+    "docs/evidence/dependency-inventory.json",
+    "docs/evidence/equal-load-comparison.json",
+    "docs/evidence/phase5-complete-summary.json",
+    "docs/evidence/phase5-gate.json",
+    "docs/evidence/phase7-gate.json",
+    "docs/evidence/phase7-report-reproduction.json",
+    "docs/evidence/phase7-smoke.json",
+    "docs/evidence/progress-through-recovery.md",
+    "docs/evidence/recovery-v2-archive.json",
+    "docs/evidence/recovery-v2-complete-audit.json",
+    "docs/figures/capacity.png",
+    "docs/figures/capacity.svg",
+    "docs/figures/equal-load-latency.png",
+    "docs/figures/equal-load-latency.svg",
+    "docs/figures/equal-load-memory.png",
+    "docs/figures/equal-load-memory.svg",
+    "docs/figures/equal-load-mixed-20w-80r.png",
+    "docs/figures/equal-load-mixed-80w-20r.png",
+    "docs/figures/equal-load-read-filtered.png",
+    "docs/figures/equal-load-write-batched.png",
+    "docs/figures/equal-load-write-small.png",
+    "docs/figures/recovery-timeline.png",
+    "docs/figures/recovery-timeline.svg",
+    "docs/final-report.md",
+    "docs/limitations.md",
+    "docs/methodology.md",
+    "docs/migration.md",
+    "docs/phase5-partial-campaign-report.md",
+    "docs/phase5-pilot-report.md",
+    "docs/phase5-results.md",
+    "docs/progress.md",
+    "docs/reproduction.md",
+    "scripts/demo.py",
+    "scripts/dependency-inventory.py",
+    "scripts/report-capacity-campaign.py",
+    "scripts/report-equal-load-overview.py",
+    "scripts/report-recovery-campaign.py",
+    "scripts/reproduce-campaign-report.py",
+    "tests/report/test_campaign_reports.py",
+    "tests/report/test_full_campaign.py"
+  ],
+  "commands": [
+    {
+      "cwd": "repository",
+      "command": "make verify test-bench test-report demo",
+      "exitCode": 2,
+      "result": "Stopped after TS suite: 114/117 passed, three readiness timeouts; host sleep trace preserved"
+    },
+    {
+      "cwd": "repository",
+      "command": "caffeinate -i make verify test-bench test-report demo",
+      "exitCode": 0,
+      "result": "286 service/benchmark +39 report tests; three-stage real API/restart demo; builds/spec/lint/format/Clippy passed"
+    },
+    {
+      "cwd": "clean source copy",
+      "command": "npm ci --offline --cache <workspace>/work/npm-cache",
+      "exitCode": 0
+    },
+    {
+      "cwd": "clean source copy",
+      "command": "python3 -m venv .venv; .venv/bin/python -m pip install -r bench/report/requirements.txt",
+      "exitCode": 0
+    },
+    {
+      "cwd": "clean source copy",
+      "command": "caffeinate -i make doctor verify test-bench test-report demo",
+      "exitCode": 0,
+      "result": "Same 325 checks and demo, fresh builds/dependency directories"
+    },
+    {
+      "cwd": "clean source copy",
+      "command": "caffeinate -i make bench-smoke RUN_ID=phase7-clean-smoke-ts-001 PROFILE=write-small",
+      "exitCode": 0
+    },
+    {
+      "cwd": "clean source copy",
+      "command": "caffeinate -i .venv/bin/python bench/runner/run.py --smoke --variant rust --profile write-small --run-id phase7-clean-smoke-rust-001 --pair p0001",
+      "exitCode": 0
+    },
+    {
+      "cwd": "clean source copy",
+      "command": ".venv/bin/python bench/report/pair.py results/raw/phase7-clean-smoke-ts-001 results/raw/phase7-clean-smoke-rust-001",
+      "exitCode": 0
+    },
+    {
+      "cwd": "clean source copy",
+      "command": "make report RUNS=results/raw/phase7-clean-smoke-ts-001",
+      "exitCode": 0
+    },
+    {
+      "cwd": "clean source copy",
+      "command": "caffeinate -i make report-campaign RAW_ROOT=<repository>/results/raw REPORT_DIR=work/regenerated-report-001",
+      "exitCode": 0,
+      "result": "Eight analysis subprocesses passed; all numerical reports and nine PNGs match"
+    },
+    {
+      "cwd": "repository",
+      "command": ".venv/bin/python -m unittest discover -s tests/report -v",
+      "exitCode": 0,
+      "result": "39 checks passed after final report CLI change"
+    },
+    {
+      "cwd": "repository",
+      "command": ".venv/bin/python bench/runner/campaign.py --campaign-id phase7-reviewed-plan --dry-run",
+      "exitCode": 0,
+      "result": "Not executed; 76 maximum trials; 14070 scheduled seconds"
+    },
+    {
+      "cwd": "repository",
+      "command": "npm audit --json --cache ../work/npm-cache",
+      "exitCode": 0,
+      "result": "Zero known advisories"
+    },
+    {
+      "cwd": "repository",
+      "command": "python3 scripts/dependency-inventory.py",
+      "exitCode": 0,
+      "result": "86 npm entries /65 Cargo packages; all declared licenses"
+    },
+    {
+      "cwd": "repository",
+      "command": "git diff --check",
+      "exitCode": 0
+    }
+  ],
+  "pathNote": "Pinned workspace toolchains on PATH; machine-specific prefixes replaced here. Exact full report subprocess commands and raw logs remain in the outside-Git validation package.",
+  "logsSha256": {
+    "work/phase7-verification.log": "e7f1ad107840e7c40584cc21e77f3d3a61b9c7deb5bfebe1601b41e156aa5a26",
+    "work/phase7-sleep-diagnosis.txt": "81c007535f59552c7cdeb2a2bd8aef9d2f47fd24cbafd1752028668569417b24",
+    "work/phase7-verification-awake.log": "ed0321246e33a7256dd5cd1c9174623b3cce263613bb17bf0f91203bf4f1ef07",
+    "work/phase7-final-report-tests.log": "4f5e1d1eb1e463452d8aa24fe686f6f97ac1a9b7bfed9f9009b8373e72f28453",
+    "work/phase7-readme-curl.json": "6000179258f8807d4a9595433bb0b913e77011a8b1363c4eebc951a08d179e39",
+    "work/phase7-clean-source-001/work/install-npm.log": "1e1a2e5337a7e6c394c53fe0af5044b9ed0259bd7163c4364bcce29c1c217d03",
+    "work/phase7-clean-source-001/work/install-python.log": "a75f24f4a050c378335808a8d894c00b069715e2bd8b428ebda727eec3032e06",
+    "work/phase7-clean-source-001/work/clean-verification.log": "bafa3c9d10ad249e3c076b42ab96624da6b404140e26205d6aee62a519eb3927",
+    "work/phase7-clean-source-001/work/clean-smoke-ts.log": "2dc5625bd36104f4656617f4830884c935741183380c559e990d8d65d7c97363",
+    "work/phase7-clean-source-001/work/clean-smoke-rust.log": "ce212b67e47903c8e2674dbb8b766d8479ff68f4ca59ffd533cd7f0bad5aed8f",
+    "work/phase7-clean-source-001/work/clean-smoke-pair.json": "5facc2c2aa1b83cf617ac43053927beb88a4d0361da49a1ce353ccf16cf08ef3",
+    "work/phase7-clean-source-001/work/clean-smoke-report.log": "8b6275cd6c690032197fbe788356f37e90917d65572147051233f784c59e9de9",
+    "work/phase7-clean-source-001/work/report-reproduction.log": "117373d79adcf90d9fc6999671df1cb39b819b056dc4d3a36f684244c6aa681b"
+  },
+  "checks": {
+    "serviceAndBenchmark": 286,
+    "offlineReportController": 39,
+    "freshCleanCopySameCounts": true,
+    "demoStagesPerInvocation": 3,
+    "readmeCurl": "passed with ephemeral port",
+    "smoke": "two valid non-publishable runs and pair review",
+    "reportReproduction": "eight successful steps, 51 artifact hashes, identical statistics and nine PNGs",
+    "ci": "YAML parsed; official action SHA/read-only permissions/timeout checked; not remotely executed",
+    "sourceAudit": "No files over 2MB, personal paths or selected credential patterns found; not security clearance",
+    "frozenSourceDiffs": "both zero",
+    "baselineTags": "unchanged"
+  },
+  "deviations": [
+    "Exploratory Mac rather than controlled Linux, as authorized",
+    "Clean local clone plus uncommitted candidate overlay, using caches; not committed release checkout",
+    "Original verification sleep interruption retained; no weakened tests",
+    "New future v2 full orchestration not measured end to end"
+  ],
+  "remaining": [
+    "No push/deployment or remote CI run",
+    "No controlled Linux campaign",
+    "cargo-audit unavailable; no advisory clearance"
+  ],
+  "next": "Refresh delivery bundle and confirm clean worktree; remote CI only after separately authorized push",
+  "checkpointAuthorization": "Explicit user approval on 2026-11-28 for Complete verified exploratory comparison and repository delivery"
+}

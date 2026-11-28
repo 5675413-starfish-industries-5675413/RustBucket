@@ -2,90 +2,109 @@
 
 One API. Two implementations. Measurable tradeoffs.
 
-A controlled TypeScript-to-Rust migration experiment for SQLite log ingestion.
-Both services and database interoperability are implemented and locally tested;
-final performance comparisons are pending. [Progress](docs/progress.md) records actual checks and gates. The
-[master plan](docs/CODEX_MASTER_PLAN.md) controls the experiment; the
-[contract](spec/behavior.md) defines exact behavior. No migration advantage is
-claimed.
+RustBucket is a SQLite log-ingestion service implemented in TypeScript and Rust,
+with a frozen HTTP contract, shared external tests and a measured migration
+experiment. Both backends implement atomic batches, bounded admission and
+sequential database handoff.
 
-Prerequisites: Node **26.13.1**, npm **11.20.0**, Rust **1.100.0** with rustfmt/clippy,
-k6 **2.4.0**, Python 3, SQLite CLI. Rust/k6 are needed for later gates, not running
-the TypeScript API. Python inspectors currently use only the standard library.
-macOS ARM64 is the development host; planned canonical comparison is Linux x86_64.
-Run commands from the repository root with pinned executables on PATH.
+The completed **exploratory Mac** campaign found 85.87–91.60% lower median steady
+process RSS for Rust across five equal-load profiles. Successful p95 latency
+mostly matched. Capacity ranking is inconclusive; Rust had higher median
+rejections in the overload experiment. These are whole-stack observations on one
+host, not general language rankings. See the [final report](docs/final-report.md),
+[results and figures](docs/phase5-results.md), [limitations](docs/limitations.md)
+and [claims audit](docs/claims-to-evidence.md).
+
+```mermaid
+flowchart LR
+    HTTP[Loopback HTTP] --> Guard[Global admission and strict validation]
+    Guard --> Writes[Write count and byte budget]
+    Guard --> Reads[Read count budget]
+    Writes --> Writer[Dedicated writer: one transaction per POST]
+    Reads --> Reader[Dedicated reader]
+    Writer --> DB[(SQLite WAL / FULL)]
+    DB --> Reader
+```
+
+Run commands from the repository root. Service/tests require Node **26.13.1**,
+npm **11.20.0**, Rust **1.100.0** with rustfmt/clippy, Python 3 and a native C/C++
+build toolchain for SQLite. Measurement additionally requires k6 **2.4.0**,
+SQLite CLI and the pinned Python dependencies below. The measured environment
+used Python **3.15.2**, macOS **26.6.2 ARM64**. Linux CI is correctness-only and
+has not yet been executed remotely. No Windows verification is claimed.
 
 ```sh
-make doctor
 npm ci
-make verify
-DB_PATH=/absolute/path/to/logs.db PORT=3000 make run-ts
+python3 -m venv .venv
+.venv/bin/python -m pip install -r bench/report/requirements.txt
+make doctor                 # requires all measurement tools, including k6
+make verify test-bench test-report
+make demo                   # real API calls, TS -> Rust -> TS, independent DB checks
+```
+
+On a Mac that may sleep, run verification with `caffeinate -i make verify
+test-bench test-report demo`. This is a temporary assertion, not a power-setting
+change. The full measured campaign separately requires AC power.
+
+Start TypeScript with a writable, persistent path; the parent directory must exist:
+
+```sh
+mkdir -p work/demo
+DB_PATH="$PWD/work/demo/logs.db" PORT=3000 make run-ts
 ```
 
 In another terminal:
 
 ```sh
-curl -sS http://127.0.0.1:3000/health
-curl -sS -H 'Content-Type: application/json' http://127.0.0.1:3000/v1/logs \
+curl --fail-with-body -sS http://127.0.0.1:3000/health
+curl --fail-with-body -sS -H 'Content-Type: application/json' http://127.0.0.1:3000/v1/logs \
   --data '{"events":[{"id":"demo-001","timestamp":"2026-11-13T12:00:00Z","service":"checkout","level":"info","message":"Synthetic example"}]}'
-curl -sS 'http://127.0.0.1:3000/v1/logs?service=checkout&limit=10'
+curl --fail-with-body -sS 'http://127.0.0.1:3000/v1/logs?service=checkout&limit=10'
 ```
 
-POST returns 201 only after atomic commit; replaying that ID returns 409. Stop
-with SIGTERM/Ctrl-C and relaunch with the same DB_PATH to retain data. The default
-listener is loopback. No public deployment is provided. See
-[architecture](docs/architecture.md) and [limitations](docs/limitations.md).
+POST returns 201 with `{"accepted":1}` after commit. Replaying that ID returns
+409. Stop with Ctrl-C, then run Rust on the same path:
 
 ```sh
-make build-ts       # production service and worker entrypoints
-make test-ts        # unit/production-isolation + unchanged HTTP/fault suite
-make test-contract  # unchanged external suite against both frozen implementations
-make test-recovery  # deterministic barrier/kill/drain/overload tests on both
-make test-harness   # subprocess mechanics only
-make check-spec     # OpenAPI, contract hashes, independent SQLite checks
-make verify         # both services, interop, schema/harness, lint/format/diff checks
+DB_PATH="$PWD/work/demo/logs.db" PORT=3000 make run-rust
 ```
 
-To run the external suite against a supplied target:
+GET returns the same event. Stop before inspecting or handing the DB back to
+TypeScript. `python3 scripts/inspect-db.py "$PWD/work/demo/logs.db"` independently
+checks rows, schema and integrity. `make demo` automates these semantics with a
+fresh temporary database and random local ports. A disconnect after admission
+can have an ambiguous commit outcome; there is no exactly-once delivery promise.
+
+| Command | Purpose |
+|---|---|
+| `make build-ts build-rust` | Production TypeScript and release Rust |
+| `make test-ts` / `make test-rust` | Native tests plus identical external contract tests |
+| `make test-contract` | Both targets, unchanged expected responses |
+| `make test-recovery` | Handshaked kill, shutdown, worker death and admission tests |
+| `make test-interop` | TS → Rust → TS persistence and production isolation |
+| `make verify` | Builds, tests, OpenAPI/schema, format/lint/Clippy |
+| `make test-bench test-report` | Measurement validity and analysis/controller checks |
+
+For a small, non-publishable benchmark on the verified Mac build:
 
 ```sh
-RUSTBUCKET_TARGET=typescript \
-RUSTBUCKET_BINARY=services/typescript/dist/main.js \
-RUSTBUCKET_TEST_BINARY=dist/tests/service/test-main.js npm run test:contract
+make bench-smoke RUN_ID=unique-smoke-001 PROFILE=write-small
+make report RUNS=results/raw/unique-smoke-001
+.venv/bin/python bench/runner/campaign.py --campaign-id unique-campaign --dry-run
+# After committing the reviewed settings, on AC, with about four hours available:
+make bench-ab CAMPAIGN_ID=unique-campaign
 ```
 
-For Rust, use RUSTBUCKET_TARGET=rust and absolute executable
-paths. Expected responses are never conditional on target. Missing binaries,
-barriers, prerequisites or tests fail rather than skip. Test hooks are unavailable
-from the production entrypoint. `make verify` now includes service acceptance;
-it is not merely a harness self-check.
+Run IDs must be unique. The guarded v2 full plan keeps the original E1/E2 settings
+and uses the verified recovery schedule. It has not itself been run end to end;
+the completed campaign used the separately documented historical continuation.
+Binary provenance is deliberately host-specific: other hosts must establish
+reviewed build evidence before measurement, not bypass checks. See
+[reproduction](docs/reproduction.md) for raw archives, figures, exact scope and
+[benchmark commands](bench/README.md). Smoke results are never performance claims.
 
-Use `python3 scripts/inspect-db.py /absolute/path/to/logs.db` after stopping the
-service for independent row/schema/integrity inspection. It opens read-only and
-never initializes a database. Local bulk artifacts live under ignored work/;
-small reviewed evidence is under docs/evidence/. The real preliminary benchmark runner and reproduction commands are in
-[bench/README.md](bench/README.md). Results remain preliminary until matched A/B
-trials and all later gates pass.
-
-
-Rust verification (from the repository root with the pinned Rust toolchain):
-
-```sh
-make build-rust
-make test-rust
-make test-interop
-make verify-rust
-DB_PATH=/absolute/path/to/logs.db PORT=3000 make run-rust
-```
-
-Stop the other service before reusing its database. Both obey the same contract;
-see [migration status](docs/migration.md) for tested handoff and native SQLite
-compile-option differences. The production Rust executable is
-`target/release/rustbucket`; test-only fault binaries are built separately under
-`target/test-hooks`. A passing contract suite is not a benchmark result.
-
-The calibrated, replicated Mac campaign is prepared but has not run. Its reviewed
-rates, SLO, remaining approval/power prerequisites and approximately four-hour
-maximum schedule are in [the campaign review](docs/campaign-review.md).
-`make bench-ab CAMPAIGN_ID=unique-campaign` enforces the committed configuration
-and correctness preflight before measurement. No final migration verdict exists.
+[Architecture](docs/architecture.md), [migration](docs/migration.md),
+[methodology](docs/methodology.md), [AI workflow](docs/ai-workflow.md) and
+[progress](docs/progress.md) record the implementation and evidence. The
+[master plan](docs/CODEX_MASTER_PLAN.md) and [contract](spec/behavior.md) remain
+authoritative. No push or deployment has occurred. Licensed under [Apache-2.0](LICENSE), as selected by the repository owner.

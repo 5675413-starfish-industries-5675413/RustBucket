@@ -1,5 +1,7 @@
 # Exploratory campaign: E1/E2 complete, E3 stopped
 
+> Historical record. The completed campaign is documented in [Phase 5 results](phase5-results.md); current delivery status is in [progress](progress.md).
+
 Phase 5 remains incomplete. This report covers `mac-exploratory-001` and its
 separately recorded continuation at frozen benchmark checkpoint `ea34d09`.
 There are 64 attempted trials: 50 valid E1 runs, 12 valid and one invalid E2 run,

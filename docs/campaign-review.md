@@ -1,5 +1,7 @@
 # Pre-results exploratory campaign review
 
+> Historical record. The completed campaign is documented in [Phase 5 results](phase5-results.md); current delivery status is in [progress](progress.md).
+
 The full campaign has **not run**. The configuration and controller are ready
 for an authorized local checkpoint. This will preserve both baseline tags.
 

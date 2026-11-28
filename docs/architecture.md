@@ -1,4 +1,4 @@
-# TypeScript architecture (implemented, Phase 2)
+# Architecture
 
 Fastify's main thread parses/validates and owns three admission budgets. One
 better-sqlite3 writer Worker and one separate reader Worker own one connection
@@ -37,9 +37,10 @@ use services/typescript/dist/main.js, never the test entrypoint.
 Shared SQL defines four indexes. WAL/FULL, busy timeout, cache, checkpoint, page
 size and schema version are checked on actual connections; reader query_only=ON.
 Existing incompatible or non-writable writer DB files are refused. This is a
-single-writer SQLite architecture; no throughput or migration advantage is claimed.
+single-writer SQLite architecture. Measured whole-stack tradeoffs are reported
+separately in final-report.md.
 
-## Rust equivalent (verified candidate, Phase 4)
+## Frozen Rust equivalent
 
 `services/rust/src/main.rs` owns Axum handlers and shutdown coordination;
 `admission.rs` provides count/byte permits released by ownership drop;

@@ -68,3 +68,15 @@ verify-rust: test-rust test-interop
 	cargo fmt --all --check
 	cargo clippy --locked --all-targets --all-features -- -D warnings
 	git diff --check
+
+.PHONY: test-report demo
+test-report:
+	$(PYTHON_BENCH) -m unittest discover -s tests/report -v
+demo: build-ts build-rust
+	python3 scripts/demo.py
+
+.PHONY: report-campaign
+RAW_ROOT ?= results/raw
+REPORT_DIR ?= work/completed-campaign-report
+report-campaign:
+	$(PYTHON_BENCH) scripts/reproduce-campaign-report.py --raw-root $(RAW_ROOT) --output $(REPORT_DIR)

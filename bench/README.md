@@ -1,4 +1,4 @@
-# Preliminary benchmark tooling
+# Benchmark tooling and reproduction
 
 Install the pinned runtime tools on PATH, then from the repository root:
 
@@ -31,8 +31,8 @@ mismatches. Bulk raw output stays ignored under results/raw/.
 
 The service/contract is frozen. Benchmark tooling evolves separately and records
 its file hashes alongside baseline SHA. A runner change cannot silently replace
-the recorded version of an earlier run. This is not yet a final A/B campaign,
-and none of these provisional rates is a capacity estimate or final SLO.
+the recorded version of an earlier run. Historical preliminary runs remain separate from the completed exploratory
+campaign. See ../docs/phase5-results.md for the final evidence.
 
 Run an exploratory A/B/B/A pilot with fresh databases and paired IDs:
 
@@ -54,7 +54,8 @@ It discloses native compile-option differences instead of treating them as equal
 
 Current Rust binary evidence is macOS ARM64 specific. Reproduction on another
 host requires verified build provenance for that host, not bypassing hash checks.
-No controlled Linux campaign, capacity SLO result, or final charts exist yet.
+No controlled Linux campaign exists. Mac capacity outcomes and final charts
+are documented in ../docs/final-report.md.
 
 Render a verified pilot pair (fresh output directory required):
 
@@ -68,7 +69,7 @@ the verified pair data, input manifest hashes and generated-artifact hashes.
 See docs/phase5-pilot-report.md for actual runs, including invalid high-load
 calibration evidence that must not be used for a capacity ranking.
 
-## Calibrated recorder and pre-results campaign
+## Calibrated recorder and full reproduction
 
 The current recorder stores actual request-body SHA-256 hashes. Python independently
 reconstructs the deterministic payload, verifies its hash, derives UTF-8 byte
@@ -86,13 +87,15 @@ the run. Post-load ledger verification is excluded from the measured phase.
 make bench-ab CAMPAIGN_ID=unique-campaign
 ```
 
-The campaign is configured but **has not run**. Read docs/campaign-review.md and
-bench/experiments/mac-exploratory-v1.json first. Its maximum is 76 full trials,
-14,060 scheduled seconds (~3h54m), plus correctness checks, DB verification and
-reporting. It runs five alternating A/B pairs per equal-load workload, a separate
-SLO-governed capacity search/confirmation, and five recovery pairs. Invalid trials
-are retained without automatic replacement. An invalid E1/E3 measurement stops
-the campaign; SLO failures are legitimate capacity outcomes, not tool successes.
+The historical exploratory campaign is complete; see ../docs/phase5-results.md.
+Future `make bench-ab` defaults to bench/experiments/mac-exploratory-v2.json,
+which retains E1/E2 and uses the verified guarded E3 profile. The original v1
+plan stays available with `--plan bench/experiments/mac-exploratory-v1.json` for
+historical inspection; its E3 scheduler boundary failure is documented, so use v2
+for new collection. The new full v2 orchestration has not been measured end to end.
+Its maximum is 76 trials, 14,070 scheduled seconds (~3h55m), plus tests, builds,
+DB verification and reports. No automatic replacement of invalid trials occurs.
+Invalid E1/E3 stops collection; valid capacity SLO failures are recorded outcomes.
 
 The controller rejects uncommitted benchmark code/configuration, changed tags or
 cross-trial environment/binary/SQLite settings, and non-AC power. It runs the full
@@ -106,3 +109,20 @@ rate passes. `--rate N` explicitly overrides a constant rate and is recorded in
 the manifest; it cannot override a ramp. `--calibration` uses short windows that
 are never accepted as full trials. Final rates and SLO must be committed before
 the full campaign, never selected after seeing its results.
+
+## Regenerate the completed campaign
+
+Restore the three hash-verified raw archives listed in ../docs/reproduction.md
+under results/raw, preserving every run/controller directory name. Then:
+
+```sh
+make report-campaign REPORT_DIR=work/completed-campaign-report-001
+```
+
+This reopens persisted databases, verifies raw artifacts, regenerates five E1
+pair sets plus memory/latency overview, capacity and recovery plots, and compares
+E1 numerical statistics to the reviewed evidence. Inputs remain immutable; output
+must be a new directory outside raw evidence. It can take several minutes to
+inspect millions of acknowledged events. `RAW_ROOT=/path/to/restored/raw` supports
+archives outside the checkout. This is historical report reproduction, not a
+new measurement campaign or a claim that arbitrary future run IDs fit that report.

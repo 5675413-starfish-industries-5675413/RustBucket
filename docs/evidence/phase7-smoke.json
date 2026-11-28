@@ -1,0 +1,58 @@
+{
+  "scope": "Clean-source tooling verification only; battery power; not performance evidence",
+  "pairedReview": "passed",
+  "runs": {
+    "ts": {
+      "runId": "phase7-clean-smoke-ts-001",
+      "status": "valid",
+      "scope": "smoke-not-publishable",
+      "profile": {
+        "batchSize": 1,
+        "cooldownSeconds": 2,
+        "idleSeconds": 1,
+        "measureSeconds": 10,
+        "name": "write-small",
+        "rate": 20,
+        "seed": 12345,
+        "seedRows": 0,
+        "status": "preliminary calibration profile; not final A/B SLO",
+        "version": 1,
+        "vus": 64,
+        "warmupSeconds": 2,
+        "writePercent": 100
+      },
+      "manifestSha256": "6e687105a96c8842a8bc1263604727b1704fbad50f61a4b4e0948e3c7611bd83",
+      "validity": {
+        "checksPassed": true,
+        "reasons": []
+      },
+      "powerSource": "Now drawing from 'Battery Power'"
+    },
+    "rust": {
+      "runId": "phase7-clean-smoke-rust-001",
+      "status": "valid",
+      "scope": "smoke-not-publishable",
+      "profile": {
+        "batchSize": 1,
+        "cooldownSeconds": 2,
+        "idleSeconds": 1,
+        "measureSeconds": 10,
+        "name": "write-small",
+        "rate": 20,
+        "seed": 12345,
+        "seedRows": 0,
+        "status": "preliminary calibration profile; not final A/B SLO",
+        "version": 1,
+        "vus": 64,
+        "warmupSeconds": 2,
+        "writePercent": 100
+      },
+      "manifestSha256": "c933708a061de8175ee703cb51b23acaff9ec3fd3d8bd836c422558e075f4732",
+      "validity": {
+        "checksPassed": true,
+        "reasons": []
+      },
+      "powerSource": "Now drawing from 'Battery Power'"
+    }
+  }
+}

@@ -25,3 +25,18 @@
 - **ADR 010 — imported whitespace:** removed only two trailing Markdown spaces
   from master-plan blockquote lines after a per-file Git whitespace audit; all
   substantive supplied specification text is preserved.
+
+- **ADR 011 — explicit license selection:** on 2026-11-28 the user selected
+  Apache-2.0. This supersedes ADR 004's undecided state. Root LICENSE contains
+  the official text; no fictional authorship was added. Frozen package manifests
+  were preserved rather than changed for postmeasurement metadata.
+- **ADR 012 — measured scope and C decision:** the user authorized exploratory
+  Mac measurements and retained AC gating. The completed results establish a
+  memory benefit on that host, not a capacity ranking or general language claim.
+  Optional optimization C is skipped because the capacity/environment uncertainty
+  does not justify a new tuning experiment. See phase5-results.md/final-report.md.
+- **ADR 013 — future reproduction:** full campaign v2 retains E1/E2 settings and
+  selects the separately verified E3 zero-arrival guard. Historical v1 plans,
+  invalid runs and the measured 95eb702 recovery provenance remain unchanged.
+  New orchestration must be committed before future collection. Local correctness
+  and clean-source reproduction do not stand in for remote Linux CI execution.
