@@ -30,8 +30,8 @@ Run commands from the repository root. Service/tests require Node **26.13.1**,
 npm **11.20.0**, Rust **1.100.0** with rustfmt/clippy, Python 3 and a native C/C++
 build toolchain for SQLite. Measurement additionally requires k6 **2.4.0**,
 SQLite CLI and the pinned Python dependencies below. The measured environment
-used Python **3.15.2**, macOS **26.6.2 ARM64**. Linux CI is correctness-only and
-has not yet been executed remotely. No Windows verification is claimed.
+used Python **3.15.2**, macOS **26.6.2 ARM64**. Linux CI is correctness-only; [GitHub delivery](docs/github-delivery.md) records
+the published run and results. No Windows verification is claimed.
 
 ```sh
 npm ci
@@ -107,4 +107,5 @@ reviewed build evidence before measurement, not bypass checks. See
 [methodology](docs/methodology.md), [AI workflow](docs/ai-workflow.md) and
 [progress](docs/progress.md) record the implementation and evidence. The
 [master plan](docs/CODEX_MASTER_PLAN.md) and [contract](spec/behavior.md) remain
-authoritative. No push or deployment has occurred. Licensed under [Apache-2.0](LICENSE), as selected by the repository owner.
+authoritative. The repository is published on GitHub; no service deployment has
+been performed. Licensed under [Apache-2.0](LICENSE), as selected by the repository owner.

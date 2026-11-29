@@ -21,12 +21,31 @@ npm audit --json > work/npm-audit.json
 On November 28, the real npm audit exited 0 and reported zero known advisories.
 Its dependency count uses npm's own counting semantics and differs from the
 inventory's package-entry count. `docs/evidence/dependency-audit.json` preserves
-the output. Cargo audit was unavailable; no Rust advisory clearance is claimed.
+the output. The subsequent cargo-audit 0.23.0 run exited 0 with zero reported
+vulnerabilities and one informational unmaintained warning for chrono 0.4.45.
+The exact database revision, lockfile hash, output and triage are in
+[evidence/cargo-audit-2026-11-28.json](evidence/cargo-audit-2026-11-28.json).
+No warnings were suppressed. This is a point-in-time result, not clearance.
 Dependencies were not upgraded in either frozen baseline during this review.
 
 CI action commits were resolved from the official `actions` repositories using
 GitHub's tag-ref API. The workflow pins checkout v4.2.2, setup-node v4.4.0,
 setup-python v5.6.0 and upload-artifact v4.6.2 by full SHA. It grants only
 `contents: read`, avoids persisted credentials and does not execute measurements.
-No remote Actions run is claimed. The runner image is `ubuntu-24.04`, which is
-not an immutable image; record actual versions when the first remote run occurs.
+See [GitHub delivery](github-delivery.md) for the actual remote run. The runner
+image is `ubuntu-24.04`, which is not immutable; the job logs preserve its image
+revision and installed tool versions.
+
+## Chrono maintenance warning
+
+[RUSTSEC-2026-0543](https://rustsec.org/advisories/RUSTSEC-2026-0543.html) classifies
+chrono as unmaintained, with no patched version. This is an informational
+maintenance warning, not a reported exploitable vulnerability. RustBucket uses
+chrono for checked Gregorian UTC conversion and canonical formatting; it does
+not depend on chrono-tz. The warning remains relevant to future maintenance.
+
+The measured B baseline remains immutable. The next maintenance change should
+replace chrono in a separately versioned implementation, run the unchanged
+Unicode/date/contract/recovery/interoperability tests and establish new build
+provenance before making any measurements. Do not relabel the old campaign or
+change its lockfile silently. See [future work](future-work.md).

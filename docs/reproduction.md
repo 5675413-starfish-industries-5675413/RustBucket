@@ -116,4 +116,6 @@ not an unsupported promise of cross-platform byte-identical image files.
 
 CI uses Ubuntu 24.04/Python 3.13.2 with the pinned Node/Rust versions and runs
 correctness plus the API demo. It does not run k6 or make performance claims.
-No remote CI execution, push or deployment is included in the local verification.
+The local verification record excludes remote execution. The subsequent
+authorized publication and remote CI result are recorded in github-delivery.md;
+no service deployment was performed.

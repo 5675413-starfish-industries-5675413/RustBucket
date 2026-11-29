@@ -211,6 +211,7 @@ historical campaign and all invalid attempts remain the report's evidence.
 
 The [claims matrix](claims-to-evidence.md) links important assertions to tests,
 source tags and measurements. [Dependency review](dependencies.md) records the
-actual npm audit and unavailable cargo-audit. CI is configured for Linux
-correctness, but no remote execution or controlled Linux measurement is claimed.
+actual npm and cargo audits, including the unmaintained chrono warning.
+[GitHub delivery](github-delivery.md) records remote Linux correctness CI.
+No controlled Linux performance measurement is claimed.
 See [progress](progress.md) for final verification and any unfinished delivery gate.

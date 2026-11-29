@@ -1,7 +1,8 @@
 # Limitations
 
 The completed campaign is exploratory macOS ARM64 evidence. No controlled Linux
-campaign or remote Linux CI execution has occurred. A and B are entire stacks;
+campaign has occurred. Linux correctness CI is tracked in github-delivery.md;
+it is not a performance environment. A and B are entire stacks;
 these measurements do not isolate programming-language effects.
 
 - Host: Apple M4 Pro, 14 logical cores, 48 GiB RAM, macOS 26.6.2. Thermals,
@@ -28,7 +29,7 @@ these measurements do not isolate programming-language effects.
   The shared 512 MiB experiment safety gate is not a public traffic guarantee.
 - No authentication, TLS, retention or public deployment. Default listener is
   loopback; internet exposure needs further design and hardening. Windows process
-  teardown is unverified. CI files are not evidence that GitHub Actions ran.
+  teardown is unverified. Actual GitHub Actions status is recorded separately in github-delivery.md.
 - Baseline binary hashes are build/host-specific. Another host requires reviewed
   provenance and recalibration before measuring. The future full v2 controller
   has offline orchestration checks; the historical E1/E2 plus guarded E3 campaign
@@ -38,3 +39,7 @@ these measurements do not isolate programming-language effects.
 - No reliable development-time log exists. Source lines and dependency counts
   describe maintenance surface, not productivity. The project uses Apache-2.0; dependency licenses are recorded separately.
   Dependency audit results are point-in-time, not clearance.
+
+The Rust audit reports zero vulnerabilities at its recorded database revision but
+one unmaintained chrono warning. No advisory was suppressed; maintenance triage
+is in dependencies.md. A scan cannot prove absence of vulnerabilities.

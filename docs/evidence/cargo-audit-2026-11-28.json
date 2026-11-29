@@ -1,0 +1,86 @@
+{
+  "command": "cargo-audit audit --json --db work/rustsec-advisory-db",
+  "toolVersion": "cargo-audit 0.23.0",
+  "reviewDate": "2026-11-28",
+  "exitCode": 0,
+  "lockfileSha256": "346d8e58fa1465a4843cd49d4e1c56301c54d15adeb5d48f4c7b033f304df104",
+  "result": {
+    "database": {
+      "advisory-count": 1571,
+      "last-commit": "3eebb903ba6c43f60c57dc0e15fa61eef06231d1",
+      "last-updated": "2026-11-28T09:03:49+01:00"
+    },
+    "lockfile": {
+      "dependency-count": 66
+    },
+    "settings": {
+      "target_arch": [],
+      "target_os": [],
+      "severity": null,
+      "ignore": [],
+      "informational_warnings": [
+        "unmaintained",
+        "unsound",
+        "notice"
+      ]
+    },
+    "vulnerabilities": {
+      "found": false,
+      "count": 0,
+      "list": []
+    },
+    "warnings": {
+      "unmaintained": [
+        {
+          "kind": "unmaintained",
+          "package": {
+            "name": "chrono",
+            "version": "0.4.45",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "1aa79e62e7697b8e29b513a68abacf485adcd1fe8284a4316c5ae868e6633327",
+            "dependencies": [
+              {
+                "name": "num-traits",
+                "version": "0.2.19",
+                "source": "registry+https://github.com/rust-lang/crates.io-index"
+              }
+            ],
+            "replace": null
+          },
+          "advisory": {
+            "id": "RUSTSEC-2026-0543",
+            "package": "chrono",
+            "title": "chrono is unmaintained",
+            "description": "The chrono crate is unmaintained; all versions are affected.\n\nRecommended alternatives:\n\n- [jiff](https://crates.io/crates/jiff)\n- [time](https://crates.io/crates/time)",
+            "date": "2026-09-14",
+            "aliases": [],
+            "related": [],
+            "collection": "crates",
+            "categories": [],
+            "keywords": [],
+            "cvss": null,
+            "informational": "unmaintained",
+            "references": [],
+            "source": null,
+            "url": "https://github.com/chronotope/chrono/issues/1768",
+            "withdrawn": null,
+            "license": "CC0-1.0",
+            "expect-deleted": false
+          },
+          "affected": null,
+          "versions": {
+            "patched": [],
+            "unaffected": []
+          }
+        }
+      ]
+    }
+  },
+  "triage": {
+    "RUSTSEC-2026-0543": {
+      "classification": "informational maintenance risk, not a reported vulnerability",
+      "usage": "chrono 0.4.45 performs validated Gregorian UTC conversion and canonical formatting; no chrono-tz dependency",
+      "decision": "Retain immutable measured B baseline; prioritize separately versioned maintenance replacement with unchanged contract/date/interop tests and new build provenance. No suppression or vulnerability-free claim."
+    }
+  }
+}

@@ -3,7 +3,7 @@
 ## Current state — November 28, 2026
 
 **Phase 5 PASS for the authorized exploratory Mac campaign; Phase 6 skipped by
-explicit evidence-based decision; Phase 7 local delivery PASS.** Canonical Linux testing
+explicit evidence-based decision; Phase 7 delivery PASS; GitHub published and Linux correctness CI PASS.** Canonical Linux testing
 has not run. No general language-speed or capacity-winner claim is supported.
 See [Phase 5 results](phase5-results.md) for commands, files, figures and caveats.
 
@@ -14,7 +14,8 @@ Both baseline tags remain unchanged: TypeScript `041d5ea`, equivalent Rust
 This user-approved final delivery checkpoint adds reporting sources, figures, CI,
 final documentation, guarded future reproduction tooling and Apache-2.0.
 Its exact commit is the Git commit containing this completed progress record.
-No push, deployment or history rewrite occurred. No benchmark remains running.
+The subsequent user-authorized GitHub update published main and both baseline
+tags. No deployment or history rewrite occurred. No benchmark remains running.
 
 | Phase | Status | Evidence |
 |---|---|---|
@@ -25,7 +26,7 @@ No push, deployment or history rewrite occurred. No benchmark remains running.
 | 4 equivalent Rust B | PASS | Verified tag 8d3aa36; original 128-check gate and interop |
 | 5 matched A/B | PASS, exploratory scope | 25 E1 pairs; frozen E2 search/confirmations; five guarded E3 pairs; independent audits/figures |
 | 6 optional C | SKIPPED | No justified optimization experiment before resolving capacity/environment uncertainty |
-| 7 final delivery | LOCAL PASS | CI/config/docs/clean-source/API/smoke/raw-report reproduction checked; local checkpoint authorized |
+| 7 final delivery | PASS | Local reproduction plus published checkpoint and actual Linux CI: 325 checks/demo passed |
 
 ## Verified campaign outcome
 
@@ -73,8 +74,8 @@ censored capacity search. These data compare whole implementations, not language
 
 - Added correctness-only Linux CI with pinned official action commits, read-only
   permissions, finite timeout, locked installs, shared failure/interop tests,
-  report tests and API/restart demo. YAML structure checked locally; no remote
-  execution or performance claim.
+  report tests and API/restart demo. The subsequent Linux run passed; no CI
+  performance claim is made.
 - Added a guarded full-campaign v2 plan and CLI default; E1/E2 unchanged, E3 uses
   the verified zero-arrival guard. Offline tests verify schedule preservation,
   launch failure/no-retry behavior and default dispatch. It has not been measured
@@ -95,7 +96,8 @@ censored capacity search. These data compare whole implementations, not language
   This was a local clone plus candidate overlay, not a committed release checkout
   or empty-machine network install. Both clean TS/Rust smoke runs passed; each
   used 10 s measured load and was explicitly non-publishable (battery power).
-- npm audit exited 0 with zero known advisories; cargo-audit unavailable. Inventory
+- npm audit exited 0 with zero known advisories. The subsequent cargo-audit scan
+  reported zero vulnerabilities and one informational chrono maintenance warning. Inventory
   records 86 npm dependency entries and 65 Cargo packages with declared licenses.
   Physical source lines: TS 786 / Rust 1,496; not productivity evidence.
 - Frozen services/contracts and both baseline tags remain unchanged. Source scan
@@ -118,13 +120,37 @@ Exact changed files, commands/results, log hashes and remaining limits are in
 logs are supplied outside Git in the outputs delivery packages. The final report
 is `docs/final-report.md`; the claims matrix is `docs/claims-to-evidence.md`.
 
-The user explicitly approved the final local checkpoint on November 28, 2026.
-Delivery packages include the verified source and complete local Git history;
-both baseline tags remain fixed. No push, deployment, tag movement or history
-rewrite was authorized or performed.
+The user approved the final local checkpoint and then requested the GitHub update.
+Commit `444619c6cf381dc202fd0782a6a2362a1346b97a` and both unchanged baseline tags
+were atomically pushed to the previously empty public repository. The outgoing
+history scan checked 260 blobs without selected credential/personal-path matches
+or blobs over 2 MB. This is a bounded scan, not a security clearance.
 
-**Next external step, if authorized:** push the reviewed repository and execute
-its Linux correctness workflow. Remote GitHub Actions and controlled Linux
-measurements remain unexecuted, not secretly labeled as passed. Cargo audit is
-still unavailable. The future full v2 campaign has offline orchestration tests,
-not another measured run; no new campaign is required to deliver this evidence.
+## GitHub and audit follow-through
+
+[Linux CI run 46217032362](https://github.com/5675413-starfish-industries-5675413/RustBucket/actions/runs/46217032362)
+passed on the exact implementation checkpoint: **325 checks**, production builds,
+format/lint/Clippy/spec checks, TS → Rust → TS demo and offline campaign-plan
+validation. Ubuntu 24.04.5/image 20261122.23.1; Python 3.13.2; pinned Node/Rust.
+Commands: `make verify test-bench test-report`, `make demo`, campaign `--dry-run`.
+Run metadata, commands and saved log hash are in `docs/evidence/github-publication.json`.
+No k6 or performance campaign ran on CI.
+
+Installed cargo-audit **0.23.0** in workspace-local tools. Actual command
+`cargo-audit audit --json --db work/rustsec-advisory-db` exited 0: zero reported
+vulnerabilities, one unmaintained chrono 0.4.45 warning (RUSTSEC-2026-0543).
+The advisory database revision, output and explicit triage are recorded in
+`docs/evidence/cargo-audit-2026-11-28.json`. No warning was suppressed and no
+frozen dependency was changed. This is not a vulnerability-free claim.
+
+The current follow-through changes only documentation and evidence. Its exact
+files are listed in `docs/evidence/github-followthrough-files.json`. JSON/local
+links, whitespace and protected baseline diffs are checked before committing;
+its push triggers the unchanged Linux workflow again. No deployment, tag movement
+or history rewrite is part of this work.
+
+**Next engineering work:** replace chrono in a separately versioned maintenance
+implementation with unchanged contract/date/recovery/interop acceptance, and
+prepare a controlled Linux host if stronger performance conclusions are needed.
+See `docs/future-work.md`. Neither task permits relabeling the completed Mac
+campaign. No new long-running measurement or service deployment is underway.

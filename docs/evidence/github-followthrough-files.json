@@ -1,0 +1,28 @@
+{
+  "baseCommit": "444619c6cf381dc202fd0782a6a2362a1346b97a",
+  "scope": "Publication/CI/dependency-audit evidence and current documentation only",
+  "files": [
+    "README.md",
+    "docs/ai-workflow.md",
+    "docs/claims-to-evidence.md",
+    "docs/dependencies.md",
+    "docs/evidence/cargo-audit-2026-11-28.json",
+    "docs/evidence/github-followthrough-files.json",
+    "docs/evidence/github-publication.json",
+    "docs/final-report.md",
+    "docs/future-work.md",
+    "docs/github-delivery.md",
+    "docs/limitations.md",
+    "docs/migration.md",
+    "docs/progress.md",
+    "docs/reproduction.md"
+  ],
+  "checks": [
+    "JSON parsed",
+    "Markdown local links checked",
+    "git diff --check",
+    "frozen TypeScript/shared source diff zero",
+    "frozen Rust source diff zero"
+  ],
+  "next": "Push documentation/evidence checkpoint and monitor its unchanged Linux workflow"
+}

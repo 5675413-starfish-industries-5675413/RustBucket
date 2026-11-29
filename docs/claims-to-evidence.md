@@ -17,15 +17,15 @@ Historical raw trials retain their original source/tool hashes.
 | No established capacity ranking | capacity search/confirmation, invalid B750 with 65 drops; figures/capacity.png | Confirmed tested rates are not exact ceilings |
 | Recovery under tested overload | ten guarded v2 runs, figures/recovery-timeline.png | First 5-second bin, not instantaneous; B median rejection higher |
 | Every recorded 201 checked in valid trials | three independent audits in phase5-complete-summary.json, 18,413,260 exact matches | Across separate DBs; ambiguous outcomes remain distinct |
-| Reproducible local build/API/smoke | clean source export, fresh locked installs/builds, demo, smoke and report checks | Same host/caches; not a verified remote Linux checkout |
-| CI configuration exists | .github/workflows/ci.yml, pinned official action SHAs, local equivalent checks | Workflow not remotely run; no CI performance claim |
-| Dependency review | evidence/dependency-inventory.json and dependency-audit.json | npm zero known advisories at review; cargo-audit unavailable |
+| Reproducible local build/API/smoke | clean source export, fresh locked installs/builds, demo, smoke and report checks | Local smoke/report reproduction on Mac; separate Linux CI run in github-delivery.md |
+| CI configuration exists | .github/workflows/ci.yml, pinned official action SHAs, local equivalent checks | Remote run/status in github-delivery.md; no CI performance claim |
+| Dependency review | evidence/dependency-inventory.json and dependency-audit.json | npm/cargo zero reported vulnerabilities at review; chrono unmaintained warning retained |
 | Apache-2.0 project license | explicit user selection; official root LICENSE | Third-party terms remain separate |
 
 Unsupported claims deliberately excluded: pure-language speedup, a sustainable
 capacity winner, universal latency improvement, exactly-once delivery, proven
 power-failure durability, vulnerability-free software, independent human security
-review, controlled Linux performance, or a remote CI pass.
+review, controlled Linux performance, or a remote CI pass without the associated run evidence.
 
 Final report tables are derived from reviewed JSON, including unfavorable
 outcomes and full trial ranges. Benchmark archives retain invalid runs and launch

@@ -1,0 +1,54 @@
+{
+  "reviewDate": "2026-11-28",
+  "repository": "https://github.com/5675413-starfish-industries-5675413/RustBucket",
+  "authorization": "User requested access check followed by GitHub update and remaining work",
+  "prePushRepository": "empty, public, push permission present, Actions enabled",
+  "publishedCommit": "444619c6cf381dc202fd0782a6a2362a1346b97a",
+  "baselineTags": {
+    "baseline/typescript-v1": "041d5eaed0c1330e7dcde175afb576dc90ef49f0",
+    "baseline/rust-equivalent-v1": "8d3aa36d30137a3dde5ec7de3c352c96a36438ed"
+  },
+  "pushCommand": "git push --atomic -u origin main:main refs/tags/baseline/typescript-v1:refs/tags/baseline/typescript-v1 refs/tags/baseline/rust-equivalent-v1:refs/tags/baseline/rust-equivalent-v1",
+  "pushExitCode": 0,
+  "historyScan": {
+    "blobCount": 260,
+    "matches": [],
+    "blobsOver2MB": [],
+    "scope": "Bounded pre-publication scan, not security clearance"
+  },
+  "ci": {
+    "runId": 46217032362,
+    "jobId": 141203356613,
+    "conclusion": "success",
+    "createdAt": "2026-11-29T02:42:18Z",
+    "event": "push",
+    "headSha": "444619c6cf381dc202fd0782a6a2362a1346b97a",
+    "status": "completed",
+    "updatedAt": "2026-11-29T02:44:58Z",
+    "url": "https://github.com/5675413-starfish-industries-5675413/RustBucket/actions/runs/46217032362",
+    "runner": {
+      "os": "Ubuntu 24.04.5",
+      "image": "ubuntu-24.04",
+      "imageVersion": "20261122.23.1",
+      "node": "26.13.1",
+      "npm": "11.20.0",
+      "rust": "1.100.0",
+      "python": "3.13.2"
+    },
+    "verifiedChecks": 325,
+    "serviceAndBenchmarkChecks": 286,
+    "offlineReportChecks": 39,
+    "demoStages": 3,
+    "commands": [
+      "make verify test-bench test-report",
+      "make demo",
+      ".venv/bin/python bench/runner/campaign.py --campaign-id ci-plan-only --dry-run"
+    ],
+    "jobLogSha256": "39279fe95033fdeaaf92df24230b0c995679d6e7c5aace517d59ec65da047df8",
+    "scope": "Correctness only; no k6 or controlled Linux performance measurements"
+  },
+  "changesToFrozenSources": false,
+  "tagMovement": false,
+  "historyRewrite": false,
+  "serviceDeployment": false
+}

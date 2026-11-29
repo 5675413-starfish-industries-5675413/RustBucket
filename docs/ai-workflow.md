@@ -4,8 +4,10 @@ This record describes observed work and decisions, not estimated productivity or
 an invented human-review narrative. The user established the technical plan,
 required frozen TypeScript-first sequencing, approved local checkpoints and
 selected the exploratory Mac scope when a controlled Linux host was unavailable.
-They retained the AC requirement and later selected Apache-2.0. No push or
-deployment was authorized or performed.
+They retained the AC requirement and later selected Apache-2.0. After approving
+the final local checkpoint, they explicitly requested the GitHub update. Main
+and both unchanged baseline tags were then published. No service deployment
+was requested or performed.
 
 The agent implemented both services, the independent shared HTTP/process
 harness, deterministic failure barriers, measurement recorder and analysis.
@@ -50,6 +52,6 @@ tests, never as benchmark measurements. Figures are generated from hash-checked
 raw runs and independently inspected, not drawn with invented values.
 
 No reliable agent/human labor-time accounting exists. Line counts are physical
-source counts, not a productivity comparison. No independent human code audit or
-remote CI pass is claimed. Remaining platform, audit and measurement limitations
+source counts, not a productivity comparison. No independent human code audit is claimed. Remote CI evidence is recorded in
+github-delivery.md. Remaining platform, audit and measurement limitations
 are explicit in limitations.md and progress.md.
