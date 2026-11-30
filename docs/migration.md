@@ -45,3 +45,18 @@ Linux correctness run also passed; see github-delivery.md.
 The completed exploratory campaign used new interleaved frozen A/B trials; see
 [final report](final-report.md). Earlier TypeScript-only runs remain preliminary
 and were not pooled with the final comparison. No optimized C variant was run.
+
+## M1 maintenance variant (Rust 0.1.1)
+
+Branch `maintenance/chrono-replacement-v1` replaces only the calendar conversion
+and formatting dependency with time 0.3.55. Strict lexical validation is unchanged.
+The two changed conversion paths still use UTC integer milliseconds and emit
+exactly three fractional digits. No schema, queue, transaction, worker, durability
+or HTTP contract changed. This is dependency maintenance, not optimized C or a
+new performance comparison. Published main and A/B baseline tags remain fixed.
+
+The original 117-case external suite passed against M1; TS → M1 → TS and a direct
+production B → M1 → B database handoff passed. A separate native test checks all
+2,932,897 supported Gregorian dates against epoch-day arithmetic. Exact commands,
+build/native metadata, audits and caveats are in maintenance-m1.md. Frozen B
+evidence is never overwritten; the original benchmark runner rejects M1 as B.

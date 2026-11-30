@@ -2,6 +2,13 @@
 
 One API. Two implementations. Measurable tradeoffs.
 
+**Maintenance branch M1:** this checkout builds Rust `0.1.1` with `time 0.3.55`
+in place of unmaintained `chrono`. It is a separately verified, unbenchmarked
+variant. The published comparisons below refer only to frozen A/B. Use the
+comparison checkout at `a9fe4b0` (with both baseline tags) for the frozen benchmark
+commands; this branch intentionally fails the B source guard. See
+[M1 maintenance and verification](docs/maintenance-m1.md).
+
 RustBucket is a SQLite log-ingestion service implemented in TypeScript and Rust,
 with a frozen HTTP contract, shared external tests and a measured migration
 experiment. Both backends implement atomic batches, bounded admission and

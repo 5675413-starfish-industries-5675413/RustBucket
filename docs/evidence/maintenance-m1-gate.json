@@ -1,0 +1,115 @@
+{
+  "variant": "M1-maintenance-time-0.3.55",
+  "packageVersion": "0.1.1",
+  "reviewDate": "2026-11-29",
+  "status": "local-gate-passed-remote-ci-pending",
+  "baseCommit": "a9fe4b08215db3b34df6fa135993efa65f9d403b",
+  "branch": "maintenance/chrono-replacement-v1",
+  "files": [
+    "Cargo.lock",
+    "README.md",
+    "docs/dependencies.md",
+    "docs/evidence/maintenance-m1-audit.json",
+    "docs/evidence/maintenance-m1-dependencies.json",
+    "docs/evidence/maintenance-m1-gate.json",
+    "docs/evidence/maintenance-m1-runtime.json",
+    "docs/future-work.md",
+    "docs/linux-host-preparation.md",
+    "docs/maintenance-m1.md",
+    "docs/migration.md",
+    "docs/progress.md",
+    "scripts/record-maintenance.ts",
+    "services/rust/Cargo.toml",
+    "services/rust/src/validation.rs",
+    "services/rust/tests/calendar_compatibility.rs"
+  ],
+  "commands": [
+    {
+      "command": "cargo check",
+      "exitCode": 0,
+      "purpose": "Resolve exact new dependency and check compile"
+    },
+    {
+      "command": "cargo test --locked --test calendar_compatibility",
+      "exitCode": 0,
+      "testsPassed": 2
+    },
+    {
+      "command": "caffeinate -i make verify test-bench test-report demo",
+      "exitCode": 0,
+      "testsPassed": 327,
+      "demo": "TS -> M1 -> TS passed"
+    },
+    {
+      "command": "node dist/scripts/record-maintenance.js docs/evidence/maintenance-m1-runtime.json",
+      "exitCode": 0
+    },
+    {
+      "command": "python3 scripts/dependency-inventory.py",
+      "exitCode": 0
+    },
+    {
+      "command": "cargo-audit audit --json --db work/rustsec-advisory-db",
+      "exitCode": 0,
+      "vulnerabilities": 0,
+      "informationalWarnings": 0
+    },
+    {
+      "command": "node work/maintenance-handoff.mjs",
+      "exitCode": 0,
+      "note": "Second driver invocation after correcting serialization; original driver error retained"
+    },
+    {
+      "command": "bench.runner.run.verify_frozen('rust')",
+      "expectedRejection": "git diff against frozen B fails before any measurement"
+    }
+  ],
+  "nativeCalendarDays": 2932897,
+  "handoff": {
+    "status": "passed",
+    "scope": "Production B -> M1 -> B on one DB; boundary timestamps, Unicode/NUL, rollback and duplicate compatibility",
+    "stages": [
+      "B committed four date-boundary events",
+      "M1 read B, rejected duplicate atomically, committed new event",
+      "B read M1 data and rejected its duplicate after handback"
+    ],
+    "exactRows": 5,
+    "frozenBinarySha256": "8afd6b023686a932068e9ca99c0ff294b67dab594017921ec039a7d23bbff733",
+    "maintenanceBinarySha256": "a3dfab51020c585a5f688b9b11eb51761055fef532ae7c2ed8924b3bcf4c39d3"
+  },
+  "dependencyChange": {
+    "removed": [
+      "autocfg",
+      "chrono",
+      "num-traits"
+    ],
+    "added": [
+      "deranged",
+      "num-conv",
+      "powerfmt",
+      "time",
+      "time-core"
+    ],
+    "unchangedExistingThirdPartyPackages": 62
+  },
+  "logsSha256": {
+    "work/maintenance-cargo-check.log": "5faf05a306220d4dc17fda6d10b6d79abf04d104745f272981685185501d225a",
+    "work/maintenance-calendar-tests.log": "f1df1eb112e8cb30d5fd8834490a2fae290d4ddd0507453e1a9907d549c465cb",
+    "work/maintenance-full-verification.log": "4ccb9431612e8362ae951256c91b04f15d8bca74e6cdfd0c103423b51312ce16",
+    "work/maintenance-runtime-record.log": "460c599f6e5d71997e040fdca3cc196a1f57dafd0c01a6284c74e68204abfb03",
+    "work/maintenance-cargo-audit.json": "49f49e0e72534e303dcba68192a97006970e49c3e29d0e3bcb1445e6d17e9f45",
+    "work/maintenance-handoff-error.log": "c746b350337700a27ffb4050cd2d8400485578565633d9373eb55ce3e6b5861a",
+    "work/maintenance-handoff-002.json": "b5c662ebea3154f65ed14c18f387463afd7eee559dbad5c7179c565db6c5d978",
+    "work/maintenance-benchmark-guard.json": "7659296f92a74e6c31ea181ce0d2902b9626533330f92c6525d29eab2021936b"
+  },
+  "frozenContractTestsModified": false,
+  "baselineTagsMoved": false,
+  "performanceMeasurements": [],
+  "risks": [
+    "M1 is unbenchmarked; no performance effect is claimed",
+    "Point-in-time advisory data only",
+    "Main adoption needs version-aware frozen B benchmark checkout; this branch is separate",
+    "Controlled Linux performance host unavailable, explicitly confirmed by user"
+  ],
+  "next": "Publish maintenance branch/PR, verify actual Linux CI, preserve main/baselines"
+}

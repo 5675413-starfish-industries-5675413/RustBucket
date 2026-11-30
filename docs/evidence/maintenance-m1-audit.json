@@ -1,0 +1,36 @@
+{
+  "variant": "M1-maintenance-time-0.3.55",
+  "reviewDate": "2026-11-29",
+  "toolVersion": "cargo-audit 0.23.0",
+  "command": "cargo-audit audit --json --db work/rustsec-advisory-db",
+  "exitCode": 0,
+  "lockfileSha256": "f1f2497f08592b87076ffc784fa9e8ae331c2518aba28ff6057576f05c08ed05",
+  "result": {
+    "database": {
+      "advisory-count": 1571,
+      "last-commit": "3eebb903ba6c43f60c57dc0e15fa61eef06231d1",
+      "last-updated": "2026-11-28T09:03:49+01:00"
+    },
+    "lockfile": {
+      "dependency-count": 68
+    },
+    "settings": {
+      "target_arch": [],
+      "target_os": [],
+      "severity": null,
+      "ignore": [],
+      "informational_warnings": [
+        "unmaintained",
+        "unsound",
+        "notice"
+      ]
+    },
+    "vulnerabilities": {
+      "found": false,
+      "count": 0,
+      "list": []
+    },
+    "warnings": {}
+  },
+  "scope": "Point-in-time maintenance lockfile scan. Frozen B and its historic warning are unchanged."
+}
