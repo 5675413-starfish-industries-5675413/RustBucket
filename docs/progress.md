@@ -2,13 +2,15 @@
 
 ## Current state — December 3, 2026
 
-**M2 maintenance and frozen-build reproduction: local gate PASS; remote CI and
-main adoption pending.** This candidate is on `maintenance/chrono-replacement-v1`,
-following published M1 checkpoint `f13de50`. Main remains `a9fe4b0`; frozen tags
-A `041d5ea` and B `8d3aa36` are unchanged. No deployment or new performance campaign
-occurred. Phases 0–5 and 7 remain complete within the authorized exploratory Mac
-scope; optional optimization C was skipped. [The final report](final-report.md)
-remains authoritative for performance results. Maintenance is not optimized C.
+**M2 maintenance and frozen-build reproduction: local and Linux gates PASS.**
+Implementation commit `0af7351122233a16c1c1e563074cf94f4d170c9f` contains the verified
+changes. Publication/adoption is tracked by [PR #2](https://github.com/5675413-starfish-industries-5675413/RustBucket/pull/2).
+PR #1 was independently merged at its older M1 head while this work was underway;
+that merge (`b73481d`) was preserved, and M2 was submitted as a follow-up.
+Frozen tags A `041d5ea` and B `8d3aa36` are unchanged. No deployment or new
+performance campaign occurred. Phases 0–5 and 7 remain complete within the
+exploratory Mac scope; optional optimization C was skipped. [The final report](final-report.md)
+remains authoritative for performance. Maintenance is not optimized C.
 
 ## Implemented
 
@@ -59,15 +61,33 @@ hashes and smoke manifests are in [the M2 gate](evidence/maintenance-m2-gate.jso
 Raw logs and the independent handoff driver are retained outside Git. Historical
 [M1 evidence](maintenance-m1.md) and [publication](github-delivery.md) remain intact.
 
+## Linux verification and publication
+
+Actual [implementation CI](https://github.com/5675413-starfish-industries-5675413/RustBucket/actions/runs/47226064573)
+passed **335 checks**, production builds, spec/lint/format/Clippy, the three-stage
+persistence demo and offline campaign validation on Ubuntu 24.04 x86_64. Counts
+were checked from the downloaded log. [CI evidence](evidence/maintenance-m2-ci.json)
+records the exact head, job, commands and log hashes. The follow-through updates
+`docs/progress.md`, `docs/maintenance-m2.md`, `docs/dependencies.md`,
+`docs/future-work.md`, `docs/linux-host-preparation.md` and that new CI record.
+No source or test changed after local verification. CodeRabbit skipped review;
+its status is not treated as an independent code review. The agent reviewed the
+changed code, source invariants and reproduction evidence.
+
+The final PR head must pass its own checks before merge; live checks and merge
+state are linked through PR #2. The external maintenance delivery manifest retains
+final head/main CI results and Git references without creating a recursive chain
+of commits just to record each documentation commit's CI.
+
 ## Next and limitations
 
-Publish this verified candidate to PR #1, check actual Linux CI and review before
-main adoption. Then service commands may build M2 while `bench-frozen-*` continues
-to reproduce A/B from the fixed comparison commit. M2 remains unbenchmarked; no
-claims are transferred from B to M2.
+The remaining planned experiment is controlled Linux performance collection.
+The user confirmed **no prepared Linux host is available**, so that work is
+blocked on the host. [Host preparation](linux-host-preparation.md) describes the
+required environment and reviewed build provenance. Frozen binary hashes
+intentionally reject unmatched builds; CI correctness is not Linux benchmark
+evidence. No infrastructure was provisioned or deployed.
 
-The user confirmed **no prepared Linux host is available**. Controlled performance
-collection remains blocked on that prerequisite. [Host preparation](linux-host-preparation.md)
-describes the required environment and reviewed build provenance. The current
-frozen binary hashes intentionally reject unmatched builds; CI correctness is
-not Linux benchmark evidence. No infrastructure was provisioned or deployed.
+Current service commands build M2; `bench-frozen-*` reproduces A/B from the fixed
+comparison commit. M2 remains unbenchmarked; no performance claims transfer from
+B to M2. Future measurements need their own declared comparison and protocol.

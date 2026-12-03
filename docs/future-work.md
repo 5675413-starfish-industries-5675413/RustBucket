@@ -5,10 +5,11 @@ M2 addresses the newly yanked dependency and adds isolated frozen-build
 reproduction; [maintenance verification](maintenance-m2.md) records its gate.
 No new performance campaign or service deployment is included.
 
-1. **Maintenance adoption:** finish PR review and actual Linux correctness CI,
-   then adopt M2 on main while retaining the immutable A/B tags and comparison
-   checkout. Current service commands build M2; `bench-frozen-*` commands build
-   historical A/B. M2 has no performance claim.
+1. **Maintenance:** M2 passed local and actual Linux correctness CI. Publication
+   and adoption are tracked by [PR #2](https://github.com/5675413-starfish-industries-5675413/RustBucket/pull/2).
+   Current service commands build M2; `bench-frozen-*` builds historical A/B.
+   Preserve the tags/comparison checkout and keep future maintenance revisions
+   separate from benchmark conclusions. M2 has no performance claim.
 2. **Controlled performance evidence:** a dedicated Linux x86_64 host remains
    unavailable. Prepare and record CPU, memory, filesystem/storage, power and
    generator environment before establishing new build provenance, calibration

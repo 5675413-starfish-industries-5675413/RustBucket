@@ -44,5 +44,6 @@ See [gate evidence](evidence/maintenance-m2-gate.json),
 [audit](evidence/maintenance-m2-audit.json) and
 [inventory](evidence/maintenance-m2-dependencies.json). Candidate runtime metadata
 records its parent commit and dirty state; source hashes identify the tested
-contents. PR CI and final publication status are recorded in progress.md and the
+contents. Actual [Linux implementation CI](evidence/maintenance-m2-ci.json) also passed
+335 checks and the persistence demo. Final publication status is in progress.md and the
 external maintenance delivery manifest. M2 has no performance measurements.

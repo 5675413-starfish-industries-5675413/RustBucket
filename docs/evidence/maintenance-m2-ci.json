@@ -1,0 +1,33 @@
+{
+  "variant": "M2-maintenance-pin-project-lite-0.2.19",
+  "reviewDate": "2026-12-03",
+  "run": {
+    "conclusion": "success",
+    "createdAt": "2026-12-03T23:18:21Z",
+    "event": "push",
+    "headSha": "0af7351122233a16c1c1e563074cf94f4d170c9f",
+    "status": "completed",
+    "updatedAt": "2026-12-03T23:21:42Z",
+    "url": "https://github.com/5675413-starfish-industries-5675413/RustBucket/actions/runs/47226064573"
+  },
+  "jobId": 144680568176,
+  "platform": "Ubuntu 24.04 x86_64",
+  "tests": {
+    "node": 252,
+    "rust": 11,
+    "python": 72,
+    "total": 335
+  },
+  "commands": [
+    "make verify test-bench test-report",
+    "make demo",
+    ".venv/bin/python bench/runner/campaign.py --campaign-id ci-plan-only --dry-run"
+  ],
+  "demo": "All three independent persistence stages passed",
+  "logsSha256": {
+    "work/maintenance-m2-ci-implementation.log": "b739f872467b8bce592d9c1e977f32a4547c9ea1c6552e2c4c99cd322718821f",
+    "work/maintenance-m2-ci-implementation-run.json": "7e702c6769464104f325c81d3ac6e047cf7d8366bd056956b385bdff88917f5d"
+  },
+  "scope": "Actual Linux correctness; not performance evidence",
+  "review": "Agent reviewed changed code and evidence; CodeRabbit reported skipped review, not an independent approval."
+}

@@ -51,11 +51,10 @@ maintenance warning, not a reported exploitable vulnerability. RustBucket uses
 chrono for checked Gregorian UTC conversion and canonical formatting; it does
 not depend on chrono-tz. The warning remains relevant to future maintenance.
 
-The measured B baseline remains immutable. The next maintenance change should
-replace chrono in a separately versioned implementation, run the unchanged
-Unicode/date/contract/recovery/interoperability tests and establish new build
-provenance before making any measurements. Do not relabel the old campaign or
-change its lockfile silently. See [future work](future-work.md).
+The measured B baseline remains immutable. M1 replaced chrono in a separately
+versioned implementation; M2 addressed the later pin-project-lite yank. Both
+received fresh verification/provenance. Do not relabel the old campaign or change
+its lockfile silently. See [M2 verification](maintenance-m2.md).
 
 ## M1 follow-up status — December 3
 
