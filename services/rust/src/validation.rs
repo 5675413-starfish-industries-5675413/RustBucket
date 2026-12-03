@@ -2,8 +2,8 @@ use crate::{
     errors::Result,
     json::{self, Node},
 };
-use chrono::{DateTime, Datelike, NaiveDate, SecondsFormat};
 use std::collections::HashSet;
+use time::{Date, Month, OffsetDateTime, Time};
 
 #[derive(Debug, Clone)]
 pub struct Event {
@@ -74,17 +74,29 @@ pub fn timestamp(s: &str) -> Option<i64> {
     if hour > 23 || minute > 59 || second > 59 {
         return None;
     }
-    Some(
-        NaiveDate::from_ymd_opt(year as i32, n(5, 7)?, n(8, 10)?)?
-            .and_hms_milli_opt(hour, minute, second, millis)?
-            .and_utc()
-            .timestamp_millis(),
+    let date = Date::from_calendar_date(
+        year as i32,
+        Month::try_from(n(5, 7)? as u8).ok()?,
+        n(8, 10)? as u8,
     )
+    .ok()?;
+    let time = Time::from_hms_milli(hour as u8, minute as u8, second as u8, millis as u16).ok()?;
+    Some(OffsetDateTime::new_utc(date, time).unix_timestamp() * 1000 + i64::from(millis))
 }
 pub fn canonical(ms: i64) -> String {
-    let d = DateTime::from_timestamp_millis(ms).expect("validated timestamp");
+    let d = OffsetDateTime::from_unix_timestamp_nanos(i128::from(ms) * 1_000_000)
+        .expect("validated timestamp");
     assert!((1970..=9999).contains(&d.year()));
-    d.to_rfc3339_opts(SecondsFormat::Millis, true)
+    format!(
+        "{:04}-{:02}-{:02}T{:02}:{:02}:{:02}.{:03}Z",
+        d.year(),
+        d.month() as u8,
+        d.day(),
+        d.hour(),
+        d.minute(),
+        d.second(),
+        d.millisecond()
+    )
 }
 pub fn batch(bytes: &[u8]) -> Result<Vec<Event>> {
     let doc = json::parse(bytes)?;

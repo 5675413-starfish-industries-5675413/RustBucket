@@ -1,5 +1,12 @@
 # Dependencies and license review
 
+**M1 branch update:** Rust 0.1.1 replaces chrono with pinned time 0.3.55 (`std`
+only). The new lockfile has 67 Cargo dependency packages; its actual cargo-audit
+scan reports no vulnerabilities or informational warnings. See
+[evidence/maintenance-m1-audit.json](evidence/maintenance-m1-audit.json) and
+[the separate inventory](evidence/maintenance-m1-dependencies.json). The original
+frozen B inventory and warning below remain historical evidence, not M1 results.
+
 The user selected Apache-2.0 on November 28, 2026. The root `LICENSE` is the
 [official Apache text](https://www.apache.org/licenses/LICENSE-2.0.txt), without
 invented copyright ownership. Frozen package manifests were not changed solely
@@ -49,3 +56,13 @@ replace chrono in a separately versioned implementation, run the unchanged
 Unicode/date/contract/recovery/interoperability tests and establish new build
 provenance before making any measurements. Do not relabel the old campaign or
 change its lockfile silently. See [future work](future-work.md).
+
+## M1 follow-up status — December 3
+
+The separately versioned chrono replacement is implemented and passed local and
+Linux CI verification; see [M1](maintenance-m1.md). Its November 29 audit had no
+warnings. The [December 3 refresh](evidence/maintenance-m1-audit-2026-12-03.json)
+reports zero vulnerabilities and a yanked `pin-project-lite 0.2.17` warning.
+Upstream documents macro-check fixes in 0.2.19. Address that dependency in a new
+verified revision before adoption; do not mutate historical baselines or infer
+absence of an affected path from a zero-vulnerability scan.

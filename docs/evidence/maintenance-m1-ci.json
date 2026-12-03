@@ -1,0 +1,32 @@
+{
+  "variant": "M1-maintenance-time-0.3.55",
+  "reviewDate": "2026-12-03",
+  "run": {
+    "conclusion": "success",
+    "createdAt": "2026-11-30T00:16:27Z",
+    "event": "push",
+    "headSha": "5ba2799ed0e1b1324fdc7fa11b2b5d190bab4fc9",
+    "status": "completed",
+    "updatedAt": "2026-11-30T00:19:20Z",
+    "url": "https://github.com/5675413-starfish-industries-5675413/RustBucket/actions/runs/46327901499"
+  },
+  "jobId": 141550820755,
+  "platform": "Ubuntu 24.04 x86_64",
+  "tests": {
+    "node": 252,
+    "rust": 11,
+    "python": 64,
+    "total": 327
+  },
+  "commands": [
+    "make verify test-bench test-report",
+    "make demo",
+    ".venv/bin/python bench/runner/campaign.py --campaign-id ci-plan-only --dry-run"
+  ],
+  "demo": "TS -> M1 -> TS; all three independent persistence stages passed",
+  "logsSha256": {
+    "work/maintenance-ci-implementation.log": "2e719ef6e866686266a281f82324745298f0b44f5bd2a00b07d4cbee3f10e6ea",
+    "work/maintenance-ci-implementation-run.json": "27898e4553f942163fef44c095ffbc7f93b3a0e6d2cb7150953f7ab490b98df4"
+  },
+  "scope": "Actual Linux correctness CI; no performance measurements"
+}
