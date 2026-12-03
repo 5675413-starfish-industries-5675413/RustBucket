@@ -30,6 +30,13 @@ Rust used the locked local crate cache and fresh build outputs. Toolchains and
 host remained the same. This validates clean-source installation/building on
 that Mac, not an empty-machine network install or remote Linux execution.
 
+## Frozen builds from a maintenance checkout
+
+Current Rust is a separately versioned maintenance implementation. Use the
+[isolated frozen entrypoint](frozen-benchmark.md) to reproduce the measured A/B
+sources and hashes. The commands below are the original comparison commands;
+run them inside the verified comparison clone, not against maintenance Rust.
+
 ## Small non-publishable measurement
 
 ```sh

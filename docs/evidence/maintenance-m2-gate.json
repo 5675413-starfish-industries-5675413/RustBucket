@@ -1,0 +1,153 @@
+{
+  "variant": "M2-maintenance-pin-project-lite-0.2.19",
+  "reviewDate": "2026-12-03",
+  "status": "local-gate-passed-remote-ci-pending",
+  "sourceParentCommit": "f13de50920dd0e4d2fccb35078dbde2f0ca66bd7",
+  "commands": [
+    "cargo update -p pin-project-lite --precise 0.2.19",
+    "cargo check",
+    "caffeinate -i make verify test-bench test-report demo",
+    "node dist/scripts/record-maintenance.js docs/evidence/maintenance-m2-runtime.json",
+    "python3 scripts/dependency-inventory.py",
+    "cargo-audit audit --json --db work/rustsec-advisory-db",
+    "node work/maintenance-m2-handoff.mjs",
+    "make bench-frozen-prepare bench-frozen-setup",
+    "caffeinate -i make bench-frozen-build",
+    "caffeinate -i make bench-frozen-smoke VARIANT=typescript RUN_ID=m2-reproduction-ts-001 PAIR=m2check",
+    "caffeinate -i make bench-frozen-smoke VARIANT=rust RUN_ID=m2-reproduction-rust-001 PAIR=m2check",
+    "make bench-frozen-plan CAMPAIGN_ID=m2-plan-only",
+    ".venv/bin/python bench/report/pair.py results/raw/m2-reproduction-ts-001 results/raw/m2-reproduction-rust-001 (inside comparison clone)"
+  ],
+  "testCounts": {
+    "node": 252,
+    "rust": 11,
+    "python": 72
+  },
+  "checksPassed": 335,
+  "failedInitialCommand": {
+    "command": "cargo check --locked",
+    "exitCode": 101,
+    "reason": "local package-version bump required refreshing Cargo.lock; final verification locked"
+  },
+  "handoff": {
+    "status": "passed",
+    "scope": "Production B -> M2 -> B on one DB; boundary timestamps, Unicode/NUL, rollback and duplicate compatibility",
+    "stages": [
+      "B committed four date-boundary events",
+      "M2 read B, rejected duplicate atomically, committed new event",
+      "B read M2 data and rejected its duplicate after handback"
+    ],
+    "exactRows": 5,
+    "frozenBinarySha256": "8afd6b023686a932068e9ca99c0ff294b67dab594017921ec039a7d23bbff733",
+    "maintenanceBinarySha256": "f967ec49d1ae93e00b9c5568e1030a0d5e9077fc9da66581c00ebf43da46ca40"
+  },
+  "frozenBuild": {
+    "comparisonCommit": "a9fe4b08215db3b34df6fa135993efa65f9d403b",
+    "verifiedBuilds": {
+      "typescript": [
+        "041d5eaed0c1330e7dcde175afb576dc90ef49f0",
+        {
+          "services/typescript/dist/admission.js": "b70e470c80378e79bc3300bb66334703bc8114b9b53b2efdb15a4e10b13bf5ca",
+          "services/typescript/dist/app.js": "8c1f44cf5537267d0426636f9fe291c4921d1112622f2e1b318d66408fbe603f",
+          "services/typescript/dist/config.js": "45359b86160cdbce8522d5c8a2185cdd6574fd50ab83b19230f4d82f82cb9829",
+          "services/typescript/dist/errors.js": "8e70c59e83213596dd81297db29387146db3aca8594b5f2b2d77e0dec7c61f0d",
+          "services/typescript/dist/main.js": "cea91f21465c8771d5720d60753f66c93ebba051629ce1f002b3c8fe9bb52cd3",
+          "services/typescript/dist/pool.js": "2b2241f9b989974ee19690b6690be8658f973fc6d1c3523cf211d01585dbd451",
+          "services/typescript/dist/validation.js": "547ee585ea2c54743c455b858aa0cab9f0d60fcdab4286c9a7e75ab4cdcc0b03",
+          "services/typescript/dist/workers/core.js": "bfb37f1fa0522641fd398d516a69c0702f1757409ab5c17125effb2c2d24794b",
+          "services/typescript/dist/workers/reader.js": "7e50e926a45385a5504c47ab0a603de02c63bb165a6d786310512023232fdbd5",
+          "services/typescript/dist/workers/storage.js": "6051641350b3b423b876e50f51c040923b8da9f15fa664e159e800b8b74856c2",
+          "services/typescript/dist/workers/writer.js": "f28eb5a690ca91dfcb401533a9010b5163cb252845699a1338171938fbebe040",
+          "package-lock.json": "d3080c7c7cf92a6415081775125604e7c72bb1ff086b17a47aa243c63b2f5c29",
+          "storage/schema.sql": "d785d4c31f13abd604f59be449fa9182b63aa171a9fb28708a189a4be6f6c6bc",
+          "spec/hashes.json": "10e072e3b0567498e6a20dd93a6f595d1b59e0019c31f3cac9d09a4f5611ae3d",
+          "node_modules/better-sqlite3/prebuilds/darwin-arm64.node": "353ce471767782737dfeedc5b7375e1e1b8d0a68e147cf0254bb3808eaadb456"
+        }
+      ],
+      "rust": [
+        "8d3aa36d30137a3dde5ec7de3c352c96a36438ed",
+        {
+          "target/release/rustbucket": "8afd6b023686a932068e9ca99c0ff294b67dab594017921ec039a7d23bbff733",
+          "Cargo.lock": "346d8e58fa1465a4843cd49d4e1c56301c54d15adeb5d48f4c7b033f304df104",
+          "storage/schema.sql": "d785d4c31f13abd604f59be449fa9182b63aa171a9fb28708a189a4be6f6c6bc",
+          "spec/hashes.json": "10e072e3b0567498e6a20dd93a6f595d1b59e0019c31f3cac9d09a4f5611ae3d"
+        }
+      ]
+    }
+  },
+  "frozenBuildRecordSha256": "c08b28c1f259c6088da112d06e69c359f59b59f99de2a4e79184476986896ed8",
+  "smokeRuns": [
+    {
+      "runId": "m2-reproduction-ts-001",
+      "manifestSha256": "87f6e60dd16714ba78908bdc1031d3e046cec2ead08ee9034a6662319a9f9c57",
+      "status": "valid",
+      "scope": "smoke-not-publishable",
+      "variant": "A-typescript",
+      "acknowledgedExactMatches": 240,
+      "integrity": "ok",
+      "validity": {
+        "checksPassed": true,
+        "reasons": []
+      }
+    },
+    {
+      "runId": "m2-reproduction-rust-001",
+      "manifestSha256": "13c3228255cfae792358608dea422a2c3a6f693e23aab8a7c5ec573e1e2f1166",
+      "status": "valid",
+      "scope": "smoke-not-publishable",
+      "variant": "B-rust-equivalent",
+      "acknowledgedExactMatches": 240,
+      "integrity": "ok",
+      "validity": {
+        "checksPassed": true,
+        "reasons": []
+      }
+    }
+  ],
+  "pairReview": "matched; original input-sequence/native/settings/persistence checks passed; no performance claims",
+  "currentServicePerformanceMeasurements": [],
+  "logsSha256": {
+    "work/maintenance-m2-update.log": "99fe3e34bb6f81d1256632658170c293cde0e0b984fd262a688fc4a4721a1b47",
+    "work/maintenance-m2-initial-check.log": "63ea88dc0673af535c70a8d5857e9eba6dc97dea463710517bf465cd655b806b",
+    "work/maintenance-m2-cargo-check.log": "bd1fc7ce830e8413d97a2012500159dac9d809826d11d08b360717f918aa7a44",
+    "work/maintenance-m2-wrapper-tests.log": "2d89546080fd7be00efae93fbaf647e8afae65ee83e9bcad7f1e892188b19e71",
+    "work/maintenance-m2-full-verification.log": "d37915d2f47998561ee62d6a9553e46d34aac95d6bbd17f763de50f1b9dbd91c",
+    "work/maintenance-m2-runtime.log": "c4bd160f6f7a7406507bbc704be616ceb25cc2db2dbcd7cf62ccea439f0ee418",
+    "work/maintenance-m2-audit.json": "76f8f2a0edf2e5ad2f34ea68a887cfeed47c4e163318a08ca5f08f1780a5afdd",
+    "work/maintenance-m2-audit.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/maintenance-m2-handoff.json": "8e5ca81739c0e6a27796c999e9c196dab682b1195f4bee460d477765abd0e3f8",
+    "work/maintenance-m2-frozen-setup.log": "527584c1dfc9c0626d9f5083a8a01d9039c8814d593192d66e559f9a0261547f",
+    "work/maintenance-m2-frozen-build.log": "79428cce78a596277c60688417418067cb5d49fbb353327d63303074e6941fe3",
+    "work/maintenance-m2-frozen-smoke-ts.log": "7faffe2b17298d57cb3a788eed1418af10c6a86901e987cf03ed1d4c4d523429",
+    "work/maintenance-m2-frozen-smoke-rust.log": "2ba89f1a22423c8205a8b22eec74f139ff2d0cd2d8ad288a16ac9430b52f7d3e",
+    "work/maintenance-m2-frozen-plan.log": "b840b5be7afd12cc78dff43b7ea8e9ea8ee0c5eb41591d4d8c67b08da99c2f7d",
+    "work/maintenance-m2-frozen-pair.json": "e6e88c2ce3690a9d933940a3f1962cf3b14025760bdfa7ca1789085d5c76a407"
+  },
+  "changedFiles": [
+    "Cargo.lock",
+    "Makefile",
+    "README.md",
+    "docs/dependencies.md",
+    "docs/evidence/maintenance-m2-audit.json",
+    "docs/evidence/maintenance-m2-dependencies.json",
+    "docs/evidence/maintenance-m2-gate.json",
+    "docs/evidence/maintenance-m2-runtime.json",
+    "docs/frozen-benchmark.md",
+    "docs/future-work.md",
+    "docs/maintenance-m1.md",
+    "docs/maintenance-m2.md",
+    "docs/migration.md",
+    "docs/progress.md",
+    "docs/reproduction.md",
+    "scripts/frozen-benchmark.py",
+    "scripts/record-maintenance.ts",
+    "services/rust/Cargo.toml",
+    "tests/maintenance/test_frozen_benchmark.py"
+  ],
+  "risks": [
+    "M2 unbenchmarked",
+    "New host needs reviewed build hashes and protocol; wrapper intentionally rejects incompatible builds",
+    "Controlled Linux host unavailable"
+  ],
+  "next": "Publish candidate, require actual Linux CI and final review before merge; preserve baseline tags"
+}

@@ -1,23 +1,19 @@
 # Next engineering work
 
-The planned local implementation and exploratory Mac comparison are complete.
-Publication and remote correctness evidence are tracked in github-delivery.md.
-No additional benchmark campaign or service deployment is running.
+The original service implementation and exploratory Mac comparison are complete.
+M2 addresses the newly yanked dependency and adds isolated frozen-build
+reproduction; [maintenance verification](maintenance-m2.md) records its gate.
+No new performance campaign or service deployment is included.
 
-1. **M1 maintenance review:** the chrono replacement is implemented and locally
-   verified on `maintenance/chrono-replacement-v1`; actual Linux CI also passed
-   327 checks. The fresh December 3 audit reports inherited pin-project-lite
-   0.2.17 yanked: address it in a separately verified revision (upstream fix
-   0.2.19). Keep the PR draft until that and a version-aware frozen-baseline
-   benchmark entrypoint are ready for main adoption. The main comparison checkout and A/B tags remain unchanged; no
-   M1 performance claim or benchmark-runner bypass is introduced.
-2. **Controlled performance evidence:** if stronger migration conclusions are
-   needed, prepare a dedicated Linux x86_64 host with recorded CPU, memory,
-   filesystem/storage, power and generator environment. Establish new reviewed
-   build provenance and calibrate before committing a Linux campaign protocol.
-   CI runners are suitable for correctness, not this performance comparison.
+1. **Maintenance adoption:** finish PR review and actual Linux correctness CI,
+   then adopt M2 on main while retaining the immutable A/B tags and comparison
+   checkout. Current service commands build M2; `bench-frozen-*` commands build
+   historical A/B. M2 has no performance claim.
+2. **Controlled performance evidence:** a dedicated Linux x86_64 host remains
+   unavailable. Prepare and record CPU, memory, filesystem/storage, power and
+   generator environment before establishing new build provenance, calibration
+   and a precommitted campaign protocol. CI timing is not benchmark evidence.
 
-Public deployment remains outside the current MVP: no authentication/TLS service
-or operational rollout is included. A dependency warning is not permission to
-silently replace frozen dependencies, and successful CI is not proof of a
-performance advantage.
+Public deployment remains outside the MVP. No authentication/TLS service or
+operational rollout is included. Do not silently update frozen dependencies or
+relabel the completed campaign when maintaining the current service.

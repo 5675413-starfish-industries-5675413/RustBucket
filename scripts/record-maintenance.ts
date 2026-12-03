@@ -1,4 +1,4 @@
-/** Record maintenance M1 separately; never overwrite frozen baseline evidence. */
+/** Record maintenance variants separately; never overwrite frozen baseline evidence. */
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -37,18 +37,31 @@ const metadata = JSON.parse(
     "1",
   ),
 ) as { packages: { name: string; version: string }[] };
-assert.equal(
-  metadata.packages.find((x) => x.name === "rustbucket")?.version,
-  "0.1.1",
+const packageVersion = metadata.packages.find(
+  (x) => x.name === "rustbucket",
+)?.version;
+const variants: Record<string, string> = {
+  "0.1.1": "M1-maintenance-time-0.3.55",
+  "0.1.2": "M2-maintenance-pin-project-lite-0.2.19",
+};
+assert(
+  packageVersion && variants[packageVersion],
+  "Unknown maintenance version",
 );
+const variant = variants[packageVersion];
 const service = await Service.start({
   command: resolve("target/release/rustbucket"),
   args: [],
 });
 try {
   assert.equal(
-    (await service.request("POST", "/v1/logs", batch([event("m1-evidence")])))
-      .status,
+    (
+      await service.request(
+        "POST",
+        "/v1/logs",
+        batch([event("maintenance-evidence")]),
+      )
+    ).status,
     201,
   );
   assert.equal((await service.stop()).code, 0);
@@ -93,8 +106,8 @@ try {
   const binary = "target/release/rustbucket";
   assert.notEqual(hashes[binary], baseline.hashes[binary]);
   const result = {
-    variant: "M1-maintenance-time-0.3.55",
-    packageVersion: "0.1.1",
+    variant,
+    packageVersion,
     scope:
       "Production correctness/build provenance only; not measured B and not a performance result",
     baselineRef,
@@ -121,7 +134,7 @@ try {
     flag: "wx",
   });
   console.log(
-    `Recorded M1 provenance to ${output}; frozen evidence untouched.`,
+    `Recorded ${variant} provenance to ${output}; frozen evidence untouched.`,
   );
 } finally {
   await service.cleanup();

@@ -80,3 +80,22 @@ RAW_ROOT ?= results/raw
 REPORT_DIR ?= work/completed-campaign-report
 report-campaign:
 	$(PYTHON_BENCH) scripts/reproduce-campaign-report.py --raw-root $(RAW_ROOT) --output $(REPORT_DIR)
+
+.PHONY: test-maintenance bench-frozen-prepare bench-frozen-setup bench-frozen-build bench-frozen-smoke bench-frozen-plan bench-frozen-ab
+FROZEN_DIR ?= work/frozen-comparison-v1
+VARIANT ?= typescript
+test-maintenance:
+	python3 -m unittest discover -s tests/maintenance -v
+verify: test-maintenance
+bench-frozen-prepare:
+	python3 scripts/frozen-benchmark.py prepare --checkout "$(FROZEN_DIR)"
+bench-frozen-setup:
+	python3 scripts/frozen-benchmark.py setup --checkout "$(FROZEN_DIR)"
+bench-frozen-build:
+	python3 scripts/frozen-benchmark.py build --checkout "$(FROZEN_DIR)"
+bench-frozen-smoke:
+	python3 scripts/frozen-benchmark.py smoke --checkout "$(FROZEN_DIR)" --variant "$(VARIANT)" --profile "$(PROFILE)" --run-id "$(RUN_ID)" --pair "$(PAIR)"
+bench-frozen-plan:
+	python3 scripts/frozen-benchmark.py plan --checkout "$(FROZEN_DIR)" --campaign-id "$(CAMPAIGN_ID)"
+bench-frozen-ab:
+	python3 scripts/frozen-benchmark.py campaign --checkout "$(FROZEN_DIR)" --campaign-id "$(CAMPAIGN_ID)"

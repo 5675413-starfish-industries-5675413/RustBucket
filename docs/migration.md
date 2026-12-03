@@ -60,3 +60,12 @@ production B → M1 → B database handoff passed. A separate native test checks
 2,932,897 supported Gregorian dates against epoch-day arithmetic. Exact commands,
 build/native metadata, audits and caveats are in maintenance-m1.md. Frozen B
 evidence is never overwritten; the original benchmark runner rejects M1 as B.
+
+## M2 maintenance variant (Rust 0.1.2)
+
+M2 updates pin-project-lite to exactly 0.2.19 in the lockfile; service source is
+unchanged from M1. Its fresh audit, native-library provenance, unchanged external
+suites and B → M2 → B handoff are recorded in [M2 verification](maintenance-m2.md).
+Current service builds and historical measurements are kept separate through the
+[frozen comparison entrypoint](frozen-benchmark.md). No API/schema amendment or
+new performance conclusion is introduced.
