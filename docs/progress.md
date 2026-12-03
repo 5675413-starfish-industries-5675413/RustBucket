@@ -2,7 +2,7 @@
 
 ## Current state — November 29, 2026
 
-**M1 dependency maintenance: local acceptance PASS; publication/remote CI pending.**
+**M1 correctness: local and published Linux CI PASS; adoption remains pending.**
 The completed A/B implementation and exploratory Mac comparison remain published
 on main at `a9fe4b0`. This working branch is `maintenance/chrono-replacement-v1`.
 The frozen tags remain A `041d5ea` and B `8d3aa36`; neither moved. The API/schema,
@@ -56,12 +56,36 @@ Exact files, commands, log hashes, package changes and remaining risks are in
 [maintenance-m1-gate.json](evidence/maintenance-m1-gate.json). Full raw verification
 logs and the additional handoff driver are delivered outside Git under outputs.
 
+## Publication and fresh audit — December 3
+
+Implementation commit `5ba2799ed0e1b1324fdc7fa11b2b5d190bab4fc9` is published on
+the maintenance branch. Actual [Linux CI](https://github.com/5675413-starfish-industries-5675413/RustBucket/actions/runs/46327901499)
+passed **327 checks** (252 Node, 11 Rust, 64 Python), builds/spec/lint/format/Clippy,
+the three-stage persistence demo and offline campaign validation. Its decoded log
+and run metadata are hashed in [maintenance-m1-ci.json](evidence/maintenance-m1-ci.json).
+No service or test changes were needed for the remote pass.
+
+The December 3 audit reports **zero vulnerabilities and one yanked-package warning**
+for inherited `pin-project-lite 0.2.17`. The November 29 zero-warning scan remains
+historical evidence. Upstream marks 0.2.17 yanked for macro-check bugs fixed in
+0.2.19; applicability is not established by the audit. The fresh exact result,
+upstream source, and triage are in [the dated audit](evidence/maintenance-m1-audit-2026-12-03.json).
+No warning was suppressed or frozen dependency changed.
+
+Handoff files changed: `docs/progress.md`, `docs/maintenance-m1.md`,
+`docs/dependencies.md`, `docs/future-work.md`, and the two new CI/audit JSON records.
+Commands: `gh run view 46327901499 --json status,conclusion,headSha,event,url,createdAt,updatedAt`,
+workflow-job log retrieval, `cargo-audit audit --json --db work/rustsec-advisory-db`,
+and JSON/log-count/hash validation. The crates.io metadata API returned HTTP 403;
+the primary upstream changelog was retrieved. No new full local suite was run for
+these documentation/evidence changes; the recorded implementation results apply.
+
 ## Next
 
-Publish this separate maintenance branch and PR, then verify the unchanged Linux
-CI workflow. Keep main and baseline tags untouched. Main adoption needs an
-explicit way to reproduce the frozen B checkout; the maintenance variant must
-never silently replace B in the primary benchmark pipeline.
+Keep the maintenance PR in draft until the new yanked dependency is addressed in
+a separately verified revision and main adoption has an explicit way to reproduce
+the frozen B checkout. Keep main and baseline tags untouched. The maintenance
+variant must never silently replace B in the primary benchmark pipeline.
 
 The user confirmed **no prepared Linux host is available**. Controlled Linux
 performance collection is blocked on that external prerequisite, not on a test

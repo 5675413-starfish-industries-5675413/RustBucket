@@ -47,7 +47,7 @@ offset feature is enabled. The unchanged external suite remains authoritative.
   worker metadata records exactly matched frozen B (version, settings, flags).
   The binary differs from B. The recorder refuses to overwrite existing files.
 - `cargo-audit audit --json --db work/rustsec-advisory-db` with cargo-audit 0.23.0
-  exited 0: **zero vulnerabilities and zero informational warnings**, with no
+  on November 29 exited 0: **zero vulnerabilities and zero informational warnings**, with no
   ignored advisories. Database revision and lock hash are recorded. The resolved
   inventory contains 67 Cargo dependency packages versus B's 65; unchanged
   packages were not upgraded. This scan is point-in-time, not clearance.
@@ -72,8 +72,16 @@ node dist/scripts/record-maintenance.js work/m1-runtime-new.json
 ```
 
 On macOS, prefix verification with `caffeinate -i` when idle sleep is possible.
-CI uses the unchanged Linux correctness workflow. M1's remote CI status is
-reported on its PR; the local gate is not a remote pass claim.
+The unchanged Linux workflow passed **327 checks**, the three-stage demo and
+offline campaign validation at implementation commit `5ba2799`. See the
+[actual CI evidence](evidence/maintenance-m1-ci.json).
+
+A [December 3 audit refresh](evidence/maintenance-m1-audit-2026-12-03.json) reports
+zero vulnerabilities and one new yanked-package warning for inherited
+`pin-project-lite 0.2.17`. The [upstream changelog](https://github.com/taiki-e/pin-project-lite/blob/main/CHANGELOG.md)
+marks it yanked for macro-check bugs fixed in 0.2.19. This finding requires a
+separately verified dependency revision before adoption; the earlier scan is
+historical, and no exposure assessment or current clean-audit claim is made.
 
 Keep the main comparison checkout at a9fe4b0 for historical A/B reproduction,
 with both baseline tags and original raw archives. Do not use `make bench-ab` or
