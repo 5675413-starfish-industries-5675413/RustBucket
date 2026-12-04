@@ -61,7 +61,13 @@ Evidence: [gate and exact files](evidence/maintenance-m1-gate.json),
 was captured from the tested candidate before commit; source hashes identify its
 contents, and the commit containing this record preserves those files.
 
-## Reproduction and adoption
+## Successor
+
+[M2](maintenance-m2.md) records the targeted pin-project-lite fix and isolated
+frozen-build entrypoint. The M1 records above remain historical; use M2's evidence
+for current maintenance status.
+
+## Reproduction and adoption (M1 checkpoint)
 
 With the pinned project tools/dependencies installed, run on this branch:
 

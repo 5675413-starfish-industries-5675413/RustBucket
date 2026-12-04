@@ -34,7 +34,7 @@ review and commit a Linux-specific protocol, and only then collect interleaved
 replications with independent DB verification. The existing Mac controller is
 intentionally platform/power-specific; do not relabel its plan as a Linux plan.
 
-M1 is a distinct maintenance implementation. Decide explicitly whether a later
-experiment asks A/B, B/M1 or another question; never mix M1 with the frozen B
+M1 and M2 are distinct maintenance implementations. Decide explicitly whether a
+later experiment asks A/B, B/M2 or another question; never mix maintenance with frozen B
 measurements or carry a Mac capacity ranking onto the new host. No claim follows
 until that host's preparation, calibration and measurement gates actually pass.

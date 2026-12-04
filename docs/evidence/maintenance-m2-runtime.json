@@ -1,0 +1,464 @@
+{
+  "variant": "M2-maintenance-pin-project-lite-0.2.19",
+  "packageVersion": "0.1.2",
+  "scope": "Production correctness/build provenance only; not measured B and not a performance result",
+  "baselineRef": "baseline/rust-equivalent-v1",
+  "baselineCommit": "8d3aa36d30137a3dde5ec7de3c352c96a36438ed",
+  "sourceParentCommit": "f13de50920dd0e4d2fccb35078dbde2f0ca66bd7",
+  "worktreeDirty": true,
+  "recordedAt": "2026-12-03T23:14:14.654Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "compiler": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: aarch64-apple-darwin\nrelease: 1.100.0\nLLVM version: 23.1.5",
+  "buildCommand": "cargo build --locked --release",
+  "faultInjection": false,
+  "environmentFlags": {
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null
+  },
+  "baselineBinarySha256": "8afd6b023686a932068e9ca99c0ff294b67dab594017921ec039a7d23bbff733",
+  "hashes": {
+    "target/release/rustbucket": "f967ec49d1ae93e00b9c5568e1030a0d5e9077fc9da66581c00ebf43da46ca40",
+    "Cargo.toml": "325af65c087cfa3c1e0f9510936c8e26dddb3f13f5d8140b5d4a529b87910ed3",
+    "Cargo.lock": "c2e6947f75d814f47970c19a312742ebd11cba47275d89399ec378832bbc9687",
+    "rust-toolchain.toml": "6b1cf8341d9a08d76c6deb1e9df90a0b208d0ef0d00ee05e0173e9cd4f0f425d",
+    "services/rust/Cargo.toml": "d1dc4b2d5651808ca8945f6a88de5122f32fe283a4b6328fa04cb6616ee7a220",
+    "storage/schema.sql": "d785d4c31f13abd604f59be449fa9182b63aa171a9fb28708a189a4be6f6c6bc",
+    "spec/hashes.json": "10e072e3b0567498e6a20dd93a6f595d1b59e0019c31f3cac9d09a4f5611ae3d",
+    "services/rust/src/admission.rs": "6d6a512df24604d768435186912c71a3ee65988313c19d20947952b1abcd08bf",
+    "services/rust/src/config.rs": "e6afc4fa78fae8452425a92c6aba9dde18e0bb7edbd2ed11598489a81976ba31",
+    "services/rust/src/errors.rs": "7c669a6a3aaac3c9c8e9f6326f6e41d2f0f796bc1b3fa7563cd41e79111ba8f0",
+    "services/rust/src/faults.rs": "d882f97d2353e12591e815063707d75a6cb07d2e212b0f51331ed87b7d8558ac",
+    "services/rust/src/json.rs": "25e2d9a7551929edb79b8e8fa4fbb834837963b74ffb89ac9ac15cda5b5e1134",
+    "services/rust/src/lib.rs": "eda38b5de7852b60cbc4add208ea8f32cbde59a5d6734677548ebd3cf2c703fc",
+    "services/rust/src/lifecycle.rs": "9b1d361f0c21b3ee0456f5637bd219ac6609400358aec3da766bbaf51caabcda",
+    "services/rust/src/main.rs": "84bde5f4477da65c339d0a757cf73efd20363dc7ee83f0269dbb470c7550f601",
+    "services/rust/src/storage.rs": "5f22153deda5d53dea63e999575391946609266a4845fde2ea908687e6e38e8c",
+    "services/rust/src/validation.rs": "68ad50cfec4c2f5954871ed266c7b183b3916b015b90fce0263301e17b4f5442",
+    "services/rust/tests/calendar_compatibility.rs": "d208548d507ce423dc886095619938941c61136233bb9099aac59367bb76d012"
+  },
+  "nativeStorageMetadataMatchesFrozenB": true,
+  "storage": [
+    {
+      "event": "storage_ready",
+      "metadata": {
+        "compileOptions": [
+          {
+            "compile_options": "ATOMIC_INTRINSICS=1"
+          },
+          {
+            "compile_options": "COMPILER=clang-17.0.0"
+          },
+          {
+            "compile_options": "DEFAULT_AUTOVACUUM"
+          },
+          {
+            "compile_options": "DEFAULT_CACHE_SIZE=-2000"
+          },
+          {
+            "compile_options": "DEFAULT_FILE_FORMAT=4"
+          },
+          {
+            "compile_options": "DEFAULT_FOREIGN_KEYS"
+          },
+          {
+            "compile_options": "DEFAULT_JOURNAL_SIZE_LIMIT=-1"
+          },
+          {
+            "compile_options": "DEFAULT_MMAP_SIZE=0"
+          },
+          {
+            "compile_options": "DEFAULT_PAGE_SIZE=4096"
+          },
+          {
+            "compile_options": "DEFAULT_PCACHE_INITSZ=20"
+          },
+          {
+            "compile_options": "DEFAULT_RECURSIVE_TRIGGERS"
+          },
+          {
+            "compile_options": "DEFAULT_SECTOR_SIZE=4096"
+          },
+          {
+            "compile_options": "DEFAULT_SYNCHRONOUS=2"
+          },
+          {
+            "compile_options": "DEFAULT_WAL_AUTOCHECKPOINT=1000"
+          },
+          {
+            "compile_options": "DEFAULT_WAL_SYNCHRONOUS=2"
+          },
+          {
+            "compile_options": "DEFAULT_WORKER_THREADS=0"
+          },
+          {
+            "compile_options": "DIRECT_OVERFLOW_READ"
+          },
+          {
+            "compile_options": "ENABLE_API_ARMOR"
+          },
+          {
+            "compile_options": "ENABLE_COLUMN_METADATA"
+          },
+          {
+            "compile_options": "ENABLE_DBSTAT_VTAB"
+          },
+          {
+            "compile_options": "ENABLE_FTS3"
+          },
+          {
+            "compile_options": "ENABLE_FTS3_PARENTHESIS"
+          },
+          {
+            "compile_options": "ENABLE_FTS5"
+          },
+          {
+            "compile_options": "ENABLE_LOAD_EXTENSION"
+          },
+          {
+            "compile_options": "ENABLE_RTREE"
+          },
+          {
+            "compile_options": "ENABLE_STAT4"
+          },
+          {
+            "compile_options": "HAVE_ISNAN"
+          },
+          {
+            "compile_options": "MALLOC_SOFT_LIMIT=1024"
+          },
+          {
+            "compile_options": "MAX_ATTACHED=10"
+          },
+          {
+            "compile_options": "MAX_COLUMN=2000"
+          },
+          {
+            "compile_options": "MAX_COMPOUND_SELECT=500"
+          },
+          {
+            "compile_options": "MAX_DEFAULT_PAGE_SIZE=8192"
+          },
+          {
+            "compile_options": "MAX_EXPR_DEPTH=1000"
+          },
+          {
+            "compile_options": "MAX_FUNCTION_ARG=1000"
+          },
+          {
+            "compile_options": "MAX_LENGTH=1000000000"
+          },
+          {
+            "compile_options": "MAX_LIKE_PATTERN_LENGTH=50000"
+          },
+          {
+            "compile_options": "MAX_MMAP_SIZE=0x7fff0000"
+          },
+          {
+            "compile_options": "MAX_PAGE_COUNT=0xfffffffe"
+          },
+          {
+            "compile_options": "MAX_PAGE_SIZE=65536"
+          },
+          {
+            "compile_options": "MAX_SCHEMA=10000000"
+          },
+          {
+            "compile_options": "MAX_SQL_LENGTH=1000000000"
+          },
+          {
+            "compile_options": "MAX_TRIGGER_DEPTH=1000"
+          },
+          {
+            "compile_options": "MAX_VARIABLE_NUMBER=32766"
+          },
+          {
+            "compile_options": "MAX_VDBE_OP=250000000"
+          },
+          {
+            "compile_options": "MAX_WORKER_THREADS=8"
+          },
+          {
+            "compile_options": "MUTEX_PTHREADS"
+          },
+          {
+            "compile_options": "SOUNDEX"
+          },
+          {
+            "compile_options": "SYSTEM_MALLOC"
+          },
+          {
+            "compile_options": "TEMP_STORE=1"
+          },
+          {
+            "compile_options": "THREADSAFE=1"
+          },
+          {
+            "compile_options": "USE_URI"
+          }
+        ],
+        "settings": {
+          "busy_timeout": 5000,
+          "cache_size": -2048,
+          "journal_mode": "wal",
+          "page_size": 4096,
+          "synchronous": 2,
+          "user_version": 1,
+          "wal_autocheckpoint": 1000
+        },
+        "version": "3.54.1"
+      },
+      "role": "writer"
+    },
+    {
+      "event": "storage_ready",
+      "metadata": {
+        "compileOptions": [
+          {
+            "compile_options": "ATOMIC_INTRINSICS=1"
+          },
+          {
+            "compile_options": "COMPILER=clang-17.0.0"
+          },
+          {
+            "compile_options": "DEFAULT_AUTOVACUUM"
+          },
+          {
+            "compile_options": "DEFAULT_CACHE_SIZE=-2000"
+          },
+          {
+            "compile_options": "DEFAULT_FILE_FORMAT=4"
+          },
+          {
+            "compile_options": "DEFAULT_FOREIGN_KEYS"
+          },
+          {
+            "compile_options": "DEFAULT_JOURNAL_SIZE_LIMIT=-1"
+          },
+          {
+            "compile_options": "DEFAULT_MMAP_SIZE=0"
+          },
+          {
+            "compile_options": "DEFAULT_PAGE_SIZE=4096"
+          },
+          {
+            "compile_options": "DEFAULT_PCACHE_INITSZ=20"
+          },
+          {
+            "compile_options": "DEFAULT_RECURSIVE_TRIGGERS"
+          },
+          {
+            "compile_options": "DEFAULT_SECTOR_SIZE=4096"
+          },
+          {
+            "compile_options": "DEFAULT_SYNCHRONOUS=2"
+          },
+          {
+            "compile_options": "DEFAULT_WAL_AUTOCHECKPOINT=1000"
+          },
+          {
+            "compile_options": "DEFAULT_WAL_SYNCHRONOUS=2"
+          },
+          {
+            "compile_options": "DEFAULT_WORKER_THREADS=0"
+          },
+          {
+            "compile_options": "DIRECT_OVERFLOW_READ"
+          },
+          {
+            "compile_options": "ENABLE_API_ARMOR"
+          },
+          {
+            "compile_options": "ENABLE_COLUMN_METADATA"
+          },
+          {
+            "compile_options": "ENABLE_DBSTAT_VTAB"
+          },
+          {
+            "compile_options": "ENABLE_FTS3"
+          },
+          {
+            "compile_options": "ENABLE_FTS3_PARENTHESIS"
+          },
+          {
+            "compile_options": "ENABLE_FTS5"
+          },
+          {
+            "compile_options": "ENABLE_LOAD_EXTENSION"
+          },
+          {
+            "compile_options": "ENABLE_RTREE"
+          },
+          {
+            "compile_options": "ENABLE_STAT4"
+          },
+          {
+            "compile_options": "HAVE_ISNAN"
+          },
+          {
+            "compile_options": "MALLOC_SOFT_LIMIT=1024"
+          },
+          {
+            "compile_options": "MAX_ATTACHED=10"
+          },
+          {
+            "compile_options": "MAX_COLUMN=2000"
+          },
+          {
+            "compile_options": "MAX_COMPOUND_SELECT=500"
+          },
+          {
+            "compile_options": "MAX_DEFAULT_PAGE_SIZE=8192"
+          },
+          {
+            "compile_options": "MAX_EXPR_DEPTH=1000"
+          },
+          {
+            "compile_options": "MAX_FUNCTION_ARG=1000"
+          },
+          {
+            "compile_options": "MAX_LENGTH=1000000000"
+          },
+          {
+            "compile_options": "MAX_LIKE_PATTERN_LENGTH=50000"
+          },
+          {
+            "compile_options": "MAX_MMAP_SIZE=0x7fff0000"
+          },
+          {
+            "compile_options": "MAX_PAGE_COUNT=0xfffffffe"
+          },
+          {
+            "compile_options": "MAX_PAGE_SIZE=65536"
+          },
+          {
+            "compile_options": "MAX_SCHEMA=10000000"
+          },
+          {
+            "compile_options": "MAX_SQL_LENGTH=1000000000"
+          },
+          {
+            "compile_options": "MAX_TRIGGER_DEPTH=1000"
+          },
+          {
+            "compile_options": "MAX_VARIABLE_NUMBER=32766"
+          },
+          {
+            "compile_options": "MAX_VDBE_OP=250000000"
+          },
+          {
+            "compile_options": "MAX_WORKER_THREADS=8"
+          },
+          {
+            "compile_options": "MUTEX_PTHREADS"
+          },
+          {
+            "compile_options": "SOUNDEX"
+          },
+          {
+            "compile_options": "SYSTEM_MALLOC"
+          },
+          {
+            "compile_options": "TEMP_STORE=1"
+          },
+          {
+            "compile_options": "THREADSAFE=1"
+          },
+          {
+            "compile_options": "USE_URI"
+          }
+        ],
+        "settings": {
+          "busy_timeout": 5000,
+          "cache_size": -2048,
+          "journal_mode": "wal",
+          "page_size": 4096,
+          "query_only": 1,
+          "synchronous": 2,
+          "user_version": 1,
+          "wal_autocheckpoint": 1000
+        },
+        "version": "3.54.1"
+      },
+      "role": "reader"
+    }
+  ],
+  "database": {
+    "rows": [
+      {
+        "id": "maintenance-evidence",
+        "timestamp_ms": 1794571200000,
+        "service": "checkout",
+        "level": "info",
+        "message": "Synthetic test event"
+      }
+    ],
+    "integrity": "ok",
+    "user_version": 1,
+    "page_size": 4096,
+    "journal_mode": "wal",
+    "indexes": [
+      "idx_logs_level_time_id",
+      "idx_logs_service_level_time_id",
+      "idx_logs_service_time_id",
+      "idx_logs_time_id"
+    ],
+    "sqlite_version": "3.54.1",
+    "compile_options": [
+      "ATOMIC_INTRINSICS=1",
+      "COMPILER=clang-21.0.0",
+      "DEFAULT_AUTOVACUUM",
+      "DEFAULT_CACHE_SIZE=-2000",
+      "DEFAULT_FILE_FORMAT=4",
+      "DEFAULT_JOURNAL_SIZE_LIMIT=-1",
+      "DEFAULT_MMAP_SIZE=0",
+      "DEFAULT_PAGE_SIZE=4096",
+      "DEFAULT_PCACHE_INITSZ=20",
+      "DEFAULT_RECURSIVE_TRIGGERS",
+      "DEFAULT_SECTOR_SIZE=4096",
+      "DEFAULT_SYNCHRONOUS=2",
+      "DEFAULT_WAL_AUTOCHECKPOINT=1000",
+      "DEFAULT_WAL_SYNCHRONOUS=2",
+      "DEFAULT_WORKER_THREADS=0",
+      "DIRECT_OVERFLOW_READ",
+      "ENABLE_API_ARMOR",
+      "ENABLE_COLUMN_METADATA",
+      "ENABLE_DBSTAT_VTAB",
+      "ENABLE_FTS3",
+      "ENABLE_FTS3_PARENTHESIS",
+      "ENABLE_FTS5",
+      "ENABLE_GEOPOLY",
+      "ENABLE_MATH_FUNCTIONS",
+      "ENABLE_MEMORY_MANAGEMENT",
+      "ENABLE_PERCENTILE",
+      "ENABLE_PREUPDATE_HOOK",
+      "ENABLE_RTREE",
+      "ENABLE_SESSION",
+      "ENABLE_STAT4",
+      "ENABLE_UNLOCK_NOTIFY",
+      "MALLOC_SOFT_LIMIT=1024",
+      "MAX_ATTACHED=10",
+      "MAX_COLUMN=2000",
+      "MAX_COMPOUND_SELECT=500",
+      "MAX_DEFAULT_PAGE_SIZE=8192",
+      "MAX_EXPR_DEPTH=1000",
+      "MAX_FUNCTION_ARG=1000",
+      "MAX_LENGTH=1000000000",
+      "MAX_LIKE_PATTERN_LENGTH=50000",
+      "MAX_MMAP_SIZE=0x7fff0000",
+      "MAX_PAGE_COUNT=0xfffffffe",
+      "MAX_PAGE_SIZE=65536",
+      "MAX_SCHEMA=10000000",
+      "MAX_SQL_LENGTH=1000000000",
+      "MAX_TRIGGER_DEPTH=1000",
+      "MAX_VARIABLE_NUMBER=250000",
+      "MAX_VDBE_OP=250000000",
+      "MAX_WORKER_THREADS=8",
+      "MUTEX_PTHREADS",
+      "SYSTEM_MALLOC",
+      "TEMP_STORE=1",
+      "THREADSAFE=1",
+      "USE_URI"
+    ]
+  }
+}

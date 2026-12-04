@@ -1,0 +1,36 @@
+{
+  "variant": "M2-maintenance-pin-project-lite-0.2.19",
+  "reviewDate": "2026-12-03",
+  "toolVersion": "cargo-audit 0.23.0",
+  "command": "cargo-audit audit --json --db work/rustsec-advisory-db",
+  "exitCode": 0,
+  "lockfileSha256": "c2e6947f75d814f47970c19a312742ebd11cba47275d89399ec378832bbc9687",
+  "result": {
+    "database": {
+      "advisory-count": 1597,
+      "last-commit": "7a3b44c6877a878e00632e8177af5636e07403ee",
+      "last-updated": "2026-12-03T18:26:27+01:00"
+    },
+    "lockfile": {
+      "dependency-count": 68
+    },
+    "settings": {
+      "target_arch": [],
+      "target_os": [],
+      "severity": null,
+      "ignore": [],
+      "informational_warnings": [
+        "unmaintained",
+        "unsound",
+        "notice"
+      ]
+    },
+    "vulnerabilities": {
+      "found": false,
+      "count": 0,
+      "list": []
+    },
+    "warnings": {}
+  },
+  "scope": "Point-in-time M2 scan; historical M1 and frozen A/B untouched"
+}

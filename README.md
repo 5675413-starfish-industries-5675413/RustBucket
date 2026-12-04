@@ -2,12 +2,11 @@
 
 One API. Two implementations. Measurable tradeoffs.
 
-**Maintenance branch M1:** this checkout builds Rust `0.1.1` with `time 0.3.55`
-in place of unmaintained `chrono`. It is a separately verified, unbenchmarked
-variant. The published comparisons below refer only to frozen A/B. Use the
-comparison checkout at `a9fe4b0` (with both baseline tags) for the frozen benchmark
-commands; this branch intentionally fails the B source guard. See
-[M1 maintenance and verification](docs/maintenance-m1.md).
+**Current maintenance variant M2:** Rust `0.1.2` uses `time 0.3.55` and the fixed
+`pin-project-lite 0.2.19`. It is separately verified and unbenchmarked. The
+published comparisons below refer only to frozen A/B. The `bench-frozen-*`
+commands reproduce those builds in a separate pinned checkout; current service
+code is never labeled B. See [maintenance verification](docs/maintenance-m2.md).
 
 RustBucket is a SQLite log-ingestion service implemented in TypeScript and Rust,
 with a frozen HTTP contract, shared external tests and a measured migration
@@ -95,12 +94,21 @@ can have an ambiguous commit outcome; there is no exactly-once delivery promise.
 For a small, non-publishable benchmark on the verified Mac build:
 
 ```sh
-make bench-smoke RUN_ID=unique-smoke-001 PROFILE=write-small
-make report RUNS=results/raw/unique-smoke-001
-.venv/bin/python bench/runner/campaign.py --campaign-id unique-campaign --dry-run
-# After committing the reviewed settings, on AC, with about four hours available:
-make bench-ab CAMPAIGN_ID=unique-campaign
+make bench-frozen-prepare    # isolated clone at the reviewed comparison commit
+make bench-frozen-setup      # install that clone's locked dependencies
+make bench-frozen-build      # require original tagged source/binary hashes
+make bench-frozen-smoke VARIANT=typescript RUN_ID=unique-smoke-ts-001
+make bench-frozen-smoke VARIANT=rust RUN_ID=unique-smoke-rust-001
+make bench-frozen-plan CAMPAIGN_ID=unique-campaign
+# Only on a qualified Mac host, on AC, with about four hours available:
+make bench-frozen-ab CAMPAIGN_ID=unique-campaign
 ```
+
+Results live under `work/frozen-comparison-v1/results/raw`, separate from current
+service builds. Run the original reporting commands from that clone. Existing
+`bench-ab`/runner commands still reject maintenance Rust as B; no guard was
+relaxed. The wrapper refuses dirty source, moved tags or the wrong revision and
+never resets user files. See [frozen reproduction](docs/frozen-benchmark.md).
 
 Run IDs must be unique. The guarded v2 full plan keeps the original E1/E2 settings
 and uses the verified recovery schedule. It has not itself been run end to end;

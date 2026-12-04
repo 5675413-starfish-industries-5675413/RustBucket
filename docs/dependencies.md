@@ -1,11 +1,11 @@
 # Dependencies and license review
 
-**M1 branch update:** Rust 0.1.1 replaces chrono with pinned time 0.3.55 (`std`
-only). The new lockfile has 67 Cargo dependency packages; its actual cargo-audit
-scan reports no vulnerabilities or informational warnings. See
-[evidence/maintenance-m1-audit.json](evidence/maintenance-m1-audit.json) and
-[the separate inventory](evidence/maintenance-m1-dependencies.json). The original
-frozen B inventory and warning below remain historical evidence, not M1 results.
+**Current M2 update:** Rust 0.1.2 retains time 0.3.55 from M1 and updates only
+pin-project-lite to 0.2.19. The December 3 M2 scan reports zero vulnerabilities and
+zero warnings; the inventory contains 67 Cargo dependency packages. See
+[the M2 audit](evidence/maintenance-m2-audit.json) and
+[inventory](evidence/maintenance-m2-dependencies.json). M1's earlier clean scan
+and later yanked warning remain historical evidence. Frozen B remains unchanged.
 
 The user selected Apache-2.0 on November 28, 2026. The root `LICENSE` is the
 [official Apache text](https://www.apache.org/licenses/LICENSE-2.0.txt), without
@@ -51,11 +51,10 @@ maintenance warning, not a reported exploitable vulnerability. RustBucket uses
 chrono for checked Gregorian UTC conversion and canonical formatting; it does
 not depend on chrono-tz. The warning remains relevant to future maintenance.
 
-The measured B baseline remains immutable. The next maintenance change should
-replace chrono in a separately versioned implementation, run the unchanged
-Unicode/date/contract/recovery/interoperability tests and establish new build
-provenance before making any measurements. Do not relabel the old campaign or
-change its lockfile silently. See [future work](future-work.md).
+The measured B baseline remains immutable. M1 replaced chrono in a separately
+versioned implementation; M2 addressed the later pin-project-lite yank. Both
+received fresh verification/provenance. Do not relabel the old campaign or change
+its lockfile silently. See [M2 verification](maintenance-m2.md).
 
 ## M1 follow-up status — December 3
 
