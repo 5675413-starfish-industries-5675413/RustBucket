@@ -5,11 +5,16 @@ M2 addresses the newly yanked dependency and adds isolated frozen-build
 reproduction; [maintenance verification](maintenance-m2.md) records its gate.
 No new performance campaign or service deployment is included.
 
-1. **Maintenance:** M2 passed local and actual Linux correctness CI. Publication
-   and adoption are tracked by [PR #2](https://github.com/5675413-starfish-industries-5675413/RustBucket/pull/2).
+1. **Maintenance and verification:** M2 passed local and actual Linux correctness CI
+   and was adopted through [PR #2](https://github.com/5675413-starfish-industries-5675413/RustBucket/pull/2).
    Current service commands build M2; `bench-frozen-*` builds historical A/B.
    Preserve the tags/comparison checkout and keep future maintenance revisions
    separate from benchmark conclusions. M2 has no performance claim.
+   Additional [gate self-tests and seeded differential checks](verification.md)
+   now run in normal verification; they add correctness evidence only.
+   Retain and investigate the intermittent Mac F09 cleanup `kill EPERM` recorded
+   in progress.md if it recurs; it is not evidence of a resolved signal race.
+   Any harness correction must preserve the frozen contract assertions.
 2. **Controlled performance evidence:** a dedicated Linux x86_64 host remains
    unavailable. Prepare and record CPU, memory, filesystem/storage, power and
    generator environment before establishing new build provenance, calibration

@@ -1,6 +1,69 @@
 # Verified progress
 
-## Current state — December 3, 2026
+## Current state — December 4, 2026
+
+**PHASE: additional correctness verification. STATUS: local and Linux gates
+PASS (350 checks).** M2 was merged through PR #2 at `37a9071`; both baseline tags remain
+unchanged. The useful testing ideas from the pinned `rust-anything` review are
+implemented independently, with no new dependency or imported source.
+
+**IMPLEMENTED:** six synthetic semantic gate tests using copied compiled code
+and unchanged contract assertions; deterministic raw-byte differential requests;
+independent expected state and SQLite inspection across restarts; strict mismatch
+grouping; hash-checked replay and full observation auditing; 15 tests of the new
+tools. `make verify` and CI include these checks and preserve their artifacts.
+The [verification guide](verification.md) records source attribution, commands,
+families and limitations. No service, frozen test, contract, schema, lockfile,
+benchmark guard or historical evidence was changed.
+
+**COMMANDS RUN / TEST RESULTS:** `caffeinate -i make verify test-bench test-report
+demo` passed **350 checks** (267 Node, 11 Rust, 72 Python) in final acceptance, production builds,
+spec/schema/lint/format/Clippy and API/restart demo, plus all six intentional
+mutant rejections and the default two-target differential run. A separate
+three-way A/B/M2 run with seeds `123,98765`, three rounds, passed **193 corpus
+HTTP requests and 14 database checkpoints per target**, ending with 119 exact
+persisted rows. Replaying its saved corpus passed identically. Offline audits
+verified all **621 observations** in each of the three-target runs.
+
+**ARTIFACTS/EVIDENCE:** [verification gate](evidence/verification-v1-gate.json)
+lists exact changed files, command lines and hashes. Raw reports, ledgers,
+synthetic mutant copies and TAP logs live in ignored `work/verification` and
+the external delivery archive; they are not benchmark records.
+
+**DEVIATIONS / RISKS:** the correctness runner records the host native addon
+separately from A's portable tagged manifest and explicitly checks A's source
+and configuration against the tag. The initial review mistakenly conflated the
+portable manifest with expanded Mac reproduction evidence; that interpretation
+was corrected. Original benchmark hash gates remain intact.
+The semantic detector was tightened so an unrelated test's assertion cannot
+mask a timeout in the intended test. Full local verification was repeated after
+these changes. The explicit source guard has a real-clone regression: edited
+source is refused before any process starts. Its first test command failed on
+a quoting error in the test driver; that error was fixed and the failed log
+retained. This is bounded sequential input variation and targeted mutation
+testing, not exhaustive fuzzing or concurrency proof. No new performance claim.
+
+The initial [implementation CI runs](evidence/verification-v1-ci.json) passed
+349 checks. Both subsequent Linux runs at `5d784aa` passed **350 checks**,
+including the final source guard and fifteenth tool test. Downloaded Linux
+observations passed offline audit. [PR #3](https://github.com/5675413-starfish-industries-5675413/RustBucket/pull/3)
+tracks adoption; final documentation-head/main checks and restored delivery
+archives are recorded externally to avoid recursive evidence commits. CodeRabbit
+skipped review; its status is not treated as independent code-review approval.
+
+Two later full Mac attempts failed in unchanged F09 cleanup with `kill EPERM`.
+The direct F09 recheck, exact npm 117-case Rust suite, and diagnostic Make run
+passed; no leftover test process was found. Final uninstrumented full acceptance
+then passed 350 checks. The underlying intermittent signal
+error is not established as fixed. Failed logs and diagnostic commands are
+retained; no assertion, deadline or production source was changed to bypass it.
+
+**NEXT:** controlled Linux performance collection remains blocked on a dedicated
+prepared host; none has been provided. Preserve these correctness gates and the
+Mac signal-failure evidence during future maintenance. No deployment or new
+performance claim is part of this delivery.
+
+## M2 gate — December 3, 2026
 
 **M2 maintenance and frozen-build reproduction: local and Linux gates PASS.**
 Implementation commit `0af7351122233a16c1c1e563074cf94f4d170c9f` contains the verified

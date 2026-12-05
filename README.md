@@ -89,7 +89,14 @@ can have an ambiguous commit outcome; there is no exactly-once delivery promise.
 | `make test-recovery` | Handshaked kill, shutdown, worker death and admission tests |
 | `make test-interop` | TS → Rust → TS persistence and production isolation |
 | `make verify` | Builds, tests, OpenAPI/schema, format/lint/Clippy |
+| `make test-gates` | Confirm six deliberate service defects fail unchanged contract assertions |
+| `make test-differential` | Seeded production A/M2 requests and independent persistence checks |
+| `make audit-verification REPORT=.../report.json` | Recheck every saved differential observation |
 | `make test-bench test-report` | Measurement validity and analysis/controller checks |
+
+`make verify` includes the additional [gate self-tests, seeded sequences and
+evidence checks](docs/verification.md). That guide covers exact replay and optional
+three-way testing with frozen Rust B. These checks do not measure performance.
 
 For a small, non-publishable benchmark on the verified Mac build:
 
