@@ -1,6 +1,48 @@
 # Verified progress
 
-## Current state — December 3, 2026
+## Current state — December 4, 2026
+
+**PHASE: additional correctness verification. STATUS: local gate PASS; Linux CI
+pending.** M2 was merged through PR #2 at `37a9071`; both baseline tags remain
+unchanged. The useful testing ideas from the pinned `rust-anything` review are
+implemented independently, with no new dependency or imported source.
+
+**IMPLEMENTED:** six synthetic semantic gate tests using copied compiled code
+and unchanged contract assertions; deterministic raw-byte differential requests;
+independent expected state and SQLite inspection across restarts; strict mismatch
+grouping; hash-checked replay and full observation auditing; 14 tests of the new
+tools. `make verify` and CI include these checks and preserve their artifacts.
+The [verification guide](verification.md) records source attribution, commands,
+families and limitations. No service, frozen test, contract, schema, lockfile,
+benchmark guard or historical evidence was changed.
+
+**COMMANDS RUN / TEST RESULTS:** `caffeinate -i make verify test-bench test-report
+demo` passed **349 checks** (266 Node, 11 Rust, 72 Python), production builds,
+spec/schema/lint/format/Clippy and API/restart demo, plus all six intentional
+mutant rejections and the default two-target differential run. A separate
+three-way A/B/M2 run with seeds `123,98765`, three rounds, passed **193 corpus
+HTTP requests and 14 database checkpoints per target**, ending with 119 exact
+persisted rows. Replaying its saved corpus passed identically. Offline audits
+verified all **621 observations** in each of the three-target runs.
+
+**ARTIFACTS/EVIDENCE:** [verification gate](evidence/verification-v1-gate.json)
+lists exact changed files, command lines and hashes. Raw reports, ledgers,
+synthetic mutant copies and TAP logs live in ignored `work/verification` and
+the external delivery archive; they are not benchmark records.
+
+**DEVIATIONS / RISKS:** source review caught a portability issue before CI: the
+new correctness runner must record the host native addon separately from A's
+frozen JavaScript/source hashes. Original benchmark hash gates remain intact.
+The semantic detector was tightened so an unrelated test's assertion cannot
+mask a timeout in the intended test. Full local verification was repeated after
+these changes. This is bounded sequential input variation and targeted mutation
+testing, not exhaustive fuzzing or concurrency proof. No new performance claim.
+
+**NEXT:** verify this branch in actual Linux CI, publish/merge the reviewed head,
+and record final delivery externally. Controlled Linux performance collection
+remains blocked on a dedicated prepared host; none has been provided.
+
+## M2 gate — December 3, 2026
 
 **M2 maintenance and frozen-build reproduction: local and Linux gates PASS.**
 Implementation commit `0af7351122233a16c1c1e563074cf94f4d170c9f` contains the verified
