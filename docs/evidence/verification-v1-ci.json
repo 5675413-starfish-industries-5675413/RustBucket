@@ -44,6 +44,48 @@
           "conclusion": "success"
         }
       ]
+    },
+    {
+      "id": 47468396188,
+      "head": "5d784aa5c3a178ecd087b50d75148be307cb3007",
+      "event": "push",
+      "conclusion": "success",
+      "url": "https://github.com/5675413-starfish-industries-5675413/RustBucket/actions/runs/47468396188",
+      "counts": {
+        "node": 267,
+        "rust": 11,
+        "python": 72
+      },
+      "checks": 350,
+      "logSha256": "15252238dd9376b3839e3681e7255bd2fe105f454aa984f10716a4858d7c3e19",
+      "jobs": [
+        {
+          "id": 145510767058,
+          "name": "verify",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 47468402996,
+      "head": "5d784aa5c3a178ecd087b50d75148be307cb3007",
+      "event": "pull_request",
+      "conclusion": "success",
+      "url": "https://github.com/5675413-starfish-industries-5675413/RustBucket/actions/runs/47468402996",
+      "counts": {
+        "node": 267,
+        "rust": 11,
+        "python": 72
+      },
+      "checks": 350,
+      "logSha256": "c1648f13cea86b893a98266a6ba20d71631940c186ea5b7b3b17e91e53afe163",
+      "jobs": [
+        {
+          "id": 145510787881,
+          "name": "verify",
+          "conclusion": "success"
+        }
+      ]
     }
   ],
   "newChecks": {
@@ -60,5 +102,6 @@
     "observations": 414,
     "corpusSha256": "d980a1d2c99e514cf6751f71cd754e2c244c4dc981b7f62617bc90810af1684a"
   },
-  "followThrough": "Explicit source-tag guard and its fifteenth tool test are a subsequent change; final PR head/main CI must validate that change. Final publication state is recorded in the external delivery manifest."
+  "followThrough": "The final code, including explicit source-tag guard and its fifteenth tool test, passed both actual Linux runs with 350 checks. This documentation-only follow-through and merged-main checks are recorded in the external delivery manifest; live adoption status is PR #3.",
+  "sourceGuardCommit": "5d784aa5c3a178ecd087b50d75148be307cb3007"
 }
