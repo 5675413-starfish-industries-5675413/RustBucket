@@ -36,17 +36,26 @@ async function treeHashes(directory: string, files: string[]) {
   return hashes;
 }
 export async function targets(frozenRoot?: string): Promise<Target[]> {
+  assert.equal(
+    await git(
+      "diff",
+      "041d5eaed0c1330e7dcde175afb576dc90ef49f0",
+      "--",
+      "services/typescript/src",
+      "services/typescript/package.json",
+      "services/typescript/tsconfig.json",
+    ),
+    "",
+    "TypeScript source/configuration differs from frozen A",
+  );
   const evidence = JSON.parse(
     await git(
       "show",
       "041d5eaed0c1330e7dcde175afb576dc90ef49f0:docs/evidence/typescript-runtime.json",
     ),
   ) as { hashes: Record<string, string> };
-  // The tagged native artifact is Mac-specific. Correctness CI verifies the
-  // frozen source/JS and records its actual host build; it is not an A/B trial.
-  delete evidence.hashes[
-    "node_modules/better-sqlite3/prebuilds/darwin-arm64.node"
-  ];
+  // The tag pins portable artifacts. Record this host's native runtime below;
+  // correctness checks do not establish a matched A/B benchmark environment.
   const tsHashes = await treeHashes(".", Object.keys(evidence.hashes));
   assert.deepEqual(
     tsHashes,

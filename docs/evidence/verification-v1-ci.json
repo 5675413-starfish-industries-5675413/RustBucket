@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-04",
+  "scope": "Actual Ubuntu 24.04 correctness CI, not performance evidence",
+  "implementationCommit": "a33cf992e2e38ef9089a64d994dc65eae3616ff6",
+  "runs": [
+    {
+      "id": 47467570247,
+      "head": "a33cf992e2e38ef9089a64d994dc65eae3616ff6",
+      "event": "push",
+      "conclusion": "success",
+      "url": "https://github.com/5675413-starfish-industries-5675413/RustBucket/actions/runs/47467570247",
+      "counts": {
+        "node": 266,
+        "rust": 11,
+        "python": 72
+      },
+      "checks": 349,
+      "logSha256": "bcc712c0896e816d81a25799d8a91af28c4d4a8b6625b22c879e7088299f02af",
+      "jobs": [
+        {
+          "id": 145508065075,
+          "name": "verify",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 47467597835,
+      "head": "a33cf992e2e38ef9089a64d994dc65eae3616ff6",
+      "event": "pull_request",
+      "conclusion": "success",
+      "url": "https://github.com/5675413-starfish-industries-5675413/RustBucket/actions/runs/47467597835",
+      "counts": {
+        "node": 266,
+        "rust": 11,
+        "python": 72
+      },
+      "checks": 349,
+      "logSha256": "bf41e4ddb66afe0abef59c0dbe2857233064213184a188cb247b4df9b4fe0361",
+      "jobs": [
+        {
+          "id": 145508156413,
+          "name": "verify",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "newChecks": {
+    "semanticMutantsRejected": 6,
+    "requestsPerTarget": 193,
+    "persistenceCheckpointsPerTarget": 14,
+    "targets": 2,
+    "mismatches": 0,
+    "executionErrors": 0
+  },
+  "offlineAudit": {
+    "status": "verified",
+    "targets": 2,
+    "observations": 414,
+    "corpusSha256": "d980a1d2c99e514cf6751f71cd754e2c244c4dc981b7f62617bc90810af1684a"
+  },
+  "followThrough": "Explicit source-tag guard and its fifteenth tool test are a subsequent change; final PR head/main CI must validate that change. Final publication state is recorded in the external delivery manifest."
+}

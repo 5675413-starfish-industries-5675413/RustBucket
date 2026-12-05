@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 import { difference, canonical, groupDifferences } from "./compare.js";
 import {
   generate,
@@ -269,6 +271,33 @@ test("V14 output IDs cannot escape the evidence root or overwrite a run", async 
   const directory = await evidenceDirectory("unit", id);
   try {
     await assert.rejects(evidenceDirectory("unit", id), /EEXIST/);
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+test("V15 changed frozen source is refused before any service launch", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "rustbucket-source-guard-"));
+  const clone = join(directory, "clone");
+  const exec = promisify(execFile);
+  try {
+    await exec("git", ["clone", "--local", "--quiet", process.cwd(), clone]);
+    const file = join(clone, "services/typescript/src/main.ts");
+    await writeFile(file, (await readFile(file, "utf8")) + "\n// drift\n");
+    // The clone has no build/dependencies. The source guard must reject first,
+    // not fail later due to a missing executable or pass on unchanged JS.
+    const moduleUrl = new URL("./runner.js", import.meta.url).href;
+    await exec(
+      process.execPath,
+      [
+        "--input-type=module",
+        "-e",
+        `import assert from 'node:assert/strict';
+         import { targets } from ${JSON.stringify(moduleUrl)};
+         await assert.rejects(targets(), /differs from frozen A/);`,
+      ],
+      { cwd: clone, timeout: 10_000 },
+    );
   } finally {
     await rm(directory, { recursive: true, force: true });
   }

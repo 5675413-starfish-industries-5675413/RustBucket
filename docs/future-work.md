@@ -12,6 +12,9 @@ No new performance campaign or service deployment is included.
    separate from benchmark conclusions. M2 has no performance claim.
    Additional [gate self-tests and seeded differential checks](verification.md)
    now run in normal verification; they add correctness evidence only.
+   Retain and investigate the intermittent Mac F09 cleanup `kill EPERM` recorded
+   in progress.md if it recurs; it is not evidence of a resolved signal race.
+   Any harness correction must preserve the frozen contract assertions.
 2. **Controlled performance evidence:** a dedicated Linux x86_64 host remains
    unavailable. Prepare and record CPU, memory, filesystem/storage, power and
    generator environment before establishing new build provenance, calibration

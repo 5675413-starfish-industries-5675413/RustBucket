@@ -58,7 +58,7 @@ are grouped by structural field and kind; the full observations remain. Grouping
 does not shrink a counterexample or turn failures into passes.
 
 ```sh
-make test-verification          # 14 checks of the new tools themselves
+make test-verification          # 15 checks of the new tools themselves
 make test-gates                 # unmodified control + six rejected mutants
 VERIFICATION_ID=my-seeds VERIFICATION_SEEDS=123,98765 VERIFICATION_ROUNDS=3 make test-differential
 VERIFICATION_ID=my-replay VERIFICATION_REPLAY=work/verification/my-seeds/report.json make test-differential
@@ -82,8 +82,8 @@ FROZEN_COMPARISON=work/frozen-comparison-v1 VERIFICATION_ID=my-three-way make te
 This optional target requires the fixed comparison revision, clean source and
 all original B source/build hashes. Linux CI runs A/M2 correctness only. A's
 source, compiled JavaScript and lockfile match the tag; the host Node/SQLite
-binary hashes are recorded separately because the tagged native addon is
-Mac-specific. Benchmark guards remain unchanged and still require their original
+binary hashes are recorded separately from the portable tagged manifest.
+Benchmark guards remain unchanged and still require their original
 reviewed native build evidence. No current result is relabeled as a benchmark.
 
 ## Related-repository review and scope
