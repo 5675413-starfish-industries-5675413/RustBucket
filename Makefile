@@ -99,3 +99,14 @@ bench-frozen-plan:
 	python3 scripts/frozen-benchmark.py plan --checkout "$(FROZEN_DIR)" --campaign-id "$(CAMPAIGN_ID)"
 bench-frozen-ab:
 	python3 scripts/frozen-benchmark.py campaign --checkout "$(FROZEN_DIR)" --campaign-id "$(CAMPAIGN_ID)"
+
+.PHONY: test-verification test-differential test-gates audit-verification
+test-verification: build-harness
+	$(NODE) --test dist/tests/verification/*.test.js
+test-differential: build-harness build-ts build-rust
+	$(NODE) dist/scripts/verify-differential.js
+test-gates: build-harness build-ts
+	$(NODE) dist/scripts/verify-gates.js
+audit-verification: build-harness
+	$(NODE) dist/scripts/audit-verification.js "$(REPORT)"
+verify: test-verification test-differential test-gates

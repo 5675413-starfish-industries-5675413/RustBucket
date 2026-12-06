@@ -1,0 +1,665 @@
+{
+  "date": "2026-12-04",
+  "phase": "additional-correctness-verification",
+  "status": "final-local-passed-initial-linux-passed-final-head-ci-pending",
+  "parentCommit": "37a90715e9eed99497a720bb7794b95b75a8e913",
+  "upstreamReview": {
+    "repository": "https://github.com/erkamyaman/rust-anything",
+    "commit": "f5cf6b30ce1116e09ee598b074ed00831aceecdc",
+    "adoption": "Independent implementation of concepts; no imported source/dependency or executed upstream program"
+  },
+  "changedFiles": [
+    ".github/workflows/ci.yml",
+    "Makefile",
+    "README.md",
+    "docs/evidence/verification-v1-ci.json",
+    "docs/evidence/verification-v1-gate.json",
+    "docs/future-work.md",
+    "docs/progress.md",
+    "docs/verification.md",
+    "scripts/audit-verification.ts",
+    "scripts/verify-differential.ts",
+    "scripts/verify-gates.ts",
+    "tests/verification/audit.ts",
+    "tests/verification/compare.ts",
+    "tests/verification/corpus.ts",
+    "tests/verification/evidence.ts",
+    "tests/verification/gates.ts",
+    "tests/verification/runner.ts",
+    "tests/verification/verification.test.ts"
+  ],
+  "testCounts": {
+    "node": 267,
+    "rust": 11,
+    "python": 72
+  },
+  "checksPassed": 350,
+  "commands": [
+    "caffeinate -i make verify test-bench test-report demo",
+    "FROZEN_COMPARISON=work/frozen-comparison-v1 VERIFICATION_ID=verification-v1-three-way VERIFICATION_SEEDS=123,98765 VERIFICATION_ROUNDS=3 caffeinate -i node dist/scripts/verify-differential.js",
+    "VERIFICATION_REPLAY=work/verification/verification-v1-three-way/report.json FROZEN_COMPARISON=work/frozen-comparison-v1 VERIFICATION_ID=verification-v1-replay caffeinate -i node dist/scripts/verify-differential.js",
+    "node dist/scripts/audit-verification.js work/verification/verification-v1-three-way/report.json",
+    "node dist/scripts/audit-verification.js work/verification/verification-v1-replay/report.json",
+    "git diff --check",
+    "VERIFICATION_ID=verification-v1-source-guard FROZEN_COMPARISON=work/frozen-comparison-v1 caffeinate -i make test-verification test-differential",
+    "make test-verification (initial quoting failure retained; fixed run passed 15)",
+    "RUSTBUCKET_TARGET=rust RUSTBUCKET_BINARY=target/release/rustbucket RUSTBUCKET_TEST_BINARY=target/test-hooks/debug/rustbucket caffeinate -i node --test --test-name-pattern=^F09 dist/tests/contract/failure.test.js",
+    "RUSTBUCKET_TARGET=rust RUSTBUCKET_BINARY=target/release/rustbucket RUSTBUCKET_TEST_BINARY=target/test-hooks/debug/rustbucket caffeinate -i node --import ./work/verification-signal-diagnostic.mjs --test dist/tests/contract/*.test.js",
+    "RUSTBUCKET_TARGET=rust RUSTBUCKET_BINARY=target/release/rustbucket RUSTBUCKET_TEST_BINARY=target/test-hooks/debug/rustbucket caffeinate -i npm run test:contract",
+    "NODE_OPTIONS='--import ./work/verification-signal-diagnostic.mjs' caffeinate -i make test-rust"
+  ],
+  "logs": {
+    "work/verification-full.log": "0fef493d1a79b0ecbc05c6b64ba4926ed47d6f9b6441f9893c9bbc56bb6a7e28",
+    "work/verification-final-full.log": "cd2796b20efa3282f18ad7f21d73d8c8c236f81bc357d4ac3c147d7cc760f121",
+    "work/verification-unit-first.log": "bdea37c42c7ac7e2458a07e02cfae70c0e4c803d9b854dae00e0738e62490c06",
+    "work/verification-unit-final.log": "0e7f2fb16a061fa52293e13f059974c287e6f685ddfd6ccac013e3abe1a6af15",
+    "work/verification-three-way.log": "c7e2f518b9e00b168ef35f72e2f1c82b4544242f6e99a9fa2023b8bf2c3a7de4",
+    "work/verification-replay.log": "61ce3029df6d5dff14e04394ffdb2bb48d223748d6e1e647d5148ec45a84744b",
+    "work/verification-three-way-audit.json": "ca10c2d60ada12549627264ca69c268d07ece45f033a8b99be06c2a735497d6e",
+    "work/verification-replay-audit.json": "ca10c2d60ada12549627264ca69c268d07ece45f033a8b99be06c2a735497d6e",
+    "work/verification-f09-recheck.log": "154682536ce9d6ab3bb3c40a662183360bd77e58cb558b9d0a79e67edc396344",
+    "work/verification-source-guard-full-recheck.log": "c9a10bad76714e87a4929f7d20e251f22c737b526751b432be5df2d1604b71ab",
+    "work/verification-gates-initial.log": "7428910e526e59f1231ac53db12edfb5b77c5324ff4613116fd3b3132dbb5644",
+    "work/verification-guard-unit.log": "ce0c0f0362a33403e5640f84187bbdb057b22d34a4ea474e585b2f53271697ee",
+    "work/verification-signal-diagnostic.log": "1542396eb214604121b10d49e9041f2912e4b929efa85d787992a85afe091da3",
+    "work/verification-make-signal-diagnostic.log": "ccd8d6084c60cc6787b3b5806a0cc37de28f6ad43456885a80a5189c846c7e82",
+    "work/verification-source-guard-full.log": "a4702a7319af22d4b6f5bec012b20061f4dd52c512fe9210567d600a34642c0c",
+    "work/verification-differential-initial.log": "529db236819c1d40176514cd81fda7fe0853ba8a77474a2902fa59f55c3bbe92",
+    "work/verification-rust-npm-recheck.log": "d39b4b9486ef1761359af996731dcd4531c3d6dc9a732cc8895ccb716b50aaa3",
+    "work/verification-guard-unit-fixed.log": "3f52df2c916117feee06ebdd91a5d15d9425e0ea3b7eb4bb2357052d87e8155b",
+    "work/verification-final-acceptance.log": "41cb5e15878fc9aa85bf0ba107b2a1f3526aa5be48e51ff445065a87ad4047d1",
+    "work/verification-initial-build.log": "29ab44e25a711eeaf3fcb98f13abe8d7b9d85322dc1647df4db854c4cd99e49b",
+    "work/verification-source-guard.log": "c48c5b8de51fb36fd830f0c33186567773095e77e84240ad2cb6c5603b15f2b3"
+  },
+  "runs": [
+    {
+      "report": "work/verification/differential-1796437549603-f4c495c4-a337-4cb3-aad4-06d03fb3ad23/report.json",
+      "reportSha256": "8a165fbf7547a3480382ce0fac20fc24d6b4758e6c8e06367cd261c102df7563",
+      "schema": "rustbucket/differential-v1",
+      "status": "passed",
+      "files": {
+        "work/verification/differential-1796437549603-f4c495c4-a337-4cb3-aad4-06d03fb3ad23/corpus.json": "d980a1d2c99e514cf6751f71cd754e2c244c4dc981b7f62617bc90810af1684a",
+        "work/verification/differential-1796437549603-f4c495c4-a337-4cb3-aad4-06d03fb3ad23/report.json": "8a165fbf7547a3480382ce0fac20fc24d6b4758e6c8e06367cd261c102df7563",
+        "work/verification/differential-1796437549603-f4c495c4-a337-4cb3-aad4-06d03fb3ad23/A-typescript.jsonl": "47cfe03b3d16033ab6805e955956a7d9085e1007c63b87b293b6ca1a36b042c0",
+        "work/verification/differential-1796437549603-f4c495c4-a337-4cb3-aad4-06d03fb3ad23/M2-rust.jsonl": "b18fa45768396df965f413deb6e57a1e818c93fa02f74e5a68cc48a97ac00950"
+      },
+      "seeds": [
+        1,
+        7,
+        42
+      ],
+      "rounds": 2,
+      "requestsPerTarget": 193,
+      "checkpointsPerTarget": 14,
+      "finalRows": 119,
+      "corpusSha256": "d980a1d2c99e514cf6751f71cd754e2c244c4dc981b7f62617bc90810af1684a",
+      "targets": [
+        {
+          "name": "A-typescript",
+          "completed": 207,
+          "hashes": {
+            "services/typescript/dist/admission.js": "b70e470c80378e79bc3300bb66334703bc8114b9b53b2efdb15a4e10b13bf5ca",
+            "services/typescript/dist/app.js": "8c1f44cf5537267d0426636f9fe291c4921d1112622f2e1b318d66408fbe603f",
+            "services/typescript/dist/config.js": "45359b86160cdbce8522d5c8a2185cdd6574fd50ab83b19230f4d82f82cb9829",
+            "services/typescript/dist/errors.js": "8e70c59e83213596dd81297db29387146db3aca8594b5f2b2d77e0dec7c61f0d",
+            "services/typescript/dist/main.js": "cea91f21465c8771d5720d60753f66c93ebba051629ce1f002b3c8fe9bb52cd3",
+            "services/typescript/dist/pool.js": "2b2241f9b989974ee19690b6690be8658f973fc6d1c3523cf211d01585dbd451",
+            "services/typescript/dist/validation.js": "547ee585ea2c54743c455b858aa0cab9f0d60fcdab4286c9a7e75ab4cdcc0b03",
+            "services/typescript/dist/workers/core.js": "bfb37f1fa0522641fd398d516a69c0702f1757409ab5c17125effb2c2d24794b",
+            "services/typescript/dist/workers/reader.js": "7e50e926a45385a5504c47ab0a603de02c63bb165a6d786310512023232fdbd5",
+            "services/typescript/dist/workers/storage.js": "6051641350b3b423b876e50f51c040923b8da9f15fa664e159e800b8b74856c2",
+            "services/typescript/dist/workers/writer.js": "f28eb5a690ca91dfcb401533a9010b5163cb252845699a1338171938fbebe040",
+            "package-lock.json": "d3080c7c7cf92a6415081775125604e7c72bb1ff086b17a47aa243c63b2f5c29",
+            "storage/schema.sql": "d785d4c31f13abd604f59be449fa9182b63aa171a9fb28708a189a4be6f6c6bc",
+            "spec/hashes.json": "10e072e3b0567498e6a20dd93a6f595d1b59e0019c31f3cac9d09a4f5611ae3d",
+            "host/node": "266dec4dce3a6cdcf5cdc38722a00cf5ae6a12cc51068d2a227655bbb75751ec",
+            "host/sqlite-addon": "353ce471767782737dfeedc5b7375e1e1b8d0a68e147cf0254bb3808eaadb456"
+          }
+        },
+        {
+          "name": "M2-rust",
+          "completed": 207,
+          "hashes": {
+            "target/release/rustbucket": "f967ec49d1ae93e00b9c5568e1030a0d5e9077fc9da66581c00ebf43da46ca40",
+            "Cargo.lock": "c2e6947f75d814f47970c19a312742ebd11cba47275d89399ec378832bbc9687",
+            "services/rust/Cargo.toml": "d1dc4b2d5651808ca8945f6a88de5122f32fe283a4b6328fa04cb6616ee7a220"
+          }
+        }
+      ],
+      "mismatches": 0,
+      "executionErrors": 0
+    },
+    {
+      "report": "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/report.json",
+      "reportSha256": "15eddd78d563602139ed9dbb4f3add6d319dd8dab5873f02be89714bc61aea80",
+      "schema": "rustbucket/gate-selftest-v1",
+      "status": "passed",
+      "files": {
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/utf16-instead-of-utf8-limit.tap": "73ad47aa27e3ad04574e7a0e9ef879565317f8711f7b3092a1764c3fe145148c",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/duplicate-json-key-accepted.tap": "6c194d79a8d144b028f7f7c86e3cdee96c9a03536774c9b5e2d6b42b02e5bb77",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/report.json": "15eddd78d563602139ed9dbb4f3add6d319dd8dab5873f02be89714bc61aea80",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/wrong-error-message.tap": "293c0453ad39fad872ff0ef7935be20e916204fdfbd5e9e3b2d01c5041ddf898",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/control.tap": "58e204e1ba549152319f0c2e587e548df2e7f2dc9eade35d452f38698efd4e3f",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/wrong-tie-order.tap": "c1bcd69f9f071bda59a49640144a09f51e71b503225a00845fed777226916e83",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/acknowledges-without-persisting.tap": "ede204c9e626705b1a5a5ef883705ce7dada3f45231b6132e755395605220760",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/partial-batch-committed.tap": "be806c88d3138a3e33460cc50831a6e2d4a3040fdde0dddde5d2bf95d6712784",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/wrong-error-message/config.js": "45359b86160cdbce8522d5c8a2185cdd6574fd50ab83b19230f4d82f82cb9829",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/wrong-error-message/pool.js": "2b2241f9b989974ee19690b6690be8658f973fc6d1c3523cf211d01585dbd451",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/wrong-error-message/main.js": "cea91f21465c8771d5720d60753f66c93ebba051629ce1f002b3c8fe9bb52cd3",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/wrong-error-message/admission.js": "b70e470c80378e79bc3300bb66334703bc8114b9b53b2efdb15a4e10b13bf5ca",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/wrong-error-message/errors.js": "80065f8a80c22da5e38cb2e3eff982884f4677eccf020b6c038488a3166ddbba",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/wrong-error-message/validation.js": "547ee585ea2c54743c455b858aa0cab9f0d60fcdab4286c9a7e75ab4cdcc0b03",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/wrong-error-message/app.js": "8c1f44cf5537267d0426636f9fe291c4921d1112622f2e1b318d66408fbe603f",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/wrong-tie-order/config.js": "45359b86160cdbce8522d5c8a2185cdd6574fd50ab83b19230f4d82f82cb9829",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/wrong-tie-order/pool.js": "2b2241f9b989974ee19690b6690be8658f973fc6d1c3523cf211d01585dbd451",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/wrong-tie-order/main.js": "cea91f21465c8771d5720d60753f66c93ebba051629ce1f002b3c8fe9bb52cd3",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/wrong-tie-order/admission.js": "b70e470c80378e79bc3300bb66334703bc8114b9b53b2efdb15a4e10b13bf5ca",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/wrong-tie-order/errors.js": "8e70c59e83213596dd81297db29387146db3aca8594b5f2b2d77e0dec7c61f0d",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/wrong-tie-order/validation.js": "e2ead6a5deedcc67fc2a9322d4ee57c4bf54e2fd541038cb73f9f9a2470c2032",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/wrong-tie-order/app.js": "8c1f44cf5537267d0426636f9fe291c4921d1112622f2e1b318d66408fbe603f",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/utf16-instead-of-utf8-limit/config.js": "45359b86160cdbce8522d5c8a2185cdd6574fd50ab83b19230f4d82f82cb9829",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/utf16-instead-of-utf8-limit/pool.js": "2b2241f9b989974ee19690b6690be8658f973fc6d1c3523cf211d01585dbd451",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/utf16-instead-of-utf8-limit/main.js": "cea91f21465c8771d5720d60753f66c93ebba051629ce1f002b3c8fe9bb52cd3",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/utf16-instead-of-utf8-limit/admission.js": "b70e470c80378e79bc3300bb66334703bc8114b9b53b2efdb15a4e10b13bf5ca",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/utf16-instead-of-utf8-limit/errors.js": "8e70c59e83213596dd81297db29387146db3aca8594b5f2b2d77e0dec7c61f0d",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/utf16-instead-of-utf8-limit/validation.js": "9adfa2d356969b444b1c52ee73ac209a94b85b443e5131f66338ee61503a078b",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/utf16-instead-of-utf8-limit/app.js": "8c1f44cf5537267d0426636f9fe291c4921d1112622f2e1b318d66408fbe603f",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/duplicate-json-key-accepted/config.js": "45359b86160cdbce8522d5c8a2185cdd6574fd50ab83b19230f4d82f82cb9829",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/duplicate-json-key-accepted/pool.js": "2b2241f9b989974ee19690b6690be8658f973fc6d1c3523cf211d01585dbd451",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/duplicate-json-key-accepted/main.js": "cea91f21465c8771d5720d60753f66c93ebba051629ce1f002b3c8fe9bb52cd3",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/duplicate-json-key-accepted/admission.js": "b70e470c80378e79bc3300bb66334703bc8114b9b53b2efdb15a4e10b13bf5ca",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/duplicate-json-key-accepted/errors.js": "8e70c59e83213596dd81297db29387146db3aca8594b5f2b2d77e0dec7c61f0d",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/duplicate-json-key-accepted/validation.js": "6d37357f4347a698ca368a4c2882f20cef27660a9bca4d1ffc87f14d6cd0c797",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/duplicate-json-key-accepted/app.js": "8c1f44cf5537267d0426636f9fe291c4921d1112622f2e1b318d66408fbe603f",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/acknowledges-without-persisting/config.js": "45359b86160cdbce8522d5c8a2185cdd6574fd50ab83b19230f4d82f82cb9829",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/acknowledges-without-persisting/pool.js": "2b2241f9b989974ee19690b6690be8658f973fc6d1c3523cf211d01585dbd451",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/acknowledges-without-persisting/main.js": "cea91f21465c8771d5720d60753f66c93ebba051629ce1f002b3c8fe9bb52cd3",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/acknowledges-without-persisting/admission.js": "b70e470c80378e79bc3300bb66334703bc8114b9b53b2efdb15a4e10b13bf5ca",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/acknowledges-without-persisting/errors.js": "8e70c59e83213596dd81297db29387146db3aca8594b5f2b2d77e0dec7c61f0d",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/acknowledges-without-persisting/validation.js": "547ee585ea2c54743c455b858aa0cab9f0d60fcdab4286c9a7e75ab4cdcc0b03",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/acknowledges-without-persisting/app.js": "8c1f44cf5537267d0426636f9fe291c4921d1112622f2e1b318d66408fbe603f",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/partial-batch-committed/config.js": "45359b86160cdbce8522d5c8a2185cdd6574fd50ab83b19230f4d82f82cb9829",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/partial-batch-committed/pool.js": "2b2241f9b989974ee19690b6690be8658f973fc6d1c3523cf211d01585dbd451",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/partial-batch-committed/main.js": "cea91f21465c8771d5720d60753f66c93ebba051629ce1f002b3c8fe9bb52cd3",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/partial-batch-committed/admission.js": "b70e470c80378e79bc3300bb66334703bc8114b9b53b2efdb15a4e10b13bf5ca",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/partial-batch-committed/errors.js": "8e70c59e83213596dd81297db29387146db3aca8594b5f2b2d77e0dec7c61f0d",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/partial-batch-committed/validation.js": "547ee585ea2c54743c455b858aa0cab9f0d60fcdab4286c9a7e75ab4cdcc0b03",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/partial-batch-committed/app.js": "8c1f44cf5537267d0426636f9fe291c4921d1112622f2e1b318d66408fbe603f",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/partial-batch-committed/workers/core.js": "ddc32ddec554e56a44421e62c7784c8b64e9b2884f8c1c84baa2fd208b20f4d1",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/partial-batch-committed/workers/reader.js": "7e50e926a45385a5504c47ab0a603de02c63bb165a6d786310512023232fdbd5",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/partial-batch-committed/workers/writer.js": "f28eb5a690ca91dfcb401533a9010b5163cb252845699a1338171938fbebe040",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/partial-batch-committed/workers/storage.js": "6051641350b3b423b876e50f51c040923b8da9f15fa664e159e800b8b74856c2",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/acknowledges-without-persisting/workers/core.js": "be102f24dfff4b1dbd475db565461bb2d7bd0d0cc06a772a8b3efdbfa3aa4821",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/acknowledges-without-persisting/workers/reader.js": "7e50e926a45385a5504c47ab0a603de02c63bb165a6d786310512023232fdbd5",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/acknowledges-without-persisting/workers/writer.js": "f28eb5a690ca91dfcb401533a9010b5163cb252845699a1338171938fbebe040",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/acknowledges-without-persisting/workers/storage.js": "6051641350b3b423b876e50f51c040923b8da9f15fa664e159e800b8b74856c2",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/duplicate-json-key-accepted/workers/core.js": "bfb37f1fa0522641fd398d516a69c0702f1757409ab5c17125effb2c2d24794b",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/duplicate-json-key-accepted/workers/reader.js": "7e50e926a45385a5504c47ab0a603de02c63bb165a6d786310512023232fdbd5",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/duplicate-json-key-accepted/workers/writer.js": "f28eb5a690ca91dfcb401533a9010b5163cb252845699a1338171938fbebe040",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/duplicate-json-key-accepted/workers/storage.js": "6051641350b3b423b876e50f51c040923b8da9f15fa664e159e800b8b74856c2",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/utf16-instead-of-utf8-limit/workers/core.js": "bfb37f1fa0522641fd398d516a69c0702f1757409ab5c17125effb2c2d24794b",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/utf16-instead-of-utf8-limit/workers/reader.js": "7e50e926a45385a5504c47ab0a603de02c63bb165a6d786310512023232fdbd5",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/utf16-instead-of-utf8-limit/workers/writer.js": "f28eb5a690ca91dfcb401533a9010b5163cb252845699a1338171938fbebe040",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/utf16-instead-of-utf8-limit/workers/storage.js": "6051641350b3b423b876e50f51c040923b8da9f15fa664e159e800b8b74856c2",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/wrong-tie-order/workers/core.js": "bfb37f1fa0522641fd398d516a69c0702f1757409ab5c17125effb2c2d24794b",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/wrong-tie-order/workers/reader.js": "7e50e926a45385a5504c47ab0a603de02c63bb165a6d786310512023232fdbd5",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/wrong-tie-order/workers/writer.js": "f28eb5a690ca91dfcb401533a9010b5163cb252845699a1338171938fbebe040",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/wrong-tie-order/workers/storage.js": "6051641350b3b423b876e50f51c040923b8da9f15fa664e159e800b8b74856c2",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/wrong-error-message/workers/core.js": "bfb37f1fa0522641fd398d516a69c0702f1757409ab5c17125effb2c2d24794b",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/wrong-error-message/workers/reader.js": "7e50e926a45385a5504c47ab0a603de02c63bb165a6d786310512023232fdbd5",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/wrong-error-message/workers/writer.js": "f28eb5a690ca91dfcb401533a9010b5163cb252845699a1338171938fbebe040",
+        "work/verification/gates-1796437552791-5d0db184-6aaf-4357-ab81-e89521f0f496/wrong-error-message/workers/storage.js": "6051641350b3b423b876e50f51c040923b8da9f15fa664e159e800b8b74856c2"
+      },
+      "control": true,
+      "detected": [
+        "wrong-error-message",
+        "utf16-instead-of-utf8-limit",
+        "duplicate-json-key-accepted",
+        "partial-batch-committed",
+        "wrong-tie-order",
+        "acknowledges-without-persisting"
+      ]
+    },
+    {
+      "report": "work/verification/verification-v1-three-way/report.json",
+      "reportSha256": "5a121a275a02ed358e71aecbea41ba714ff6f22cee3e1a6668d2bbc3a91f8ed2",
+      "schema": "rustbucket/differential-v1",
+      "status": "passed",
+      "files": {
+        "work/verification/verification-v1-three-way/corpus.json": "d01cf62fb4dcdd076758172131f1ca1224e53731780ec4be255c5fe3062f54af",
+        "work/verification/verification-v1-three-way/report.json": "5a121a275a02ed358e71aecbea41ba714ff6f22cee3e1a6668d2bbc3a91f8ed2",
+        "work/verification/verification-v1-three-way/A-typescript.jsonl": "afb66cd82a73cb5b2cd91c4f9ba1b7dfdc26a93c0d4b8da8101aad21396b0fe4",
+        "work/verification/verification-v1-three-way/M2-rust.jsonl": "3f7d5a99706998997971349ca3140925c73e8f30d4e27c77a13a8e4f1fbada48",
+        "work/verification/verification-v1-three-way/B-rust-frozen.jsonl": "3f7d5a99706998997971349ca3140925c73e8f30d4e27c77a13a8e4f1fbada48"
+      },
+      "seeds": [
+        123,
+        98765
+      ],
+      "rounds": 3,
+      "requestsPerTarget": 193,
+      "checkpointsPerTarget": 14,
+      "finalRows": 119,
+      "corpusSha256": "d01cf62fb4dcdd076758172131f1ca1224e53731780ec4be255c5fe3062f54af",
+      "targets": [
+        {
+          "name": "A-typescript",
+          "completed": 207,
+          "hashes": {
+            "services/typescript/dist/admission.js": "b70e470c80378e79bc3300bb66334703bc8114b9b53b2efdb15a4e10b13bf5ca",
+            "services/typescript/dist/app.js": "8c1f44cf5537267d0426636f9fe291c4921d1112622f2e1b318d66408fbe603f",
+            "services/typescript/dist/config.js": "45359b86160cdbce8522d5c8a2185cdd6574fd50ab83b19230f4d82f82cb9829",
+            "services/typescript/dist/errors.js": "8e70c59e83213596dd81297db29387146db3aca8594b5f2b2d77e0dec7c61f0d",
+            "services/typescript/dist/main.js": "cea91f21465c8771d5720d60753f66c93ebba051629ce1f002b3c8fe9bb52cd3",
+            "services/typescript/dist/pool.js": "2b2241f9b989974ee19690b6690be8658f973fc6d1c3523cf211d01585dbd451",
+            "services/typescript/dist/validation.js": "547ee585ea2c54743c455b858aa0cab9f0d60fcdab4286c9a7e75ab4cdcc0b03",
+            "services/typescript/dist/workers/core.js": "bfb37f1fa0522641fd398d516a69c0702f1757409ab5c17125effb2c2d24794b",
+            "services/typescript/dist/workers/reader.js": "7e50e926a45385a5504c47ab0a603de02c63bb165a6d786310512023232fdbd5",
+            "services/typescript/dist/workers/storage.js": "6051641350b3b423b876e50f51c040923b8da9f15fa664e159e800b8b74856c2",
+            "services/typescript/dist/workers/writer.js": "f28eb5a690ca91dfcb401533a9010b5163cb252845699a1338171938fbebe040",
+            "package-lock.json": "d3080c7c7cf92a6415081775125604e7c72bb1ff086b17a47aa243c63b2f5c29",
+            "storage/schema.sql": "d785d4c31f13abd604f59be449fa9182b63aa171a9fb28708a189a4be6f6c6bc",
+            "spec/hashes.json": "10e072e3b0567498e6a20dd93a6f595d1b59e0019c31f3cac9d09a4f5611ae3d",
+            "host/node": "266dec4dce3a6cdcf5cdc38722a00cf5ae6a12cc51068d2a227655bbb75751ec",
+            "host/sqlite-addon": "353ce471767782737dfeedc5b7375e1e1b8d0a68e147cf0254bb3808eaadb456"
+          }
+        },
+        {
+          "name": "M2-rust",
+          "completed": 207,
+          "hashes": {
+            "target/release/rustbucket": "f967ec49d1ae93e00b9c5568e1030a0d5e9077fc9da66581c00ebf43da46ca40",
+            "Cargo.lock": "c2e6947f75d814f47970c19a312742ebd11cba47275d89399ec378832bbc9687",
+            "services/rust/Cargo.toml": "d1dc4b2d5651808ca8945f6a88de5122f32fe283a4b6328fa04cb6616ee7a220"
+          }
+        },
+        {
+          "name": "B-rust-frozen",
+          "completed": 207,
+          "hashes": {
+            "target/release/rustbucket": "8afd6b023686a932068e9ca99c0ff294b67dab594017921ec039a7d23bbff733",
+            "Cargo.lock": "346d8e58fa1465a4843cd49d4e1c56301c54d15adeb5d48f4c7b033f304df104",
+            "storage/schema.sql": "d785d4c31f13abd604f59be449fa9182b63aa171a9fb28708a189a4be6f6c6bc",
+            "spec/hashes.json": "10e072e3b0567498e6a20dd93a6f595d1b59e0019c31f3cac9d09a4f5611ae3d"
+          }
+        }
+      ],
+      "mismatches": 0,
+      "executionErrors": 0
+    },
+    {
+      "report": "work/verification/verification-v1-replay/report.json",
+      "reportSha256": "d181b086168d8ef05c0c354968bb007f2f18b595c71e861196b9a96fd976880d",
+      "schema": "rustbucket/differential-v1",
+      "status": "passed",
+      "files": {
+        "work/verification/verification-v1-replay/corpus.json": "d01cf62fb4dcdd076758172131f1ca1224e53731780ec4be255c5fe3062f54af",
+        "work/verification/verification-v1-replay/report.json": "d181b086168d8ef05c0c354968bb007f2f18b595c71e861196b9a96fd976880d",
+        "work/verification/verification-v1-replay/A-typescript.jsonl": "afb66cd82a73cb5b2cd91c4f9ba1b7dfdc26a93c0d4b8da8101aad21396b0fe4",
+        "work/verification/verification-v1-replay/M2-rust.jsonl": "3f7d5a99706998997971349ca3140925c73e8f30d4e27c77a13a8e4f1fbada48",
+        "work/verification/verification-v1-replay/B-rust-frozen.jsonl": "3f7d5a99706998997971349ca3140925c73e8f30d4e27c77a13a8e4f1fbada48"
+      },
+      "seeds": [
+        123,
+        98765
+      ],
+      "rounds": 3,
+      "requestsPerTarget": 193,
+      "checkpointsPerTarget": 14,
+      "finalRows": 119,
+      "corpusSha256": "d01cf62fb4dcdd076758172131f1ca1224e53731780ec4be255c5fe3062f54af",
+      "targets": [
+        {
+          "name": "A-typescript",
+          "completed": 207,
+          "hashes": {
+            "services/typescript/dist/admission.js": "b70e470c80378e79bc3300bb66334703bc8114b9b53b2efdb15a4e10b13bf5ca",
+            "services/typescript/dist/app.js": "8c1f44cf5537267d0426636f9fe291c4921d1112622f2e1b318d66408fbe603f",
+            "services/typescript/dist/config.js": "45359b86160cdbce8522d5c8a2185cdd6574fd50ab83b19230f4d82f82cb9829",
+            "services/typescript/dist/errors.js": "8e70c59e83213596dd81297db29387146db3aca8594b5f2b2d77e0dec7c61f0d",
+            "services/typescript/dist/main.js": "cea91f21465c8771d5720d60753f66c93ebba051629ce1f002b3c8fe9bb52cd3",
+            "services/typescript/dist/pool.js": "2b2241f9b989974ee19690b6690be8658f973fc6d1c3523cf211d01585dbd451",
+            "services/typescript/dist/validation.js": "547ee585ea2c54743c455b858aa0cab9f0d60fcdab4286c9a7e75ab4cdcc0b03",
+            "services/typescript/dist/workers/core.js": "bfb37f1fa0522641fd398d516a69c0702f1757409ab5c17125effb2c2d24794b",
+            "services/typescript/dist/workers/reader.js": "7e50e926a45385a5504c47ab0a603de02c63bb165a6d786310512023232fdbd5",
+            "services/typescript/dist/workers/storage.js": "6051641350b3b423b876e50f51c040923b8da9f15fa664e159e800b8b74856c2",
+            "services/typescript/dist/workers/writer.js": "f28eb5a690ca91dfcb401533a9010b5163cb252845699a1338171938fbebe040",
+            "package-lock.json": "d3080c7c7cf92a6415081775125604e7c72bb1ff086b17a47aa243c63b2f5c29",
+            "storage/schema.sql": "d785d4c31f13abd604f59be449fa9182b63aa171a9fb28708a189a4be6f6c6bc",
+            "spec/hashes.json": "10e072e3b0567498e6a20dd93a6f595d1b59e0019c31f3cac9d09a4f5611ae3d",
+            "host/node": "266dec4dce3a6cdcf5cdc38722a00cf5ae6a12cc51068d2a227655bbb75751ec",
+            "host/sqlite-addon": "353ce471767782737dfeedc5b7375e1e1b8d0a68e147cf0254bb3808eaadb456"
+          }
+        },
+        {
+          "name": "M2-rust",
+          "completed": 207,
+          "hashes": {
+            "target/release/rustbucket": "f967ec49d1ae93e00b9c5568e1030a0d5e9077fc9da66581c00ebf43da46ca40",
+            "Cargo.lock": "c2e6947f75d814f47970c19a312742ebd11cba47275d89399ec378832bbc9687",
+            "services/rust/Cargo.toml": "d1dc4b2d5651808ca8945f6a88de5122f32fe283a4b6328fa04cb6616ee7a220"
+          }
+        },
+        {
+          "name": "B-rust-frozen",
+          "completed": 207,
+          "hashes": {
+            "target/release/rustbucket": "8afd6b023686a932068e9ca99c0ff294b67dab594017921ec039a7d23bbff733",
+            "Cargo.lock": "346d8e58fa1465a4843cd49d4e1c56301c54d15adeb5d48f4c7b033f304df104",
+            "storage/schema.sql": "d785d4c31f13abd604f59be449fa9182b63aa171a9fb28708a189a4be6f6c6bc",
+            "spec/hashes.json": "10e072e3b0567498e6a20dd93a6f595d1b59e0019c31f3cac9d09a4f5611ae3d"
+          }
+        }
+      ],
+      "mismatches": 0,
+      "executionErrors": 0
+    },
+    {
+      "report": "work/verification/differential-1796438038160-f92e23af-63cf-426f-a67f-c6916bf4a9bc/report.json",
+      "reportSha256": "4294edd87417ec9fbea84f17037cff745de121c32e96db77faa4f63155c908b3",
+      "schema": "rustbucket/differential-v1",
+      "status": "passed",
+      "files": {
+        "work/verification/differential-1796438038160-f92e23af-63cf-426f-a67f-c6916bf4a9bc/corpus.json": "d980a1d2c99e514cf6751f71cd754e2c244c4dc981b7f62617bc90810af1684a",
+        "work/verification/differential-1796438038160-f92e23af-63cf-426f-a67f-c6916bf4a9bc/report.json": "4294edd87417ec9fbea84f17037cff745de121c32e96db77faa4f63155c908b3",
+        "work/verification/differential-1796438038160-f92e23af-63cf-426f-a67f-c6916bf4a9bc/A-typescript.jsonl": "47cfe03b3d16033ab6805e955956a7d9085e1007c63b87b293b6ca1a36b042c0",
+        "work/verification/differential-1796438038160-f92e23af-63cf-426f-a67f-c6916bf4a9bc/M2-rust.jsonl": "b18fa45768396df965f413deb6e57a1e818c93fa02f74e5a68cc48a97ac00950"
+      },
+      "summary": {
+        "requestsPerTarget": 193,
+        "plannedPerTarget": 207,
+        "targets": [
+          {
+            "name": "A-typescript",
+            "identity": "041d5eaed0c1330e7dcde175afb576dc90ef49f0",
+            "completed": 207,
+            "hashes": {
+              "services/typescript/dist/admission.js": "b70e470c80378e79bc3300bb66334703bc8114b9b53b2efdb15a4e10b13bf5ca",
+              "services/typescript/dist/app.js": "8c1f44cf5537267d0426636f9fe291c4921d1112622f2e1b318d66408fbe603f",
+              "services/typescript/dist/config.js": "45359b86160cdbce8522d5c8a2185cdd6574fd50ab83b19230f4d82f82cb9829",
+              "services/typescript/dist/errors.js": "8e70c59e83213596dd81297db29387146db3aca8594b5f2b2d77e0dec7c61f0d",
+              "services/typescript/dist/main.js": "cea91f21465c8771d5720d60753f66c93ebba051629ce1f002b3c8fe9bb52cd3",
+              "services/typescript/dist/pool.js": "2b2241f9b989974ee19690b6690be8658f973fc6d1c3523cf211d01585dbd451",
+              "services/typescript/dist/validation.js": "547ee585ea2c54743c455b858aa0cab9f0d60fcdab4286c9a7e75ab4cdcc0b03",
+              "services/typescript/dist/workers/core.js": "bfb37f1fa0522641fd398d516a69c0702f1757409ab5c17125effb2c2d24794b",
+              "services/typescript/dist/workers/reader.js": "7e50e926a45385a5504c47ab0a603de02c63bb165a6d786310512023232fdbd5",
+              "services/typescript/dist/workers/storage.js": "6051641350b3b423b876e50f51c040923b8da9f15fa664e159e800b8b74856c2",
+              "services/typescript/dist/workers/writer.js": "f28eb5a690ca91dfcb401533a9010b5163cb252845699a1338171938fbebe040",
+              "package-lock.json": "d3080c7c7cf92a6415081775125604e7c72bb1ff086b17a47aa243c63b2f5c29",
+              "storage/schema.sql": "d785d4c31f13abd604f59be449fa9182b63aa171a9fb28708a189a4be6f6c6bc",
+              "spec/hashes.json": "10e072e3b0567498e6a20dd93a6f595d1b59e0019c31f3cac9d09a4f5611ae3d",
+              "host/node": "266dec4dce3a6cdcf5cdc38722a00cf5ae6a12cc51068d2a227655bbb75751ec",
+              "host/sqlite-addon": "353ce471767782737dfeedc5b7375e1e1b8d0a68e147cf0254bb3808eaadb456"
+            },
+            "ledgerSha256": "47cfe03b3d16033ab6805e955956a7d9085e1007c63b87b293b6ca1a36b042c0"
+          },
+          {
+            "name": "M2-rust",
+            "identity": "maintenance-0.1.2",
+            "completed": 207,
+            "hashes": {
+              "target/release/rustbucket": "f967ec49d1ae93e00b9c5568e1030a0d5e9077fc9da66581c00ebf43da46ca40",
+              "Cargo.lock": "c2e6947f75d814f47970c19a312742ebd11cba47275d89399ec378832bbc9687",
+              "services/rust/Cargo.toml": "d1dc4b2d5651808ca8945f6a88de5122f32fe283a4b6328fa04cb6616ee7a220"
+            },
+            "ledgerSha256": "b18fa45768396df965f413deb6e57a1e818c93fa02f74e5a68cc48a97ac00950"
+          }
+        ]
+      }
+    },
+    {
+      "report": "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/report.json",
+      "reportSha256": "dcd31829c65dfcadc992045be5da9ada7005a4ea3b076c50ec972b768c8f3167",
+      "schema": "rustbucket/gate-selftest-v1",
+      "status": "passed",
+      "files": {
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/utf16-instead-of-utf8-limit.tap": "6ca98a4250153640de042274a2c3f12b2ad7713bd10ceaaba583a655638dac64",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/duplicate-json-key-accepted.tap": "5225b225db006360cae1f826860dd9b768089144c25d214d1f5bd92c9ac0df24",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/report.json": "dcd31829c65dfcadc992045be5da9ada7005a4ea3b076c50ec972b768c8f3167",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/wrong-error-message.tap": "e711f1e238ba0eaa5128a2f32a8b014661986234bb57286098e5a983b60b362a",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/control.tap": "0daeb1f08ccfb1006d81dbd6cf50186a3e2809615b014d707985f037e3f9e4e4",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/wrong-tie-order.tap": "45e390666dde47750bc11d829ad8c9a193cb99b29cb8503d3e3e63ce76dd8683",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/acknowledges-without-persisting.tap": "36f22ff78c86ebd83a56cba6fdf0d81f6f0230176ab998f4e11322262b38901e",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/partial-batch-committed.tap": "1415786effbcb439b80dc4d85beb8ebb6056e2a5c91562d667927e94a4c84533",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/wrong-error-message/config.js": "45359b86160cdbce8522d5c8a2185cdd6574fd50ab83b19230f4d82f82cb9829",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/wrong-error-message/pool.js": "2b2241f9b989974ee19690b6690be8658f973fc6d1c3523cf211d01585dbd451",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/wrong-error-message/main.js": "cea91f21465c8771d5720d60753f66c93ebba051629ce1f002b3c8fe9bb52cd3",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/wrong-error-message/admission.js": "b70e470c80378e79bc3300bb66334703bc8114b9b53b2efdb15a4e10b13bf5ca",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/wrong-error-message/errors.js": "80065f8a80c22da5e38cb2e3eff982884f4677eccf020b6c038488a3166ddbba",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/wrong-error-message/validation.js": "547ee585ea2c54743c455b858aa0cab9f0d60fcdab4286c9a7e75ab4cdcc0b03",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/wrong-error-message/app.js": "8c1f44cf5537267d0426636f9fe291c4921d1112622f2e1b318d66408fbe603f",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/wrong-tie-order/config.js": "45359b86160cdbce8522d5c8a2185cdd6574fd50ab83b19230f4d82f82cb9829",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/wrong-tie-order/pool.js": "2b2241f9b989974ee19690b6690be8658f973fc6d1c3523cf211d01585dbd451",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/wrong-tie-order/main.js": "cea91f21465c8771d5720d60753f66c93ebba051629ce1f002b3c8fe9bb52cd3",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/wrong-tie-order/admission.js": "b70e470c80378e79bc3300bb66334703bc8114b9b53b2efdb15a4e10b13bf5ca",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/wrong-tie-order/errors.js": "8e70c59e83213596dd81297db29387146db3aca8594b5f2b2d77e0dec7c61f0d",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/wrong-tie-order/validation.js": "e2ead6a5deedcc67fc2a9322d4ee57c4bf54e2fd541038cb73f9f9a2470c2032",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/wrong-tie-order/app.js": "8c1f44cf5537267d0426636f9fe291c4921d1112622f2e1b318d66408fbe603f",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/utf16-instead-of-utf8-limit/config.js": "45359b86160cdbce8522d5c8a2185cdd6574fd50ab83b19230f4d82f82cb9829",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/utf16-instead-of-utf8-limit/pool.js": "2b2241f9b989974ee19690b6690be8658f973fc6d1c3523cf211d01585dbd451",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/utf16-instead-of-utf8-limit/main.js": "cea91f21465c8771d5720d60753f66c93ebba051629ce1f002b3c8fe9bb52cd3",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/utf16-instead-of-utf8-limit/admission.js": "b70e470c80378e79bc3300bb66334703bc8114b9b53b2efdb15a4e10b13bf5ca",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/utf16-instead-of-utf8-limit/errors.js": "8e70c59e83213596dd81297db29387146db3aca8594b5f2b2d77e0dec7c61f0d",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/utf16-instead-of-utf8-limit/validation.js": "9adfa2d356969b444b1c52ee73ac209a94b85b443e5131f66338ee61503a078b",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/utf16-instead-of-utf8-limit/app.js": "8c1f44cf5537267d0426636f9fe291c4921d1112622f2e1b318d66408fbe603f",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/duplicate-json-key-accepted/config.js": "45359b86160cdbce8522d5c8a2185cdd6574fd50ab83b19230f4d82f82cb9829",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/duplicate-json-key-accepted/pool.js": "2b2241f9b989974ee19690b6690be8658f973fc6d1c3523cf211d01585dbd451",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/duplicate-json-key-accepted/main.js": "cea91f21465c8771d5720d60753f66c93ebba051629ce1f002b3c8fe9bb52cd3",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/duplicate-json-key-accepted/admission.js": "b70e470c80378e79bc3300bb66334703bc8114b9b53b2efdb15a4e10b13bf5ca",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/duplicate-json-key-accepted/errors.js": "8e70c59e83213596dd81297db29387146db3aca8594b5f2b2d77e0dec7c61f0d",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/duplicate-json-key-accepted/validation.js": "6d37357f4347a698ca368a4c2882f20cef27660a9bca4d1ffc87f14d6cd0c797",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/duplicate-json-key-accepted/app.js": "8c1f44cf5537267d0426636f9fe291c4921d1112622f2e1b318d66408fbe603f",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/acknowledges-without-persisting/config.js": "45359b86160cdbce8522d5c8a2185cdd6574fd50ab83b19230f4d82f82cb9829",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/acknowledges-without-persisting/pool.js": "2b2241f9b989974ee19690b6690be8658f973fc6d1c3523cf211d01585dbd451",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/acknowledges-without-persisting/main.js": "cea91f21465c8771d5720d60753f66c93ebba051629ce1f002b3c8fe9bb52cd3",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/acknowledges-without-persisting/admission.js": "b70e470c80378e79bc3300bb66334703bc8114b9b53b2efdb15a4e10b13bf5ca",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/acknowledges-without-persisting/errors.js": "8e70c59e83213596dd81297db29387146db3aca8594b5f2b2d77e0dec7c61f0d",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/acknowledges-without-persisting/validation.js": "547ee585ea2c54743c455b858aa0cab9f0d60fcdab4286c9a7e75ab4cdcc0b03",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/acknowledges-without-persisting/app.js": "8c1f44cf5537267d0426636f9fe291c4921d1112622f2e1b318d66408fbe603f",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/partial-batch-committed/config.js": "45359b86160cdbce8522d5c8a2185cdd6574fd50ab83b19230f4d82f82cb9829",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/partial-batch-committed/pool.js": "2b2241f9b989974ee19690b6690be8658f973fc6d1c3523cf211d01585dbd451",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/partial-batch-committed/main.js": "cea91f21465c8771d5720d60753f66c93ebba051629ce1f002b3c8fe9bb52cd3",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/partial-batch-committed/admission.js": "b70e470c80378e79bc3300bb66334703bc8114b9b53b2efdb15a4e10b13bf5ca",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/partial-batch-committed/errors.js": "8e70c59e83213596dd81297db29387146db3aca8594b5f2b2d77e0dec7c61f0d",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/partial-batch-committed/validation.js": "547ee585ea2c54743c455b858aa0cab9f0d60fcdab4286c9a7e75ab4cdcc0b03",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/partial-batch-committed/app.js": "8c1f44cf5537267d0426636f9fe291c4921d1112622f2e1b318d66408fbe603f",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/partial-batch-committed/workers/core.js": "ddc32ddec554e56a44421e62c7784c8b64e9b2884f8c1c84baa2fd208b20f4d1",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/partial-batch-committed/workers/reader.js": "7e50e926a45385a5504c47ab0a603de02c63bb165a6d786310512023232fdbd5",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/partial-batch-committed/workers/writer.js": "f28eb5a690ca91dfcb401533a9010b5163cb252845699a1338171938fbebe040",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/partial-batch-committed/workers/storage.js": "6051641350b3b423b876e50f51c040923b8da9f15fa664e159e800b8b74856c2",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/acknowledges-without-persisting/workers/core.js": "be102f24dfff4b1dbd475db565461bb2d7bd0d0cc06a772a8b3efdbfa3aa4821",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/acknowledges-without-persisting/workers/reader.js": "7e50e926a45385a5504c47ab0a603de02c63bb165a6d786310512023232fdbd5",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/acknowledges-without-persisting/workers/writer.js": "f28eb5a690ca91dfcb401533a9010b5163cb252845699a1338171938fbebe040",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/acknowledges-without-persisting/workers/storage.js": "6051641350b3b423b876e50f51c040923b8da9f15fa664e159e800b8b74856c2",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/duplicate-json-key-accepted/workers/core.js": "bfb37f1fa0522641fd398d516a69c0702f1757409ab5c17125effb2c2d24794b",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/duplicate-json-key-accepted/workers/reader.js": "7e50e926a45385a5504c47ab0a603de02c63bb165a6d786310512023232fdbd5",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/duplicate-json-key-accepted/workers/writer.js": "f28eb5a690ca91dfcb401533a9010b5163cb252845699a1338171938fbebe040",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/duplicate-json-key-accepted/workers/storage.js": "6051641350b3b423b876e50f51c040923b8da9f15fa664e159e800b8b74856c2",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/utf16-instead-of-utf8-limit/workers/core.js": "bfb37f1fa0522641fd398d516a69c0702f1757409ab5c17125effb2c2d24794b",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/utf16-instead-of-utf8-limit/workers/reader.js": "7e50e926a45385a5504c47ab0a603de02c63bb165a6d786310512023232fdbd5",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/utf16-instead-of-utf8-limit/workers/writer.js": "f28eb5a690ca91dfcb401533a9010b5163cb252845699a1338171938fbebe040",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/utf16-instead-of-utf8-limit/workers/storage.js": "6051641350b3b423b876e50f51c040923b8da9f15fa664e159e800b8b74856c2",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/wrong-tie-order/workers/core.js": "bfb37f1fa0522641fd398d516a69c0702f1757409ab5c17125effb2c2d24794b",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/wrong-tie-order/workers/reader.js": "7e50e926a45385a5504c47ab0a603de02c63bb165a6d786310512023232fdbd5",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/wrong-tie-order/workers/writer.js": "f28eb5a690ca91dfcb401533a9010b5163cb252845699a1338171938fbebe040",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/wrong-tie-order/workers/storage.js": "6051641350b3b423b876e50f51c040923b8da9f15fa664e159e800b8b74856c2",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/wrong-error-message/workers/core.js": "bfb37f1fa0522641fd398d516a69c0702f1757409ab5c17125effb2c2d24794b",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/wrong-error-message/workers/reader.js": "7e50e926a45385a5504c47ab0a603de02c63bb165a6d786310512023232fdbd5",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/wrong-error-message/workers/writer.js": "f28eb5a690ca91dfcb401533a9010b5163cb252845699a1338171938fbebe040",
+        "work/verification/gates-1796438041316-4c564e29-0bb6-40a3-bc29-bdbea11dc052/wrong-error-message/workers/storage.js": "6051641350b3b423b876e50f51c040923b8da9f15fa664e159e800b8b74856c2"
+      },
+      "summary": {
+        "control": true,
+        "mutations": [
+          {
+            "id": "wrong-error-message",
+            "detected": true,
+            "testPattern": "^C14\\.0 ",
+            "file": "errors.js",
+            "originalSha256": "8e70c59e83213596dd81297db29387146db3aca8594b5f2b2d77e0dec7c61f0d",
+            "mutantSha256": "80065f8a80c22da5e38cb2e3eff982884f4677eccf020b6c038488a3166ddbba",
+            "log": "wrong-error-message.tap",
+            "logSha256": "e711f1e238ba0eaa5128a2f32a8b014661986234bb57286098e5a983b60b362a"
+          },
+          {
+            "id": "utf16-instead-of-utf8-limit",
+            "detected": true,
+            "testPattern": "^C04\\.33 ",
+            "file": "validation.js",
+            "originalSha256": "547ee585ea2c54743c455b858aa0cab9f0d60fcdab4286c9a7e75ab4cdcc0b03",
+            "mutantSha256": "9adfa2d356969b444b1c52ee73ac209a94b85b443e5131f66338ee61503a078b",
+            "log": "utf16-instead-of-utf8-limit.tap",
+            "logSha256": "6ca98a4250153640de042274a2c3f12b2ad7713bd10ceaaba583a655638dac64"
+          },
+          {
+            "id": "duplicate-json-key-accepted",
+            "detected": true,
+            "testPattern": "^C14\\.",
+            "file": "validation.js",
+            "originalSha256": "547ee585ea2c54743c455b858aa0cab9f0d60fcdab4286c9a7e75ab4cdcc0b03",
+            "mutantSha256": "6d37357f4347a698ca368a4c2882f20cef27660a9bca4d1ffc87f14d6cd0c797",
+            "log": "duplicate-json-key-accepted.tap",
+            "logSha256": "5225b225db006360cae1f826860dd9b768089144c25d214d1f5bd92c9ac0df24"
+          },
+          {
+            "id": "partial-batch-committed",
+            "detected": true,
+            "testPattern": "^C09 ",
+            "file": "workers/core.js",
+            "originalSha256": "bfb37f1fa0522641fd398d516a69c0702f1757409ab5c17125effb2c2d24794b",
+            "mutantSha256": "ddc32ddec554e56a44421e62c7784c8b64e9b2884f8c1c84baa2fd208b20f4d1",
+            "log": "partial-batch-committed.tap",
+            "logSha256": "1415786effbcb439b80dc4d85beb8ebb6056e2a5c91562d667927e94a4c84533"
+          },
+          {
+            "id": "wrong-tie-order",
+            "detected": true,
+            "testPattern": "^C11 ",
+            "file": "validation.js",
+            "originalSha256": "547ee585ea2c54743c455b858aa0cab9f0d60fcdab4286c9a7e75ab4cdcc0b03",
+            "mutantSha256": "e2ead6a5deedcc67fc2a9322d4ee57c4bf54e2fd541038cb73f9f9a2470c2032",
+            "log": "wrong-tie-order.tap",
+            "logSha256": "45e390666dde47750bc11d829ad8c9a193cb99b29cb8503d3e3e63ce76dd8683"
+          },
+          {
+            "id": "acknowledges-without-persisting",
+            "detected": true,
+            "testPattern": "^C01 ",
+            "file": "workers/core.js",
+            "originalSha256": "bfb37f1fa0522641fd398d516a69c0702f1757409ab5c17125effb2c2d24794b",
+            "mutantSha256": "be102f24dfff4b1dbd475db565461bb2d7bd0d0cc06a772a8b3efdbfa3aa4821",
+            "log": "acknowledges-without-persisting.tap",
+            "logSha256": "36f22ff78c86ebd83a56cba6fdf0d81f6f0230176ab998f4e11322262b38901e"
+          }
+        ]
+      }
+    },
+    {
+      "report": "work/verification/verification-v1-source-guard/report.json",
+      "reportSha256": "da1691dcb1b8231d828c172de9cd2d1e253979fe892abb2859e765a8dcfd4b73",
+      "schema": "rustbucket/differential-v1",
+      "status": "passed",
+      "files": {
+        "work/verification/verification-v1-source-guard/corpus.json": "d980a1d2c99e514cf6751f71cd754e2c244c4dc981b7f62617bc90810af1684a",
+        "work/verification/verification-v1-source-guard/report.json": "da1691dcb1b8231d828c172de9cd2d1e253979fe892abb2859e765a8dcfd4b73",
+        "work/verification/verification-v1-source-guard/A-typescript.jsonl": "47cfe03b3d16033ab6805e955956a7d9085e1007c63b87b293b6ca1a36b042c0",
+        "work/verification/verification-v1-source-guard/M2-rust.jsonl": "b18fa45768396df965f413deb6e57a1e818c93fa02f74e5a68cc48a97ac00950",
+        "work/verification/verification-v1-source-guard/B-rust-frozen.jsonl": "b18fa45768396df965f413deb6e57a1e818c93fa02f74e5a68cc48a97ac00950"
+      },
+      "summary": {
+        "requestsPerTarget": 193,
+        "plannedPerTarget": 207,
+        "targets": [
+          {
+            "name": "A-typescript",
+            "identity": "041d5eaed0c1330e7dcde175afb576dc90ef49f0",
+            "completed": 207,
+            "hashes": {
+              "services/typescript/dist/admission.js": "b70e470c80378e79bc3300bb66334703bc8114b9b53b2efdb15a4e10b13bf5ca",
+              "services/typescript/dist/app.js": "8c1f44cf5537267d0426636f9fe291c4921d1112622f2e1b318d66408fbe603f",
+              "services/typescript/dist/config.js": "45359b86160cdbce8522d5c8a2185cdd6574fd50ab83b19230f4d82f82cb9829",
+              "services/typescript/dist/errors.js": "8e70c59e83213596dd81297db29387146db3aca8594b5f2b2d77e0dec7c61f0d",
+              "services/typescript/dist/main.js": "cea91f21465c8771d5720d60753f66c93ebba051629ce1f002b3c8fe9bb52cd3",
+              "services/typescript/dist/pool.js": "2b2241f9b989974ee19690b6690be8658f973fc6d1c3523cf211d01585dbd451",
+              "services/typescript/dist/validation.js": "547ee585ea2c54743c455b858aa0cab9f0d60fcdab4286c9a7e75ab4cdcc0b03",
+              "services/typescript/dist/workers/core.js": "bfb37f1fa0522641fd398d516a69c0702f1757409ab5c17125effb2c2d24794b",
+              "services/typescript/dist/workers/reader.js": "7e50e926a45385a5504c47ab0a603de02c63bb165a6d786310512023232fdbd5",
+              "services/typescript/dist/workers/storage.js": "6051641350b3b423b876e50f51c040923b8da9f15fa664e159e800b8b74856c2",
+              "services/typescript/dist/workers/writer.js": "f28eb5a690ca91dfcb401533a9010b5163cb252845699a1338171938fbebe040",
+              "package-lock.json": "d3080c7c7cf92a6415081775125604e7c72bb1ff086b17a47aa243c63b2f5c29",
+              "storage/schema.sql": "d785d4c31f13abd604f59be449fa9182b63aa171a9fb28708a189a4be6f6c6bc",
+              "spec/hashes.json": "10e072e3b0567498e6a20dd93a6f595d1b59e0019c31f3cac9d09a4f5611ae3d",
+              "host/node": "266dec4dce3a6cdcf5cdc38722a00cf5ae6a12cc51068d2a227655bbb75751ec",
+              "host/sqlite-addon": "353ce471767782737dfeedc5b7375e1e1b8d0a68e147cf0254bb3808eaadb456"
+            },
+            "ledgerSha256": "47cfe03b3d16033ab6805e955956a7d9085e1007c63b87b293b6ca1a36b042c0"
+          },
+          {
+            "name": "M2-rust",
+            "identity": "maintenance-0.1.2",
+            "completed": 207,
+            "hashes": {
+              "target/release/rustbucket": "f967ec49d1ae93e00b9c5568e1030a0d5e9077fc9da66581c00ebf43da46ca40",
+              "Cargo.lock": "c2e6947f75d814f47970c19a312742ebd11cba47275d89399ec378832bbc9687",
+              "services/rust/Cargo.toml": "d1dc4b2d5651808ca8945f6a88de5122f32fe283a4b6328fa04cb6616ee7a220"
+            },
+            "ledgerSha256": "b18fa45768396df965f413deb6e57a1e818c93fa02f74e5a68cc48a97ac00950"
+          },
+          {
+            "name": "B-rust-frozen",
+            "identity": "8d3aa36d30137a3dde5ec7de3c352c96a36438ed",
+            "completed": 207,
+            "hashes": {
+              "target/release/rustbucket": "8afd6b023686a932068e9ca99c0ff294b67dab594017921ec039a7d23bbff733",
+              "Cargo.lock": "346d8e58fa1465a4843cd49d4e1c56301c54d15adeb5d48f4c7b033f304df104",
+              "storage/schema.sql": "d785d4c31f13abd604f59be449fa9182b63aa171a9fb28708a189a4be6f6c6bc",
+              "spec/hashes.json": "10e072e3b0567498e6a20dd93a6f595d1b59e0019c31f3cac9d09a4f5611ae3d"
+            },
+            "ledgerSha256": "b18fa45768396df965f413deb6e57a1e818c93fa02f74e5a68cc48a97ac00950"
+          }
+        ]
+      }
+    }
+  ],
+  "unchangedPaths": [
+    "services",
+    "spec",
+    "storage",
+    "tests/contract",
+    "tests/harness",
+    "bench",
+    "Cargo.lock",
+    "package-lock.json",
+    "rust-toolchain.toml"
+  ],
+  "scope": "Correctness only; bounded sequential cases and six synthetic TS mutants. No new benchmark or performance claim. Controlled Linux performance remains blocked on a prepared host.",
+  "reviewFixes": [
+    "Explicit comparison of TypeScript source/configuration to A tag, plus a real-clone refusal test. Native host hashes supplement the already portable A manifest. Initial interpretation of its contents was corrected; no benchmark hash bypass exists.",
+    "Intended semantic assertion must occur in its own TAP block."
+  ],
+  "verificationOrder": "Final local acceptance passed 350 checks after the source guard and its real-clone regression. Earlier passing 349-check runs and two failed Mac attempts are retained; initial Linux runs passed 349 before the fifteenth tool test.",
+  "failuresRetained": [
+    {
+      "log": "work/verification-guard-unit.log",
+      "outcome": "test driver regex quoting SyntaxError; fixed before final acceptance, 15 tool tests subsequently passed"
+    },
+    {
+      "log": "work/verification-source-guard-full.log",
+      "outcome": "Rust F09 cleanup kill EPERM, 116/117 contract cases passed; failed run not promoted"
+    },
+    {
+      "log": "work/verification-source-guard-full-recheck.log",
+      "outcome": "same F09 cleanup EPERM; failed run not promoted"
+    }
+  ],
+  "signalInvestigation": {
+    "sourceAndAssertions": "unchanged",
+    "leftoverProcesses": "none observed after failure",
+    "directF09": "passed",
+    "directInstrumented117CaseRustSuite": "passed",
+    "exactNpm117CaseRustSuite": "passed",
+    "instrumentedMakeTestRust": "passed",
+    "finalUninstrumentedFullSuite": "350 passed",
+    "rootCause": "not established; intermittent Mac signal error remains an explicit limitation"
+  }
+}
