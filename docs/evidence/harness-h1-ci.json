@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-06",
+  "phase": "H1 process-harness maintenance",
+  "scope": "Actual Ubuntu 24.04 x86_64 correctness CI; no performance measurements",
+  "implementationCommit": "8b92a06def83774c00fbf5fa8f3d201b8b442e47",
+  "commands": [
+    "make verify test-bench test-report",
+    "make demo",
+    "campaign.py --campaign-id ci-plan-only --dry-run"
+  ],
+  "runs": [
+    {
+      "id": 47748877635,
+      "head": "8b92a06def83774c00fbf5fa8f3d201b8b442e47",
+      "event": "push",
+      "conclusion": "success",
+      "url": "https://github.com/5675413-starfish-industries-5675413/RustBucket/actions/runs/47748877635",
+      "checks": {
+        "node": 272,
+        "rust": 11,
+        "python": 72
+      },
+      "checksPassed": 355,
+      "nativeZombieProbes": 3,
+      "logSha256": "e770ee191f313efb4033321e892c14ba9caf9b9349eb0fefa483509a2f384243",
+      "jobs": [
+        {
+          "id": 146396880176,
+          "name": "verify",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 47748882410,
+      "head": "8b92a06def83774c00fbf5fa8f3d201b8b442e47",
+      "event": "pull_request",
+      "conclusion": "success",
+      "url": "https://github.com/5675413-starfish-industries-5675413/RustBucket/actions/runs/47748882410",
+      "checks": {
+        "node": 272,
+        "rust": 11,
+        "python": 72
+      },
+      "checksPassed": 355,
+      "nativeZombieProbes": 3,
+      "logSha256": "17909dd79e23174d9df4d7da04c121901ab7d5221761e2360d57a379ade207d2",
+      "jobs": [
+        {
+          "id": 146396893867,
+          "name": "verify",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "platformDistinction": "The native Linux group probe succeeds for the unreaped child; macOS EPERM is independently reproduced in local native tests. All five regression cases pass on both.",
+  "publication": "PR #4 tracks adoption. The documentation checkpoint and merged-main CI are recorded in the external H1 delivery manifest, avoiding recursive evidence commits."
+}

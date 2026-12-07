@@ -1,10 +1,11 @@
 {
   "date": "2026-12-05",
   "phase": "H1-process-harness-maintenance",
-  "status": "local-acceptance-passed-linux-ci-pending",
+  "status": "local-acceptance-passed; Linux verification in separate CI evidence",
   "parentCommit": "df3fb7df30336fec1d5deff4946d65ad5ccf6cde",
   "changedFiles": [
     "README.md",
+    "docs/evidence/harness-h1-ci.json",
     "docs/evidence/harness-h1-gate.json",
     "docs/future-work.md",
     "docs/harness-maintenance-h1.md",
@@ -162,5 +163,6 @@
     "Test-helper correction only; no production change or new performance conclusion.",
     "Current helper version differs from frozen historical harness; tags and historical comparison checkout unchanged.",
     "Prepared dedicated Linux performance host still unavailable."
-  ]
+  ],
+  "ciEvidence": "docs/evidence/harness-h1-ci.json"
 }

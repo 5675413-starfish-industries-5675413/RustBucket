@@ -2,8 +2,8 @@
 
 ## Current state — December 6, 2026
 
-**PHASE: H1 process-harness maintenance. STATUS: local acceptance PASS (355
-checks); Linux CI pending.** The service implementation and exploratory Mac
+**PHASE: H1 process-harness maintenance. STATUS: local and Linux acceptance
+PASS (355 checks).** The service implementation and exploratory Mac
 comparison remain complete. M2 is still Rust package 0.1.2 and unbenchmarked.
 Both baseline tags are unchanged. [PR #3](https://github.com/5675413-starfish-industries-5675413/RustBucket/pull/3)
 delivered the additional verification tooling at main `df3fb7d`.
@@ -69,7 +69,14 @@ record service maintenance and isolated A/B builds. The
 [verification guide](verification.md) and [verification evidence](evidence/verification-v1-ci.json)
 record the seeded differential/replay tooling and its earlier 350-check gate.
 
-**NEXT:** verify the final H1 branch in Linux CI and adopt the reviewed fix.
-The remaining original-plan experiment is controlled Linux x86_64 performance
+Both actual [Linux implementation runs](evidence/harness-h1-ci.json) at
+`8b92a06` passed 355 checks, all five lifecycle regressions, the persistence demo
+and offline campaign validation. The native zombie probes also passed on Linux.
+[PR #4](https://github.com/5675413-starfish-industries-5675413/RustBucket/pull/4)
+tracks adoption. Final documentation-head/main checks and restored delivery
+archives are recorded externally. CodeRabbit skipped review; no independent
+human review is claimed.
+
+**NEXT:** the remaining original-plan experiment is controlled Linux x86_64 performance
 collection, blocked on a prepared dedicated host. No host has been supplied,
 infrastructure provisioned, service deployed or new performance claim made.
