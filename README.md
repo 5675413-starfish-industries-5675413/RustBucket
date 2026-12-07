@@ -96,7 +96,8 @@ can have an ambiguous commit outcome; there is no exactly-once delivery promise.
 
 `make verify` includes the additional [gate self-tests, seeded sequences and
 evidence checks](docs/verification.md). That guide covers exact replay and optional
-three-way testing with frozen Rust B. These checks do not measure performance.
+three-way testing with frozen Rust B. These checks do not measure performance. [H1 lifecycle maintenance](docs/harness-maintenance-h1.md)
+corrects the macOS zombie-process cleanup race while retaining the contract assertions.
 
 For a small, non-publishable benchmark on the verified Mac build:
 
