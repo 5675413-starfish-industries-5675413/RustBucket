@@ -1,0 +1,168 @@
+{
+  "date": "2026-12-05",
+  "phase": "H1-process-harness-maintenance",
+  "status": "local-acceptance-passed; Linux verification in separate CI evidence",
+  "parentCommit": "df3fb7df30336fec1d5deff4946d65ad5ccf6cde",
+  "changedFiles": [
+    "README.md",
+    "docs/evidence/harness-h1-ci.json",
+    "docs/evidence/harness-h1-gate.json",
+    "docs/future-work.md",
+    "docs/harness-maintenance-h1.md",
+    "docs/progress.md",
+    "tests/harness/exit-stub.ts",
+    "tests/harness/process.test.ts",
+    "tests/harness/process.ts"
+  ],
+  "rootCause": {
+    "reproducedUnchangedF09": {
+      "attempts": 6,
+      "passesBeforeFailure": 5,
+      "failedAttempt": 6,
+      "osStateAtBothDeniedSignals": "Z (unreaped zombie)",
+      "nodeExitCodeAtSignal": null,
+      "observedLaterExit": {
+        "code": 0,
+        "signal": null
+      }
+    },
+    "explanation": "Darwin explicit group signaling excludes zombies and can report EPERM before Node processes child exit/close. Original stop threw, then cleanup threw again and masked the first error.",
+    "primarySources": [
+      "https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/kern/kern_sig.c#L1675-L1720",
+      "https://nodejs.org/download/release/v26.13.1/docs/api/child_process.html#event-close"
+    ],
+    "qualification": "Published XNU source explains the independently observed native behavior; not asserted to be the exact installed kernel source revision."
+  },
+  "regression": {
+    "originalHelperFinalCases": {
+      "passed": 8,
+      "failed": 4,
+      "expectedFailureIds": [
+        "H08.0",
+        "H08.7",
+        "H09",
+        "H10"
+      ]
+    },
+    "correctedHelper": {
+      "passed": 12,
+      "failed": 0
+    },
+    "sameCompiledTestModuleSha256": "0908ab929521af04acc1175f3655371d62e5ff22614771718811a8542683aafe",
+    "originalHelperSourceSha256": "be51aca6417cbb3efb5b46f038c60b9f1d7e1da40e06e69f7684f4741d6ac424",
+    "originalHelperBuildSha256": "04cd362f320f504ce43150f17c740868d09d9b88aa67da7c07b5a1f0a468da25",
+    "newHelperSourceSha256": "2eb6a1b24e59a78505f76cc10b8f5e931a709dd74484dd8cd1a7794db8fa3bdf",
+    "newHelperBuildSha256": "7438e980260359aa07cdb2c676ae277dbed3f087b64785c4c8106368ad82ec53",
+    "fixtureSourceSha256": "3bd3be62528b388f7074b157a4f2c139ad5d09fdef98eac79042ae83358936d6",
+    "fixtureBuildSha256": "de11c8f154f2375b7e072a037b880ce5bfb198f3b316209b8713faa3d03744ac",
+    "assertions": "Actual zero/nonzero exits preserved; real native zombie probe; live denial remains error and directory retained; unrelated errors retained; original H01-H07 unchanged."
+  },
+  "acceptance": {
+    "checksPassed": 355,
+    "counts": {
+      "node": 272,
+      "rust": 11,
+      "python": 72
+    },
+    "sharedContractChecksPerBackend": 117,
+    "semanticMutantsDetected": 6,
+    "differential": {
+      "targets": 2,
+      "requestsPerTarget": 193,
+      "mismatches": 0,
+      "executionErrors": 0
+    },
+    "demo": "TS -> M2 -> TS persistence passed"
+  },
+  "unmodifiedF09Repetitions": {
+    "plan": [
+      [
+        "rust",
+        100
+      ],
+      [
+        "typescript",
+        20
+      ]
+    ],
+    "passed": 120,
+    "failed": 0,
+    "retryPolicy": "No retries; stop on first failure",
+    "assertions": "Frozen drain/201-response/actual exit/exact three-row persistence/integrity checks"
+  },
+  "fixedTracedBatch": {
+    "runs": 30,
+    "failed": 0,
+    "actualEpermSignals": 1,
+    "actualExitAfterEperm": {
+      "code": 0,
+      "signal": null
+    },
+    "methodErrors": 0
+  },
+  "commands": [
+    "make doctor",
+    "caffeinate -i python3 work/f09-investigation/repeat.py",
+    "make test-harness",
+    "caffeinate -i make verify test-bench test-report demo",
+    "caffeinate -i python3 work/f09-investigation/stress.py",
+    "caffeinate -i python3 work/f09-investigation/repeat-fixed.py",
+    "npx tsc --ignoreConfig --target ES2024 --module NodeNext --moduleResolution NodeNext --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --types node --skipLibCheck --outDir work/f09-investigation/old-helper-control/dist work/f09-investigation/old-helper-control/source/process.ts",
+    "node --test work/f09-investigation/old-helper-control/dist/process.test.js (expected failure; original helper)",
+    "git diff --check"
+  ],
+  "artifacts": {
+    "work/f09-investigation/environment.log": "260c6d91c6feb48c9f219f737dc1aaa5c8bbbf5485a2fc364ef4e846d28dbe2e",
+    "work/f09-investigation/fixed-f09/manifest.json": "98c61baf16869d84f6e57a4fde1ef89e37b6e434b0d6ea2cbc3f0572986a8cb3",
+    "work/f09-investigation/fixed-f09/plan.json": "f0e83b49df0214aa3517222b466681dd177131cc6791b6967f56e7b312ff9571",
+    "work/f09-investigation/fixed-observed-runs/22/79376.json": "8a559810e847a5ecf3bb7d5a18724191cbeeaf896f72ef99dc9d9a3c3a58d167",
+    "work/f09-investigation/fixed-observed-runs/manifest.json": "cf792b138f92101ef0e4f5b9425c1fee83bae4ac7df7ee1cf57dd89a728ca795",
+    "work/f09-investigation/fixed-trace-summary.json": "f10e1dec7c59a3decce96402b7d71a7c29b33dd45750caf6365920bb2c83e789",
+    "work/f09-investigation/full-verification.log": "030dc493ba9ae36a5c84986ad2c4dfb634d948cc4d6aca23a75c0a076a33bb66",
+    "work/f09-investigation/observed-runs/05/76313.json": "1348073a4579e4734db99047a45a49230eb7d85c2bcd612b90334d0fe447aaab",
+    "work/f09-investigation/observed-runs/manifest.json": "dfa242ea1c35a893f1934f10ad1b7726ca983e6505b5774ab71a451978fd1e93",
+    "work/f09-investigation/old-helper-control-build-fixed.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/f09-investigation/old-helper-control-build.log": "5b766b55df5bc15c215149742c8fe88d72a584cb45f5422c7edca1594b6d0cb5",
+    "work/f09-investigation/old-helper-control.log": "7ebe2cc4e7ad17a650b52c7dee88ce54315586f710dd16d8a1bee30a9fd157b3",
+    "work/f09-investigation/regression-after-sequential.log": "166d195626656a11688e5465fb5062ee6503a8bc7b1a42c1afcf239977460cec",
+    "work/f09-investigation/regression-after.log": "489863b9eb4eb16465405c7a4ae5849b451778154301c3278dab24e4a1c60863",
+    "work/f09-investigation/regression-before-typed.log": "e38d944b6c1328ddd45e107433ec2343d8e580e4b10648663b28b0390dd07a6a",
+    "work/f09-investigation/regression-before.log": "4255262e83cbd2a62ce98029410da592bfcea90db5e10d46c64d99b305827096",
+    "work/f09-investigation/regression-build-fixed.log": "29ab44e25a711eeaf3fcb98f13abe8d7b9d85322dc1647df4db854c4cd99e49b",
+    "work/f09-investigation/regression-build.log": "42eac3616856d6aaaf3053ed7c498356f5d194d61ada2cd85b566a7aa12680af",
+    "work/f09-investigation/repeat-fixed.log": "cf792b138f92101ef0e4f5b9425c1fee83bae4ac7df7ee1cf57dd89a728ca795",
+    "work/f09-investigation/repeat-fixed.py": "8136804842623bb89ba9d90f6dea7c6864f025e3795847d2c84303ad172569b6",
+    "work/f09-investigation/repeat.log": "dfa242ea1c35a893f1934f10ad1b7726ca983e6505b5774ab71a451978fd1e93",
+    "work/f09-investigation/repeat.py": "927c692fbea167ecbd30008fa07c2d163ee868f62624385a7e01c0826106d666",
+    "work/f09-investigation/stress.log": "832b521384daf34f868385c836e97eaf8a990918d957287b986de4bbe98f0bae",
+    "work/f09-investigation/stress.py": "94083c82233ea2bab23cc456c1e9352f7299c0251abb01f8d4e71561f3c0c899",
+    "work/f09-investigation/trace.mjs": "c636b82fb3ea8d4d4757c7fe324f9e2787f613b71af8107b0a6ea2df76f68bb1",
+    "work/f09-investigation/xnu-kern_sig.c": "5b718d5449300bc4729151f2528f7fecd01d9af553376bdde1b3559ae17319b5"
+  },
+  "unchangedPaths": [
+    "services",
+    "spec",
+    "storage",
+    "tests/contract",
+    "bench",
+    "Cargo.lock",
+    "package-lock.json",
+    "rust-toolchain.toml"
+  ],
+  "baselineTags": {
+    "baseline/typescript-v1": "041d5eaed0c1330e7dcde175afb576dc90ef49f0",
+    "baseline/rust-equivalent-v1": "8d3aa36d30137a3dde5ec7de3c352c96a36438ed"
+  },
+  "initialFailuresRetained": [
+    "Strict callback annotations missing in first new test build; fixed before clean-build regression control.",
+    "Parallel new test file overlapped an original temporary-directory leak check; new cases moved into same sequential file, original assertion unchanged.",
+    "Standalone TypeScript 7 control build initially required --ignoreConfig; corrected.",
+    "Expected pre-fix semantic failures retained; never counted as acceptance passes."
+  ],
+  "limits": [
+    "Test-helper correction only; no production change or new performance conclusion.",
+    "Current helper version differs from frozen historical harness; tags and historical comparison checkout unchanged.",
+    "Prepared dedicated Linux performance host still unavailable."
+  ],
+  "ciEvidence": "docs/evidence/harness-h1-ci.json"
+}

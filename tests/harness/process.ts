@@ -182,10 +182,24 @@ export class Service {
     }
   }
   async stop(signal: NodeJS.Signals = "SIGTERM", timeoutMs = 12000) {
-    this.signal(signal);
     const deadline = performance.now() + timeoutMs;
+    let signalError: unknown;
+    try {
+      this.signal(signal);
+    } catch (error) {
+      // Darwin can report EPERM for a group containing only unreaped zombies,
+      // before Node receives exit/close. Require actual closure by the original
+      // deadline; a denied signal against a live process must still fail.
+      if (
+        process.platform !== "darwin" ||
+        (error as NodeJS.ErrnoException).code !== "EPERM"
+      )
+        throw error;
+      signalError = error;
+    }
     while (!this.exited && performance.now() < deadline) await delay(10);
     if (!this.exited) {
+      if (signalError) throw signalError;
       this.signal("SIGKILL");
       await this.exit;
       throw new Error("Service failed to stop within deadline");
@@ -196,7 +210,7 @@ export class Service {
     try {
       if (!this.exited) await this.stop("SIGKILL", 2000);
     } finally {
-      if (this.ownsDirectory) {
+      if (this.ownsDirectory && this.exited) {
         await rm(this.directory, { recursive: true, force: true });
         this.ownsDirectory = false;
       }
