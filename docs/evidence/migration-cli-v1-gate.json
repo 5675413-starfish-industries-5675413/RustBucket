@@ -1,0 +1,196 @@
+{
+  "date": "2026-12-07",
+  "phase": "G1 reusable command migration verification",
+  "status": "local-passed; exact-head/main CI tracked by PR #5 and external delivery manifest",
+  "parentCommit": "cfdc2913f5a237a2d14735c58ab3d70e7559a7ea",
+  "changedFiles": [
+    ".github/workflows/ci.yml",
+    "Makefile",
+    "README.md",
+    "docs/CODEX_MASTER_PLAN.md",
+    "docs/MIGRATION_PRODUCT_PLAN.md",
+    "docs/evidence/migration-cli-v1-gate.json",
+    "docs/migration-toolkit-v1.md",
+    "docs/progress.md",
+    "docs/rust-anything-product-review.md",
+    "examples/migration/text-stats/candidate.rs",
+    "examples/migration/text-stats/migration.json",
+    "examples/migration/text-stats/original.ts",
+    "scripts/migrate.ts",
+    "scripts/migration/config.ts",
+    "scripts/migration/process.ts",
+    "scripts/migration/runner.ts",
+    "tests/migration/migration.test.ts"
+  ],
+  "codeHashes": {
+    "examples/migration/text-stats/candidate.rs": "56eb26beb8b93a63e94b33920f7f51a7099b6b266b1e795765b0143ced62e59a",
+    "examples/migration/text-stats/migration.json": "12b0f03b956c46531d6a23503798b4d7ab5ad806e860d26f12ae5b414d6b256c",
+    "examples/migration/text-stats/original.ts": "cb6cc8234af56c99580ecfd852fbb286a01c9826485bcd16c4c17b4fb27d7cf3",
+    "scripts/migrate.ts": "528dbde05211c13aeab51b89d57d2980447964385790485d80b35807e02459c1",
+    "scripts/migration/config.ts": "f08a81192b94bb142d5959450044a45a8f8436e8d7750ecc4ec21596b421efda",
+    "scripts/migration/process.ts": "6be0cd02ee0b4f3a6932073d343821acd5d8da4e80e565b8c54647bc176ad984",
+    "scripts/migration/runner.ts": "f5fce06970eaaa9e686890cba611ed73b1eb4587197a3ec497a203d11886aea5",
+    "tests/migration/migration.test.ts": "d6f818dc1d0aa0d45a2487c7011042b4948e40b737e356ae59dd829de9c0bab8"
+  },
+  "commands": [
+    "make doctor",
+    "npm run build",
+    "make test-migration",
+    "caffeinate -i make verify test-bench test-report demo migration-example MIGRATION_RUN=work/migration-v1/example-final",
+    "npx prettier --check examples/migration/**/*.ts examples/migration/**/*.json",
+    "rustfmt --edition 2024 --check examples/migration/text-stats/candidate.rs",
+    "external CLI exact commands in external-cli-evidence.json",
+    "git diff --check",
+    "caffeinate -i make verify test-bench test-report demo migration-example MIGRATION_RUN=work/migration-v1/example-cancellation"
+  ],
+  "acceptance": {
+    "checksPassed": 375,
+    "node": 292,
+    "rust": 11,
+    "python": 72,
+    "migrationToolChecks": 20,
+    "sharedContractChecksPerBackend": 117,
+    "semanticMutantsDetected": 6,
+    "differentialRequestsPerTarget": 193,
+    "differentialMismatches": 0,
+    "exampleOriginalInvocations": 6,
+    "exampleCandidateInvocations": 6,
+    "externalProjectCliExitCodes": [
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    "intentionalWrongPortMismatches": 3,
+    "parentInterruption": "Real SIGTERM after readiness: CLI exit 1, failed report, child reaped; SIGINT/SIGTERM unit checks passed."
+  },
+  "initialFailures": [
+    "TS7022 validation variable required an explicit unknown annotation; fixed before acceptance.",
+    "First full-verification launch failed before tests because its working directory was missing; repository-root invocation passed."
+  ],
+  "artifacts": {
+    "work/migration-v1/environment.log": "260c6d91c6feb48c9f219f737dc1aaa5c8bbbf5485a2fc364ef4e846d28dbe2e",
+    "work/migration-v1/tests.log": "b9d360777029826cda2590d571c4d6861d742daf6d18334518b7e0c2d50a18a5",
+    "work/migration-v1/tests-final.log": "b01cd87a69b56f08885b4ada17a7e5d5753da2c486072d1a835872127f3e6d1d",
+    "work/migration-v1/full-verification.log": "69e7ad1f6481a5d1cd01c442855e3bfbb1236bb397226a62d41fc0ffd44139ac",
+    "work/migration-v1/example-001.log": "7ae22890cc90aaa9442247efe9093f10a90a2d93f900cbed1c4cbe74000918a4",
+    "work/migration-v1/upstream-source-integrity.json": "0fcbbddc0f6de5cde3659fd8d8b99ce5b4e94d3003c793f9dcfa540cd10c7e39",
+    "work/migration-v1/external-cli-evidence.json": "aee1daaaae4763c373cd21cb7baf2e6f5af6a0120e57491feb4b99d016d842ed",
+    "work/migration-v1/example-final/baseline/report.json": "0289faa419bc909b0f2a6f9a7ae236051893689c8b0bc706f5cb3d8d762dbd4a",
+    "work/migration-v1/example-final/candidate/report.json": "1a1a6292f446f183806a54d295f47646726699c20d05ba3a0e2874dd717382b8",
+    "work/migration-v1/external-baseline/report.json": "312eb70cc0963307be1bba4650c3a6b5cad3c8c4710df977f4ea2f7518fc1b88",
+    "work/migration-v1/external-pass/report.json": "52a43f7dcfce7371bdbd4aa401df150fb47b4750e8d4cc7e0d6bccdcd0a0bc29",
+    "work/migration-v1/external-wrong/report.json": "7e71bad639683030e1055853b25c37a117e4d8c84a94f0db8f0e7bb3c38bbf8a",
+    "work/migration-v1/tests-cancellation.log": "093554a53c9e97f0615ad4247561dbea9657ccde7421911a048159573aea8587",
+    "work/migration-v1/full-cancellation.log": "1632aae9b9225e20ac0d7931049e44ac27ec8278f5187ae8b5c783d166a69adb",
+    "work/migration-v1/external-interruption-evidence.json": "6bb159cad6c83ef69bb7a4f7164608d98ad072a799d9e1909e56b87d4473e7d7",
+    "work/migration-v1/external-interrupted/report.json": "7feb68b907a67378bae707828a979f380f685c062896bdb3084c2b9cca31b7c4",
+    "work/migration-v1/example-cancellation/baseline/report.json": "0289faa419bc909b0f2a6f9a7ae236051893689c8b0bc706f5cb3d8d762dbd4a",
+    "work/migration-v1/example-cancellation/candidate/report.json": "1a1a6292f446f183806a54d295f47646726699c20d05ba3a0e2874dd717382b8"
+  },
+  "upstreamReview": {
+    "commit": "9dde0cbec5d146f7d902fc3a61b66f96f15b92a1",
+    "files": [
+      {
+        "path": "LICENSE-MIT",
+        "gitBlobSha": "c98b47c040b56fcb3bd9a460aae26fa4fee684e8",
+        "bytes": 1081,
+        "sha256": "f7c6d76768cf5bdcd8fbc9f4df6b040789ed9802707e49987dd8357a6bd92759"
+      },
+      {
+        "path": "README.md",
+        "gitBlobSha": "1529ea61facb0ecb66dc901f5b88594cfa5ffe99",
+        "bytes": 20015,
+        "sha256": "e841efff8732462470d15ac1a091093b6a43614ae166d3e8c6c04046259f95fe"
+      },
+      {
+        "path": "docs/how-it-works.md",
+        "gitBlobSha": "6698172b1f639d8fcc950d3be1efe8024e7a05df",
+        "bytes": 58325,
+        "sha256": "4ecd6ade5fc468d81bed4f3de0961ddf4fe817a68fd07ac265f27b25c3e8e349"
+      },
+      {
+        "path": "docs/whole-apps.md",
+        "gitBlobSha": "18fc53836085472a52b4e3bc6bf03d13002a2975",
+        "bytes": 32672,
+        "sha256": "ffaa33a3d2a3c54b864d22ca356cbd4514feb81d18c63a61dc675e1e64755c0f"
+      },
+      {
+        "path": "src/codegen_tswire.rs",
+        "gitBlobSha": "44c043f18e582f19120986c8f86027f20c56c148",
+        "bytes": 36199,
+        "sha256": "c55627fa3bbc1255bc1b8b0083f73c89511c19cfe26808f43b24b72f0fa71579"
+      },
+      {
+        "path": "src/front_door.rs",
+        "gitBlobSha": "320efbeeeab5ae5533885d531d19d27052ac329d",
+        "bytes": 74085,
+        "sha256": "5ef4676ee86efbbc4bf97950968b599cfa1ae6943cf006dc6a16a83f56689407"
+      },
+      {
+        "path": "src/go.rs",
+        "gitBlobSha": "c7b8f31a71fed16f95f7ce35cff705f2799654a4",
+        "bytes": 63930,
+        "sha256": "bd2a97ae999530da3109284861e343a287efd471e8fcea778969ee42d1af07f2"
+      },
+      {
+        "path": "src/lift.rs",
+        "gitBlobSha": "e379658760976a306b881a5512912ce0dabdfadb",
+        "bytes": 119194,
+        "sha256": "be8141d1e1c342cdf866dc99ce0f34f5658d31b15019891e31ed16be9c1330ac"
+      },
+      {
+        "path": "src/port_map.rs",
+        "gitBlobSha": "ccfc743aba0c8ca388449e12ba7c12a807d5e56b",
+        "bytes": 37527,
+        "sha256": "208b986f489e8c4612e405285794e50bb2eb9fc0558cb08b6608ff4e63f4e117"
+      },
+      {
+        "path": "src/process.rs",
+        "gitBlobSha": "2688494c813f2a728f082d021ea024203808d6b1",
+        "bytes": 44763,
+        "sha256": "ce6680a8612db9eccc05e24400241917beff1a1a5c5901b743cd293e88d178e4"
+      },
+      {
+        "path": "src/whole_app.rs",
+        "gitBlobSha": "aedddb966732ef4a7b0317a02ce05ec8c0f73c04",
+        "bytes": 33447,
+        "sha256": "f849d072e109d9341e5e6ecd33a1d522ac6adbf8c4a3065d7dfa1428ec38b432"
+      }
+    ],
+    "execution": "Static source review only; no upstream executable run"
+  },
+  "scope": [
+    "Command-level adapter with exact argv/stdin/output/files, independent oracle, source/command fingerprints, ordered restart sequences and offline audit.",
+    "No translator, HTTP adapter, N-API bridge, GUI migration, live DB semantics, cutover or performance claims.",
+    "Repository-authored example and copied external project are not third-party application qualification.",
+    "Trusted local process execution is not an OS sandbox; only declared inputs, dependencies and effects are checked."
+  ],
+  "unchangedPaths": [
+    "services",
+    "spec",
+    "storage",
+    "tests/contract",
+    "tests/harness",
+    "tests/verification",
+    "bench",
+    "Cargo.lock",
+    "package-lock.json",
+    "rust-toolchain.toml"
+  ],
+  "baselineTags": {
+    "baseline/typescript-v1": "041d5eaed0c1330e7dcde175afb576dc90ef49f0",
+    "baseline/rust-equivalent-v1": "8d3aa36d30137a3dde5ec7de3c352c96a36438ed"
+  },
+  "next": "G2 generic HTTP lifecycle and independent state adapters; qualify upstream assessment/bridge integration separately.",
+  "initialAcceptance": {
+    "commit": "125069b3a6414496786a2812d5665bc25aba1605",
+    "checksPassed": 373,
+    "migrationToolChecks": 18
+  },
+  "reviewFixes": [
+    "Added owned-command cleanup on parent SIGINT/SIGTERM before final acceptance."
+  ],
+  "pullRequest": "https://github.com/5675413-starfish-industries-5675413/RustBucket/pull/5"
+}

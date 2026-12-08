@@ -1,0 +1,126 @@
+{
+  "schema": "rustbucket/migration-cli-v1",
+  "project": "../../..",
+  "original": {
+    "command": [
+      "{node}",
+      "{project}/examples/migration/text-stats/original.ts"
+    ],
+    "sources": ["examples/migration/text-stats/original.ts"]
+  },
+  "candidate": {
+    "command": ["{project}/work/migration-text-stats"],
+    "sources": ["examples/migration/text-stats/candidate.rs"]
+  },
+  "obligations": [
+    "empty",
+    "utf8-bytes",
+    "ascii-whitespace",
+    "persist-restart",
+    "missing-file",
+    "usage"
+  ],
+  "timeoutMs": 5000,
+  "maxBytes": 1048576,
+  "scenarios": [
+    {
+      "id": "empty",
+      "covers": ["empty"],
+      "files": {},
+      "steps": [
+        {
+          "args": ["stats"],
+          "stdin": "",
+          "expect": {
+            "code": 0,
+            "stdout": "0 0 0\n",
+            "stderr": "",
+            "files": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "unicode",
+      "covers": ["utf8-bytes", "ascii-whitespace"],
+      "files": {},
+      "steps": [
+        {
+          "args": ["stats"],
+          "stdin": "hello café\nnext\tword",
+          "expect": {
+            "code": 0,
+            "stdout": "21 1 4\n",
+            "stderr": "",
+            "files": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "restart",
+      "covers": ["persist-restart"],
+      "files": {},
+      "steps": [
+        {
+          "args": ["write"],
+          "stdin": "hello café\nnext\tword",
+          "expect": {
+            "code": 0,
+            "stdout": "21 1 4\n",
+            "stderr": "",
+            "files": {
+              "state.txt": "hello café\nnext\tword"
+            }
+          }
+        },
+        {
+          "args": ["read"],
+          "stdin": "",
+          "expect": {
+            "code": 0,
+            "stdout": "21 1 4\n",
+            "stderr": "",
+            "files": {
+              "state.txt": "hello café\nnext\tword"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "missing",
+      "covers": ["missing-file"],
+      "files": {},
+      "steps": [
+        {
+          "args": ["read"],
+          "stdin": "",
+          "expect": {
+            "code": 2,
+            "stdout": "",
+            "stderr": "io-error\n",
+            "files": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "covers": ["usage"],
+      "files": {},
+      "steps": [
+        {
+          "args": ["unknown"],
+          "stdin": "",
+          "expect": {
+            "code": 64,
+            "stdout": "",
+            "stderr": "usage: text-stats stats|write|read\n",
+            "files": {}
+          }
+        }
+      ]
+    }
+  ]
+}

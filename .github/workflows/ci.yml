@@ -41,6 +41,7 @@ jobs:
           mkdir -p work/ci
           make verify test-bench test-report 2>&1 | tee work/ci/verification.log
           make demo 2>&1 | tee work/ci/demo.log
+          make migration-example 2>&1 | tee work/ci/migration-example.log
           .venv/bin/python bench/runner/campaign.py --campaign-id ci-plan-only --dry-run > work/ci/campaign-plan.json
       - name: Preserve synthetic diagnostics
         if: always()
@@ -50,5 +51,6 @@ jobs:
           path: |
             work/ci/
             work/verification/
+            work/migration-example/
           if-no-files-found: ignore
           retention-days: 7
