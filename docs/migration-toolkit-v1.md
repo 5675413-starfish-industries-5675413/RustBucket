@@ -72,7 +72,8 @@ Successful invocations exit 0; mismatches, timeouts, signals, output overflow,
 missing executables, unsupported file effects and invalid evidence exit nonzero.
 Existing output directories are never overwritten. Valid configurations receive
 an atomic `report.json` with `running`, `failed` or `passed` state. Interrupted runs
-do not become passes. Configuration parsing errors occur before run creation.
+do not become passes. SIGINT/SIGTERM during an invocation terminates its process
+group and records a failed run; SIGKILL cannot be intercepted. Configuration parsing errors occur before run creation.
 
 ## Evidence and limitations
 

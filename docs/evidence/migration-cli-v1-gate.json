@@ -1,7 +1,7 @@
 {
   "date": "2026-12-07",
   "phase": "G1 reusable command migration verification",
-  "status": "local-passed; publication and Linux CI pending",
+  "status": "local-passed; exact-head/main CI tracked by PR #5 and external delivery manifest",
   "parentCommit": "cfdc2913f5a237a2d14735c58ab3d70e7559a7ea",
   "changedFiles": [
     ".github/workflows/ci.yml",
@@ -28,9 +28,9 @@
     "examples/migration/text-stats/original.ts": "cb6cc8234af56c99580ecfd852fbb286a01c9826485bcd16c4c17b4fb27d7cf3",
     "scripts/migrate.ts": "528dbde05211c13aeab51b89d57d2980447964385790485d80b35807e02459c1",
     "scripts/migration/config.ts": "f08a81192b94bb142d5959450044a45a8f8436e8d7750ecc4ec21596b421efda",
-    "scripts/migration/process.ts": "e431e2e586c3b3e8941cfb3af9ea52d277c658861656123478fd7df49381646a",
+    "scripts/migration/process.ts": "6be0cd02ee0b4f3a6932073d343821acd5d8da4e80e565b8c54647bc176ad984",
     "scripts/migration/runner.ts": "f5fce06970eaaa9e686890cba611ed73b1eb4587197a3ec497a203d11886aea5",
-    "tests/migration/migration.test.ts": "845486485da76d513dde0dae1d8afb434f7fd99c0d14c23f495be97dc56cb138"
+    "tests/migration/migration.test.ts": "d6f818dc1d0aa0d45a2487c7011042b4948e40b737e356ae59dd829de9c0bab8"
   },
   "commands": [
     "make doctor",
@@ -40,14 +40,15 @@
     "npx prettier --check examples/migration/**/*.ts examples/migration/**/*.json",
     "rustfmt --edition 2024 --check examples/migration/text-stats/candidate.rs",
     "external CLI exact commands in external-cli-evidence.json",
-    "git diff --check"
+    "git diff --check",
+    "caffeinate -i make verify test-bench test-report demo migration-example MIGRATION_RUN=work/migration-v1/example-cancellation"
   ],
   "acceptance": {
-    "checksPassed": 373,
-    "node": 290,
+    "checksPassed": 375,
+    "node": 292,
     "rust": 11,
     "python": 72,
-    "migrationToolChecks": 18,
+    "migrationToolChecks": 20,
     "sharedContractChecksPerBackend": 117,
     "semanticMutantsDetected": 6,
     "differentialRequestsPerTarget": 193,
@@ -61,7 +62,8 @@
       1,
       1
     ],
-    "intentionalWrongPortMismatches": 3
+    "intentionalWrongPortMismatches": 3,
+    "parentInterruption": "Real SIGTERM after readiness: CLI exit 1, failed report, child reaped; SIGINT/SIGTERM unit checks passed."
   },
   "initialFailures": [
     "TS7022 validation variable required an explicit unknown annotation; fixed before acceptance.",
@@ -79,7 +81,13 @@
     "work/migration-v1/example-final/candidate/report.json": "1a1a6292f446f183806a54d295f47646726699c20d05ba3a0e2874dd717382b8",
     "work/migration-v1/external-baseline/report.json": "312eb70cc0963307be1bba4650c3a6b5cad3c8c4710df977f4ea2f7518fc1b88",
     "work/migration-v1/external-pass/report.json": "52a43f7dcfce7371bdbd4aa401df150fb47b4750e8d4cc7e0d6bccdcd0a0bc29",
-    "work/migration-v1/external-wrong/report.json": "7e71bad639683030e1055853b25c37a117e4d8c84a94f0db8f0e7bb3c38bbf8a"
+    "work/migration-v1/external-wrong/report.json": "7e71bad639683030e1055853b25c37a117e4d8c84a94f0db8f0e7bb3c38bbf8a",
+    "work/migration-v1/tests-cancellation.log": "093554a53c9e97f0615ad4247561dbea9657ccde7421911a048159573aea8587",
+    "work/migration-v1/full-cancellation.log": "1632aae9b9225e20ac0d7931049e44ac27ec8278f5187ae8b5c783d166a69adb",
+    "work/migration-v1/external-interruption-evidence.json": "6bb159cad6c83ef69bb7a4f7164608d98ad072a799d9e1909e56b87d4473e7d7",
+    "work/migration-v1/external-interrupted/report.json": "7feb68b907a67378bae707828a979f380f685c062896bdb3084c2b9cca31b7c4",
+    "work/migration-v1/example-cancellation/baseline/report.json": "0289faa419bc909b0f2a6f9a7ae236051893689c8b0bc706f5cb3d8d762dbd4a",
+    "work/migration-v1/example-cancellation/candidate/report.json": "1a1a6292f446f183806a54d295f47646726699c20d05ba3a0e2874dd717382b8"
   },
   "upstreamReview": {
     "commit": "9dde0cbec5d146f7d902fc3a61b66f96f15b92a1",
@@ -175,5 +183,14 @@
     "baseline/typescript-v1": "041d5eaed0c1330e7dcde175afb576dc90ef49f0",
     "baseline/rust-equivalent-v1": "8d3aa36d30137a3dde5ec7de3c352c96a36438ed"
   },
-  "next": "G2 generic HTTP lifecycle and independent state adapters; qualify upstream assessment/bridge integration separately."
+  "next": "G2 generic HTTP lifecycle and independent state adapters; qualify upstream assessment/bridge integration separately.",
+  "initialAcceptance": {
+    "commit": "125069b3a6414496786a2812d5665bc25aba1605",
+    "checksPassed": 373,
+    "migrationToolChecks": 18
+  },
+  "reviewFixes": [
+    "Added owned-command cleanup on parent SIGINT/SIGTERM before final acceptance."
+  ],
+  "pullRequest": "https://github.com/5675413-starfish-industries-5675413/RustBucket/pull/5"
 }

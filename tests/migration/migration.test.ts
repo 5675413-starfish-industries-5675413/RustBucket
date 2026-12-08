@@ -302,3 +302,22 @@ test("M17 changed stderr and exit code are behavioral mismatches", async () =>
     assert.equal(r.status, "failed");
     assert.match(r.problems.join(), /oracle/);
   }));
+
+for (const signal of ["SIGINT", "SIGTERM"] as const)
+  test(`M18 parent ${signal} terminates the owned command and removes its listener`, async () =>
+    fixture(async (dir) => {
+      const before = process.listenerCount(signal);
+      const execution = execute(
+        [process.execPath, "-e", "setInterval(()=>{},1000)"],
+        dir,
+        "",
+        2000,
+        1024,
+      );
+      assert.equal(process.listenerCount(signal), before + 1);
+      process.emit(signal, signal);
+      const result = await execution;
+      assert.equal(result.error, `interrupted:${signal}`);
+      assert.equal(result.signal, "SIGKILL");
+      assert.equal(process.listenerCount(signal), before);
+    }));

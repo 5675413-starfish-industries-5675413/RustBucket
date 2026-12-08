@@ -50,11 +50,21 @@ export async function execute(
           error ??= `cleanup:${code}`;
       }
     };
+    const interrupted = (signal: string) => () => {
+      error ??= `interrupted:${signal}`;
+      kill();
+    };
+    const onInt = interrupted("SIGINT"),
+      onTerm = interrupted("SIGTERM");
+    process.on("SIGINT", onInt);
+    process.on("SIGTERM", onTerm);
     const finish = (code: number | null, signal: string | null) => {
       if (finished) return;
       finished = true;
       clearTimeout(timer);
       clearTimeout(hard);
+      process.off("SIGINT", onInt);
+      process.off("SIGTERM", onTerm);
       resolve({
         code,
         signal,
