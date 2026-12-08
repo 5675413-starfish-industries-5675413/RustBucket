@@ -110,3 +110,17 @@ test-gates: build-harness build-ts
 audit-verification: build-harness
 	$(NODE) dist/scripts/audit-verification.js "$(REPORT)"
 verify: test-verification test-differential test-gates
+
+.PHONY: test-migration migration-example
+test-migration: build-harness
+	$(NODE) --test dist/tests/migration/*.test.js
+	npx prettier --check "examples/migration/**/*.ts" "examples/migration/**/*.json"
+	rustfmt --edition 2024 --check examples/migration/text-stats/candidate.rs
+verify: test-migration
+MIGRATION_RUN ?= work/migration-example
+migration-example: build-harness
+	mkdir -p work
+	rustc --edition 2024 -D warnings -O examples/migration/text-stats/candidate.rs -o work/migration-text-stats
+	$(NODE) dist/scripts/migrate.js record examples/migration/text-stats/migration.json "$(MIGRATION_RUN)/baseline"
+	$(NODE) dist/scripts/migrate.js check examples/migration/text-stats/migration.json "$(MIGRATION_RUN)/baseline" "$(MIGRATION_RUN)/candidate"
+	$(NODE) dist/scripts/migrate.js audit "$(MIGRATION_RUN)/candidate"

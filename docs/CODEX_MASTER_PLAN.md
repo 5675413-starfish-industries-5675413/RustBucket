@@ -797,3 +797,10 @@ Do not output success theater. If the environment cannot install dependencies, r
 - k6 dropped iterations: https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/dropped-iterations/
 
 **Final principle:** *The artifact is not a performance claim; it is an independently verifiable method for evaluating a migration.*
+
+## Addendum: reusable migration product
+
+The user's December 6–7, 2026 clarification authorizes extending RustBucket into
+tooling for other teams' migrations. [MIGRATION_PRODUCT_PLAN.md](MIGRATION_PRODUCT_PLAN.md)
+defines that additive scope and its gates. It does not amend the frozen service
+contract, replace the historical experiment, or imply completed whole-app support.

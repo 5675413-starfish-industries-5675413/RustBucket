@@ -2,6 +2,14 @@
 
 One API. Two implementations. Measurable tradeoffs.
 
+**Migration tooling:** a new [command-level verification workflow](docs/migration-toolkit-v1.md)
+can record an external project's original command and check a replacement against
+explicit expectations, exact output and persisted files. Start with
+`make migration-example MIGRATION_RUN=work/my-first-migration`. The
+[product plan](docs/MIGRATION_PRODUCT_PLAN.md) extends RustBucket beyond its original
+service experiment; whole-app translation, HTTP adapters and desktop integration
+are not yet provided by this workflow.
+
 **Current maintenance variant M2:** Rust `0.1.2` uses `time 0.3.55` and the fixed
 `pin-project-lite 0.2.19`. It is separately verified and unbenchmarked. The
 published comparisons below refer only to frozen A/B. The `bench-frozen-*`
