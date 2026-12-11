@@ -106,8 +106,10 @@ At most 100 scenarios, 20 steps each, 1,000 file/directory entries per snapshot 
 An obligation mapping proves that a declared item has a scenario, not that the
 scenario fully exercises it or that the inventory is complete. A pass means this
 recorded contract passed, not that every application behavior is equivalent.
-There is no translator, profiler, HTTP adapter, N-API bridge, GUI migration,
-production routing, deployment or performance recommendation in G1.
+There is no translator, profiler, N-API bridge, GUI migration, production routing,
+deployment or performance recommendation in G1. A separate
+[G2 HTTP/state adapter](migration-http-v1.md) now supplies configurable server
+lifecycle and independent state inspection; it does not change G1's file-byte contract.
 
 The [product plan](MIGRATION_PRODUCT_PLAN.md) specifies subsequent gates, and the
 [upstream review](rust-anything-product-review.md) explains the Rust-Anything

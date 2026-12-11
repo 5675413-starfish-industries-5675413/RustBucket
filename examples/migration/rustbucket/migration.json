@@ -1,0 +1,511 @@
+{
+  "schema": "rustbucket/migration-http-v1",
+  "project": "../../..",
+  "original": {
+    "command": ["{node}", "{project}/services/typescript/dist/main.js"],
+    "sources": [
+      "node_modules/better-sqlite3/lib/binding.js",
+      "node_modules/better-sqlite3/lib/darwin-arm64.js",
+      "node_modules/better-sqlite3/lib/darwin-x64.js",
+      "node_modules/better-sqlite3/lib/database.js",
+      "node_modules/better-sqlite3/lib/index.js",
+      "node_modules/better-sqlite3/lib/linux-arm64.js",
+      "node_modules/better-sqlite3/lib/linux-x64.js",
+      "node_modules/better-sqlite3/lib/linuxmusl-arm64.js",
+      "node_modules/better-sqlite3/lib/linuxmusl-x64.js",
+      "node_modules/better-sqlite3/lib/methods/aggregate.js",
+      "node_modules/better-sqlite3/lib/methods/backup.js",
+      "node_modules/better-sqlite3/lib/methods/explain.js",
+      "node_modules/better-sqlite3/lib/methods/function.js",
+      "node_modules/better-sqlite3/lib/methods/inspect.js",
+      "node_modules/better-sqlite3/lib/methods/pragma.js",
+      "node_modules/better-sqlite3/lib/methods/serialize.js",
+      "node_modules/better-sqlite3/lib/methods/table.js",
+      "node_modules/better-sqlite3/lib/methods/transaction.js",
+      "node_modules/better-sqlite3/lib/methods/wrappers.js",
+      "node_modules/better-sqlite3/lib/sqlite-error.js",
+      "node_modules/better-sqlite3/lib/util.js",
+      "node_modules/better-sqlite3/lib/win32-arm64.js",
+      "node_modules/better-sqlite3/lib/win32-x64.js",
+      "node_modules/better-sqlite3/package.json",
+      "node_modules/better-sqlite3/prebuilds/darwin-arm64.node",
+      "node_modules/better-sqlite3/prebuilds/darwin-x64.node",
+      "node_modules/better-sqlite3/prebuilds/linux-arm64.node",
+      "node_modules/better-sqlite3/prebuilds/linux-x64.node",
+      "node_modules/better-sqlite3/prebuilds/linuxmusl-arm64.node",
+      "node_modules/better-sqlite3/prebuilds/linuxmusl-x64.node",
+      "node_modules/better-sqlite3/prebuilds/win32-arm64.node",
+      "node_modules/better-sqlite3/prebuilds/win32-x64.node",
+      "package-lock.json",
+      "services/typescript/dist/admission.js",
+      "services/typescript/dist/app.js",
+      "services/typescript/dist/config.js",
+      "services/typescript/dist/errors.js",
+      "services/typescript/dist/main.js",
+      "services/typescript/dist/pool.js",
+      "services/typescript/dist/validation.js",
+      "services/typescript/dist/workers/core.js",
+      "services/typescript/dist/workers/reader.js",
+      "services/typescript/dist/workers/storage.js",
+      "services/typescript/dist/workers/writer.js",
+      "services/typescript/package.json",
+      "services/typescript/src/admission.ts",
+      "services/typescript/src/app.ts",
+      "services/typescript/src/config.ts",
+      "services/typescript/src/errors.ts",
+      "services/typescript/src/main.ts",
+      "services/typescript/src/pool.ts",
+      "services/typescript/src/validation.ts",
+      "services/typescript/src/workers/core.ts",
+      "services/typescript/src/workers/reader.ts",
+      "services/typescript/src/workers/storage.ts",
+      "services/typescript/src/workers/writer.ts",
+      "spec/error-catalog.json",
+      "spec/runtime-defaults.json",
+      "storage/schema.sql"
+    ],
+    "env": {
+      "HOST": "127.0.0.1",
+      "PORT": "0",
+      "DB_PATH": "{state}/events.db"
+    },
+    "cwd": "project"
+  },
+  "candidate": {
+    "command": ["{project}/target/release/rustbucket"],
+    "sources": [
+      "Cargo.lock",
+      "services/rust/Cargo.toml",
+      "services/rust/src/admission.rs",
+      "services/rust/src/config.rs",
+      "services/rust/src/errors.rs",
+      "services/rust/src/faults.rs",
+      "services/rust/src/json.rs",
+      "services/rust/src/lib.rs",
+      "services/rust/src/lifecycle.rs",
+      "services/rust/src/main.rs",
+      "services/rust/src/storage.rs",
+      "services/rust/src/validation.rs",
+      "spec/error-catalog.json",
+      "spec/runtime-defaults.json",
+      "storage/schema.sql"
+    ],
+    "env": {
+      "HOST": "127.0.0.1",
+      "PORT": "0",
+      "DB_PATH": "{state}/events.db"
+    },
+    "cwd": "project"
+  },
+  "inspector": {
+    "command": [
+      "python3",
+      "{project}/examples/migration/rustbucket/inspect.py",
+      "{state}/events.db"
+    ],
+    "sources": ["examples/migration/rustbucket/inspect.py"]
+  },
+  "prepare": null,
+  "readiness": {
+    "match": {
+      "event": "ready"
+    },
+    "portKey": "port",
+    "probe": {
+      "method": "GET",
+      "path": "/health",
+      "headers": {},
+      "bodyBase64": "",
+      "expect": {
+        "status": 200,
+        "headers": {
+          "content-type": "$json"
+        },
+        "body": {
+          "json": {
+            "status": "ok"
+          }
+        }
+      }
+    }
+  },
+  "timeoutMs": 12000,
+  "maxBytes": 1048576,
+  "obligations": [
+    "initial-state",
+    "commit",
+    "atomic-duplicate",
+    "restart",
+    "forced-restart-state",
+    "invalid-utf8",
+    "duplicate-json-key",
+    "reset-isolation"
+  ],
+  "scenarios": [
+    {
+      "id": "persist",
+      "covers": [
+        "initial-state",
+        "commit",
+        "atomic-duplicate",
+        "restart",
+        "forced-restart-state"
+      ],
+      "files": {},
+      "steps": [
+        {
+          "kind": "start"
+        },
+        {
+          "kind": "stop",
+          "signal": "SIGTERM",
+          "expect": {
+            "code": 0,
+            "signal": null
+          }
+        },
+        {
+          "kind": "inspect",
+          "expect": {
+            "rows": [],
+            "integrity": "ok",
+            "user_version": 1,
+            "page_size": 4096,
+            "journal_mode": "wal",
+            "indexes": [
+              "idx_logs_level_time_id",
+              "idx_logs_service_level_time_id",
+              "idx_logs_service_time_id",
+              "idx_logs_time_id"
+            ]
+          }
+        },
+        {
+          "kind": "start"
+        },
+        {
+          "kind": "request",
+          "method": "POST",
+          "path": "/v1/logs",
+          "headers": {
+            "content-type": "application/json"
+          },
+          "bodyBase64": "eyJldmVudHMiOlt7ImlkIjoiZzItYSIsInRpbWVzdGFtcCI6IjE5NzAtMDEtMDFUMDA6MDA6MDBaIiwic2VydmljZSI6Im1pZ3JhdGlvbiIsImxldmVsIjoiaW5mbyIsIm1lc3NhZ2UiOiJoZWxsbyBjYWbDqSJ9LHsiaWQiOiJnMi1iIiwidGltZXN0YW1wIjoiMTk3MC0wMS0wMVQwMDowMDowMC4wMDFaIiwic2VydmljZSI6Im1pZ3JhdGlvbiIsImxldmVsIjoiaW5mbyIsIm1lc3NhZ2UiOiJzZWNvbmQifV19",
+          "expect": {
+            "status": 201,
+            "headers": {
+              "content-type": "$json"
+            },
+            "body": {
+              "json": {
+                "accepted": 2
+              }
+            }
+          }
+        },
+        {
+          "kind": "request",
+          "method": "POST",
+          "path": "/v1/logs",
+          "headers": {
+            "content-type": "application/json"
+          },
+          "bodyBase64": "eyJldmVudHMiOlt7ImlkIjoiZzItYSIsInRpbWVzdGFtcCI6IjE5NzAtMDEtMDFUMDA6MDA6MDBaIiwic2VydmljZSI6Im1pZ3JhdGlvbiIsImxldmVsIjoiaW5mbyIsIm1lc3NhZ2UiOiJoZWxsbyBjYWbDqSJ9LHsiaWQiOiJnMi1jIiwidGltZXN0YW1wIjoiMTk3MC0wMS0wMVQwMDowMDowMC4wMDJaIiwic2VydmljZSI6Im1pZ3JhdGlvbiIsImxldmVsIjoiaW5mbyIsIm1lc3NhZ2UiOiJoZWxsbyBjYWbDqSJ9XX0=",
+          "expect": {
+            "status": 409,
+            "headers": {
+              "content-type": "$json"
+            },
+            "body": {
+              "json": {
+                "error": {
+                  "code": "duplicate_event_id",
+                  "message": "Event ID already exists in batch or storage."
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "request",
+          "method": "GET",
+          "path": "/v1/logs",
+          "headers": {},
+          "bodyBase64": "",
+          "expect": {
+            "status": 200,
+            "headers": {
+              "content-type": "$json"
+            },
+            "body": {
+              "json": {
+                "events": [
+                  {
+                    "id": "g2-b",
+                    "timestamp": "1970-01-01T00:00:00.001Z",
+                    "service": "migration",
+                    "level": "info",
+                    "message": "second"
+                  },
+                  {
+                    "id": "g2-a",
+                    "timestamp": "1970-01-01T00:00:00.000Z",
+                    "service": "migration",
+                    "level": "info",
+                    "message": "hello café"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "kind": "stop",
+          "signal": "SIGTERM",
+          "expect": {
+            "code": 0,
+            "signal": null
+          }
+        },
+        {
+          "kind": "inspect",
+          "expect": {
+            "rows": [
+              {
+                "id": "g2-b",
+                "service": "migration",
+                "level": "info",
+                "message": "second",
+                "timestamp_ms": 1
+              },
+              {
+                "id": "g2-a",
+                "service": "migration",
+                "level": "info",
+                "message": "hello café",
+                "timestamp_ms": 0
+              }
+            ],
+            "integrity": "ok",
+            "user_version": 1,
+            "page_size": 4096,
+            "journal_mode": "wal",
+            "indexes": [
+              "idx_logs_level_time_id",
+              "idx_logs_service_level_time_id",
+              "idx_logs_service_time_id",
+              "idx_logs_time_id"
+            ]
+          }
+        },
+        {
+          "kind": "start"
+        },
+        {
+          "kind": "request",
+          "method": "GET",
+          "path": "/v1/logs",
+          "headers": {},
+          "bodyBase64": "",
+          "expect": {
+            "status": 200,
+            "headers": {
+              "content-type": "$json"
+            },
+            "body": {
+              "json": {
+                "events": [
+                  {
+                    "id": "g2-b",
+                    "timestamp": "1970-01-01T00:00:00.001Z",
+                    "service": "migration",
+                    "level": "info",
+                    "message": "second"
+                  },
+                  {
+                    "id": "g2-a",
+                    "timestamp": "1970-01-01T00:00:00.000Z",
+                    "service": "migration",
+                    "level": "info",
+                    "message": "hello café"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "kind": "stop",
+          "signal": "SIGKILL",
+          "expect": {
+            "code": null,
+            "signal": "SIGKILL"
+          }
+        },
+        {
+          "kind": "inspect",
+          "expect": {
+            "rows": [
+              {
+                "id": "g2-b",
+                "service": "migration",
+                "level": "info",
+                "message": "second",
+                "timestamp_ms": 1
+              },
+              {
+                "id": "g2-a",
+                "service": "migration",
+                "level": "info",
+                "message": "hello café",
+                "timestamp_ms": 0
+              }
+            ],
+            "integrity": "ok",
+            "user_version": 1,
+            "page_size": 4096,
+            "journal_mode": "wal",
+            "indexes": [
+              "idx_logs_level_time_id",
+              "idx_logs_service_level_time_id",
+              "idx_logs_service_time_id",
+              "idx_logs_time_id"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "invalid",
+      "covers": ["invalid-utf8", "duplicate-json-key"],
+      "files": {},
+      "steps": [
+        {
+          "kind": "start"
+        },
+        {
+          "kind": "request",
+          "method": "POST",
+          "path": "/v1/logs",
+          "headers": {
+            "content-type": "application/json"
+          },
+          "bodyBase64": "/w==",
+          "expect": {
+            "status": 400,
+            "headers": {
+              "content-type": "$json"
+            },
+            "body": {
+              "json": {
+                "error": {
+                  "code": "bad_request",
+                  "message": "Malformed request."
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "request",
+          "method": "POST",
+          "path": "/v1/logs",
+          "headers": {
+            "content-type": "application/json"
+          },
+          "bodyBase64": "eyJldmVudHMiOltdLCJldmVudHMiOltdfQ==",
+          "expect": {
+            "status": 400,
+            "headers": {
+              "content-type": "$json"
+            },
+            "body": {
+              "json": {
+                "error": {
+                  "code": "bad_request",
+                  "message": "Malformed request."
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "stop",
+          "signal": "SIGTERM",
+          "expect": {
+            "code": 0,
+            "signal": null
+          }
+        },
+        {
+          "kind": "inspect",
+          "expect": {
+            "rows": [],
+            "integrity": "ok",
+            "user_version": 1,
+            "page_size": 4096,
+            "journal_mode": "wal",
+            "indexes": [
+              "idx_logs_level_time_id",
+              "idx_logs_service_level_time_id",
+              "idx_logs_service_time_id",
+              "idx_logs_time_id"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "reset",
+      "covers": ["reset-isolation"],
+      "files": {},
+      "steps": [
+        {
+          "kind": "start"
+        },
+        {
+          "kind": "request",
+          "method": "GET",
+          "path": "/v1/logs",
+          "headers": {},
+          "bodyBase64": "",
+          "expect": {
+            "status": 200,
+            "headers": {
+              "content-type": "$json"
+            },
+            "body": {
+              "json": {
+                "events": []
+              }
+            }
+          }
+        },
+        {
+          "kind": "stop",
+          "signal": "SIGTERM",
+          "expect": {
+            "code": 0,
+            "signal": null
+          }
+        },
+        {
+          "kind": "inspect",
+          "expect": {
+            "rows": [],
+            "integrity": "ok",
+            "user_version": 1,
+            "page_size": 4096,
+            "journal_mode": "wal",
+            "indexes": [
+              "idx_logs_level_time_id",
+              "idx_logs_service_level_time_id",
+              "idx_logs_service_time_id",
+              "idx_logs_time_id"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

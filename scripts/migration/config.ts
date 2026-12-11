@@ -33,17 +33,17 @@ export interface Config {
   maxBytes: number;
   scenarios: Scenario[];
 }
-function object(x: unknown): asserts x is Record<string, unknown> {
+export function object(x: unknown): asserts x is Record<string, unknown> {
   assert.ok(x && typeof x === "object" && !Array.isArray(x), "Expected object");
 }
-function keys(x: Record<string, unknown>, names: string[]) {
+export function keys(x: Record<string, unknown>, names: string[]) {
   assert.deepEqual(
     Object.keys(x).sort(),
     names.sort(),
     "Missing/unknown configuration field",
   );
 }
-function strings(x: unknown): asserts x is string[] {
+export function strings(x: unknown): asserts x is string[] {
   assert.ok(
     Array.isArray(x) &&
       x.every((s) => typeof s === "string" && !s.includes("\0")),
@@ -59,13 +59,24 @@ export function safePath(x: string) {
     "Unsafe relative path",
   );
 }
-function files(x: unknown) {
+export function files(x: unknown) {
   object(x);
   assert.ok(Object.keys(x).length <= 1000);
   for (const [p, value] of Object.entries(x)) {
     safePath(p);
     assert.equal(typeof value, "string");
   }
+}
+export function validateTarget(t: unknown): asserts t is Target {
+  object(t);
+  keys(t, ["command", "sources"]);
+  strings(t.command);
+  strings(t.sources);
+  assert.ok(
+    t.command.length > 0 && t.command[0]!.length > 0 && t.sources.length > 0,
+  );
+  for (const p of t.sources) safePath(p);
+  assert.equal(new Set(t.sources).size, t.sources.length);
 }
 export function validateConfig(x: unknown): asserts x is Config {
   object(x);
@@ -92,16 +103,7 @@ export function validateConfig(x: unknown): asserts x is Config {
       Number(x.maxBytes) <= 1048576,
   );
   for (const name of ["original", "candidate"]) {
-    const t: unknown = x[name];
-    object(t);
-    keys(t, ["command", "sources"]);
-    strings(t.command);
-    strings(t.sources);
-    assert.ok(
-      t.command.length > 0 && t.command[0]!.length > 0 && t.sources.length > 0,
-    );
-    for (const p of t.sources) safePath(p);
-    assert.equal(new Set(t.sources).size, t.sources.length);
+    validateTarget(x[name]);
   }
   strings(x.obligations);
   assert.ok(x.obligations.length > 0);
