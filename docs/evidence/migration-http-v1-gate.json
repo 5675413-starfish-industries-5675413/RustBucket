@@ -1,7 +1,7 @@
 {
   "date": "2026-12-10",
   "phase": "G2 reusable HTTP and state verification",
-  "status": "local-passed; exact-head/main CI and delivery recorded externally",
+  "status": "local and Linux implementation CI passed; final-head/main CI and delivery recorded externally",
   "parentCommit": "1534ccfe9fb4555264b5bd6feefbaaec49987876",
   "changedFiles": [
     ".github/workflows/ci.yml",
@@ -122,5 +122,12 @@
     "Source inventories and inspectors are explicit; no OS sandbox or proof of complete application coverage.",
     "No new performance claims; controlled Linux benchmark still requires prepared host."
   ],
-  "next": "G3 migration assessment and agent handoff; then G4 reversible adoption and G5 third-party qualification."
+  "next": "G3 migration assessment and agent handoff; then G4 reversible adoption and G5 third-party qualification.",
+  "implementationCommit": "92ed0eb65f067988d90c92895a45b70a4a4c3ca1",
+  "pullRequest": "https://github.com/5675413-starfish-industries-5675413/RustBucket/pull/6",
+  "implementationCi": {
+    "id": 48693518233,
+    "checksPassed": 397,
+    "url": "https://github.com/5675413-starfish-industries-5675413/RustBucket/actions/runs/48693518233"
+  }
 }

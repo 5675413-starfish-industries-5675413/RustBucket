@@ -2,8 +2,10 @@
 
 ## Current state — December 10, 2026
 
-**PHASE: G2 reusable HTTP and state verification. STATUS: local PASS; GitHub
-adoption and exact-head/main CI are the remaining delivery checks.** G1 is merged
+**PHASE: G2 reusable HTTP and state verification. STATUS: local and Linux correctness PASS.**
+[PR #6](https://github.com/5675413-starfish-industries-5675413/RustBucket/pull/6) tracks
+adoption; exact final-head/main checks and archive restoration are recorded in the
+external G2 delivery manifest. G1 is merged
 via [PR #5](https://github.com/5675413-starfish-industries-5675413/RustBucket/pull/5)
 at `1534ccfe9fb4555264b5bd6feefbaaec49987876`; its restored source/history/evidence
 packages remain preserved. The [product plan](MIGRATION_PRODUCT_PLAN.md) governs
@@ -44,6 +46,9 @@ independently maintained application's migration qualification.
   acknowledging a write without persisting it failed independent inspection;
   check and audit both exited 1. A real SIGTERM after a request handshake produced
   CLI exit 1, retained failed evidence and a confirmed reaped child.
+- Linux push CI on implementation commit `92ed0eb65f067988d90c92895a45b70a4a4c3ca1`
+  passed the same **397 checks**: [run 48693518233](https://github.com/5675413-starfish-industries-5675413/RustBucket/actions/runs/48693518233).
+  Its downloaded log was counted independently.
 - `git diff --check` passed. Exact files, code/raw-evidence hashes, preserved paths,
   counts and failures are in [the G2 gate](evidence/migration-http-v1-gate.json).
 
@@ -80,10 +85,10 @@ prove authorship. HTTP/1 loopback sequences do not establish full application,
 concurrency, in-flight crash, power-loss, desktop UI or production-cutover coverage.
 No automatic translator, N-API bridge, TLS/WebSocket adapter or Windows support is claimed.
 
-Exact GitHub heads/checks and archive restoration will be retained in the external
-G2 delivery manifest. No independent human review is claimed.
+Exact GitHub heads/checks and archive restoration belong in the external G2
+delivery manifest. CodeRabbit skipped automatic review; no independent human
+review is claimed.
 
-**NEXT:** Finish G2 publication/CI/delivery, then G3 migration assessment and agent
-handoff: dependency/entry-point evidence, unsupported boundaries, explicit decisions,
+**NEXT:** G3 migration assessment and agent handoff: dependency/entry-point evidence, unsupported boundaries, explicit decisions,
 resumable tasks and verified build/test commands. G4 reversible adoption and G5
 third-party application qualification/distribution remain after that.
