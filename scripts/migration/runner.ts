@@ -40,7 +40,7 @@ interface Observation extends Execution {
   step: number;
   files: Record<string, string>;
 }
-interface Provenance {
+export interface Provenance {
   command: string[];
   executableSha256: string;
   sources: Record<string, string>;
@@ -178,7 +178,7 @@ function within(root: string, path: string) {
   const r = relative(root, path);
   return r !== ".." && !r.startsWith(".." + sep) && !isAbsolute(r);
 }
-async function provenance(
+export async function provenance(
   target: Target,
   project: string,
 ): Promise<Provenance> {

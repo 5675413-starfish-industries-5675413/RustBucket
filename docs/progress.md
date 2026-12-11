@@ -1,81 +1,89 @@
 # Verified progress
 
-## Current state — December 7, 2026
+## Current state — December 10, 2026
 
-**PHASE: G1 reusable command migration verification. STATUS: local PASS;
-[PR #5](https://github.com/5675413-starfish-industries-5675413/RustBucket/pull/5) tracks GitHub adoption and correctness CI.** The user clarified that RustBucket should help
-other teams migrate their own projects. The [additive product plan](MIGRATION_PRODUCT_PLAN.md)
-records this scope, separate from the completed service experiment and H1 maintenance.
+**PHASE: G2 reusable HTTP and state verification. STATUS: local PASS; GitHub
+adoption and exact-head/main CI are the remaining delivery checks.** G1 is merged
+via [PR #5](https://github.com/5675413-starfish-industries-5675413/RustBucket/pull/5)
+at `1534ccfe9fb4555264b5bd6feefbaaec49987876`; its restored source/history/evidence
+packages remain preserved. The [product plan](MIGRATION_PRODUCT_PLAN.md) governs
+this additive scope; the original service experiment and frozen baselines remain intact.
 
 ## Implemented
 
-- `scripts/migrate.ts`: `record`, `check` and `audit` for external project commands.
-- Strict project/scenario configuration, explicit behavior obligations and
-  independent expected exit codes, stdout, stderr and regular-file contents.
-- Isolated scenario directories; sequential process invocations verify persistence
-  across restarts. Original/candidate runs never share state.
-- Original source/executable drift rejection, frozen contract, candidate provenance,
-  atomic retained evidence, offline verdict recomputation and no-overwrite outputs.
-- Bounded command lifetime/output, SIGINT/SIGTERM cleanup, literal argv, restricted inherited environment,
-  explicit failure for timeouts/signals/unsupported file effects.
-- Standalone TypeScript/Rust text-statistics example, 20 tool tests, Make/CI entrypoints,
-  exact usage/limits and a renewed pinned Rust-Anything architecture review.
+- `scripts/migrate-http.ts`: configurable `record`, `check` and offline `audit`.
+- Owned local HTTP process lifecycle, arbitrary JSON-line readiness/probe contract,
+  literal argv, explicit project/state cwd and environment, bounded output and deadlines.
+- Exact request bytes, JSON or byte response expectations, selected headers,
+  redirects observed without following, graceful/forced restart sequences.
+- Fresh state per scenario/implementation, optional preparation and independent
+  inspection only after confirmed shutdown; failed raw inspector results retained.
+- Frozen original contract/source fingerprints, independent adapter/runtime identity,
+  candidate provenance, ordered raw evidence and offline verdict recomputation.
+- RustBucket as a configured client, with a read-only Python SQLite inspector;
+  Make/CI entrypoints and [usage/limits](migration-http-v1.md).
 
-This runner does not require RustBucket's log API or SQLite schema. The example
-was authored here; it is not independently maintained third-party qualification.
-No upstream implementation was copied or executed and no dependency was added.
+No upstream code was copied and no dependency was added. The runner knows no
+RustBucket endpoint or schema. Its examples are repository-authored, not an
+independently maintained application's migration qualification.
 
 ## Commands and verified results
 
-- `make doctor`: pinned toolchains present.
-- Initial `npm run build` exposed TS7022 in a validation variable; an explicit
-  `unknown` annotation fixed it. The first full-verification launch used the wrong
-  working directory and failed before tests; the recorded repository-root run below passed.
-- `make test-migration`: **20 passed**, including wrong programs, absent writes,
-  source/contract drift, missing/tampered/resealed evidence, timeouts, overflow,
-  signals, missing executables, unsafe paths, environment isolation and special filenames.
-- `caffeinate -i make verify test-bench test-report demo migration-example MIGRATION_RUN=work/migration-v1/example-cancellation`:
-  **375 checks passed** (292 Node, 11 Rust, 72 Python), builds/spec/schema/lint/format/
-  Clippy, both unchanged 117-case service suites and TS→Rust→TS persistence demo.
-  Six semantic mutants were rejected; A/M2 differential verification passed with
+- `caffeinate -i make verify test-bench test-report demo migration-example migration-http-example MIGRATION_RUN=work/migration-http-v1/cli-reviewed MIGRATION_HTTP_RUN=work/migration-http-v1/example-reviewed`:
+  **397 checks passed** (314 Node, 11 Rust, 72 Python), including 42 migration tests
+  (20 G1 and 22 HTTP), builds/spec/schema/lint/format/Clippy, both unchanged 117-case
+  service suites and the TS→Rust→TS persistence demo.
+- Six semantic mutants were rejected. Existing differential verification passed:
   193 requests per target, no mismatches or execution errors.
-- The standalone example recorded six original invocations, checked six Rust
-  invocations and passed offline audit. Its six declared behavior obligations are
-  covered by five scenarios, including a two-process persistence sequence.
-- A copied external project was compiled and invoked from outside the RustBucket
-  checkout. Actual CLI record/check/audit exited 0. An intentionally incorrect
-  UTF-16-length replacement failed three observations; check and audit exited 1.
-  Original, replacement and failed-run evidence remain separate.
-- Review identified missing parent-interruption cleanup. The corrected runner passed
-  two signal regressions and a real readiness-handshaked SIGTERM test: CLI exit 1,
-  retained failed report, and owned child confirmed reaped. The earlier 373-check
-  run remains separate from final 375-check acceptance.
-- Example Prettier and standalone Rust formatting checks passed; `git diff --check`
-  passed. Exact files, hashes, commands and limits are in
-  [the G1 gate](evidence/migration-cli-v1-gate.json).
+- Real HTTP example: **22 observations and five independent database inspections
+  per target**, exact rows/metadata, duplicate-batch rollback, invalid inputs,
+  graceful/forced restart and fresh-state reset. Offline audit passed.
+- G1 regression example: six original and six Rust command observations; audit passed.
+- `caffeinate -i python3 work/migration-http-v1/external-controls.py`: invocation
+  from an external project directory; record/check/audit exited 0. A replacement
+  acknowledging a write without persisting it failed independent inspection;
+  check and audit both exited 1. A real SIGTERM after a request handshake produced
+  CLI exit 1, retained failed evidence and a confirmed reaped child.
+- `git diff --check` passed. Exact files, code/raw-evidence hashes, preserved paths,
+  counts and failures are in [the G2 gate](evidence/migration-http-v1-gate.json).
 
-## Preserved work and risks
+## Failures and review corrections retained
 
-H1 is merged at `cfdc291`; [H1 evidence](evidence/harness-h1-gate.json) and
-[Linux CI](evidence/harness-h1-ci.json) retain its 355-check milestone.
-Service code, schema, existing contract/harness/verification assertions,
-dependencies, benchmark settings and both baseline tags remain unchanged.
-The [final report](final-report.md) still applies only to the exploratory Mac A/B
-experiment. M2 remains Rust package 0.1.2 and unbenchmarked.
+Initial TypeScript return/narrowing errors were fixed. The first real adapter
+attempt failed before server startup because the assumed SQLite native addon path
+was absent; it now inventories the actual locked loader and packaged addons.
+The next attempt exposed the service's project-relative configuration lookup;
+explicit server cwd now remains separate from scenario state. Neither required a
+service modification. Both failed reports remain retained.
 
-G1 is a trusted-local-command verifier, not an OS sandbox, translator or full-app
-migration product. File bytes are not semantic DB inspection. Declared source and
-behavior inventories can omit dependencies or cases; hash integrity is not evidence
-authentication. No HTTP adapter, bridge, desktop GUI conversion, production cutover,
-Windows qualification or third-party application migration is claimed.
-See [usage and limits](migration-toolkit-v1.md) and
-[the upstream review](rust-anything-product-review.md).
+An initial passing test run had an unexplained 421,764 ms first case. That log is
+retained and makes no performance claim. Subsequent keep-awake checks completed.
+A December 8 execution attempt did not run because automatic approval review hit
+its usage limit; the December 10 normal authorized retry succeeded.
 
-Final exact-head/main CI and archive restoration are recorded in the external
-G1 delivery manifest; PR #5 links the actual GitHub checks. No independent human
-review is claimed.
+Review added rejection of contradictory process diagnostics, strict negative-zero
+JSON handling, retention of failed raw inspector/probe evidence, and independent
+offline checks of inspector/preparer/runtime identity. The earlier 394-check run
+is preserved separately from final 397-check acceptance.
 
-**NEXT:** G2: extract a
-configurable HTTP lifecycle/state adapter and make RustBucket one of its clients.
-The original controlled Linux performance campaign independently remains blocked
-on a prepared dedicated host; it does not block migration-tool development.
+## Preserved work and remaining risks
+
+Service code, schema, existing contract/harness/verification assertions, dependencies,
+benchmark settings and both baseline tags are unchanged. The [final report](final-report.md)
+still applies only to the exploratory Mac A/B experiment; Rust M2 remains unbenchmarked.
+The controlled Linux performance campaign still needs a prepared dedicated host.
+Correctness CI is not that benchmark campaign.
+
+The toolkit executes trusted local commands, not an OS sandbox. Declared sources,
+scenarios and inspectors may omit behavior or dependencies. Checksums do not
+prove authorship. HTTP/1 loopback sequences do not establish full application,
+concurrency, in-flight crash, power-loss, desktop UI or production-cutover coverage.
+No automatic translator, N-API bridge, TLS/WebSocket adapter or Windows support is claimed.
+
+Exact GitHub heads/checks and archive restoration will be retained in the external
+G2 delivery manifest. No independent human review is claimed.
+
+**NEXT:** Finish G2 publication/CI/delivery, then G3 migration assessment and agent
+handoff: dependency/entry-point evidence, unsupported boundaries, explicit decisions,
+resumable tasks and verified build/test commands. G4 reversible adoption and G5
+third-party application qualification/distribution remain after that.

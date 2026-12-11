@@ -35,10 +35,12 @@ every language parser, profiler or binding generator inside RustBucket.
 | G4 | Incremental adoption | An opt-in bridge/front door with observable fallback, per-component enable/disable, side-effect ownership and tested rollback; never route a write twice during shadow comparison |
 | G5 | Third-party qualification and distribution | Complete a migration of a nontrivial independently maintained app, preserve its original tests, document failures and limitations, validate fresh installation, and version the supported interfaces before claiming general product readiness |
 
-G1 is implemented locally as `scripts/migrate.ts`, with a standalone text-statistics
-TypeScript/Rust example. The example is authored in this repository, not a
-third-party adoption result. Local/CI evidence and publication status belong in
-`docs/progress.md`; stages G2–G5 are not implemented by this milestone.
+G1 is delivered as `scripts/migrate.ts`, with a standalone text-statistics
+TypeScript/Rust example. G2 adds `scripts/migrate-http.ts` and a configured
+RustBucket client with an independent SQLite inspector; see the
+[HTTP interface](migration-http-v1.md). Examples/tests are authored in this
+repository, not a third-party adoption result. Local/CI evidence and publication
+status belong in `docs/progress.md`; stages G3–G5 remain unimplemented.
 
 Desktop applications can initially use a command boundary for background work.
 Electron/N-API integration, browser UI conversion, Tauri adoption, native platform

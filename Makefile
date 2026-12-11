@@ -124,3 +124,10 @@ migration-example: build-harness
 	$(NODE) dist/scripts/migrate.js record examples/migration/text-stats/migration.json "$(MIGRATION_RUN)/baseline"
 	$(NODE) dist/scripts/migrate.js check examples/migration/text-stats/migration.json "$(MIGRATION_RUN)/baseline" "$(MIGRATION_RUN)/candidate"
 	$(NODE) dist/scripts/migrate.js audit "$(MIGRATION_RUN)/candidate"
+
+.PHONY: migration-http-example
+MIGRATION_HTTP_RUN ?= work/migration-http-example
+migration-http-example: build-harness build-ts build-rust
+	$(NODE) dist/scripts/migrate-http.js record examples/migration/rustbucket/migration.json "$(MIGRATION_HTTP_RUN)/baseline"
+	$(NODE) dist/scripts/migrate-http.js check examples/migration/rustbucket/migration.json "$(MIGRATION_HTTP_RUN)/baseline" "$(MIGRATION_HTTP_RUN)/candidate"
+	$(NODE) dist/scripts/migrate-http.js audit "$(MIGRATION_HTTP_RUN)/candidate"

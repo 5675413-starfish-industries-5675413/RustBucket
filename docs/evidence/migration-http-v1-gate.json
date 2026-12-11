@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-10",
+  "phase": "G2 reusable HTTP and state verification",
+  "status": "local-passed; exact-head/main CI and delivery recorded externally",
+  "parentCommit": "1534ccfe9fb4555264b5bd6feefbaaec49987876",
+  "changedFiles": [
+    ".github/workflows/ci.yml",
+    "Makefile",
+    "README.md",
+    "docs/MIGRATION_PRODUCT_PLAN.md",
+    "docs/evidence/migration-http-v1-gate.json",
+    "docs/migration-http-v1.md",
+    "docs/migration-toolkit-v1.md",
+    "docs/progress.md",
+    "examples/migration/rustbucket/inspect.py",
+    "examples/migration/rustbucket/migration.json",
+    "scripts/migrate-http.ts",
+    "scripts/migration/config.ts",
+    "scripts/migration/http-config.ts",
+    "scripts/migration/http-process.ts",
+    "scripts/migration/http-runner.ts",
+    "scripts/migration/runner.ts",
+    "tests/migration/http.test.ts"
+  ],
+  "codeHashes": {
+    "examples/migration/rustbucket/inspect.py": "920559391677c94b58998c38b74ebf616e30a6f92be8d5519f919814da14aa8c",
+    "examples/migration/rustbucket/migration.json": "ba8dd9930dac720d7ec33384fb692ece20fbd8329632b9bd5e230d66365922fb",
+    "scripts/migrate-http.ts": "e153a886bca8a30bb916f5e7d418cf71a5eb54b37e66399a1c2a323bb04800f4",
+    "scripts/migration/config.ts": "b6b50bb8b6ae87877d72c33963bd733dc8075b09c928daf575f69393290962a2",
+    "scripts/migration/http-config.ts": "c8309e892b092bc5cb58ed0fc8a5cadccef9ffee00a1d4ef7416d7e8c2771597",
+    "scripts/migration/http-process.ts": "0b7d822b8d86f6be8f4bac6508f98267c284f7221c20249524e35446b70d0537",
+    "scripts/migration/http-runner.ts": "534142cdd58545aa59097f10d48f0dd1fab8255e3287194145ff2f3ab34920c8",
+    "scripts/migration/runner.ts": "1d12753f1c057c380255f886f4f820a46ea56b8c8fb928a30ab4134137f592ff",
+    "tests/migration/http.test.ts": "faddcea9d8f751eaf312f79d45e93127185bf3e15cf06ebcbe2ff697e27e62fd"
+  },
+  "commands": [
+    "caffeinate -i make verify test-bench test-report demo migration-example migration-http-example MIGRATION_RUN=work/migration-http-v1/cli-reviewed MIGRATION_HTTP_RUN=work/migration-http-v1/example-reviewed",
+    "caffeinate -i python3 work/migration-http-v1/external-controls.py",
+    "git diff --check"
+  ],
+  "acceptance": {
+    "checksPassed": 397,
+    "node": 314,
+    "rust": 11,
+    "python": 72,
+    "migrationTests": 42,
+    "httpTests": 22,
+    "sharedContractChecksPerBackend": 117,
+    "semanticMutantsDetected": 6,
+    "differentialRequestsPerTarget": 193,
+    "differentialMismatches": 0,
+    "httpObservationsPerTarget": 22,
+    "independentInspectionsPerTarget": 5,
+    "externalCliExitCodes": [
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    "interruption": "Real SIGTERM after request handshake: CLI exit 1, failed report, child reaped"
+  },
+  "initialFailures": [
+    "Initial TypeScript recursive return/union narrowing compile errors fixed before acceptance.",
+    "Initial 17-test run passed but first test elapsed 421764 ms; cause unestablished, retained, not performance evidence.",
+    "First real example stopped before service startup because assumed SQLite native addon path did not exist; exact packaged addon/source inventory fixed.",
+    "Next real example failed because service requires project cwd for runtime-defaults.json; explicit project/state cwd separated from state path.",
+    "December 8 execution attempt did not run because automatic approval review reached its usage limit; December 10 normal authorized retry succeeded."
+  ],
+  "reviewFixes": [
+    "Reject contradictory diagnostic errors and exits during offline audit.",
+    "Reject ambiguous negative-zero JSON and preserve raw failed inspector/readiness evidence.",
+    "Independently recheck inspector/preparer/runtime identity during offline comparison audit."
+  ],
+  "artifacts": {
+    "work/migration-http-v1/cli-regression/baseline/report.json": "0289faa419bc909b0f2a6f9a7ae236051893689c8b0bc706f5cb3d8d762dbd4a",
+    "work/migration-http-v1/cli-regression/candidate/report.json": "1a1a6292f446f183806a54d295f47646726699c20d05ba3a0e2874dd717382b8",
+    "work/migration-http-v1/cli-reviewed/baseline/report.json": "0289faa419bc909b0f2a6f9a7ae236051893689c8b0bc706f5cb3d8d762dbd4a",
+    "work/migration-http-v1/cli-reviewed/candidate/report.json": "1a1a6292f446f183806a54d295f47646726699c20d05ba3a0e2874dd717382b8",
+    "work/migration-http-v1/example-cwd/baseline/report.json": "cbc71f8cca3771ca25e964ac64adeb323aaebbfff0cfc13b4d03dcd9153c0c0f",
+    "work/migration-http-v1/example-cwd/candidate/report.json": "6f95ebc50fb57f5a018f0cf9836de02297558e0e10fed2b06829233ebd6e073e",
+    "work/migration-http-v1/example-cwd.log": "a7095a983fce2cbdea9b0ea417822d9e50760558b635266e75c20731eb8cad83",
+    "work/migration-http-v1/example-final/baseline/report.json": "ad9ca3570614f1adff788facc5d209a733d46c18e88844893cdb2e2b783ccd1d",
+    "work/migration-http-v1/example-final/candidate/report.json": "b32c82d4ed9a6daacc9b8df1cc68729137a7852bfcfd14ddc3d93f91595877f0",
+    "work/migration-http-v1/example-initial/baseline/report.json": "c08cfeaf032ae31c1ff5cba0b7f73c0e64cc375894abebf3086b250f543a9df7",
+    "work/migration-http-v1/example-initial.log": "f8c391b3704c20fd8da1d363cb393c1a59ba19eabd0171426c28cec624c46058",
+    "work/migration-http-v1/example-native/baseline/report.json": "ab15412898f5f498bcb206894003df7bd40c9f7f2bac69d3c0fb0fa9df1eba18",
+    "work/migration-http-v1/example-native.log": "20413cd7b436982a16b620aed77bd7572603968fc20b7470b2f9e54b46764fbe",
+    "work/migration-http-v1/example-reviewed/baseline/report.json": "425614a67e829e371f356fb1b4c15a641db2b3b8cd81957cbff82989100c5800",
+    "work/migration-http-v1/example-reviewed/candidate/report.json": "1e43d4904e96620310a6b828d16932fb1926a264bce69e0d480a01f745d6b30b",
+    "work/migration-http-v1/external-baseline/report.json": "38949c05cf9065800edfa11caa9613bbdd48146ce444cfce2dea16482dadc90c",
+    "work/migration-http-v1/external-cli-evidence.json": "b3a1bc97222b186fab196f157675ed405a2dc5dd4a00b27265fdf68458634255",
+    "work/migration-http-v1/external-interrupted/report.json": "edfaab843d508b327395700d07cca2dcfe09c267a350fc62daf6dde350762a2d",
+    "work/migration-http-v1/external-interruption-evidence.json": "98d9e0653f6a4c1cde1347f835c85e5ae0bc4ca4f93ffa74ecdbc5d77b75569a",
+    "work/migration-http-v1/external-pass/report.json": "23b5d2a643eb25622b2db27a8ab0ded8e91c2f827bb6413bf4f3ea78abcc780e",
+    "work/migration-http-v1/external-wrong/report.json": "63065bacf6f4faa16b6b478705b2b81791110e28685caaf67089277dc3bc6a54",
+    "work/migration-http-v1/full-reviewed.log": "9b9d7e15c0eb0cef034c2c4165b2ffd79f7c19d44fc64590e61564adfdd8499a",
+    "work/migration-http-v1/full-verification.log": "62ba7e46a0412e99f852ab912ce7fc5738d791e309e1d6587dce6b3efc105c5e",
+    "work/migration-http-v1/tests-initial.log": "0600e79fb8dbdafd483def1b872fd6c3df628cbfea05256fac804e4bfe928195",
+    "work/migration-http-v1/tests-reviewed.log": "7be49659871716269e16a443fcc8f5aa51658df0684bd8cf7c9e424df9957f0c"
+  },
+  "unchangedPaths": [
+    "services",
+    "spec",
+    "storage",
+    "tests/contract",
+    "tests/harness",
+    "tests/verification",
+    "bench",
+    "Cargo.lock",
+    "package-lock.json",
+    "rust-toolchain.toml"
+  ],
+  "baselineTags": {
+    "baseline/typescript-v1": "041d5eaed0c1330e7dcde175afb576dc90ef49f0",
+    "baseline/rust-equivalent-v1": "8d3aa36d30137a3dde5ec7de3c352c96a36438ed"
+  },
+  "scope": [
+    "Trusted local HTTP/1 commands with declared readiness, ordered requests, independent stopped-state inspection and fresh state per scenario.",
+    "No automatic translation, production cutover, desktop GUI conversion, TLS/WebSockets or remote production traffic replay.",
+    "Repository-authored examples are not independently maintained third-party application qualification.",
+    "Source inventories and inspectors are explicit; no OS sandbox or proof of complete application coverage.",
+    "No new performance claims; controlled Linux benchmark still requires prepared host."
+  ],
+  "next": "G3 migration assessment and agent handoff; then G4 reversible adoption and G5 third-party qualification."
+}
