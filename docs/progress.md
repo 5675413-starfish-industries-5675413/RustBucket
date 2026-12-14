@@ -1,94 +1,88 @@
 # Verified progress
 
-## Current state — December 10, 2026
+## Current state — December 13, 2026
 
-**PHASE: G2 reusable HTTP and state verification. STATUS: local and Linux correctness PASS.**
-[PR #6](https://github.com/5675413-starfish-industries-5675413/RustBucket/pull/6) tracks
-adoption; exact final-head/main checks and archive restoration are recorded in the
-external G2 delivery manifest. G1 is merged
-via [PR #5](https://github.com/5675413-starfish-industries-5675413/RustBucket/pull/5)
-at `1534ccfe9fb4555264b5bd6feefbaaec49987876`; its restored source/history/evidence
-packages remain preserved. The [product plan](MIGRATION_PRODUCT_PLAN.md) governs
-this additive scope; the original service experiment and frozen baselines remain intact.
+**PHASE: G3 migration assessment and agent handoff. STATUS: local PASS.**
+Exact-head/main GitHub correctness checks and archive restoration are recorded in
+the external G3 delivery manifest. The [product plan](MIGRATION_PRODUCT_PLAN.md)
+governs this additive scope; G1/G2 are delivered through PRs #5/#6, with G2 main
+`0ceea2c1e5f62f86822fb3a1d2d1ba871516ae78` as this phase's parent.
 
 ## Implemented
 
-- `scripts/migrate-http.ts`: configurable `record`, `check` and offline `audit`.
-- Owned local HTTP process lifecycle, arbitrary JSON-line readiness/probe contract,
-  literal argv, explicit project/state cwd and environment, bounded output and deadlines.
-- Exact request bytes, JSON or byte response expectations, selected headers,
-  redirects observed without following, graceful/forced restart sequences.
-- Fresh state per scenario/implementation, optional preparation and independent
-  inspection only after confirmed shutdown; failed raw inspector results retained.
-- Frozen original contract/source fingerprints, independent adapter/runtime identity,
-  candidate provenance, ordered raw evidence and offline verdict recomputation.
-- RustBucket as a configured client, with a read-only Python SQLite inspector;
-  Make/CI entrypoints and [usage/limits](migration-http-v1.md).
+- `scripts/assess-migration.ts`: `assess`, `handoff`, `verify`, `status`, `audit`.
+- Parser-backed file/line evidence, explicit entry/source inventories, package
+  declarations and entry metadata, unresolved/dynamic module and runtime findings.
+- Mandatory per-finding decisions and a generated developer/agent handoff that
+  preserves original source, tests and the G1/G2 verification contract.
+- Separate original/replacement build and test commands, bounded process execution,
+  raw retained results, input/executable fingerprints and final target binding.
+- Resumable tasks derived from fresh build/test and G1/G2 evidence; missing evidence
+  stays pending, wrong/stale evidence blocks, and selected-baseline identity is checked.
+- Real command and HTTP clients, Make/CI integration and [usage/limits](migration-assessment-v1.md).
 
-No upstream code was copied and no dependency was added. The runner knows no
-RustBucket endpoint or schema. Its examples are repository-authored, not an
-independently maintained application's migration qualification.
+This qualifies focused native tooling under G3. The existing pinned Prettier
+TypeScript parser is used without adding dependencies. The pinned Rust-Anything
+review informed boundaries, decisions and resumability; its executable, agent
+setup, binding generator and front door were not run or incorporated.
 
 ## Commands and verified results
 
-- `caffeinate -i make verify test-bench test-report demo migration-example migration-http-example MIGRATION_RUN=work/migration-http-v1/cli-reviewed MIGRATION_HTTP_RUN=work/migration-http-v1/example-reviewed`:
-  **397 checks passed** (314 Node, 11 Rust, 72 Python), including 42 migration tests
-  (20 G1 and 22 HTTP), builds/spec/schema/lint/format/Clippy, both unchanged 117-case
-  service suites and the TS→Rust→TS persistence demo.
-- Six semantic mutants were rejected. Existing differential verification passed:
-  193 requests per target, no mismatches or execution errors.
-- Real HTTP example: **22 observations and five independent database inspections
-  per target**, exact rows/metadata, duplicate-batch rollback, invalid inputs,
-  graceful/forced restart and fresh-state reset. Offline audit passed.
-- G1 regression example: six original and six Rust command observations; audit passed.
-- `caffeinate -i python3 work/migration-http-v1/external-controls.py`: invocation
-  from an external project directory; record/check/audit exited 0. A replacement
-  acknowledging a write without persisting it failed independent inspection;
-  check and audit both exited 1. A real SIGTERM after a request handshake produced
-  CLI exit 1, retained failed evidence and a confirmed reaped child.
-- Linux push CI on implementation commit `92ed0eb65f067988d90c92895a45b70a4a4c3ca1`
-  passed the same **397 checks**: [run 48693518233](https://github.com/5675413-starfish-industries-5675413/RustBucket/actions/runs/48693518233).
-  Its downloaded log was counted independently.
-- `git diff --check` passed. Exact files, code/raw-evidence hashes, preserved paths,
-  counts and failures are in [the G2 gate](evidence/migration-http-v1-gate.json).
+- `make doctor`: pinned toolchains available; environment log retained.
+- `caffeinate -i make verify test-bench test-report demo migration-example migration-http-example migration-assessment-example MIGRATION_RUN=work/migration-assessment-v1/command-final MIGRATION_HTTP_RUN=work/migration-assessment-v1/http-final MIGRATION_ASSESSMENT_RUN=work/migration-assessment-v1/example-accepted`:
+  **431 checks passed** (348 Node, 11 Rust, 72 Python), including **76 migration
+  tests / 34 G3 tests**, builds/spec/schema/lint/format/Clippy, both unchanged
+  117-case service suites and the TS→Rust→TS persistence demo.
+- Six semantic mutants were rejected; existing differential verification passed
+  193 requests per target with zero mismatches or execution errors.
+- G1/G2 regression examples passed. G3's command client reached `checked` with
+  four actual build/test commands and six G1 observations per target. Its HTTP
+  client reached `checked` with four actual build/test commands and 22 G2
+  observations, including five independent inspections per target.
+- G3 tests exercised actual CLI commands from an external directory, failed port
+  correction/resumption against the same original, and a real handshaked SIGTERM:
+  failed evidence retained and owned child confirmed reaped.
+- `node work/migration-assessment-v1/audit-artifacts.mjs work/migration-assessment-v1/example-accepted work/migration-assessment-v1/local-artifact-audit.json`:
+  re-parsed source evidence, reconciled task/report checksums and source hashes,
+  rehashed the command candidate binary, and re-opened **12 persisted HTTP test
+  databases**. This audit did not rerun the archived executables.
+- `git diff --check` passed. Exact files, code/evidence hashes and commands are in
+  [the G3 gate](evidence/migration-assessment-v1-gate.json).
 
-## Failures and review corrections retained
+## Retained failures and corrections
 
-Initial TypeScript return/narrowing errors were fixed. The first real adapter
-attempt failed before server startup because the assumed SQLite native addon path
-was absent; it now inventories the actual locked loader and packaged addons.
-The next attempt exposed the service's project-relative configuration lookup;
-explicit server cwd now remains separate from scenario state. Neither required a
-service modification. Both failed reports remain retained.
+The old TypeScript parser API was absent in pinned TypeScript 7; the existing
+Prettier parser adapter was probed and qualified instead. Initial TypeScript type
+errors in parser options/path narrowing were fixed before tests. The first real
+command build exposed TS7's explicit `--ignoreConfig` requirement for standalone
+files; the next example correctly stopped at unreviewed dynamic worker loading.
+The fixed writer/reader tuple and Worker boundary were inspected and given
+specific example decisions. Both failed attempts remain retained.
 
-An initial passing test run had an unexplained 421,764 ms first case. That log is
-retained and makes no performance claim. Subsequent keep-awake checks completed.
-A December 8 execution attempt did not run because automatic approval review hit
-its usage limit; the December 10 normal authorized retry succeeded.
+A 430-check full run passed before review found executable symlink canonicalization
+could change a build launcher's argv0. A focused test reproduced the failure.
+G3 now retains the selected launcher name while hashing the physical executable;
+the regression and final 431-check gate passed. G1/G2 were not altered.
 
-Review added rejection of contradictory process diagnostics, strict negative-zero
-JSON handling, retention of failed raw inspector/probe evidence, and independent
-offline checks of inspector/preparer/runtime identity. The earlier 394-check run
-is preserved separately from final 397-check acceptance.
+The December 10 launcher test retry did not execute because automatic approval
+review hit a usage limit. The December 13 normal retry succeeded. Earlier passing
+and failed runs remain separate from final acceptance.
 
-## Preserved work and remaining risks
+## Preserved work and limits
 
-Service code, schema, existing contract/harness/verification assertions, dependencies,
-benchmark settings and both baseline tags are unchanged. The [final report](final-report.md)
-still applies only to the exploratory Mac A/B experiment; Rust M2 remains unbenchmarked.
-The controlled Linux performance campaign still needs a prepared dedicated host.
-Correctness CI is not that benchmark campaign.
+Service code, schema, existing contract/harness/verification assertions, G1/G2
+implementation, dependencies, benchmark settings and baseline tags are unchanged.
+Historical source/evidence packages remain preserved. The exploratory Mac report
+still applies only to frozen A/B; Rust M2 remains unbenchmarked. A controlled Linux
+performance campaign needs a prepared dedicated host; correctness CI is not it.
 
-The toolkit executes trusted local commands, not an OS sandbox. Declared sources,
-scenarios and inspectors may omit behavior or dependencies. Checksums do not
-prove authorship. HTTP/1 loopback sequences do not establish full application,
-concurrency, in-flight crash, power-loss, desktop UI or production-cutover coverage.
-No automatic translator, N-API bridge, TLS/WebSocket adapter or Windows support is claimed.
+G3 inventories and lexical resolution are explicit and incomplete by design.
+There is no full call graph, transitive dependency analysis, automatic translator,
+N-API/desktop conversion, Windows qualification or production cutover. Commands
+are trusted, not sandboxed. Acknowledgments are supplied decisions, not proof of
+human review. G3 audits require live project/tool/evidence freshness; G1/G2 retain
+their separate offline audits. Examples are repository-authored, not G5 proof.
 
-Exact GitHub heads/checks and archive restoration belong in the external G2
-delivery manifest. CodeRabbit skipped automatic review; no independent human
-review is claimed.
-
-**NEXT:** G3 migration assessment and agent handoff: dependency/entry-point evidence, unsupported boundaries, explicit decisions,
-resumable tasks and verified build/test commands. G4 reversible adoption and G5
-third-party application qualification/distribution remain after that.
+**NEXT:** G4 incremental adoption: opt-in routing, visible fallback, explicit
+single-write ownership and tested rollback. G5 then requires an independently
+maintained application and installation/distribution qualification.

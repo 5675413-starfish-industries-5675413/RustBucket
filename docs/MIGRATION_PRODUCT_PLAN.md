@@ -40,7 +40,11 @@ TypeScript/Rust example. G2 adds `scripts/migrate-http.ts` and a configured
 RustBucket client with an independent SQLite inspector; see the
 [HTTP interface](migration-http-v1.md). Examples/tests are authored in this
 repository, not a third-party adoption result. Local/CI evidence and publication
-status belong in `docs/progress.md`; stages G3–G5 remain unimplemented.
+status belong in `docs/progress.md`. G3 adds focused native assessment and a
+[developer/agent handoff](migration-assessment-v1.md): parser-backed source evidence,
+explicit decisions, original/replacement build/test gates and tasks derived from
+G1/G2 evidence. No upstream agent is launched and no source is automatically rewritten.
+G4–G5 remain unimplemented.
 
 Desktop applications can initially use a command boundary for background work.
 Electron/N-API integration, browser UI conversion, Tauri adoption, native platform

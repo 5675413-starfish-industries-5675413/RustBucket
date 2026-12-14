@@ -115,6 +115,7 @@ verify: test-verification test-differential test-gates
 test-migration: build-harness
 	$(NODE) --test dist/tests/migration/*.test.js
 	npx prettier --check "examples/migration/**/*.ts" "examples/migration/**/*.json"
+	npx prettier --check "examples/migration/**/*.mjs"
 	rustfmt --edition 2024 --check examples/migration/text-stats/candidate.rs
 verify: test-migration
 MIGRATION_RUN ?= work/migration-example
@@ -131,3 +132,8 @@ migration-http-example: build-harness build-ts build-rust
 	$(NODE) dist/scripts/migrate-http.js record examples/migration/rustbucket/migration.json "$(MIGRATION_HTTP_RUN)/baseline"
 	$(NODE) dist/scripts/migrate-http.js check examples/migration/rustbucket/migration.json "$(MIGRATION_HTTP_RUN)/baseline" "$(MIGRATION_HTTP_RUN)/candidate"
 	$(NODE) dist/scripts/migrate-http.js audit "$(MIGRATION_HTTP_RUN)/candidate"
+
+.PHONY: migration-assessment-example
+MIGRATION_ASSESSMENT_RUN ?= work/migration-assessment-example
+migration-assessment-example: build-harness build-ts build-rust
+	$(NODE) dist/scripts/assessment-example.js "$(MIGRATION_ASSESSMENT_RUN)"
