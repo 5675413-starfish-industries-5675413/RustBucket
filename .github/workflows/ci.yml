@@ -44,6 +44,10 @@ jobs:
           make migration-example 2>&1 | tee work/ci/migration-example.log
           make migration-http-example 2>&1 | tee work/ci/migration-http-example.log
           make migration-adoption-example 2>&1 | tee work/ci/migration-adoption-example.log
+          cargo fmt --manifest-path qualification/json-server/native/Cargo.toml --check
+          cargo clippy --manifest-path qualification/json-server/native/Cargo.toml --locked -- -D warnings
+          npx prettier --check "distribution/*.mjs" "qualification/json-server/*.mjs"
+          make migration-qualification 2>&1 | tee work/ci/migration-qualification.log
           .venv/bin/python bench/runner/campaign.py --campaign-id ci-plan-only --dry-run > work/ci/campaign-plan.json
       - name: Preserve synthetic diagnostics
         if: always()
@@ -57,5 +61,8 @@ jobs:
             work/migration-http-example/
             work/migration-assessment-example/
             work/migration-adoption-example/
+            work/migration-package/*.tgz
+            work/migration-package/pack.json
+            work/migration-package/verified/
           if-no-files-found: ignore
           retention-days: 7

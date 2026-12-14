@@ -121,5 +121,5 @@ The listener accepts origin-form HTTP/1 requests, rejects duplicate forwarded
 request headers, strips hop-by-hop and reserved routing headers, and rebuilds
 framing and Host. Streaming, trailers, protocol upgrades, public traffic, TLS,
 desktop bindings and production orchestration are outside this version.
-G5 still requires an independently maintained application and fresh installation
-and distribution checks.
+For the independent JSON Server migration and clean package installation,
+see [G5 qualification](migration-qualification-v1.md).

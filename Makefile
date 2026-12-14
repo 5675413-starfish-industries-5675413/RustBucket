@@ -142,3 +142,10 @@ migration-assessment-example: build-harness build-ts build-rust
 MIGRATION_ADOPTION_RUN ?= work/migration-adoption-example
 migration-adoption-example: migration-assessment-example
 	python3 scripts/adoption-example.py "$(MIGRATION_ASSESSMENT_RUN)/http/status-checked" "$(MIGRATION_ADOPTION_RUN)"
+
+.PHONY: migration-pack migration-qualification
+MIGRATION_PACKAGE ?= work/migration-package
+migration-pack: build-harness
+	$(NODE) distribution/pack.mjs "$(MIGRATION_PACKAGE)"
+migration-qualification: migration-pack
+	$(NODE) distribution/verify.mjs "$(MIGRATION_PACKAGE)"

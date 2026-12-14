@@ -46,10 +46,12 @@ explicit decisions, original/replacement build/test gates and tasks derived from
 G1/G2 evidence. No upstream agent is launched and no source is automatically rewritten.
 G4 adds a [local HTTP front door](migration-adoption-v1.md) per component,
 with an explicit owner, visible fallback and independently inspected rollback.
-G5 remains open.
+G5 qualifies a [JSON Server component](migration-qualification-v1.md) using
+a Neon Node-API addon, unchanged upstream tests, verified rollback and a local
+npm tarball. The [binding review](migration-binding-review.md) explains the scope.
 
 Desktop applications can initially use a command boundary for background work.
-Electron/N-API integration, browser UI conversion, Tauri adoption, native platform
+Electron integration, browser UI conversion, Tauri adoption, native platform
 APIs, installers and Windows process management are separate qualifications.
 Neither Rust-Anything's marketing nor this plan establishes those capabilities
 for RustBucket.

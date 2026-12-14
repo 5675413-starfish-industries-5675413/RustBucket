@@ -1,0 +1,233 @@
+{
+  "date": "2026-12-14",
+  "phase": "G5 third-party qualification and distribution",
+  "status": "local-passed",
+  "parentCommit": "6ebec89598a4ab41302c4aa1f6792c991205774b",
+  "changedFiles": [
+    ".github/workflows/ci.yml",
+    "Makefile",
+    "README.md",
+    "distribution/README.md",
+    "distribution/pack.mjs",
+    "distribution/package-lock.json",
+    "distribution/package.json",
+    "distribution/verify.mjs",
+    "docs/MIGRATION_PRODUCT_PLAN.md",
+    "docs/evidence/migration-qualification-v1-gate.json",
+    "docs/migration-adoption-v1.md",
+    "docs/migration-assessment-v1.md",
+    "docs/migration-binding-review.md",
+    "docs/migration-qualification-v1.md",
+    "docs/progress.md",
+    "qualification/json-server/LICENSE.upstream",
+    "qualification/json-server/adapter-test.mjs",
+    "qualification/json-server/compare.mjs",
+    "qualification/json-server/enable.mjs",
+    "qualification/json-server/inspect.mjs",
+    "qualification/json-server/matcher.mjs",
+    "qualification/json-server/native/Cargo.lock",
+    "qualification/json-server/native/Cargo.toml",
+    "qualification/json-server/native/src/lib.rs",
+    "qualification/json-server/qualify.mjs",
+    "qualification/json-server/scenario.mjs",
+    "qualification/json-server/server.mjs"
+  ],
+  "codeHashes": {
+    "distribution/README.md": "e3c0666d761ecc98bb132c5634b90182bad7cb257766e40a202e00293cb29358",
+    "distribution/pack.mjs": "8b38176a2c6a3eb175ad7dd47a205d5b904ec10917c22df04797a17e97af7cb2",
+    "distribution/package-lock.json": "3c7f719f421ce8ddd0730829be9ed74d32c12e73a30ef9f4aee247c1233549c9",
+    "distribution/package.json": "e09d179d7a3df978023200c556ae4bd88f9ab0f0d90e0451b9e35dd42965ce5d",
+    "distribution/verify.mjs": "82b100a4b37047273c8f35a21c694a41214efba947f4548ac091b97179190e07",
+    "qualification/json-server/LICENSE.upstream": "106e6121b4ecb7d060c3de2250d08cb6d539df45d37ee02d504fd251e89c092d",
+    "qualification/json-server/adapter-test.mjs": "ddddcd5b7b61cab5830c0db82615bbff83dbf14f1a6a76b6ddc246f3aa2926c7",
+    "qualification/json-server/compare.mjs": "bc4ca3b4fb6c5f36794d11f7de0251136a20e6dc7bbc62ad763cdbe448011cd5",
+    "qualification/json-server/enable.mjs": "69444eab03e75b2b0b452e66a8c4acefc827d353d058e78cbe6059b31ecb290b",
+    "qualification/json-server/inspect.mjs": "c0137fdca27055275df3d4cfa4185378b9f369182fb91eb0e6a7104e4953e4c0",
+    "qualification/json-server/matcher.mjs": "5d308e06f0cfc3eeb4514cc6f00c90bebdfefdd0bc4d8989eada56c1f58a237e",
+    "qualification/json-server/native/Cargo.lock": "e2d71757bba027d7da528415cb9571d9379a050568a00626ba621ae9cd63e7c1",
+    "qualification/json-server/native/Cargo.toml": "9d93c42aeefc3d9073c0b76d4d375899ae712162dba8eff3cbf09732d7ee3a9a",
+    "qualification/json-server/native/src/lib.rs": "192fffd2c1e7fb4c647d3a36f75c2cda1468f62c8c93354942e62278c1916acf",
+    "qualification/json-server/qualify.mjs": "3301f540b7f137425a6d3a771feab835162c0839d729a00d9e5dec880f5c18cd",
+    "qualification/json-server/scenario.mjs": "9f3010402aefe34f1ca7f5daa35a680fdfadab4953af6623e7177951c9844bbf",
+    "qualification/json-server/server.mjs": "512d43bccee11b46cb14721c744273a4a72688844e3ab38e4533109d462c30a1"
+  },
+  "commands": [
+    "make doctor",
+    "pnpm install --frozen-lockfile --ignore-scripts",
+    "pnpm run build",
+    "pnpm test",
+    "node --experimental-strip-types --test src/adapters/*.test.ts (upstream import failure)",
+    "cargo build --locked --release --manifest-path qualification/json-server/native/Cargo.toml",
+    "cargo clippy --offline --locked --manifest-path qualification/json-server/native/Cargo.toml -- -D warnings",
+    "cargo fmt --manifest-path qualification/json-server/native/Cargo.toml --check",
+    "node bridge/compare.mjs",
+    "node --import ./bridge/enable.mjs --experimental-strip-types --test src/*.test.ts",
+    "node --import ./bridge/adapter-test.mjs --experimental-strip-types --test src/adapters/*.test.ts",
+    "npx prettier --check \"distribution/*.mjs\" \"qualification/json-server/*.mjs\"",
+    "make verify test-bench test-report demo",
+    "make migration-qualification MIGRATION_PACKAGE=work/migration-qualification-v1/accepted",
+    "python3 work/migration-qualification-v1/audit.py work/migration-qualification-v1/accepted work/migration-qualification-v1/local-audit.json",
+    "git diff --check"
+  ],
+  "acceptance": {
+    "repositoryChecks": 448,
+    "node": 365,
+    "rust": 11,
+    "python": 72,
+    "semanticMutantsDetected": 6,
+    "differentialRequestsPerTarget": 193,
+    "installation": {
+      "schema": "rustbucket/install-v1",
+      "name": "@rustbucket/migration",
+      "version": "0.1.0",
+      "integrity": "sha512-sqU5qZQWMIZ0R9pm+VCf/jHLtbyC+29duTsW31D+TfRFjw+9JPQy8uVu1RsxTHFK6yxDd0TgBO8Tt/w6YUHObw==",
+      "commands": [
+        "rustbucket-command",
+        "rustbucket-http",
+        "rustbucket-assess",
+        "rustbucket-adopt",
+        "rustbucket-qualify"
+      ],
+      "qualification": {
+        "schema": "rustbucket/json-server-qualification-v1",
+        "revision": "89a34a44b7a6a5311dc84f3b8a1b8b45c0905aea",
+        "archive": "a318787b10ffda614c946f4d97d5f2a1c1c19e5da1b350ee4317f34d89b2ef52",
+        "node": "v26.13.1",
+        "pnpm": "10.28.0",
+        "rust": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+        "platform": [
+          "darwin",
+          "arm64"
+        ],
+        "unchangedFiles": 33,
+        "tests": [
+          {
+            "path": "src/adapters/normalized-adapter.test.ts",
+            "sha256": "e157f295a154478d7f8fe1149130c0cf9c705a4268c8935bf1908d4d8920d01b"
+          },
+          {
+            "path": "src/app.test.ts",
+            "sha256": "f14036369bd312be7b51c20b7fd2b77a33519a083589a1f8aa8ce4f843baa52f"
+          },
+          {
+            "path": "src/matches-where.test.ts",
+            "sha256": "d6230a1b350931d72526f89a3c85b7279f2e07de1096f84e2fb70de32c0eb8fa"
+          },
+          {
+            "path": "src/paginate.test.ts",
+            "sha256": "f25c9cbc942516b094c3b104cca61d9ad9787cc603e39c2ffd8ea8a9fb9b8699"
+          },
+          {
+            "path": "src/parse-where.test.ts",
+            "sha256": "0adce0db68638dca1fde47fd39d7ad60b82db7253685c89e90d343e6a6cec912"
+          },
+          {
+            "path": "src/service.test.ts",
+            "sha256": "ca819eed73d4536be0a861825209e81c6cf58e9fa8a077e841b785b20b876f58"
+          }
+        ],
+        "findings": 41,
+        "baseline": {
+          "stage": "original",
+          "official": 127,
+          "nested": 2,
+          "calls": 0,
+          "comparison": null
+        },
+        "candidate": {
+          "stage": "replacement",
+          "official": 127,
+          "nested": 2,
+          "calls": 60,
+          "comparison": {
+            "checked": 10206,
+            "nativeCalls": 10206
+          }
+        },
+        "addonSha256": "f05f0b2f4dc62dd11951512606f4cf459c05493b6432695ef0320e6a8fa3ea54",
+        "observationsPerTarget": 14,
+        "gate": "checked",
+        "adoption": {
+          "requests": 6,
+          "patches": 3,
+          "rows": 3,
+          "failedEnable": "gate-rejected",
+          "rollback": "passed",
+          "digest": "fd1c38e5e2ec5a850466a92c90425a2a9e0acf2b9cf546d9c368cafb7eba6902"
+        }
+      }
+    },
+    "independentAudit": {
+      "originalGitBlobsVerified": 33,
+      "upstreamTestHashes": 6,
+      "checksPerImplementation": 129,
+      "nativeCallsInSuite": 60,
+      "directComparisons": 10206,
+      "httpObservationsPerImplementation": 14,
+      "liveDigest": "fd1c38e5e2ec5a850466a92c90425a2a9e0acf2b9cf546d9c368cafb7eba6902",
+      "archiveSHA256": "d9f5edab4f905595070db34b966a1892b6ba80b75fa5b5dbe6b69e2f3f77c457",
+      "platform": [
+        "darwin",
+        "arm64"
+      ]
+    }
+  },
+  "artifacts": {
+    "work/migration-qualification-v1/accepted/pack.json": "1e2055a5787ec480c170de15e7cccd5bd224bf824c7fb390e5af182f856f8ee3",
+    "work/migration-qualification-v1/accepted/verified/assessment/report.json": "233d181d6329cbeb4adea9396b8057fcf701d551074cfa82992c59454a21ae09",
+    "work/migration-qualification-v1/accepted/verified/baseline/report.json": "7b28ba48e618d1173f2a1bc383f03070dc0da3700e5c483bd49b35c210a649c7",
+    "work/migration-qualification-v1/accepted/verified/baseline/state/filter/db.json": "7d2a5387a957c1e1412133f55ebded8009074a2d653983a1d7da03ff89b88e83",
+    "work/migration-qualification-v1/accepted/verified/candidate/report.json": "923124f38dccff8c3ea59013558a6ec96ea004b5bf185a14766b20a4473dd158",
+    "work/migration-qualification-v1/accepted/verified/candidate/state/filter/db.json": "7d2a5387a957c1e1412133f55ebded8009074a2d653983a1d7da03ff89b88e83",
+    "work/migration-qualification-v1/accepted/verified/checked/report.json": "d2909a1b8c04357ee8490a0b96be393fc7176a49b4984abf9a45911286f9b194",
+    "work/migration-qualification-v1/accepted/verified/decisions.json": "a6514a2ae5fac37812e787af8a45f577010e129607cf6d6b1d19ff07c5982097",
+    "work/migration-qualification-v1/accepted/verified/events.json": "48e0d3c63a0d8d8f5603a5d12516bc917793ca091808051156acd3111fbcab72",
+    "work/migration-qualification-v1/accepted/verified/handoff/report.json": "36ba7a1df953604f567641f8558b19d905df35cf6e918f8ed5489036b03611cc",
+    "work/migration-qualification-v1/accepted/verified/install.json": "161260e9efab340718d6db910e4f079db7f7ff00da4335afefc37ec9ee58fb23",
+    "work/migration-qualification-v1/accepted/verified/live/db.json": "67c808fe006ec2796e2fa09e8c6eccc464d5aa443bfce97f764711ff24f99ece",
+    "work/migration-qualification-v1/accepted/verified/original/report.json": "5da6485e112649b4877f8601f680b9f4ecf750b57ba1a6a349333fb80c5ee582",
+    "work/migration-qualification-v1/accepted/verified/replacement/report.json": "d565db30b7c19b99dfb576ebe27df50e1fe2a17e6e7f3464649987f932906300",
+    "work/migration-qualification-v1/accepted/verified/restart.json": "34daa458e0893042d9725e948115b572fb801003bd4f2bcae55b8ae4c37788d1",
+    "work/migration-qualification-v1/accepted/verified/summary.json": "e54ea8c86d976c9cce5839fed41878079c59d6b29b5074126a942bd7492b388a",
+    "work/migration-qualification-v1/accepted/verified/upstream.json": "b0a7a9727622b287b4afdb7615b5310b1d593993db95ad13d2cd069041bf578b",
+    "work/migration-qualification-v1/accepted.log": "cb7deb3b861f2d54de80e9c9e1a7678d1af8a2c183cd97163aba6a0b907dc9d7",
+    "work/migration-qualification-v1/baseline-adapters.log": "4aa070879835378f9e6b0384c44881d8102ae8573c92488b9865188d4f903fec",
+    "work/migration-qualification-v1/baseline-build.log": "3479dc4875891e02b074a2b6acb3c3e1e3f4ed5e0e3957c923bb35dc1bcf19cb",
+    "work/migration-qualification-v1/baseline-install.log": "d129491bf17e80c8100bda25ba9a41b412cd5be49b4231b22e05b740532c3ee8",
+    "work/migration-qualification-v1/baseline-test.log": "911b21946213dc9ac1822b42d738d00c9b338ad90c4db870696444c81cc80a71",
+    "work/migration-qualification-v1/fresh1.log": "4e2ae95c3c7a33cf6ac0f7e3977bd2827bbf60601d29a558b7d68eadd70f315e",
+    "work/migration-qualification-v1/fresh2.log": "487dd7b0f4f40b82a36dc556ae14d4039d24c49e255dc977c121f2c3478317c2",
+    "work/migration-qualification-v1/full.log": "65c2696961aded2aee84d7185f56a91b00a931ca2cb12e7a0d225298098ef41a",
+    "work/migration-qualification-v1/local-audit.json": "2d545a0c6013717551f24b4c7ccd96d4ee0bebd77c6311279989a5d36a194f3e",
+    "work/migration-qualification-v1/native-build.log": "e77fed3d9f820103f040667e4c3b3f1a2238f3436add85f10a27bdce54489842",
+    "work/migration-qualification-v1/native-test.log": "c82f0d831737a537fc08009b6b85a67f1927e798ec408020364cbc8e83ef21a8",
+    "work/migration-qualification-v1/trial1.log": "ed203dd3e6bba4348ca060224d374629cd5ed2200602a3fc27a435b65ea7d960",
+    "work/migration-qualification-v1/trial2.log": "0801876fbbbaaa30607c191852bc61bcfbfcf51ef7eb2a6780cc2b5a7bc7cf2e",
+    "work/migration-qualification-v1/upstream-blobs.json": "25ceaa32315000dec0fc99876e45201b81184663d986d9b2737e8ecf38b6b488"
+  },
+  "unchangedPaths": [
+    "services",
+    "spec",
+    "storage",
+    "scripts",
+    "tests",
+    "bench",
+    "examples",
+    "Cargo.lock",
+    "Cargo.toml",
+    "package.json",
+    "package-lock.json",
+    "rust-toolchain.toml"
+  ],
+  "baselineTags": {
+    "baseline/typescript-v1": "041d5eaed0c1330e7dcde175afb576dc90ef49f0",
+    "baseline/rust-equivalent-v1": "8d3aa36d30137a3dde5ec7de3c352c96a36438ed"
+  },
+  "limits": [
+    "Single pinned application and JSON matcher. JavaScript retains host conversion, HTTP and persistence.",
+    "Two extra tests require a resolver for an upstream path error. Official 127 tests use unchanged paths.",
+    "Trusted local installation from a private tarball requires network and pinned tools. No public npm release or deployment.",
+    "No performance or general migration claims."
+  ],
+  "next": "Qualify a second independent application and a different boundary before extending compatibility claims."
+}

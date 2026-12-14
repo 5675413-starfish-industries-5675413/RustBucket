@@ -1,6 +1,50 @@
 # Verified progress
 
-## Current state — December 14, 2026
+## Current state — G5, December 14, 2026
+
+**Third-party component qualification and local distribution passed on macOS
+arm64.** Starting from G4 main `6ebec89`, the
+[qualification](migration-qualification-v1.md) ports the recursive query
+predicate of [JSON Server at 89a34a4](https://github.com/typicode/json-server/tree/89a34a44b7a6a5311dc84f3b8a1b8b45c0905aea)
+to Rust using Neon 1.1.1. The [integration review](migration-binding-review.md)
+records all nine candidate repositories and the reason for selecting Neon.
+The [G5 gate](evidence/migration-qualification-v1-gate.json) lists changed files,
+commands, pinned inputs, evidence hashes and limits.
+
+- The untouched application's frozen pnpm installation, build and official
+  127 tests passed. The original and candidate each passed those 127 tests
+  plus two separately resolved adapter tests. All 33 files matched upstream Git
+  objects and remained unchanged. The native suite recorded 60 calls into Rust.
+- An additional 10,206 matcher comparisons passed. G2 recorded 14 observations
+  per implementation. G3 reviewed 41 findings under the pinned example policy
+  and returned checked. Missing native code kept the original serving with
+  visible fallback. Six live requests included three PATCH operations across
+  two ownership transfers. Independent inspection and a second CLI restart
+  verified all rows, schema metadata and the same final digest.
+- `make migration-qualification MIGRATION_PACKAGE=work/migration-qualification-v1/accepted`
+  packed version 0.1.0, installed it outside the repository with a fresh npm
+  cache and pnpm store, and exercised all five CLI commands.
+  `make verify test-bench test-report demo` passed 448 separate repository checks
+  and the restart demo. Clippy with warnings denied, Rust formatting, Prettier
+  and Git whitespace checks passed.
+
+The upstream test glob omits a nested adapter test whose relative import repeats
+the adapters directory. Its standalone failure was retained. A parent-specific
+resolver corrects that path on both sides without editing the file. An initial
+server run failed when production static files were resolved from the state
+directory. The adapter now uses the project root and an explicit state file.
+The first install smoke test exposed an incorrectly escaped newline in the
+new CLI fixture. The corrected fixture and a fresh installation passed.
+
+This qualifies a single JSON predicate boundary and a private local tarball.
+The upstream application continues to handle HTTP, parsing, CRUD, sort, paging
+and storage. No registry publication, deployment, general conversion or speed
+claim follows. Existing service and G1–G4 implementations, tests, protocol and
+baseline tags remain unchanged. A useful next qualification is a second
+application with a different boundary and independent maintainers. Controlled
+Linux performance work still requires a prepared host.
+
+## G4 record — December 14, 2026
 
 **G4 incremental adoption passed locally** on the G3 main revision
 `2adc88382be6b476fa88f5576111430f43d3a379`. The
@@ -40,9 +84,7 @@ inspector are checked. There was no production cutover or performance trial.
 The frozen services, contract, G1–G3 code and tests, locks, benchmark protocol
 and tags remain unchanged. The controlled Linux benchmark still needs a host.
 
-**Next** is G5. Select an independently maintained application, retain its
-original tests, verify one reversible migration and qualify fresh installation
-and distribution. The repository-authored examples do not establish that gate.
+G5 followed this milestone with an independently maintained application.
 
 ## G3 record — December 13, 2026
 
