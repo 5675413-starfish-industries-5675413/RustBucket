@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-14",
+  "phase": "G4 incremental adoption",
+  "status": "local-passed",
+  "parentCommit": "2adc88382be6b476fa88f5576111430f43d3a379",
+  "changedFiles": [
+    ".github/workflows/ci.yml",
+    "Makefile",
+    "README.md",
+    "docs/MIGRATION_PRODUCT_PLAN.md",
+    "docs/evidence/migration-adoption-v1-gate.json",
+    "docs/migration-adoption-v1.md",
+    "docs/migration-assessment-v1.md",
+    "docs/progress.md",
+    "docs/rust-anything-product-review.md",
+    "scripts/adopt-migration.ts",
+    "scripts/adoption-example.py",
+    "scripts/migration/adoption.ts",
+    "scripts/migration/front-door.ts",
+    "tests/migration/adoption.test.ts"
+  ],
+  "codeHashes": {
+    "scripts/adopt-migration.ts": "158105842d6126d74a390eb88e9895e2059eeb69a8c4b56804cf3193bb8944df",
+    "scripts/adoption-example.py": "79a2606d9508d63187dc5ec0779b58d293cdc1f4a8d3df3b851bef96f1ce8dbe",
+    "scripts/migration/adoption.ts": "69f79d451273c2169d56f501b24cd5c6a5e063ecd7e4f0119c3d1ba70330fb44",
+    "scripts/migration/front-door.ts": "2aec609c06c6e500bc22fafec8f6fbac103ef09ba28c8bfc44020e1b5aee7a94",
+    "tests/migration/adoption.test.ts": "e5a6ede1a54a6a9687298888157f9772c3bdb7eed1e9ea15b9ba56425367dd75"
+  },
+  "commands": [
+    "make doctor",
+    "make -C /path/to/RustBucket migration-assessment-example MIGRATION_ASSESSMENT_RUN=work/my-assessment",
+    "npm run build",
+    "python3 scripts/adoption-example.py work/my-assessment/http/status-checked work/migration-adoption-v1/pilot",
+    "node --test dist/tests/migration/adoption.test.js",
+    "npx prettier --write scripts/adopt-migration.ts scripts/migration/adoption.ts scripts/migration/front-door.ts tests/migration/adoption.test.ts",
+    "make -C /path/to/RustBucket verify test-bench test-report demo migration-example migration-http-example migration-adoption-example MIGRATION_RUN=work/migration-adoption-v1/command MIGRATION_HTTP_RUN=work/migration-adoption-v1/http MIGRATION_ASSESSMENT_RUN=work/migration-adoption-v1/assessment MIGRATION_ADOPTION_RUN=work/migration-adoption-v1/adoption",
+    "node work/migration-assessment-v1/audit-artifacts.mjs work/migration-adoption-v1/assessment work/migration-adoption-v1/local-artifact-audit.json",
+    "python3 work/migration-adoption-v1/audit-adoption.py work/migration-adoption-v1/adoption work/migration-adoption-v1/assessment work/migration-adoption-v1/adoption-audit.json",
+    "git diff --check"
+  ],
+  "acceptance": {
+    "checksPassed": 448,
+    "node": 365,
+    "rust": 11,
+    "python": 72,
+    "migrationTests": 93,
+    "g4Tests": 17,
+    "sharedContractChecksPerBackend": 117,
+    "semanticMutantsDetected": 6,
+    "differentialRequestsPerTarget": 193,
+    "differentialMismatches": 0,
+    "adoption": {
+      "gate": "3c29cf2b4dcc423ef50f085bd350f90f9e6749ed6e0e904fdf30d7ef26a452ad",
+      "transfers": 2,
+      "inspections": 9,
+      "requests": 7,
+      "responses": 7,
+      "persisted": 3,
+      "atomicRejection": 1,
+      "integrity": "ok",
+      "closedDigest": "abd47c0db978735458d6850c3d48fa79698aa4f4ece05568cf32b12fb861b269"
+    }
+  },
+  "artifacts": {
+    "work/migration-adoption-v1/initial.log": "e86481f8c6b9e8bb58f571da865899cd4b5218371ca572b8bec8adfb76a2b605",
+    "work/migration-adoption-v1/full.log": "4ac1b9e9b73366115cccb540411ba67e4bf344535022071b0fd37279103894a5",
+    "work/migration-adoption-v1/adoption/events.jsonl": "347ae62a3925f1e0b90f6b994876b5e907648029b3101a2ad7e6d58155ca0265",
+    "work/migration-adoption-v1/adoption/summary.json": "8767a5cc7940850e4dda8b3220e1b826ba898da67bd67ed946ac3d8002d65f67",
+    "work/migration-adoption-v1/assessment/summary.json": "d14068dec3756ecc6e8aa6f7607e3203af4f1bd006aaf2ae6ca8a187db032c32",
+    "work/migration-adoption-v1/local-artifact-audit.json": "b9bc5280973dfebfda1643de748bdec2a02715d32d2f527deab1d75d27ee8280",
+    "work/migration-adoption-v1/adoption-audit.json": "cddc8d707be3e09819149d10e44998809de2990207ee0f5488620ab4d50c4de8"
+  },
+  "unchangedPaths": [
+    "services",
+    "spec",
+    "storage",
+    "tests/contract",
+    "tests/harness",
+    "tests/verification",
+    "bench",
+    "Cargo.lock",
+    "package-lock.json",
+    "rust-toolchain.toml",
+    "scripts/migrate.ts",
+    "scripts/migrate-http.ts",
+    "scripts/migration/config.ts",
+    "scripts/migration/process.ts",
+    "scripts/migration/runner.ts",
+    "scripts/migration/http-config.ts",
+    "scripts/migration/http-process.ts",
+    "scripts/migration/http-runner.ts",
+    "scripts/assessment-example.ts",
+    "scripts/assess-migration.ts",
+    "scripts/migration/assessment.ts",
+    "scripts/migration/handoff.ts",
+    "tests/migration/assessment.test.ts",
+    "tests/migration/http.test.ts",
+    "tests/migration/migration.test.ts"
+  ],
+  "baselineTags": {
+    "baseline/typescript-v1": "041d5eaed0c1330e7dcde175afb576dc90ef49f0",
+    "baseline/rust-equivalent-v1": "8d3aa36d30137a3dde5ec7de3c352c96a36438ed"
+  },
+  "limits": [
+    "Trusted loopback HTTP/1 components and cooperating writers only.",
+    "Requires read-only live-safe inspection of all relevant state. External effects are outside the lock.",
+    "No automatic replay, exactly-once guarantee, deployment, production cutover or third-party qualification.",
+    "CI timing does not establish performance."
+  ],
+  "next": "G5 independently maintained application and installation/distribution qualification"
+}

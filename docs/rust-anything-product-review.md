@@ -75,3 +75,14 @@ This qualifies the focused-native option in the G3 product gate. It does **not**
 qualify or run Rust-Anything's executable, agent setup, binding generator or front
 door. No upstream code was copied and no dependency was added. Upstream integration
 remains a separate decision for adoption/bindings and third-party qualification.
+
+## G4 adoption — December 14, 2026
+
+The reviewed front door and staged replacement informed the
+[local HTTP bridge](migration-adoption-v1.md). Each component starts on the
+original, rechecks the full G3 evidence before opt-in and keeps the original
+available for rollback. A single process owns the state during traffic.
+Startup failure can fall back only after cleanup and independent inspection.
+There is no shadow dispatch or automatic replay after an ambiguous response.
+This is a native implementation using G2 and G3. The upstream executable was
+not run and no upstream code was copied.

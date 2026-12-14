@@ -1,6 +1,50 @@
 # Verified progress
 
-## Current state — December 13, 2026
+## Current state — December 14, 2026
+
+**G4 incremental adoption passed locally** on the G3 main revision
+`2adc88382be6b476fa88f5576111430f43d3a379`. The
+[G4 evidence record](evidence/migration-adoption-v1-gate.json) lists all changed
+files, commands, code and artifact hashes, test counts and protected paths.
+
+The [HTTP bridge](migration-adoption-v1.md) gives each component an independent
+loopback address and stdin controls. A fresh G3 audit and pinned launch settings
+gate candidate selection. Only one owner serves the component. Switching pauses
+admission, drains requests, verifies state around shutdown and rechecks after
+startup. Safe fallback is visible in events, status and response headers.
+An uncertain response never causes a second dispatch.
+
+Running Make in the home directory missed the repository Makefile. With the
+pinned tools and `make -C /path/to/RustBucket`, both assessment clients reached
+checked. The first real CLI rollback and 14 focused tests passed. Review added
+shutdown-state comparison, saturation and rollback after candidate source drift.
+
+- `make doctor` passed on macOS arm64. The full run from outside the checkout used
+  `make -C /path/to/RustBucket verify test-bench test-report demo migration-example migration-http-example migration-adoption-example MIGRATION_RUN=work/migration-adoption-v1/command MIGRATION_HTTP_RUN=work/migration-adoption-v1/http MIGRATION_ASSESSMENT_RUN=work/migration-adoption-v1/assessment MIGRATION_ADOPTION_RUN=work/migration-adoption-v1/adoption`.
+- **448 checks passed** (365 Node, 11 Rust, 72 Python), including 93 migration
+  checks and 17 G4 cases. Both contract runs passed 117 checks, all six mutants
+  were detected and 193 differential requests per target had no mismatch.
+  Build, lint, formatting, restart demo and the G1–G4 examples passed.
+- The live example sent seven requests through TypeScript → Rust → TypeScript.
+  Rust rejected an atomic duplicate batch. A separate read-only connection
+  verified integrity and every column of exactly three acknowledged rows.
+  The local artifact audit reconciled nine inspections, both transfers, the
+  final digest and all responses. G3 reconciliation reopened 12 more databases.
+- Negative controls exercised stale and incomplete evidence, lock contention,
+  startup and shutdown mutations, failed inspection and rollback, client
+  saturation, process death, timeout, 500 and a lost response after persistence.
+  Each ambiguous write appeared once in the synthetic journal.
+
+The lock requires cooperating local processes. Only effects covered by the
+inspector are checked. There was no production cutover or performance trial.
+The frozen services, contract, G1–G3 code and tests, locks, benchmark protocol
+and tags remain unchanged. The controlled Linux benchmark still needs a host.
+
+**Next** is G5. Select an independently maintained application, retain its
+original tests, verify one reversible migration and qualify fresh installation
+and distribution. The repository-authored examples do not establish that gate.
+
+## G3 record — December 13, 2026
 
 **PHASE: G3 migration assessment and agent handoff. STATUS: local PASS.**
 Exact-head/main GitHub correctness checks and archive restoration are recorded in
@@ -83,6 +127,4 @@ are trusted, not sandboxed. Acknowledgments are supplied decisions, not proof of
 human review. G3 audits require live project/tool/evidence freshness; G1/G2 retain
 their separate offline audits. Examples are repository-authored, not G5 proof.
 
-**NEXT:** G4 incremental adoption: opt-in routing, visible fallback, explicit
-single-write ownership and tested rollback. G5 then requires an independently
-maintained application and installation/distribution qualification.
+G4 followed this assessment milestone. See the current record above.
