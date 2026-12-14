@@ -1,6 +1,15 @@
 # RustBucket
 
-One API. Two implementations. Measurable tradeoffs.
+RustBucket helps developers verify a TypeScript component, migrate it to Rust
+and switch back while retaining committed data.
+
+**Try the independent migration.** With the [prerequisites](docs/migration-qualification-v1.md)
+installed, run `make migration-qualification MIGRATION_PACKAGE=work/qualification-01`.
+This packs the [local npm toolkit](distribution/README.md), installs it in a
+fresh directory, then ports JSON Server's query matcher through a Neon addon.
+It runs the original tests and checks live fallback and rollback. The application
+continues to own its HTTP and storage layers. See the
+[binding choices](docs/migration-binding-review.md).
 
 **Migration tooling:** [command-level](docs/migration-toolkit-v1.md) and
 [HTTP/state](docs/migration-http-v1.md) workflows record an original and check a
@@ -16,7 +25,7 @@ Run these commands in the checkout or use `make -C /path/to/RustBucket` before
 the target name. Each example needs fresh output directories.
 The
 [product plan](docs/MIGRATION_PRODUCT_PLAN.md) extends RustBucket beyond its original
-service experiment; whole-app translation, bindings, production cutover and desktop
+service experiment; whole-app translation, automatic binding generation, production cutover and desktop
 integration are not yet provided by these workflows.
 
 **Current maintenance variant M2:** Rust `0.1.2` uses `time 0.3.55` and the fixed

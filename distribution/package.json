@@ -1,0 +1,18 @@
+{
+  "name": "@rustbucket/migration",
+  "version": "0.1.0",
+  "description": "Local TypeScript to Rust migration evidence and reversible HTTP adoption",
+  "type": "module",
+  "private": true,
+  "license": "Apache-2.0",
+  "engines": { "node": "26.13.1" },
+  "os": ["darwin", "linux"],
+  "bin": {
+    "rustbucket-command": "dist/scripts/migrate.js",
+    "rustbucket-http": "dist/scripts/migrate-http.js",
+    "rustbucket-assess": "dist/scripts/assess-migration.js",
+    "rustbucket-adopt": "dist/scripts/adopt-migration.js",
+    "rustbucket-qualify": "qualification/json-server/qualify.mjs"
+  },
+  "dependencies": { "prettier": "3.10.1" }
+}
