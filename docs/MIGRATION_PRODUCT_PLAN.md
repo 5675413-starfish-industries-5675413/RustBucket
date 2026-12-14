@@ -44,7 +44,9 @@ status belong in `docs/progress.md`. G3 adds focused native assessment and a
 [developer/agent handoff](migration-assessment-v1.md): parser-backed source evidence,
 explicit decisions, original/replacement build/test gates and tasks derived from
 G1/G2 evidence. No upstream agent is launched and no source is automatically rewritten.
-G4–G5 remain unimplemented.
+G4 adds a [local HTTP front door](migration-adoption-v1.md) per component,
+with an explicit owner, visible fallback and independently inspected rollback.
+G5 remains open.
 
 Desktop applications can initially use a command boundary for background work.
 Electron/N-API integration, browser UI conversion, Tauri adoption, native platform

@@ -173,7 +173,7 @@ being silently skipped. Source fingerprints are rechecked after assessment and
 commands. Sequential checks and caller-supplied inventories cannot establish
 complete behavior, race freedom, native ABI compatibility or power-loss durability.
 
-G4 still needs opt-in adoption, single-write ownership, observable fallback and
-rollback. G5 still needs a nontrivial independently maintained application and
+For a checked HTTP boundary see [G4 adoption and rollback](migration-adoption-v1.md).
+G5 still needs a nontrivial independently maintained application and
 fresh-install/distribution qualification. Desktop UI conversion and Windows
 process management are not implemented by G3.

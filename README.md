@@ -10,6 +10,10 @@ replacement against explicit expectations and independently observed state. Try
 [assessment and agent handoff](docs/migration-assessment-v1.md) adds source/dependency
 evidence, explicit boundary decisions, verified builds/tests and resumable tasks;
 try `make migration-assessment-example MIGRATION_ASSESSMENT_RUN=work/my-assessment`.
+Run `make migration-adoption-example` for a fresh assessment followed by a live
+[HTTP switch and rollback](docs/migration-adoption-v1.md) on synthetic data.
+Run these commands in the checkout or use `make -C /path/to/RustBucket` before
+the target name. Each example needs fresh output directories.
 The
 [product plan](docs/MIGRATION_PRODUCT_PLAN.md) extends RustBucket beyond its original
 service experiment; whole-app translation, bindings, production cutover and desktop

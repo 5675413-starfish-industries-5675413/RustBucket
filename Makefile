@@ -137,3 +137,8 @@ migration-http-example: build-harness build-ts build-rust
 MIGRATION_ASSESSMENT_RUN ?= work/migration-assessment-example
 migration-assessment-example: build-harness build-ts build-rust
 	$(NODE) dist/scripts/assessment-example.js "$(MIGRATION_ASSESSMENT_RUN)"
+
+.PHONY: migration-adoption-example
+MIGRATION_ADOPTION_RUN ?= work/migration-adoption-example
+migration-adoption-example: migration-assessment-example
+	python3 scripts/adoption-example.py "$(MIGRATION_ASSESSMENT_RUN)/http/status-checked" "$(MIGRATION_ADOPTION_RUN)"
