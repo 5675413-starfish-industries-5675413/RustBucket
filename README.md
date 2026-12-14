@@ -7,6 +7,10 @@ One API. Two implementations. Measurable tradeoffs.
 replacement against explicit expectations and independently observed state. Try
 `make migration-example MIGRATION_RUN=work/my-first-migration` or
 `make migration-http-example MIGRATION_HTTP_RUN=work/my-http-migration`. The
+[assessment and agent handoff](docs/migration-assessment-v1.md) adds source/dependency
+evidence, explicit boundary decisions, verified builds/tests and resumable tasks;
+try `make migration-assessment-example MIGRATION_ASSESSMENT_RUN=work/my-assessment`.
+The
 [product plan](docs/MIGRATION_PRODUCT_PLAN.md) extends RustBucket beyond its original
 service experiment; whole-app translation, bindings, production cutover and desktop
 integration are not yet provided by these workflows.

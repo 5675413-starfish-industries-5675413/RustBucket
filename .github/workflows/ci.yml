@@ -43,6 +43,7 @@ jobs:
           make demo 2>&1 | tee work/ci/demo.log
           make migration-example 2>&1 | tee work/ci/migration-example.log
           make migration-http-example 2>&1 | tee work/ci/migration-http-example.log
+          make migration-assessment-example 2>&1 | tee work/ci/migration-assessment-example.log
           .venv/bin/python bench/runner/campaign.py --campaign-id ci-plan-only --dry-run > work/ci/campaign-plan.json
       - name: Preserve synthetic diagnostics
         if: always()
@@ -54,5 +55,6 @@ jobs:
             work/verification/
             work/migration-example/
             work/migration-http-example/
+            work/migration-assessment-example/
           if-no-files-found: ignore
           retention-days: 7

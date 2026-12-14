@@ -53,3 +53,25 @@ The next product gate is a generic HTTP/state adapter, followed by qualifying
 Rust-Anything's assessment/bridge workflow on an actual third-party application.
 The repository-authored text-statistics example is not evidence that a startup's
 whole application, desktop UI or production cutover is supported.
+
+## G3 adoption — December 13, 2026
+
+G1 and G2 now provide the reusable command and HTTP/state boundaries. G3 adopts
+the reviewed boundary-evidence, explicit-obligation and resumable-progress ideas
+through focused native tooling. The pinned Prettier TypeScript parser supplies
+syntax and locations; the tool records declared entry points/dependencies,
+unresolved imports, dynamic loading, workers, host APIs and JSX findings. Every
+finding requires an explicit decision. It does not infer complete coverage or
+predict speedup from those observations.
+
+The generated handoff preserves original source/tests and the G1/G2 contract.
+Original and replacement build/test reports are separate; resume derives progress
+from fresh audited evidence and the selected baseline, rather than a manually
+advanced task flag. A checked port remains distinct from production adoption.
+The real command and HTTP clients exercise this integration; see
+[the interface and limitations](migration-assessment-v1.md).
+
+This qualifies the focused-native option in the G3 product gate. It does **not**
+qualify or run Rust-Anything's executable, agent setup, binding generator or front
+door. No upstream code was copied and no dependency was added. Upstream integration
+remains a separate decision for adoption/bindings and third-party qualification.
