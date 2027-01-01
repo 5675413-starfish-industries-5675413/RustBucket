@@ -18,7 +18,7 @@
   ],
   "status": {
     "privateMacTrial": "passed",
-    "hostedCI": "pending",
+    "hostedCI": "Original push and PR runs passed. See PR #12 checks for the current revision.",
     "production": "blocked",
     "published": false
   },
@@ -281,5 +281,84 @@
     "Fresh package caches, offline npm and Cargo and preinstalled compilers. No OS network isolation or public release. The ZIP is reproducible on this toolchain. Native binaries and trial timings can vary.",
     "No dedicated Linux host, reviewed production capture, workload window or approved costs. No production recommendation or deployment."
   ],
-  "next": "Review the change and run hosted correctness CI with authorization. Keep G6.18 pending dedicated hardware, explicit consent, workload mapping, production window, price review and independent output checks."
+  "next": "Keep G6.18 pending dedicated hardware, explicit consent, workload mapping, production window, price review and independent output checks.",
+  "review": {
+    "pr": "https://github.com/5675413-starfish-industries-5675413/RustBucket/pull/12",
+    "originalCommit": "b88f15618ffdf43b373c823ae3f1e4830b37ce1a",
+    "originalRuns": [
+      53104786326,
+      53104850463
+    ],
+    "scope": "The initial kit and privateTrial above are historical. Use these updated pins for the reviewed source kit.",
+    "kit": {
+      "archive": "rustbucket-pilot-v1.zip",
+      "files": 1105,
+      "manifest": "f7ec5647712f18d7bb493c8ce468382cb39bb1e5d38ccee3fa8da99c647fdb18",
+      "npm": 5,
+      "rust": 20,
+      "schema": "rustbucket/pilot-build-v1",
+      "sha256": "fc1a7c908d85a10e82d9b068577f395427fe56b233ed64b7cd4a9065c1de011d"
+    },
+    "privateTrial": {
+      "archive": "fc1a7c908d85a10e82d9b068577f395427fe56b233ed64b7cd4a9065c1de011d",
+      "independent": true,
+      "rejected": [
+        "manifest mismatch",
+        "install outside the kit",
+        "EEXIST",
+        "trial receipt mismatch",
+        "review drift",
+        "source differs",
+        "test drift",
+        "evidence drift",
+        "persisted output mismatch",
+        "native trace drift",
+        "native trace drift",
+        "native trace drift",
+        "binding drift: src/component.rs",
+        "binding drift",
+        "changed kit file",
+        "trace inventory drift"
+      ],
+      "schema": "rustbucket/pilot-check-v1",
+      "trial": {
+        "archive": "rustbucket-migration-0.14.0-offline.tgz",
+        "binary": "9a1093bbb34cb701a1d1212df68467909bffcb83793f2484826f3380b7ff3508",
+        "bindingFiles": 13,
+        "commands": [
+          "rustbucket",
+          "rustbucket-command",
+          "rustbucket-http",
+          "rustbucket-assess",
+          "rustbucket-adopt",
+          "rustbucket-qualify",
+          "rustbucket-bind",
+          "rustbucket-decide",
+          "rustbucket-opportunities",
+          "rustbucket-migrate",
+          "rustbucket-implement"
+        ],
+        "differential": 238,
+        "doctor": true,
+        "evidence": "ee3473f037a848b4fc07a2a76dd7d6810336090e29641689d1cdfd9cc33e53fe",
+        "files": 1105,
+        "nativeValidation": 20,
+        "offline": true,
+        "outputs": 129,
+        "pin": "f7ec5647712f18d7bb493c8ce468382cb39bb1e5d38ccee3fa8da99c647fdb18",
+        "platform": [
+          "darwin",
+          "arm64"
+        ],
+        "receipt": "9973bec175fd2531987ebb34d1e64a74db9d410988b441fe07eb80dd908f7d92",
+        "restored": true,
+        "review": "54d49d3f02ec4498373e6de3db18b8f78f75fb16fa79638ce14d1459fcc5fa1c",
+        "schema": "rustbucket/pilot-trial-v1",
+        "selected": "original",
+        "source": "8e31d7d52bc0824380b8538d29541ece920ea47cc108a26127e85c7119d44d51",
+        "traces": 64,
+        "version": "0.14.0"
+      }
+    }
+  }
 }

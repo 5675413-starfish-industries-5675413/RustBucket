@@ -45,11 +45,27 @@ for byte. A workspace launcher ran successfully from the Mac home directory.
 Native binary digests and timings vary between runs. No OS network isolation
 or dedicated hardware performance claim follows from these checks.
 
-**Next** review the patch and run the new hosted CI step after authorization.
+**GitHub review.** [PR #12](https://github.com/5675413-starfish-industries-5675413/RustBucket/pull/12)
+at `b88f156` passed 645 checks in each of the push and PR workflows. On a
+disposable trial copy, the read-only audit accepted edits to generated Rust,
+a training trace and an adaptive validation trace. The follow-up changes
+`qualification/pilot/pilot.mjs`, `qualification/pilot/check.py`, this log and
+the gate record. It verifies all 13 binding inputs against the pinned manifest
+and all 64 fixed and adaptive traces against the pinned workflow evidence.
+
+`make test-migration-pilot` passed 14 checks. With `CARGO_NET_OFFLINE=true`,
+`make migration-pilot MIGRATION_PACKAGE=work/g619/qualified MIGRATION_PILOT=work/g619/review/kit`
+passed the native trial with 129 outputs and rejected all 16 negative cases,
+including the three reproduced failures and an unexpected trace. The updated
+archive and manifest pins are in the gate record under `review`. Original
+receipts remain historical. [PR checks](https://github.com/5675413-starfish-industries-5675413/RustBucket/pull/12/checks)
+track the final revision.
+
+**Next** keep controlled qualification separate from hosted correctness.
 The controlled study still needs a dedicated Linux x86_64 machine, approved
 workload mapping, consent, 7–90 days of representative observations,
 reviewed prices and independent output verification. No production capture,
-Git history change, push, public npm release or deployment occurred here.
+public npm release or deployment occurred here.
 
 ## G6.18 — Controlled application qualification, 2027-01-01 UTC
 

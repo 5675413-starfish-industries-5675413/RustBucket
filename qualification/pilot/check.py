@@ -29,6 +29,9 @@ def independent(trial, result):
     binding = run / 'bundle/clean/binding'
     require(digest(binding / 'native.node') == result['binary'] == read(binding / 'build.json')['sha256'],
             'native build')
+    files = read(binding / 'manifest.json')['files']
+    require(len(files) == result['bindingFiles'] == 13 and
+            all(digest(binding / path) == expected for path, expected in files.items()), 'binding inputs')
     require(data['results']['clean']['cases'] == result['differential'] == 238, 'case count')
     expected = {'trim-validate--3-rollback.out': 'two 🌏'}
     for phase, count, value in [('train', 10, 'one'), ('validate', 20, 'two 🌏')]:
@@ -37,6 +40,10 @@ def independent(trial, result):
                 expected[f'trim-{phase}-{block}-{mode}.out'] = value
     require({p.name: p.read_bytes() for p in run.glob('*.out')} ==
             {k: v.encode() for k, v in expected.items()}, 'persisted data')
+    expected_traces = {name[:-4] + '.jsonl' for name in expected
+                       if name.endswith(('-fixed.out', '-adaptive.out'))}
+    require({p.name for p in run.glob('trim-*.jsonl')} == expected_traces and
+            result['traces'] == len(expected_traces), 'trace inventory')
     for i in range(20):
         trace = read(run / f'trim-validate-{i}-fixed.jsonl')['clean']
         require(trace['native'] == trace['calls'] == trace['loads'] == 1 and
@@ -87,6 +94,9 @@ def check(build, root):
         (run / 'evidence.json', 'evidence drift'),
         (run / 'trim-validate-1-fixed.out', 'persisted output mismatch'),
         (run / 'trim-validate-0-fixed.jsonl', 'native trace drift'),
+        (run / 'trim-train-0-fixed.jsonl', 'native trace drift'),
+        (run / 'trim-validate-0-adaptive.jsonl', 'native trace drift'),
+        (run / 'bundle/clean/binding/src/component.rs', 'binding drift: src/component.rs'),
         (run / 'bundle/clean/binding/native.node', 'binding drift'),
         (kit / 'vendor/neon-1.1.1/src/lib.rs', 'changed kit file'),
     ]:
@@ -96,6 +106,13 @@ def check(build, root):
             invoke(*audit, error=error)
         finally:
             path.write_bytes(original)
+    extra = run / 'trim-validate-0-off.jsonl'
+    with extra.open('xb') as f:
+        f.write(b'{}')
+    try:
+        invoke(*audit, error='trace inventory drift')
+    finally:
+        extra.unlink()
     require(invoke(*audit)['restored'], 'final audit')
     return dict(schema='rustbucket/pilot-check-v1', archive=receipt['sha256'], rejected=rejected,
                 trial=result, independent=True)

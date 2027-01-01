@@ -279,6 +279,7 @@ export function checkTrial(out, data) {
     ...(job.observation ? [job.observation] : []),
   ];
   const outputs = new Set();
+  const traces = new Set();
   for (const row of rows) {
     const { phase, mode, block } = row.slot;
     assert.ok(
@@ -295,11 +296,24 @@ export function checkTrial(out, data) {
     );
     assert.equal(sha(bytes), row.result.persisted);
     outputs.add(prefix);
+    if (row.trace.length) {
+      const name = prefix + ".jsonl";
+      const trace = JSON.parse(file(join(out, name)));
+      assert.deepEqual([trace], row.trace, "native trace drift");
+      traces.add(name);
+    }
   }
   assert.equal(outputs.size, rows.length);
   assert.equal(
     readdirSync(out).filter((x) => x.endsWith(".out")).length,
     rows.length,
+  );
+  assert.deepEqual(
+    readdirSync(out)
+      .filter((name) => name.startsWith("trim-") && name.endsWith(".jsonl"))
+      .sort(),
+    [...traces].sort(),
+    "trace inventory drift",
   );
   const fixed = job.validate.filter(
     (r) => r.slot.mode === "fixed" && r.slot.block >= 0,
@@ -311,10 +325,7 @@ export function checkTrial(out, data) {
   );
   const model = data.results.clean;
   for (const row of fixed) {
-    const trace = JSON.parse(
-      file(join(out, "trim-validate-" + row.slot.block + "-fixed.jsonl")),
-    );
-    assert.deepEqual([trace], row.trace, "native trace drift");
+    const [trace] = row.trace;
     assert.equal(trace.clean.native, 1);
     assert.equal(trace.clean.fallback, 0);
   }
@@ -322,15 +333,31 @@ export function checkTrial(out, data) {
     model.cases === 238 && model.negativeControls === 2 && model.disabled,
   );
   const binding = join(out, "bundle/clean/binding");
-  for (const [filename, digest] of [
-    ["native.node", model.binary],
-    ["manifest.json", model.manifest],
-    ["build.json", model.build],
-  ])
-    assert.equal(sha(file(join(binding, filename))), digest, "binding drift");
+  function checked(name, expected) {
+    const bytes = file(join(binding, name));
+    assert.equal(sha(bytes), expected, "binding drift: " + name);
+    return bytes;
+  }
+  checked("native.node", model.binary);
+  const manifest = JSON.parse(checked("manifest.json", model.manifest));
+  const build = JSON.parse(checked("build.json", model.build));
+  assert.equal(manifest.schema, "rustbucket/binding-v1");
+  assert.equal(build.identity, manifest.identity);
+  assert.equal(build.sha256, model.binary);
+  assert.ok(Object.hasOwn(manifest.files, "src/component.rs"));
+  assert.ok(
+    lstatSync(join(binding, "src")).isDirectory(),
+    "linked source directory",
+  );
+  for (const [name, digest] of Object.entries(manifest.files)) {
+    assert.match(name, /^(?:src\/)?[a-zA-Z0-9_-][a-zA-Z0-9_.-]*$/);
+    checked(name, digest);
+  }
 
   return {
     binary: model.binary,
+    bindingFiles: Object.keys(manifest.files).length,
+    traces: traces.size,
     outputs: outputs.size,
     nativeValidation: fixed.length,
     differential: model.cases,
