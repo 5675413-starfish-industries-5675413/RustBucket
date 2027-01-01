@@ -1,0 +1,26 @@
+{
+  "schema": "rustbucket/costs-v1",
+  "days": 365,
+  "engineeringUsdPerHour": 100,
+  "computeUsdPerHour": 0.5,
+  "realizableFraction": 0.75,
+  "volumeFloor": 0.8,
+  "representative": false,
+  "outputsReviewed": false,
+  "native": {
+    "implementationHours": 16,
+    "reviewHours": 4,
+    "rolloutHours": 4,
+    "maintenanceHoursPerMonth": 1,
+    "oneTimeUsd": 0,
+    "monthlyUsd": 0
+  },
+  "js": {
+    "implementationHours": 4,
+    "reviewHours": 2,
+    "rolloutHours": 2,
+    "maintenanceHoursPerMonth": 0.25,
+    "oneTimeUsd": 0,
+    "monthlyUsd": 0
+  }
+}

@@ -30,6 +30,7 @@ include("qualification/json-server/LICENSE.upstream");
 for (const file of Object.values(manifest.bin)) include(file);
 for (const name of [
   "assessment",
+  "discovery",
   "adoption",
   "config",
   "front-door",
@@ -41,8 +42,99 @@ for (const name of [
   "runner",
 ])
   include("dist/scripts/migration/" + name + ".js");
+include("dist/distribution/scope.js");
+include("dist/distribution/bind.js");
+include("distribution/native.mjs");
+include("distribution/cli/onboard.mjs");
+include("distribution/cli/report.mjs");
+include("docs/migration-cli-v1.md");
+for (const example of ["text-stats", "rustbucket"])
+  include("examples/migration/" + example + "/migration.json");
+include("distribution/orchestration.mjs");
+include("docs/migration-implementation-v1.md");
+for (const file of [
+  "lower",
+  "route",
+  "differential",
+  "algorithms",
+  "kernels",
+  "batch-route",
+  "batch-test",
+  "profile",
+  "planner",
+  "strategy",
+  "workflow",
+  "capture",
+  "controls",
+  "economics",
+  "sample",
+  "calibrate",
+])
+  include("distribution/implement/" + file + ".mjs");
+for (const name of ["distance", "numeric", "text", "line", "dedent", "trim"])
+  include("distribution/implement/" + name + ".rs.in");
+include("docs/migration-batch-v1.md");
+include("docs/migration-adaptive-v1.md");
+include("docs/migration-workload-v1.md");
+include("docs/migration-strategy-v1.md");
+include("docs/migration-economics-v1.md");
+include("examples/migration/economics/costs.json");
+for (const f of ["adapter", "setup"])
+  include("examples/migration/strategy/" + f + ".mjs");
+include("docs/migration-orchestration-v1.md");
+for (const name of [
+  "recipe.json",
+  "setup.mjs",
+  "prepare.mjs",
+  "verify.mjs",
+  "contract.ts",
+  "component.rs",
+  "batch.mjs",
+  "helpers.mjs",
+  "workload.mjs",
+  "bridge.mjs",
+  "probe.mjs",
+])
+  include("qualification/typedoc/" + name);
+for (const name of ["analyze", "measure", "protocol", "system"])
+  include("distribution/decision/" + name + ".mjs");
+for (const name of ["setup", "adapter"])
+  include("examples/migration/decision/" + name + ".mjs");
+include("docs/migration-decision-v1.md");
+include("docs/migration-opportunity-v1.md");
+for (const file of [
+  "scan.mjs",
+  "worker.mjs",
+  "rank.mjs",
+  "probe.ts",
+  "probe.rs",
+])
+  include("distribution/opportunity/" + file);
+include("examples/migration/opportunity/setup.mjs");
+for (const name of [
+  "Cargo.toml",
+  "Cargo.lock",
+  "rust-toolchain.toml",
+  "bridge.rs",
+  "lib.rs",
+  "index.mjs",
+  "integrity.mjs",
+  "platform.mjs",
+  "build.mjs",
+])
+  include("distribution/binding/" + name);
+for (const name of [
+  "component.rs",
+  "contract.ts",
+  "consumer.mts",
+  "original.ts",
+  "verify.mjs",
+])
+  include("examples/migration/binding/" + name);
 include("dist/tests/verification/compare.js");
 for (const name of [
+  "native",
+  "binding",
   "toolkit",
   "http",
   "assessment",
@@ -63,6 +155,20 @@ for (const name of [
   "native/src/lib.rs",
 ])
   include("qualification/json-server/" + name);
+// Keep checkout-only references outside the private runtime distribution.
+const repoDocs =
+  "https://github.com/5675413-starfish-industries-5675413/RustBucket/blob/main/docs/";
+for (const guide of ["toolkit", "http"]) {
+  const file = join(stage, "docs/migration-" + guide + "-v1.md");
+  const original = readFileSync(file, "utf8");
+  writeFileSync(
+    file,
+    original.replace(
+      /\]\((MIGRATION_PRODUCT_PLAN|rust-anything-product-review)\.md\)/g,
+      "](" + repoDocs + "$1.md)",
+    ),
+  );
+}
 const [info] = JSON.parse(
   execFileSync(
     "npm",

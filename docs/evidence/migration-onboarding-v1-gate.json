@@ -1,0 +1,455 @@
+{
+  "schema": "rustbucket/onboarding-gate-v1",
+  "date": "2026-12-31",
+  "base": "c052b7fc7d5e4448c45e32c67b693b148a874edb",
+  "relativeTo": "G6.16 local delivery",
+  "changedFiles": [
+    ".github/workflows/ci.yml",
+    "Makefile",
+    "README.md",
+    "distribution/README.md",
+    "distribution/cli/main.mjs",
+    "distribution/cli/onboard.mjs",
+    "distribution/cli/report.mjs",
+    "distribution/offline.mjs",
+    "distribution/pack.mjs",
+    "distribution/package-lock.json",
+    "distribution/package.json",
+    "distribution/verify.mjs",
+    "docs/MIGRATION_PRODUCT_PLAN.md",
+    "docs/evidence/migration-onboarding-v1-gate.json",
+    "docs/migration-adaptive-results-v1.md",
+    "docs/migration-adaptive-v1.md",
+    "docs/migration-assessment-v1.md",
+    "docs/migration-batch-v1.md",
+    "docs/migration-binding-v1.md",
+    "docs/migration-cli-results-v1.md",
+    "docs/migration-cli-v1.md",
+    "docs/migration-decision-v1.md",
+    "docs/migration-economics-v1.md",
+    "docs/migration-implementation-v1.md",
+    "docs/migration-native-v1.md",
+    "docs/migration-opportunity-v1.md",
+    "docs/migration-qualification-v1.md",
+    "docs/migration-strategy-v1.md",
+    "docs/migration-workload-results-v1.md",
+    "docs/migration-workload-v1.md",
+    "docs/progress.md",
+    "qualification/cli/cli.test.mjs",
+    "qualification/cli/installed.mjs",
+    "qualification/cli/offline.mjs",
+    "qualification/cli/projects.mjs"
+  ],
+  "cumulativePending": 244,
+  "status": {
+    "local": "passed",
+    "hostedCI": "pending",
+    "published": false,
+    "production": "unqualified"
+  },
+  "toolkit": {
+    "version": "0.14.0",
+    "integrity": "sha512-B4DqS6vuQyZ2j0WBN6dylZTkqI4n9ZOW10WEwZ2sFszOlDnK2eSPt1Ytem19fmcuWvQp7AyObufF2SgPHo1S8A==",
+    "commands": [
+      "rustbucket",
+      "rustbucket-command",
+      "rustbucket-http",
+      "rustbucket-assess",
+      "rustbucket-adopt",
+      "rustbucket-qualify",
+      "rustbucket-bind",
+      "rustbucket-decide",
+      "rustbucket-opportunities",
+      "rustbucket-migrate",
+      "rustbucket-implement"
+    ],
+    "unified": {
+      "version": "0.14.0",
+      "groups": 10,
+      "doctor": true,
+      "findings": 1,
+      "candidates": 1,
+      "driftRejected": true,
+      "restored": true,
+      "recommendation": "original"
+    },
+    "economics": {
+      "pin": "e20f7ee6b5404128df1fd8a97dd7d608ec472ddfee38b8a07c7a8f0403dbddcd",
+      "verified": true,
+      "selected": "original",
+      "blockers": [
+        "rehearsal",
+        "short-window",
+        "coverage-unconfirmed",
+        "outputs-unreviewed",
+        "uncontrolled",
+        "sparse",
+        "no-qualified-change"
+      ]
+    },
+    "qualification": {
+      "schema": "rustbucket/json-server-qualification-v1",
+      "revision": "89a34a44b7a6a5311dc84f3b8a1b8b45c0905aea",
+      "archive": "a318787b10ffda614c946f4d97d5f2a1c1c19e5da1b350ee4317f34d89b2ef52",
+      "node": "v26.13.1",
+      "pnpm": "10.28.0",
+      "rust": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "platform": [
+        "darwin",
+        "arm64"
+      ],
+      "unchangedFiles": 33,
+      "tests": [
+        {
+          "path": "src/adapters/normalized-adapter.test.ts",
+          "sha256": "e157f295a154478d7f8fe1149130c0cf9c705a4268c8935bf1908d4d8920d01b"
+        },
+        {
+          "path": "src/app.test.ts",
+          "sha256": "f14036369bd312be7b51c20b7fd2b77a33519a083589a1f8aa8ce4f843baa52f"
+        },
+        {
+          "path": "src/matches-where.test.ts",
+          "sha256": "d6230a1b350931d72526f89a3c85b7279f2e07de1096f84e2fb70de32c0eb8fa"
+        },
+        {
+          "path": "src/paginate.test.ts",
+          "sha256": "f25c9cbc942516b094c3b104cca61d9ad9787cc603e39c2ffd8ea8a9fb9b8699"
+        },
+        {
+          "path": "src/parse-where.test.ts",
+          "sha256": "0adce0db68638dca1fde47fd39d7ad60b82db7253685c89e90d343e6a6cec912"
+        },
+        {
+          "path": "src/service.test.ts",
+          "sha256": "ca819eed73d4536be0a861825209e81c6cf58e9fa8a077e841b785b20b876f58"
+        }
+      ],
+      "findings": 41,
+      "baseline": {
+        "stage": "original",
+        "official": 127,
+        "nested": 2,
+        "calls": 0,
+        "comparison": null
+      },
+      "candidate": {
+        "stage": "replacement",
+        "official": 127,
+        "nested": 2,
+        "calls": 60,
+        "comparison": {
+          "checked": 10206,
+          "nativeCalls": 10206
+        }
+      },
+      "addonSha256": "15dc0ec82ae0f18019b0fc445ff259156e2d8f93b473dba21d1da016b0f4a61f",
+      "observationsPerTarget": 14,
+      "gate": "checked",
+      "adoption": {
+        "requests": 6,
+        "patches": 3,
+        "rows": 3,
+        "failedEnable": "gate-rejected",
+        "rollback": "passed",
+        "digest": "fd1c38e5e2ec5a850466a92c90425a2a9e0acf2b9cf546d9c368cafb7eba6902"
+      }
+    }
+  },
+  "offline": {
+    "version": "0.14.0",
+    "groups": 10,
+    "doctor": true,
+    "findings": 1,
+    "candidates": 1,
+    "driftRejected": true,
+    "offline": true,
+    "bundled": 5
+  },
+  "packages": [
+    "@typescript-eslint/scope-manager",
+    "@typescript-eslint/types",
+    "@typescript-eslint/visitor-keys",
+    "eslint-visitor-keys",
+    "prettier"
+  ],
+  "artifacts": {
+    "rustbucket-migration-0.14.0-offline.tgz": "7c790c8552c8a7bf8bcabec3f943acc6224dab0c61769db637042a195d56452c",
+    "rustbucket-migration-0.14.0.tgz": "dccbaebf1aaa47333df55bbb625ea7dc2c3426c5c2974068746e94a97bcd85f0",
+    "RustBucket-G6.17-SHA256SUMS": "0b38a07e8e897285c61a0324f7d2dc57084a941bf5c317c11b5580a741848a3d",
+    "RustBucket-G6.17-typedoc.md": "4929d1b300fa28272ad318cc94e30cbe96134c65ec46745dbb4351e4c50c4a0a",
+    "RustBucket-G6.17-sql.md": "5a703d812bb4d3273992810bf470233a432c9019565babbaa11971ac5f9ac06f",
+    "RustBucket-G6.17-evidence.zip": "3b5d5493029e18ef2399e12a330aabb20cc84c7c9449cc86a9d953143ee3071d",
+    "RustBucket-G6.17-PR.md": "3828d9fd2258f378b2a352835c43dfffac379e8c8bc7570fd77acee1034cdfd2"
+  },
+  "tests": {
+    "node": 537,
+    "python": 72,
+    "rust": 11
+  },
+  "checks": {
+    "doctor": {
+      "schema": "rustbucket/doctor-v1",
+      "version": "0.14.0",
+      "ok": true,
+      "checks": [
+        {
+          "name": "node",
+          "actual": "26.13.1",
+          "needed": "26.13.1",
+          "ok": true
+        },
+        {
+          "name": "platform",
+          "actual": "darwin-arm64",
+          "needed": "darwin-arm64 or linux-x64",
+          "ok": true
+        },
+        {
+          "name": "@typescript-eslint/scope-manager",
+          "actual": "8.79.0",
+          "needed": "8.79.0",
+          "ok": true
+        },
+        {
+          "name": "prettier",
+          "actual": "3.10.1",
+          "needed": "3.10.1",
+          "ok": true
+        },
+        {
+          "name": "entrypoints",
+          "actual": 11,
+          "needed": 11,
+          "ok": true
+        },
+        {
+          "name": "rustc",
+          "actual": "1.100.0",
+          "needed": "1.100.0",
+          "ok": true
+        },
+        {
+          "name": "cargo",
+          "actual": "1.100.0",
+          "needed": "1.100.0",
+          "ok": true
+        }
+      ],
+      "missing": []
+    },
+    "projects": {
+      "sql": {
+        "schema": "rustbucket/onboarding-v1",
+        "status": "review-required",
+        "pin": "6ad2666063f1ba3a8c290fd509103353340f516a5141a541b30841aa387bec5b",
+        "manager": "pnpm",
+        "sources": 171,
+        "entries": 2,
+        "candidates": 2,
+        "uninspected": 0,
+        "unresolved": 1,
+        "problems": [],
+        "next": "Review README.md and assessment.json, then run rustbucket plan.",
+        "boundaries": [
+          {
+            "file": "src/utils.ts",
+            "name": "equalizeWhitespace",
+            "kind": "text"
+          },
+          {
+            "file": "src/utils.ts",
+            "name": "isMultiline",
+            "kind": "line"
+          }
+        ],
+        "uninspectedPaths": [],
+        "plan": {
+          "schema": "rustbucket/plan-v1",
+          "status": "review-required",
+          "assessment": "bb2847267fe34542d291a91972a8511d02babad20709fcb56ebd7f82f7aae940",
+          "imports": 791,
+          "findings": 189,
+          "candidates": 2,
+          "next": "Open review.md. All findings start blocked."
+        },
+        "jobs": [
+          [
+            "mysql",
+            "original",
+            "original"
+          ]
+        ],
+        "invalidPins": 3
+      },
+      "typedoc": {
+        "schema": "rustbucket/onboarding-v1",
+        "status": "review-required",
+        "pin": "3fa141d6d1271c52e50526057295a019b1f69797650965f6d23077a35bbb8fe6",
+        "manager": null,
+        "sources": 191,
+        "entries": 1,
+        "candidates": 2,
+        "uninspected": 1,
+        "unresolved": 0,
+        "problems": [
+          "Choose a project with a root package.json or enter check commands manually.",
+          "Confirm the package manager and workspace. Supply the four check commands.",
+          "Supply the build command for each stage.",
+          "Supply the test command for each stage."
+        ],
+        "next": "Review README.md and assessment.json, then run rustbucket plan.",
+        "boundaries": [
+          {
+            "file": "utils-common/string.ts",
+            "name": "dedent",
+            "kind": "dedent"
+          },
+          {
+            "file": "utils-common/string.ts",
+            "name": "editDistance",
+            "kind": "distance"
+          }
+        ],
+        "uninspectedPaths": [
+          "utils/options/declaration.ts"
+        ],
+        "incompleteBlocked": true,
+        "jobs": [
+          [
+            "includes",
+            "original",
+            "original"
+          ],
+          [
+            "repair",
+            "workload",
+            "original"
+          ]
+        ],
+        "invalidPins": 3
+      },
+      "json-server": {
+        "init": {
+          "schema": "rustbucket/onboarding-v1",
+          "status": "review-required",
+          "pin": "c4cabf06148b5018cffab7419979effbd66ebc8779fcfc235fc338156f807cc6",
+          "manager": "pnpm",
+          "sources": 16,
+          "entries": 1,
+          "candidates": 0,
+          "uninspected": 0,
+          "unresolved": 0,
+          "problems": [],
+          "next": "Review README.md and assessment.json, then run rustbucket plan."
+        },
+        "assessment": {
+          "schema": "rustbucket/plan-v1",
+          "status": "review-required",
+          "assessment": "e98c259a51307a2916e6daa225cb4ad4c88b9d6d12e5724a6b8223ca712f8fec",
+          "imports": 76,
+          "findings": 77,
+          "candidates": 0,
+          "next": "Open review.md. All findings start blocked."
+        }
+      }
+    }
+  },
+  "commands": [
+    "git status -sb",
+    "git rev-parse HEAD",
+    "git diff --cached --stat",
+    "git remote -v",
+    "node -v",
+    "npm -v",
+    "rustc -V",
+    "cargo -V",
+    "uname -sm",
+    "npx prettier --write distribution/cli/*.mjs",
+    "node distribution/cli/main.mjs doctor --native",
+    "node distribution/cli/main.mjs help assess",
+    "root=$(cat work/g616/short)",
+    "node distribution/cli/main.mjs init \"$root/sqlbase\" work/g617/sql2 >work/g617/sql2.json",
+    "node distribution/cli/main.mjs plan work/g617/sql2 \"$(node -p \"require('./work/g617/sql2.json').pin\")\" work/g617/sql2-result",
+    "node distribution/cli/main.mjs init \"$root/base/src/lib\" work/g617/typedoc",
+    "make migration-pack MIGRATION_PACKAGE=work/g617/pilot2",
+    "node distribution/offline.mjs work/g617/pilot2",
+    "node qualification/cli/offline.mjs work/g617/pilot2",
+    "make test-migration-cli",
+    "caffeinate -i make migration-release MIGRATION_PACKAGE=work/g617/release >work/g617/install.log 2>&1; result=$?;tail -8 work/g617/install.log|cut -c1-210;exit $result",
+    "export PATH=\"$PWD/../work/toolchains/k6-v2.4.0-macos-arm64:$PATH\"; caffeinate -i make verify test-bench test-report test-migration-scope >work/g617/check.log 2>&1; result=$?;tail -12 work/g617/check.log;exit $result",
+    "set -e",
+    "consumer=$(sed -n 's/^Fresh installation //p' work/g617/install.log)",
+    "export PATH=\"$consumer/node_modules/.bin:$PATH\"",
+    "node qualification/cli/projects.mjs \"$(cat work/g616/short)\" work/g616/portable work/g617/reports",
+    "python3 work/g617/patch.py trial",
+    "set -e",
+    "home=$PWD",
+    "cd \"$(cat work/g617/clean)\"",
+    "(",
+    "npm ci --ignore-scripts --no-audit --no-fund --prefer-offline",
+    "caffeinate -i make test-migration-cli migration-release MIGRATION_PACKAGE=work/release",
+    ") >\"$home/work/g617/clean.log\" 2>&1",
+    "tail -5 \"$home/work/g617/clean.log\" |cut -c1-170",
+    "python3 work/g617/patch.py trial",
+    "set -e",
+    "home=$PWD",
+    "cd \"$(cat work/g617/clean)\"",
+    "(",
+    "npm ci --ignore-scripts --no-audit --no-fund --prefer-offline",
+    "caffeinate -i make test-migration-cli migration-release MIGRATION_PACKAGE=work/release",
+    ") >\"$home/work/g617/candidate.log\" 2>&1",
+    "tail -5 \"$home/work/g617/candidate.log\" |cut -c1-170",
+    "set -e",
+    "make migration-pack MIGRATION_PACKAGE=work/g617/repack",
+    "node distribution/offline.mjs work/g617/repack",
+    "node qualification/cli/offline.mjs work/g617/repack",
+    "(cd work/g617/repack && shasum -a 256 -c SHA256SUMS)",
+    "cmp work/g617/repack/SHA256SUMS \"$(cat work/g617/clean)/work/release/SHA256SUMS\"",
+    "set -e",
+    "d=$(mktemp -d /private/tmp/cli-final-XXXXXX)",
+    "echo \"$d\" >work/g617/offline-root",
+    "consumer=$(sed -n 's/^Fresh installation //p' work/g617/install.log)",
+    "src=\"$consumer/evidence/json-server.tar.gz\"",
+    "test \"$(shasum -a 256 \"$src\" |cut -d' ' -f1)\" = a318787b10ffda614c946f4d97d5f2a1c1c19e5da1b350ee4317f34d89b2ef52",
+    "mkdir \"$d/server\"",
+    "tar -xzf \"$src\" -C \"$d/server\" --strip-components 1",
+    "cp work/g617/repack/*offline.tgz \"$d/\"",
+    "home=$PWD",
+    "(cd \"$d\"",
+    "export npm_config_cache=\"$d/cache\"",
+    "npm install --prefix ./tools --offline --ignore-scripts --no-audit --no-fund ./rustbucket-migration-0.14.0-offline.tgz",
+    "export PATH=\"$PWD/tools/node_modules/.bin:$PATH\"",
+    "rustbucket doctor",
+    "rustbucket init \"$d/server\" onboarding > init.json",
+    "cat init.json",
+    "rustbucket plan onboarding \"$(node -p 'require(\"./init.json\").pin')\" assessment > planned.json",
+    "cat planned.json",
+    "rustbucket assess audit assessment",
+    ")",
+    "export PATH=\"$d/tools/node_modules/.bin:$PATH\"",
+    "node qualification/cli/projects.mjs \"$(cat work/g616/short)\" work/g616/portable work/g617/offline-reports >work/g617/offline-reports.log",
+    "cat \"$d/assessment/review.md\" |head -17",
+    "set -e",
+    "consumer=$(sed -n 's/^Fresh installation //p' work/g617/candidate.log)",
+    "export PATH=\"$consumer/node_modules/.bin:$PATH\"",
+    "node qualification/cli/projects.mjs \"$(cat work/g616/short)\" work/g616/portable work/g617/verified-reports >work/g617/verified-reports.log",
+    "for name in sql typedoc;do cmp \"work/g617/verified-reports/$name.md\" \"work/g617/offline-reports/$name.md\"; done",
+    "npx prettier --check 'distribution/*.mjs' 'distribution/cli/*.mjs' 'qualification/cli/*.mjs'",
+    "ruby -ryaml -e 'p YAML.load_file(\".github/workflows/ci.yml\")[\"jobs\"][\"verify\"][\"steps\"].length'",
+    "git diff --check",
+    "python3 work/g617/delivery.py",
+    "python3 work/g617/patch.py",
+    "python3 work/g617/focus.py",
+    "git diff --check",
+    "git diff --cached --stat",
+    "git diff --stat HEAD -- spec services tests/contract"
+  ],
+  "notes": [
+    "Commands grouped by task and separate shells with pinned paths. Node 26.13.1 npm 11.20.0 Rust 1.100.0 Darwin arm64. Packaging and review scripts in work/g617 are local delivery helpers. Prior project fixtures and prices from G6.16.",
+    "GitHub main matched the local base via a read-only GitHub lookup. No commit, staging, GitHub write or deployment. Hosted Linux CI still needs a branch.",
+    "The first npm pack hit a sandbox cache write denial. Repeated with authorized local cache access. The split-layout smoke fixture initially put its source at the root, corrected it to src and retained the unique-match test. Removed trailing blank lines from five older guides exposed by the cumulative patch check. Packaged guide checks found five missing links, now covered by two example configurations, repository links and a packaging check.",
+    "Local validation ran the full suite, plus the final CLI suite and release gate from a clean source copy. Both resulting archives matched repeat builds byte for byte. Only the progress, gate and results documents followed that clean build.",
+    "SQL Formatter and JSON Server generated assessment drafts and passed read-only audits. The full TypeDoc tree was too large for discovery. Scoped to src/lib. One file was not screened. Planning correctly stopped with missing commands. The installed workflows replayed G6.16 evidence. No new benchmark or production claim."
+  ]
+}

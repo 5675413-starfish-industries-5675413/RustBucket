@@ -2,7 +2,9 @@
 NODE ?= node
 doctor:
 	python3 scripts/check-env.py
-build-harness:
+distribution/node_modules/.package-lock.json: distribution/package.json distribution/package-lock.json
+	npm ci --prefix distribution --ignore-scripts --no-audit --no-fund
+build-harness: distribution/node_modules/.package-lock.json
 	npm run build
 build-ts:
 	npm run build:ts
@@ -149,3 +151,188 @@ migration-pack: build-harness
 	$(NODE) distribution/pack.mjs "$(MIGRATION_PACKAGE)"
 migration-qualification: migration-pack
 	$(NODE) distribution/verify.mjs "$(MIGRATION_PACKAGE)"
+
+.PHONY: migration-profile migration-profile-audit test-migration-performance
+MIGRATION_PROFILE ?= work/migration-profile
+migration-profile:
+	$(NODE) qualification/performance/run.mjs profile "$(MIGRATION_CONSUMER)" "$(MIGRATION_PROFILE)"
+migration-profile-audit:
+	$(NODE) qualification/performance/run.mjs audit "$(MIGRATION_PROFILE)"
+test-migration-performance:
+	$(NODE) --test qualification/performance/*.test.mjs
+	npx prettier --check "qualification/performance/**/*.{mjs,ts}"
+	rustfmt --edition 2024 --check qualification/performance/filter/lib.rs
+verify: test-migration-performance
+
+.PHONY: migration-compare
+migration-compare: build-harness
+	$(NODE) qualification/performance/run.mjs compare "$(MIGRATION_CONSUMER)" "$(MIGRATION_PROFILE)"
+
+.PHONY: migration-discover test-migration-scope
+MIGRATION_DISCOVERY ?= work/migration-discovery
+migration-discover: build-harness
+	$(NODE) dist/scripts/assess-migration.js discover "$(MIGRATION_PROJECT)" "$(MIGRATION_DISCOVERY)"
+test-migration-scope: build-harness
+	cargo fmt --manifest-path qualification/scope/Cargo.toml --check
+	cargo clippy --locked --manifest-path qualification/scope/Cargo.toml -- -D warnings
+	cargo build --locked --manifest-path qualification/scope/Cargo.toml
+	$(NODE) qualification/scope/check.mjs qualification/scope/target/debug/rustbucket-scope-check
+	npx prettier --check qualification/scope/check.mjs distribution/scope.ts
+
+.PHONY: migration-binding-example
+MIGRATION_BINDING ?= work/migration-binding
+migration-binding-example: build-harness
+	npx prettier --check distribution/bind.ts "distribution/binding/*.mjs" examples/migration/binding/consumer.mts qualification/binding.mjs qualification/native*.mjs distribution/native.mjs
+	rustfmt --edition 2024 --check examples/migration/binding/component.rs
+	$(NODE) --input-type=module -e 'import {verifyBinding} from "./qualification/binding.mjs"; console.log(JSON.stringify(verifyBinding(process.argv[1])))' "$(MIGRATION_BINDING)"
+	cargo fmt --manifest-path "$(MIGRATION_BINDING)/generated/Cargo.toml" --check
+	cargo clippy --manifest-path "$(MIGRATION_BINDING)/generated/Cargo.toml" --offline --locked -- -D warnings
+
+.PHONY: migration-electron
+MIGRATION_ELECTRON ?= work/migration-electron
+migration-electron: build-harness
+	npx prettier --check "qualification/electron/*.{mjs,ts}"
+	rustfmt --edition 2024 --check qualification/electron/component.rs
+	$(NODE) qualification/electron/run.mjs "$(MIGRATION_ELECTRON)"
+	$(NODE) qualification/electron/audit.mjs "$(MIGRATION_ELECTRON)"
+	MIGRATION_ELECTRON="$(MIGRATION_ELECTRON)" $(NODE) --test qualification/electron/audit.test.mjs
+
+.PHONY: migration-electron-audit
+migration-electron-audit:
+	$(NODE) qualification/electron/audit.mjs "$(MIGRATION_ELECTRON)"
+	MIGRATION_ELECTRON="$(MIGRATION_ELECTRON)" $(NODE) --test qualification/electron/audit.test.mjs
+
+.PHONY: test-electron-performance migration-electron-profile migration-electron-profile-audit
+MIGRATION_ELECTRON_PROFILE ?= work/electron-profile
+ELECTRON_PROFILE_DIR := qualification/electron/performance
+verify: test-electron-performance
+test-electron-performance:
+	npx prettier --check "qualification/electron/performance/*.{ts,mjs,json}"
+	$(NODE) --test $(ELECTRON_PROFILE_DIR)/protocol.test.mjs
+
+migration-electron-profile: test-electron-performance migration-electron-audit
+	mkdir "$(MIGRATION_ELECTRON_PROFILE)"
+	$(NODE) $(ELECTRON_PROFILE_DIR)/build.mjs "$(MIGRATION_ELECTRON)" "$(MIGRATION_ELECTRON_PROFILE)/build"
+	$(NODE) $(ELECTRON_PROFILE_DIR)/media.mjs "$(MIGRATION_ELECTRON)" "$(MIGRATION_ELECTRON_PROFILE)/media"
+	$(NODE) $(ELECTRON_PROFILE_DIR)/run.mjs pilot "$(MIGRATION_ELECTRON_PROFILE)/pilot" "$(MIGRATION_ELECTRON_PROFILE)/build" "$(MIGRATION_ELECTRON_PROFILE)/media"
+	$(NODE) $(ELECTRON_PROFILE_DIR)/run.mjs collect "$(MIGRATION_ELECTRON_PROFILE)/adoption" "$(MIGRATION_ELECTRON_PROFILE)/build" "$(MIGRATION_ELECTRON_PROFILE)/media"
+	$(MAKE) migration-electron-profile-audit MIGRATION_ELECTRON_PROFILE="$(MIGRATION_ELECTRON_PROFILE)"
+
+migration-electron-profile-audit:
+	$(NODE) $(ELECTRON_PROFILE_DIR)/run.mjs audit "$(MIGRATION_ELECTRON_PROFILE)/adoption"
+	python3 $(ELECTRON_PROFILE_DIR)/crosscheck.py "$(MIGRATION_ELECTRON_PROFILE)/adoption"
+	MIGRATION_ELECTRON_PROFILE="$(MIGRATION_ELECTRON_PROFILE)" $(NODE) --test $(ELECTRON_PROFILE_DIR)/audit.test.mjs
+
+.PHONY: test-migration-decision migration-decision migration-decision-audit migration-decision-example
+verify: test-migration-decision
+MIGRATION_DECISION ?= work/migration-decision
+MIGRATION_DECISION_CLI := distribution/decision/cli.mjs
+test-migration-decision:
+	npx prettier --check "distribution/decision/*.mjs" "qualification/decision/*.mjs" "examples/migration/decision/*.mjs"
+	$(NODE) --test qualification/decision/*.test.mjs
+
+migration-decision:
+	$(NODE) $(MIGRATION_DECISION_CLI) run "$(MIGRATION_DECISION_PLAN)" "$(MIGRATION_DECISION)"
+
+migration-decision-audit:
+	$(NODE) $(MIGRATION_DECISION_CLI) audit "$(MIGRATION_DECISION)" "$(MIGRATION_DECISION_PIN)"
+
+migration-decision-example: migration-binding-example
+	$(NODE) examples/migration/decision/setup.mjs "$(MIGRATION_BINDING)"
+	$(NODE) $(MIGRATION_DECISION_CLI) run "$(MIGRATION_BINDING)/plan.json" "$(MIGRATION_DECISION)"
+
+.PHONY: test-migration-opportunity migration-opportunity-scan migration-opportunity-profile migration-opportunity-audit migration-opportunity-bench migration-opportunity-example
+verify: test-migration-opportunity
+OPPORTUNITY_CLI := distribution/opportunity/cli.mjs
+MIGRATION_OPPORTUNITY ?= work/opportunities
+test-migration-opportunity: build-harness
+	npx prettier --check "distribution/opportunity/*.{ts,mjs}" "qualification/opportunity/*.mjs" "examples/migration/opportunity/*.mjs"
+	rustfmt --edition 2024 --check distribution/opportunity/probe.rs
+	$(NODE) --test qualification/opportunity/*.test.mjs
+
+migration-opportunity-scan: build-harness
+	$(NODE) $(OPPORTUNITY_CLI) scan "$(MIGRATION_PROJECT)" "$(MIGRATION_OPPORTUNITY)"
+
+migration-opportunity-profile: build-harness
+	$(NODE) $(OPPORTUNITY_CLI) profile "$(MIGRATION_WORKLOAD)" "$(MIGRATION_OPPORTUNITY)" $(if $(MIGRATION_CALIBRATION),"$(MIGRATION_CALIBRATION)")
+
+migration-opportunity-audit: build-harness
+	$(NODE) $(OPPORTUNITY_CLI) audit "$(MIGRATION_OPPORTUNITY)" "$(MIGRATION_PROFILE_PIN)"
+
+migration-opportunity-bench: build-harness
+	$(NODE) $(OPPORTUNITY_CLI) bench "$(MIGRATION_OPPORTUNITY)" "$(MIGRATION_PROFILE_PIN)" "$(MIGRATION_CANDIDATE)" "$(MIGRATION_PROJECT)" "$(MIGRATION_DECISION)"
+
+migration-opportunity-example: migration-binding-example
+	$(NODE) examples/migration/decision/setup.mjs "$(MIGRATION_BINDING)"
+	mkdir "$(MIGRATION_OPPORTUNITY)"
+	$(NODE) $(OPPORTUNITY_CLI) calibrate "$(MIGRATION_OPPORTUNITY)/calibration"
+	$(NODE) qualification/opportunity/verify.mjs readings "$(MIGRATION_BINDING)" "$(MIGRATION_OPPORTUNITY)/calibration" "$(MIGRATION_OPPORTUNITY)/readings"
+
+.PHONY: test-migration-orchestration migration-orchestrate migration-orchestration-audit
+verify: test-migration-orchestration
+MIGRATION_JOURNEY ?= work/journey
+MIGRATION_RECIPE ?= qualification/typedoc
+test-migration-orchestration: build-harness
+	npx prettier --check "distribution/orchestrat*.mjs" "qualification/typedoc/*.{ts,mjs,json}"
+	rustfmt --edition 2024 --check qualification/typedoc/component.rs
+	$(NODE) --test qualification/typedoc/*.test.mjs
+
+migration-orchestrate: build-harness
+	$(NODE) distribution/orchestrate.mjs run "$(MIGRATION_RECIPE)" "$(MIGRATION_PROJECT)" "$(MIGRATION_JOURNEY)"
+
+migration-orchestration-audit: build-harness
+	$(NODE) distribution/orchestrate.mjs audit "$(MIGRATION_JOURNEY)/evidence" "$(MIGRATION_JOURNEY_PIN)"
+
+.PHONY: test-migration-implementation migration-implementation-study
+verify: test-migration-implementation
+test-migration-implementation: build-harness
+	npx prettier --check "distribution/implement/*.mjs" "qualification/implementation/*.mjs"
+	$(NODE) --test qualification/implementation/*.test.mjs
+
+migration-implementation-study: build-harness
+	$(NODE) qualification/implementation/prepare.mjs "$(MIGRATION_PROJECT)" "$(MIGRATION_JOURNEY)"
+	$(NODE) qualification/implementation/study.mjs run "$(MIGRATION_PROJECT)" "$(MIGRATION_JOURNEY)"
+
+.PHONY: test-migration-batch migration-batch-study
+verify: test-migration-batch
+test-migration-batch: build-harness
+	npx prettier --check "qualification/batch/*.{ts,mjs}"
+	$(NODE) --test qualification/batch/*.test.mjs
+
+migration-batch-study: build-harness
+	$(NODE) qualification/batch/prepare.mjs "$(MIGRATION_PROJECT)" "$(MIGRATION_JOURNEY)"
+	$(NODE) qualification/batch/study.mjs run "$(MIGRATION_PROJECT)" "$(MIGRATION_JOURNEY)"
+
+.PHONY: test-migration-adaptive
+verify: test-migration-adaptive
+test-migration-adaptive: build-harness
+	npx prettier --check "qualification/adaptive/*.{mjs,cjs}"
+	$(NODE) --test qualification/adaptive/*.test.mjs
+
+.PHONY: test-migration-workload
+verify: test-migration-workload
+test-migration-workload: build-harness
+	npx prettier --check "qualification/workload/*.mjs"
+	$(NODE) --test qualification/workload/*.test.mjs
+
+.PHONY: test-migration-strategy
+verify: test-migration-strategy
+test-migration-strategy: build-harness
+	npx prettier --check "qualification/strategy/*.mjs" "examples/migration/strategy/*.mjs"
+	$(NODE) --test qualification/strategy/*.test.mjs
+
+.PHONY: test-migration-economics
+verify: test-migration-economics
+test-migration-economics: build-harness
+	npx prettier --check "qualification/economics/*.mjs" "examples/migration/economics/*.json"
+	$(NODE) --test qualification/economics/*.test.mjs
+
+.PHONY: test-migration-cli migration-release
+verify: test-migration-cli
+test-migration-cli: build-harness
+	npx prettier --check "distribution/cli/*.mjs" "qualification/cli/*.mjs" distribution/offline.mjs
+	$(NODE) --test qualification/cli/*.test.mjs
+
+migration-release: migration-qualification
+	$(NODE) distribution/offline.mjs "$(MIGRATION_PACKAGE)"
+	$(NODE) qualification/cli/offline.mjs "$(MIGRATION_PACKAGE)"

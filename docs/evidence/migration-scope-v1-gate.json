@@ -1,0 +1,304 @@
+{
+  "phase": "G6.3",
+  "date": "2026-12-28",
+  "status": "local passed",
+  "base": "c052b7fc7d5e4448c45e32c67b693b148a874edb",
+  "changedFilesThisPhase": [
+    ".github/workflows/ci.yml",
+    "Makefile",
+    "README.md",
+    "distribution/README.md",
+    "distribution/pack.mjs",
+    "distribution/package-lock.json",
+    "distribution/package.json",
+    "distribution/scope.ts",
+    "distribution/verify.mjs",
+    "docs/MIGRATION_PRODUCT_PLAN.md",
+    "docs/evidence/migration-scope-v1-gate.json",
+    "docs/migration-assessment-v1.md",
+    "docs/migration-qualification-v1.md",
+    "docs/migration-scope.md",
+    "docs/progress.md",
+    "qualification/scope/Cargo.lock",
+    "qualification/scope/Cargo.toml",
+    "qualification/scope/check.mjs",
+    "qualification/scope/src/main.rs",
+    "scripts/assess-migration.ts",
+    "scripts/migration/assessment.ts",
+    "scripts/migration/discovery.ts",
+    "tests/migration/assessment.test.ts",
+    "tests/migration/discovery.test.ts"
+  ],
+  "filesIncludingG61AndG62": [
+    ".github/workflows/ci.yml",
+    "Makefile",
+    "README.md",
+    "distribution/README.md",
+    "distribution/pack.mjs",
+    "distribution/package-lock.json",
+    "distribution/package.json",
+    "distribution/scope.ts",
+    "distribution/verify.mjs",
+    "docs/MIGRATION_PRODUCT_PLAN.md",
+    "docs/evidence/migration-performance-v1-gate.json",
+    "docs/evidence/migration-scope-v1-gate.json",
+    "docs/migration-assessment-v1.md",
+    "docs/migration-performance-v1.md",
+    "docs/migration-qualification-v1.md",
+    "docs/migration-scope.md",
+    "docs/progress.md",
+    "qualification/performance/filter/edges.mjs",
+    "qualification/performance/filter/enable.mjs",
+    "qualification/performance/filter/lib.rs",
+    "qualification/performance/filter/matcher.mjs",
+    "qualification/performance/filter/plan.ts",
+    "qualification/performance/measure.mjs",
+    "qualification/performance/protocol.mjs",
+    "qualification/performance/protocol.test.mjs",
+    "qualification/performance/qualify.mjs",
+    "qualification/performance/run.mjs",
+    "qualification/scope/Cargo.lock",
+    "qualification/scope/Cargo.toml",
+    "qualification/scope/check.mjs",
+    "qualification/scope/src/main.rs",
+    "scripts/assess-migration.ts",
+    "scripts/migration/assessment.ts",
+    "scripts/migration/discovery.ts",
+    "tests/migration/assessment.test.ts",
+    "tests/migration/discovery.test.ts"
+  ],
+  "codeHashes": {
+    ".github/workflows/ci.yml": "cc89fd9ca7cd08622a291d2f8090c275c4e37be203bd9a2dadd1e6d1c8b507a8",
+    "Makefile": "b4cf6a894ee95aa5f6b3231dc6453a588c2caa868061fe4065175319175a14a1",
+    "distribution/README.md": "c29c1ab15896e7aeb8f847344f3aef3a263b6102498f9440ed40093399e4eea9",
+    "distribution/pack.mjs": "e1d845a6c9cee14ec751f30e9a0283b881f52d19ae6615e4e86b0ecd2e096484",
+    "distribution/package-lock.json": "f4d5561526a9b0e54c8ebd7174718c7ae80eb6183ad82ed46c9b7c25afb78b20",
+    "distribution/package.json": "e3c0b352b3a3a0bd88f57a118ea132884119cb40e47dacf13e66a63a42e41a73",
+    "distribution/scope.ts": "7c5966fff707721d06f0fbf13ed3ac3041a552c59cb0f906c1f8aa77bcd331bc",
+    "distribution/verify.mjs": "a94d2531554de925543b12c4c60cbba1ca9d164826f7a5f811ae487d4349826c",
+    "qualification/scope/Cargo.lock": "62d6824a08ec2b32bf7e0c5cfef6275175f14d6c914573720ca9d51e0527980d",
+    "qualification/scope/Cargo.toml": "4283cfb21678a17fd06fec48fcbeaecbc5035041455c8e295c1df8697f6e561d",
+    "qualification/scope/check.mjs": "b0d104d534f6bcde3a5524756ea39e80861581a66b4b69c359a9ec3f6b7db5cf",
+    "qualification/scope/src/main.rs": "c50b26872ea12ccd70d9ef1563ed7b5d2ea937866b62915c877578599f1ba694",
+    "scripts/assess-migration.ts": "a992132ec52256dd6abaa3cca0dcdbc4a99c2e3c9300c5f337dc15957ac0dea8",
+    "scripts/migration/assessment.ts": "f0d1e3bbc0bfd6ae1ba784da249ac44580cd5fd8d041c21a92d0d1ab48d89569",
+    "scripts/migration/discovery.ts": "df747ce741e0d65932200984a29ee20763daef42dc16f9243929b495f2ee5723",
+    "tests/migration/assessment.test.ts": "a9d2fe9a5cf50b8b3c3c198684bb45b6f897ae49f2ce9d14e9ffc521c3d4f293",
+    "tests/migration/discovery.test.ts": "5bd1d96f59bc86e4e44c3dfb119be6601c7835fa8b4817f524643a40b6f551bb"
+  },
+  "frozenRootLock": "d3080c7c7cf92a6415081775125604e7c72bb1ff086b17a47aa243c63b2f5c29",
+  "verification": {
+    "node": 383,
+    "rust": 11,
+    "python": 72
+  },
+  "scopeComparison": {
+    "oxc": "0.165.1",
+    "scopeManager": "8.79.0",
+    "files": 16,
+    "references": 30
+  },
+  "regression": {
+    "before": 4,
+    "after": 2,
+    "retained": [
+      "coverage",
+      "runtime-boundary"
+    ]
+  },
+  "discovery": {
+    "entries": [
+      "src/bin.ts"
+    ],
+    "sources": [
+      "src/adapters/normalized-adapter.test.ts",
+      "src/adapters/normalized-adapter.ts",
+      "src/adapters/observer.ts",
+      "src/app.test.ts",
+      "src/app.ts",
+      "src/bin.ts",
+      "src/matches-where.test.ts",
+      "src/matches-where.ts",
+      "src/paginate.test.ts",
+      "src/paginate.ts",
+      "src/parse-where.test.ts",
+      "src/parse-where.ts",
+      "src/random-id.ts",
+      "src/service.test.ts",
+      "src/service.ts",
+      "src/where-operators.ts"
+    ],
+    "manifests": [
+      "package.json"
+    ],
+    "locks": [
+      "pnpm-lock.yaml"
+    ]
+  },
+  "builtHints": [
+    {
+      "manifest": "package.json",
+      "field": "bin.json-server",
+      "value": "lib/bin.js",
+      "candidates": [
+        "lib/bin.js",
+        "src/bin.ts"
+      ]
+    }
+  ],
+  "package": {
+    "name": "@rustbucket/migration",
+    "version": "0.2.0",
+    "sha256": "744dc95b50edbdd8c179529d87130d903d6efaf7b12d07d1d4d57940dd272428",
+    "integrity": "sha512-irI56ThkWFmCt2n/cbzzk6SSxA0xEAol6E1B34liw9kOnbuOgByfUkOpz3vt75imEpt3GUqgLuIjHRilCcAlQA==",
+    "files": 38
+  },
+  "jsonServer": {
+    "imports": 45,
+    "findings": 41,
+    "inputs": 24,
+    "gate": {
+      "schema": "rustbucket/json-server-qualification-v1",
+      "revision": "89a34a44b7a6a5311dc84f3b8a1b8b45c0905aea",
+      "archive": "a318787b10ffda614c946f4d97d5f2a1c1c19e5da1b350ee4317f34d89b2ef52",
+      "node": "v26.13.1",
+      "pnpm": "10.28.0",
+      "rust": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "platform": [
+        "darwin",
+        "arm64"
+      ],
+      "unchangedFiles": 33,
+      "tests": [
+        {
+          "path": "src/adapters/normalized-adapter.test.ts",
+          "sha256": "e157f295a154478d7f8fe1149130c0cf9c705a4268c8935bf1908d4d8920d01b"
+        },
+        {
+          "path": "src/app.test.ts",
+          "sha256": "f14036369bd312be7b51c20b7fd2b77a33519a083589a1f8aa8ce4f843baa52f"
+        },
+        {
+          "path": "src/matches-where.test.ts",
+          "sha256": "d6230a1b350931d72526f89a3c85b7279f2e07de1096f84e2fb70de32c0eb8fa"
+        },
+        {
+          "path": "src/paginate.test.ts",
+          "sha256": "f25c9cbc942516b094c3b104cca61d9ad9787cc603e39c2ffd8ea8a9fb9b8699"
+        },
+        {
+          "path": "src/parse-where.test.ts",
+          "sha256": "0adce0db68638dca1fde47fd39d7ad60b82db7253685c89e90d343e6a6cec912"
+        },
+        {
+          "path": "src/service.test.ts",
+          "sha256": "ca819eed73d4536be0a861825209e81c6cf58e9fa8a077e841b785b20b876f58"
+        }
+      ],
+      "findings": 41,
+      "baseline": {
+        "stage": "original",
+        "official": 127,
+        "nested": 2,
+        "calls": 0,
+        "comparison": null
+      },
+      "candidate": {
+        "stage": "replacement",
+        "official": 127,
+        "nested": 2,
+        "calls": 60,
+        "comparison": {
+          "checked": 10206,
+          "nativeCalls": 10206
+        }
+      },
+      "addonSha256": "de5013dfd94083d40051245ef367646ae8685eb5c88b4a38c1d49687613e18a6",
+      "observationsPerTarget": 14,
+      "gate": "checked",
+      "adoption": {
+        "requests": 6,
+        "patches": 3,
+        "rows": 3,
+        "failedEnable": "gate-rejected",
+        "rollback": "passed",
+        "digest": "fd1c38e5e2ec5a850466a92c90425a2a9e0acf2b9cf546d9c368cafb7eba6902"
+      }
+    }
+  },
+  "replay": {
+    "planned": {
+      "variant": "planned",
+      "originalFiles": 33,
+      "tests": 129,
+      "scans": 10,
+      "batches": 0,
+      "direct": 10206,
+      "edges": {
+        "cases": 110,
+        "batches": 0
+      },
+      "http": 14,
+      "adoption": {
+        "requests": 6,
+        "patches": 3,
+        "rows": 3,
+        "failedEnable": "gate-rejected",
+        "rollback": "passed",
+        "digest": "fd1c38e5e2ec5a850466a92c90425a2a9e0acf2b9cf546d9c368cafb7eba6902"
+      }
+    },
+    "batch": {
+      "variant": "batch",
+      "originalFiles": 33,
+      "tests": 129,
+      "scans": 10,
+      "batches": 5,
+      "direct": 10206,
+      "edges": {
+        "cases": 110,
+        "batches": 130
+      },
+      "http": 14,
+      "adoption": {
+        "requests": 6,
+        "patches": 3,
+        "rows": 3,
+        "failedEnable": "gate-rejected",
+        "rollback": "passed",
+        "digest": "fd1c38e5e2ec5a850466a92c90425a2a9e0acf2b9cf546d9c368cafb7eba6902"
+      }
+    }
+  },
+  "commands": [
+    "node dist/scripts/assess-migration.js assess work/g5-review/scope/assessment.json work/g63-before",
+    "make test-migration-scope",
+    "node --test --test-name-pattern=\"scope |discovery \" dist/tests/migration/{assessment,discovery}.test.js",
+    "make migration-discover MIGRATION_PROJECT=work/g63-lab/original-app MIGRATION_DISCOVERY=work/g63-lab/pristine",
+    "make verify test-bench test-report test-migration-scope",
+    "make migration-qualification MIGRATION_PACKAGE=work/g63-isolated",
+    "make migration-compare migration-profile-audit MIGRATION_CONSUMER=\"$CONSUMER\" MIGRATION_PROFILE=work/g63-isolated-replay",
+    "rustbucket-assess discover work/g63-lab/original-app work/g63-lab/installed-inventory",
+    "rustbucket-assess assess work/g5-review/scope/assessment.json work/g63-lab/installed-scope",
+    "rustbucket-assess audit work/g63-lab/installed-scope",
+    "rustbucket-assess discover \"$CONSUMER/evidence/app\" work/g63-lab/built-inventory",
+    "npm ci --ignore-scripts --no-audit --no-fund --offline",
+    "npm_config_offline=true make build-harness",
+    "npm run lint",
+    "git diff --check"
+  ],
+  "localHashes": {
+    "work/g63-lab/full-isolated.log": "e7d580acea78be96cf0b1b0c8db67529e8134f292fa6ad694bf625355cb7efa2",
+    "work/g63-lab/clean.log": "2fdca6c6b8feace6fc6e1cf99371c6727afd90bf03ef338e02fb0450873438bc",
+    "work/g63-lab/isolated-install.log": "87b8e61bfd1cc641323791cf0b227cd88bc604aaa34353dd64024cf109123c73",
+    "work/g63-lab/isolated-replay.log": "144ec715aff3cac8234973bef19f19f55791d9c5db98fe318ef5ada1692ed156",
+    "work/g63-lab/installed-scope/report.json": "c7ad2f9b5dbe7f840ea4cf1f33ee0a69f7eba53d5284ea1eae2444fcc8f82670",
+    "work/g63-lab/installed-inventory/report.json": "54e5dd8226263132d5e080fed172644533e3693262a57644561d03862a5bc41f",
+    "work/g63-isolated/verified/install.json": "6ed2c440c4e78a286032cf446e0be84b3983e1c32b8c4a6d506463b9d294ceda"
+  },
+  "limits": [
+    "macOS arm64, local only. No remote CI or registry publication.",
+    "The replay is a correctness check only. No new performance conclusion.",
+    "No bundler or whole-program inference. Inventory and findings require review."
+  ]
+}

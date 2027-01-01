@@ -1,0 +1,14 @@
+use crate::model::{Input, Output};
+
+fn space(c: char) -> bool {
+    matches!(c, '\u{9}'..='\u{d}' | ' ' | '\u{a0}' | '\u{1680}' | '\u{2000}'..='\u{200a}' | '\u{2028}' | '\u{2029}' | '\u{202f}' | '\u{205f}' | '\u{3000}' | '\u{feff}')
+}
+
+pub fn run(input: Input) -> Result<Output, String> {
+    if input.text.len() > 1_048_576 {
+        return Err("text domain".into());
+    }
+    Ok(Output {
+        value: input.text.$TRIM(space).to_owned(),
+    })
+}

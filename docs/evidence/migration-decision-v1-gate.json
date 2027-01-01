@@ -1,0 +1,400 @@
+{
+  "schema": "rustbucket/decision-gate-v1",
+  "phase": "G6.8",
+  "status": "local exploratory qualification passed",
+  "dates": "2026-12-29 to 2026-12-30 Pacific",
+  "branch": "main",
+  "base": "c052b7fc7d5e4448c45e32c67b693b148a874edb",
+  "toolkitVersion": "0.5.0",
+  "tarball": "rustbucket-migration-0.5.0.tgz",
+  "integrity": "sha512-kqWY3x/Z2fZ6Ok8lqevKRXR39+y8ILpP6H/sJLiuGW3SjUYKJFMWG62cr4ICq9RPFPjC9oA3qWdylwXfR17KJg==",
+  "sha256": "413d50a7fa36b5844cdd5b6419f59589bbe3eb6907655212e448b86cc768d317",
+  "archive": "RustBucket-G6.8-evidence.zip",
+  "archiveSha256": "b553ade4ef3def0e8cb5212b690ba4eceb9cee2ee0e50d48c353f554f5044359",
+  "series": {
+    "native-final": {
+      "indexSha256": "04f57184e603b65b53715faef31869e3d507117b5192dc090879c27819db21cf",
+      "reportSha256": "2b1a219e274276513e2337ca2d5030eeb1436f4b0142a30b6477275d8ac1caf8",
+      "decision": {
+        "action": "investigate",
+        "reason": "mixed-or-guarded-benefit"
+      },
+      "blocks": 12,
+      "launches": 72,
+      "host": {
+        "node": "v26.13.1",
+        "arch": "arm64",
+        "os": "darwin",
+        "release": "25.6.0",
+        "cpu": "Apple M4 Pro",
+        "cores": 14,
+        "memory": 51539607552,
+        "ci": false
+      },
+      "power": "Battery",
+      "workloads": [
+        {
+          "id": "small",
+          "componentFraction": 0.1315387026431894,
+          "medianMs": {
+            "original": 0.0066494101562500005,
+            "optimized": 0.00570914453125,
+            "control-1": 0.0744436875,
+            "rust-1": 0.150615234375,
+            "control-64": 0.0391131171875,
+            "rust-64": 0.07225423046875
+          },
+          "optimizedVsOriginal": {
+            "control": "original",
+            "ratio": 0.8824968728403664,
+            "wins": 12,
+            "tail": 0.8284347717323327,
+            "cpuRatio": 0.8707744322800646,
+            "rssDelta": 0.171875,
+            "reasons": [],
+            "pass": true
+          },
+          "binding": [
+            {
+              "width": 1,
+              "dispatches": 65,
+              "withValidationVsOriginal": 11.185128057222059,
+              "nativeVsMatchedControl": 2.029180715767715,
+              "vsPerCall": 1,
+              "componentDeltaMs": 0.07458660546875003
+            },
+            {
+              "width": 64,
+              "dispatches": 2,
+              "withValidationVsOriginal": 5.968536988795785,
+              "nativeVsMatchedControl": 1.8712031409501355,
+              "vsPerCall": 0.4806290122236889,
+              "componentDeltaMs": 0.03432910156249999
+            }
+          ]
+        },
+        {
+          "id": "sparse",
+          "componentFraction": 0.10771420839050128,
+          "medianMs": {
+            "original": 0.082640625,
+            "optimized": 0.08050518749999999,
+            "control-1": 1.01809375,
+            "rust-1": 2.016390625,
+            "control-64": 0.447729125,
+            "rust-64": 0.80980725
+          },
+          "optimizedVsOriginal": {
+            "control": "original",
+            "ratio": 0.9393729770845445,
+            "wins": 11,
+            "tail": 0.7242089014664266,
+            "cpuRatio": 0.9802558449525163,
+            "rssDelta": -1.6015625,
+            "reasons": [
+              "insufficient-benefit"
+            ],
+            "pass": false
+          },
+          "binding": [
+            {
+              "width": 1,
+              "dispatches": 1025,
+              "withValidationVsOriginal": 11.925264397934466,
+              "nativeVsMatchedControl": 1.968323380179592,
+              "vsPerCall": 1,
+              "componentDeltaMs": 1.0196095
+            },
+            {
+              "width": 64,
+              "dispatches": 17,
+              "withValidationVsOriginal": 5.186147905707493,
+              "nativeVsMatchedControl": 1.8314946381482353,
+              "vsPerCall": 0.40709300012913036,
+              "componentDeltaMs": 0.3761718749999999
+            }
+          ]
+        }
+      ]
+    },
+    "filter-final": {
+      "indexSha256": "e77017a4f541bd555651c66bc8627aea0a0421e959067120de4edb9f35d9faf0",
+      "reportSha256": "ada3ee3594534026e8cc13f93002cd454dcafc75e425be6f21dc23cbb02e3483",
+      "decision": {
+        "action": "optimize-typescript",
+        "reason": "verified-typescript-gain",
+        "strategy": "optimized"
+      },
+      "blocks": 12,
+      "launches": 24,
+      "host": {
+        "node": "v26.13.1",
+        "arch": "arm64",
+        "os": "darwin",
+        "release": "25.6.0",
+        "cpu": "Apple M4 Pro",
+        "cores": 14,
+        "memory": 51539607552,
+        "ci": false
+      },
+      "power": "Battery",
+      "workloads": [
+        {
+          "id": "range",
+          "componentFraction": 0.9770069513559363,
+          "medianMs": {
+            "original": 1.3301720000000001,
+            "optimized": 0.289828125
+          },
+          "optimizedVsOriginal": {
+            "control": "original",
+            "ratio": 0.21313923741747748,
+            "wins": 12,
+            "tail": 0.2640340036920583,
+            "cpuRatio": 0.21245291022559173,
+            "rssDelta": -16.9375,
+            "reasons": [],
+            "pass": true
+          },
+          "binding": []
+        },
+        {
+          "id": "nested",
+          "componentFraction": 0.9905190425083605,
+          "medianMs": {
+            "original": 5.01579175,
+            "optimized": 0.63208325
+          },
+          "optimizedVsOriginal": {
+            "control": "original",
+            "ratio": 0.1264862371659737,
+            "wins": 12,
+            "tail": 0.18275922826182714,
+            "cpuRatio": 0.10605902383726692,
+            "rssDelta": -22.75,
+            "reasons": [],
+            "pass": true
+          },
+          "binding": []
+        }
+      ]
+    },
+    "installed": {
+      "indexSha256": "90ffd2d4bacbb8095e8811f5f834347ce91f20d2f5b88b7c182171f4f98b37f0",
+      "reportSha256": "66d4e7cec47254e48414a8f21c2461b7448614cae62216dafa5b2e78e6febf7c",
+      "decision": {
+        "action": "investigate",
+        "reason": "mixed-or-guarded-benefit"
+      },
+      "blocks": 12,
+      "launches": 72,
+      "host": {
+        "node": "v26.13.1",
+        "arch": "arm64",
+        "os": "darwin",
+        "release": "25.6.0",
+        "cpu": "Apple M4 Pro",
+        "cores": 14,
+        "memory": 51539607552,
+        "ci": false
+      },
+      "power": "Battery",
+      "workloads": [
+        {
+          "id": "small",
+          "componentFraction": 0.12893077016389679,
+          "medianMs": {
+            "original": 0.00658642578125,
+            "optimized": 0.006018390625,
+            "control-1": 0.0740813828125,
+            "rust-1": 0.1529641953125,
+            "control-64": 0.038677410156249994,
+            "rust-64": 0.0717565078125
+          },
+          "optimizedVsOriginal": {
+            "control": "original",
+            "ratio": 0.8943026033710508,
+            "wins": 11,
+            "tail": 0.8813733216212825,
+            "cpuRatio": 0.8430174096707467,
+            "rssDelta": 0.2265625,
+            "reasons": [],
+            "pass": true
+          },
+          "binding": [
+            {
+              "width": 1,
+              "dispatches": 65,
+              "withValidationVsOriginal": 11.225270070490522,
+              "nativeVsMatchedControl": 2.058630807975071,
+              "vsPerCall": 1,
+              "componentDeltaMs": 0.07596466015625003
+            },
+            {
+              "width": 64,
+              "dispatches": 2,
+              "withValidationVsOriginal": 5.883964482364062,
+              "nativeVsMatchedControl": 1.8643515052088107,
+              "vsPerCall": 0.47157798445827126,
+              "componentDeltaMs": 0.03414016406249999
+            }
+          ]
+        },
+        {
+          "id": "sparse",
+          "componentFraction": 0.10842179276655928,
+          "medianMs": {
+            "original": 0.0836068125,
+            "optimized": 0.08159374999999999,
+            "control-1": 1.02503125,
+            "rust-1": 2.0211666875,
+            "control-64": 0.439421875,
+            "rust-64": 0.8028906250000001
+          },
+          "optimizedVsOriginal": {
+            "control": "original",
+            "ratio": 0.9721595034253152,
+            "wins": 9,
+            "tail": 0.7496201277538782,
+            "cpuRatio": 0.9795854613973323,
+            "rssDelta": -1.609375,
+            "reasons": [
+              "insufficient-benefit",
+              "inconsistent"
+            ],
+            "pass": false
+          },
+          "binding": [
+            {
+              "width": 1,
+              "dispatches": 1025,
+              "withValidationVsOriginal": 12.0504784995989,
+              "nativeVsMatchedControl": 1.9630321543282436,
+              "vsPerCall": 1,
+              "componentDeltaMs": 1.0335886250000001
+            },
+            {
+              "width": 64,
+              "dispatches": 17,
+              "withValidationVsOriginal": 5.217754993070775,
+              "nativeVsMatchedControl": 1.8363337306432486,
+              "vsPerCall": 0.3983604553782085,
+              "componentDeltaMs": 0.38292725000000005
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "verification": {
+    "node": 458,
+    "rust": 11,
+    "python": 72,
+    "decisionTestsIncluded": 24,
+    "skipped": 0,
+    "installedCommands": [
+      "rustbucket-command",
+      "rustbucket-http",
+      "rustbucket-assess",
+      "rustbucket-adopt",
+      "rustbucket-qualify",
+      "rustbucket-bind",
+      "rustbucket-decide"
+    ],
+    "qualification": {
+      "stage": "replacement",
+      "official": 127,
+      "nested": 2,
+      "calls": 60,
+      "comparison": {
+        "checked": 10206,
+        "nativeCalls": 10206
+      }
+    },
+    "rollback": {
+      "requests": 6,
+      "patches": 3,
+      "rows": 3,
+      "failedEnable": "gate-rejected",
+      "rollback": "passed",
+      "digest": "fd1c38e5e2ec5a850466a92c90425a2a9e0acf2b9cf546d9c368cafb7eba6902"
+    },
+    "owners": [
+      "typescript",
+      "rust",
+      "typescript"
+    ],
+    "additionalNegativeControls": [
+      "activation",
+      "artifact",
+      "dispatch",
+      "wrapper"
+    ],
+    "negativeControlContexts": [
+      "checkout",
+      "fresh installation"
+    ],
+    "crosscheck": "Independent Python calculations passed for all three extracted series",
+    "guideExample": "investigate, increase-repeats",
+    "CI": "Workflow parsed locally. Remote CI not run."
+  },
+  "scope": "Warm synchronous JSON jobs on one Apple M4 Pro, macOS arm64. 60% to 59% battery on the two delivery runs. No reported thermal warnings. Declared source inventory, no attestation. No app rollout, registry release, push or history changes.",
+  "excluded": [
+    "Development timings under sandbox power telemetry excluded.",
+    "First host readings attempt failed on a stage probe after 63 launches. Raw directory work/g68/native-run retained. Absent optional stages are now explicit and every implemented stage must be positive. Collected fresh complete runs.",
+    "Installation and tiny guide smoke runs excluded from the two headline comparisons."
+  ],
+  "next": "Profile representative preparation and serialization workloads before expanding the readings port. Recheck optimized filters in the host before routing changes.",
+  "commands": [
+    "make test-migration-decision",
+    "make verify test-bench test-report test-migration-scope",
+    "node qualification/decision/json-server.mjs work/g62-verified work/g68/filter",
+    "make migration-decision-example MIGRATION_BINDING=work/g68/binding MIGRATION_DECISION=work/g68/native-run",
+    "make migration-decision MIGRATION_DECISION_PLAN=work/g68/binding/plan.json MIGRATION_DECISION=work/g68/native-final",
+    "make migration-decision MIGRATION_DECISION_PLAN=work/g68/filter/plan.json MIGRATION_DECISION=work/g68/filter-final",
+    "make migration-qualification MIGRATION_PACKAGE=work/g68/package",
+    "node qualification/decision/native-check.mjs work/g68/binding work/g68/controls",
+    "node qualification/decision/native-check.mjs \"$consumer/typed-consumer\" work/g68/installed-controls",
+    "git diff --check",
+    "git diff --exit-code -- services spec storage tests/verification qualification/json-server",
+    "ruby -ryaml -e 'YAML.parse_file(\".github/workflows/ci.yml\"); puts \"YAML passed\"'",
+    "node distribution/decision/cli.mjs audit work/g68/extracted/native-final 04f57184e603b65b53715faef31869e3d507117b5192dc090879c27819db21cf",
+    "python3 qualification/decision/crosscheck.py work/g68/extracted/native-final 04f57184e603b65b53715faef31869e3d507117b5192dc090879c27819db21cf",
+    "node distribution/decision/cli.mjs audit work/g68/extracted/filter-final e77017a4f541bd555651c66bc8627aea0a0421e959067120de4edb9f35d9faf0",
+    "python3 qualification/decision/crosscheck.py work/g68/extracted/filter-final e77017a4f541bd555651c66bc8627aea0a0421e959067120de4edb9f35d9faf0",
+    "node distribution/decision/cli.mjs audit work/g68/extracted/installed 90ffd2d4bacbb8095e8811f5f834347ce91f20d2f5b88b7c182171f4f98b37f0",
+    "python3 qualification/decision/crosscheck.py work/g68/extracted/installed 90ffd2d4bacbb8095e8811f5f834347ce91f20d2f5b88b7c182171f4f98b37f0"
+  ],
+  "changedSinceG67": [
+    ".github/workflows/ci.yml",
+    "Makefile",
+    "README.md",
+    "distribution/README.md",
+    "distribution/decision/analyze.mjs",
+    "distribution/decision/cli.mjs",
+    "distribution/decision/measure.mjs",
+    "distribution/decision/protocol.mjs",
+    "distribution/decision/system.mjs",
+    "distribution/pack.mjs",
+    "distribution/package-lock.json",
+    "distribution/package.json",
+    "distribution/verify.mjs",
+    "docs/MIGRATION_PRODUCT_PLAN.md",
+    "docs/evidence/migration-decision-v1-gate.json",
+    "docs/migration-assessment-v1.md",
+    "docs/migration-binding-v1.md",
+    "docs/migration-decision-results-v1.md",
+    "docs/migration-decision-v1.md",
+    "docs/migration-native-v1.md",
+    "docs/migration-qualification-v1.md",
+    "docs/progress.md",
+    "examples/migration/decision/adapter.mjs",
+    "examples/migration/decision/setup.mjs",
+    "qualification/decision/cli.test.mjs",
+    "qualification/decision/crosscheck.py",
+    "qualification/decision/json-server.mjs",
+    "qualification/decision/native-check.mjs",
+    "qualification/decision/protocol.test.mjs"
+  ],
+  "cumulativePendingFiles": 106
+}

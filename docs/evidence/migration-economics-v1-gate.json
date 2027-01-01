@@ -1,0 +1,1457 @@
+{
+  "schema": "rustbucket/economics-gate-v1",
+  "date": "2026-12-31",
+  "base": "c052b7fc7d5e4448c45e32c67b693b148a874edb",
+  "relativeTo": "G6.15 local delivery",
+  "changedFiles": [
+    "Makefile",
+    "README.md",
+    "distribution/README.md",
+    "distribution/implement/calibrate.mjs",
+    "distribution/implement/capture.mjs",
+    "distribution/implement/cli.mjs",
+    "distribution/implement/controls.mjs",
+    "distribution/implement/economics.mjs",
+    "distribution/implement/workflow.mjs",
+    "distribution/pack.mjs",
+    "distribution/package-lock.json",
+    "distribution/package.json",
+    "distribution/verify.mjs",
+    "docs/MIGRATION_PRODUCT_PLAN.md",
+    "docs/evidence/migration-economics-v1-gate.json",
+    "docs/migration-assessment-v1.md",
+    "docs/migration-batch-v1.md",
+    "docs/migration-binding-v1.md",
+    "docs/migration-decision-v1.md",
+    "docs/migration-economics-results-v1.md",
+    "docs/migration-economics-v1.md",
+    "docs/migration-implementation-v1.md",
+    "docs/migration-native-v1.md",
+    "docs/migration-opportunity-v1.md",
+    "docs/migration-qualification-v1.md",
+    "docs/migration-strategy-v1.md",
+    "docs/migration-workload-v1.md",
+    "docs/progress.md",
+    "examples/migration/economics/costs.json",
+    "qualification/economics/capture.test.mjs",
+    "qualification/economics/check.py",
+    "qualification/economics/contention.mjs",
+    "qualification/economics/installed.mjs",
+    "qualification/economics/model.test.mjs",
+    "qualification/economics/negative.mjs",
+    "qualification/economics/rehearse.mjs"
+  ],
+  "cumulativePending": 233,
+  "status": {
+    "rehearsal": "passed",
+    "controlled": "blocked",
+    "productionCapture": "not requested or collected",
+    "pilot": "none"
+  },
+  "upstream": [
+    {
+      "name": "TypeDoc 0.28.20",
+      "revision": "6d8c856bbb46b089371952981f113c3e318818fd",
+      "pnpm": "10.28.0",
+      "archive": "80e7806164ff700a149ad910332abd64e7d40d242d8e803e63586079863480f4"
+    },
+    {
+      "name": "SQL Formatter 15.10.1",
+      "revision": "ccbe8345ce1316cf3fb03ae6c76e1a9bdbabddc9",
+      "pnpm": "11.9.0",
+      "archive": "3c381d4bc6fb2b48e224112dd2d5703596e89107abe2ecb257732424f34b8877"
+    }
+  ],
+  "preflight": {
+    "machine": [
+      "darwin",
+      "arm64",
+      "25.6.0",
+      "Apple M4 Pro",
+      14,
+      "v26.13.1",
+      "14.6.202.34-node.40"
+    ],
+    "reading": {
+      "target": "50b4289e32b4aec73dc712dec1e9ea9bc6696984b14ee5f2b55946449615ce7c",
+      "parallel": 14,
+      "ci": false,
+      "power": "AC",
+      "performance": false,
+      "temperatureC": null,
+      "loadPerCore": 0.29160853794642855
+    },
+    "issues": [
+      "linux-x64-required",
+      "governor-unverified",
+      "temperature-unverified-or-high"
+    ]
+  },
+  "controlledFailure": "controlled environment rejected: linux-x64-required, governor-unverified, temperature-unverified-or-high",
+  "toolkit": {
+    "version": "0.13.0",
+    "integrity": "sha512-IgFEC4aXBXLGL3HRw6iJi15knrTCiDsQPG7wbBAOGfyXK2ySo1DskWPEPKnx1d4yPqvjzpB61YSNYlnN1dWQQg==",
+    "commands": [
+      "rustbucket-command",
+      "rustbucket-http",
+      "rustbucket-assess",
+      "rustbucket-adopt",
+      "rustbucket-qualify",
+      "rustbucket-bind",
+      "rustbucket-decide",
+      "rustbucket-opportunities",
+      "rustbucket-migrate",
+      "rustbucket-implement"
+    ],
+    "selector": {
+      "pin": "19145dd0a32901c9afec1eaa181a1dae73e119906ffe9e27f96970f3f6bb3866",
+      "decisions": [
+        {
+          "job": "trim",
+          "selected": "original",
+          "reason": "no-training-winner"
+        }
+      ],
+      "restored": true
+    },
+    "launch": {
+      "mode": "original",
+      "options": 0,
+      "badPinRejected": true
+    },
+    "economics": {
+      "pin": "96959236c8f24a6b70c5519c9818db199fa6ab9e93132088bcee4adb990d956f",
+      "verified": true,
+      "selected": "original",
+      "blockers": [
+        "rehearsal",
+        "short-window",
+        "coverage-unconfirmed",
+        "outputs-unreviewed",
+        "uncontrolled",
+        "sparse",
+        "no-qualified-change"
+      ]
+    }
+  },
+  "artifacts": {
+    "rustbucket-migration-0.13.0.tgz": "e5f650db9e40f06ed4b2a5e7ef5e2dfd4bb1500e229b967c32a934ff6b9bd054",
+    "RustBucket-G6.16-evidence.zip": "2f68017ee7ac2243bfa276ced840164e0376b0760884fbe7e0453c5f61c353e5"
+  },
+  "checks": {
+    "node": 528,
+    "python": 72,
+    "rust": 11,
+    "negative": {
+      "badPin": true,
+      "rejected": [
+        "missing",
+        "changedChoice",
+        "order",
+        "rollback",
+        "mismatch",
+        "fakeDispatch",
+        "tests",
+        "reused",
+        "decision",
+        "power"
+      ]
+    },
+    "economicsRejected": {
+      "rejected": [
+        "missingSample",
+        "partialCalibration",
+        "wrongTarget",
+        "spoofDedicated",
+        "invalidClock",
+        "powerDrift",
+        "changedCosts",
+        "falseBreakEven",
+        "unauthorizedRoute",
+        "fakeVolume"
+      ]
+    },
+    "contention": {
+      "writers": 12,
+      "failed": 0,
+      "postDispatchFailure": "preserved-status",
+      "sideEffects": 1,
+      "invalidWindow": "rejected"
+    }
+  },
+  "projects": {
+    "typedoc": {
+      "adapter": "2480ca9160f5563626c3360a643b8575a921bd2d03a6c526f9d0d184b55f9c11",
+      "machine": [
+        "darwin",
+        "arm64",
+        "25.6.0",
+        "Apple M4 Pro",
+        14,
+        "v26.13.1",
+        "14.6.202.34-node.40"
+      ],
+      "power": "Battery",
+      "candidate": "5c2bf5989e86f547f36c732439ea3d0503466b1bf7a772693189c6fbe9b6986b",
+      "verified": "fa49d5f2fe7fbbbd962d1f8cb70e72665b007edbbf907adadc356b89b2b49ae1",
+      "profile": "f994c11d2edbced101b8f03701aacf2c0001420bcd049373297f19b67f7a295c",
+      "rules": {
+        "dedent": {
+          "threshold": null,
+          "maximum": 1048576
+        },
+        "editDistance": {
+          "threshold": 1638400,
+          "maximum": 4194304
+        }
+      },
+      "results": {
+        "dedent": {
+          "cases": 238,
+          "items": 238,
+          "negativeControls": 2,
+          "disabled": true,
+          "binary": "f2000640518822e047b5ed7c0d0cad88258766449f225a62379330b050179803",
+          "manifest": "1d7b25f57e08925df751c37da3da69ee0f3b2f999a4c7c56309730a08aa1aa1c",
+          "build": "b79eebb931829fcfd6354e82958e860c0fbaf4e924766f52528bb4bbdb0c2cb9"
+        },
+        "editDistance": {
+          "cases": 143,
+          "items": 1019,
+          "negativeControls": 2,
+          "disabled": true,
+          "binary": "b062ce9ebd9c3ecab259bfaded2dd396e12738c33a46fc0821616fa50900785d",
+          "manifest": "a2b329fd13f6072bccebb379a1090cb0d99924a00ead125d0c7e484e8295925f",
+          "build": "964ec778e326553eaa5de23c75c39dad8d419621205676341dc33326210446ad"
+        }
+      },
+      "tests": {
+        "original": {
+          "titles": "c88afba48a41e922e7d38e8f2ec025d06d54f3468d808a78f8572cbdf3d05d4d",
+          "passed": 1059,
+          "pending": 4,
+          "failed": 0,
+          "files": "6e06497e0224df1379332a8f0ed406a5eafe9db6b5c2ad3b296c751ef520bf80"
+        },
+        "patched": {
+          "titles": "c88afba48a41e922e7d38e8f2ec025d06d54f3468d808a78f8572cbdf3d05d4d",
+          "passed": 1059,
+          "pending": 4,
+          "failed": 0,
+          "files": "6e06497e0224df1379332a8f0ed406a5eafe9db6b5c2ad3b296c751ef520bf80"
+        },
+        "restored": {
+          "titles": "c88afba48a41e922e7d38e8f2ec025d06d54f3468d808a78f8572cbdf3d05d4d",
+          "passed": 1059,
+          "pending": 4,
+          "failed": 0,
+          "files": "6e06497e0224df1379332a8f0ed406a5eafe9db6b5c2ad3b296c751ef520bf80"
+        }
+      },
+      "restored": true,
+      "receipt": {
+        "pin": "03b945ddb1577c6a135895745ba49b8dd0baf42eb3195537d9d524133671a2b4",
+        "decisions": [
+          {
+            "job": "includes",
+            "selected": "original",
+            "reason": "no-training-winner"
+          },
+          {
+            "job": "repair",
+            "selected": "workload",
+            "reason": "qualified-pilot"
+          }
+        ],
+        "restored": true
+      },
+      "jobs": [
+        {
+          "spec": {
+            "id": "includes",
+            "horizon": 1000,
+            "inputs": {
+              "train": "f323443f7a382e558a519300374f2667be51c20f04e287d034a6d5028b764e1c",
+              "validate": "c87f1810b6ada7c6c69c80aa778fc1198e07b9488aab9de3b91f0ab05da5c965"
+            },
+            "modes": [
+              "original",
+              "off",
+              "fixed",
+              "adaptive"
+            ],
+            "setupNs": 42774976625
+          },
+          "routes": {
+            "fixed": "lazy"
+          },
+          "lock": {
+            "candidate": "original",
+            "evidence": {
+              "output": "22de9f07c7ec072b5456aaefe9939275d4a0f4a67d4ab93fe84bff73bbf0f62e",
+              "costs": {
+                "original": {
+                  "medianNs": 476739354,
+                  "p95Ns": 490600167,
+                  "payback": null,
+                  "compared": {
+                    "original": {
+                      "ratio": 1,
+                      "wins": 0,
+                      "tail": 1,
+                      "pass": false
+                    }
+                  },
+                  "proven": false,
+                  "eligible": false
+                },
+                "off": {
+                  "medianNs": 475427562,
+                  "p95Ns": 495054041,
+                  "payback": 32609,
+                  "compared": {
+                    "original": {
+                      "ratio": 1.0041833991448004,
+                      "wins": 5,
+                      "tail": 1.0090784192497024,
+                      "pass": false
+                    }
+                  },
+                  "proven": false,
+                  "eligible": false
+                },
+                "fixed": {
+                  "medianNs": 490948146,
+                  "p95Ns": 511914833,
+                  "payback": null,
+                  "compared": {
+                    "original": {
+                      "ratio": 1.0361602574851572,
+                      "wins": 0,
+                      "tail": 1.04344610424888,
+                      "pass": false
+                    },
+                    "off": {
+                      "ratio": 1.0290618228501296,
+                      "wins": 0,
+                      "tail": 1.034058487768207,
+                      "pass": false
+                    }
+                  },
+                  "proven": true,
+                  "eligible": false
+                },
+                "adaptive": {
+                  "medianNs": 496977375,
+                  "p95Ns": 514000750,
+                  "payback": null,
+                  "compared": {
+                    "original": {
+                      "ratio": 1.047107317438675,
+                      "wins": 0,
+                      "tail": 1.0476978700253887,
+                      "pass": false
+                    },
+                    "off": {
+                      "ratio": 1.0386947204154433,
+                      "wins": 0,
+                      "tail": 1.038272001500539,
+                      "pass": false
+                    }
+                  },
+                  "proven": false,
+                  "eligible": false
+                }
+              },
+              "ranking": []
+            }
+          },
+          "decision": {
+            "candidate": "original",
+            "selected": "original",
+            "reason": "no-training-winner",
+            "evidence": {
+              "output": "23e33269adefce756ae3de44581665aecc4f9ea7db76c1f26c00a27d921d3851",
+              "costs": {
+                "original": {
+                  "medianNs": 482970208,
+                  "p95Ns": 498148958,
+                  "payback": null,
+                  "compared": {
+                    "original": {
+                      "ratio": 1,
+                      "wins": 0,
+                      "tail": 1,
+                      "pass": false
+                    }
+                  },
+                  "proven": false,
+                  "eligible": false
+                },
+                "off": {
+                  "medianNs": 486251625,
+                  "p95Ns": 501284541,
+                  "payback": null,
+                  "compared": {
+                    "original": {
+                      "ratio": 1.0008386807933514,
+                      "wins": 9,
+                      "tail": 1.006294468651684,
+                      "pass": false
+                    }
+                  },
+                  "proven": false,
+                  "eligible": false
+                },
+                "fixed": {
+                  "medianNs": 500955104.5,
+                  "p95Ns": 526150125,
+                  "payback": null,
+                  "compared": {
+                    "original": {
+                      "ratio": 1.0443002559584849,
+                      "wins": 2,
+                      "tail": 1.056210429732546,
+                      "pass": false
+                    },
+                    "off": {
+                      "ratio": 1.0370327298661697,
+                      "wins": 0,
+                      "tail": 1.049603731945127,
+                      "pass": false
+                    }
+                  },
+                  "proven": true,
+                  "eligible": false
+                },
+                "adaptive": {
+                  "medianNs": 501518729.5,
+                  "p95Ns": 522112541,
+                  "payback": null,
+                  "compared": {
+                    "original": {
+                      "ratio": 1.0460737704676903,
+                      "wins": 2,
+                      "tail": 1.0481052556974333,
+                      "pass": false
+                    },
+                    "off": {
+                      "ratio": 1.0367523494513855,
+                      "wins": 4,
+                      "tail": 1.0415492565528766,
+                      "pass": false
+                    }
+                  },
+                  "proven": false,
+                  "eligible": false
+                }
+              },
+              "ranking": []
+            }
+          }
+        },
+        {
+          "spec": {
+            "id": "repair",
+            "horizon": 1000,
+            "inputs": {
+              "train": "0b6e27efa872aa399f497a177494a35b06fe27696718bf89a78f8937e7012511",
+              "validate": "92e6203932043978c4c8583f59542c4b9de3fe84962930bb6cc4e87510322a1d"
+            },
+            "modes": [
+              "original",
+              "js",
+              "fixed",
+              "adaptive",
+              "workload"
+            ],
+            "setupNs": 42949463333
+          },
+          "routes": {
+            "fixed": "auto"
+          },
+          "lock": {
+            "candidate": "workload",
+            "evidence": {
+              "output": "49b5b4befc28d90d932437663ee6a3406a913e1c181b9b161f4fd460df6afda6",
+              "costs": {
+                "original": {
+                  "medianNs": 2116853125.5,
+                  "p95Ns": 2152689166,
+                  "payback": null,
+                  "compared": {
+                    "original": {
+                      "ratio": 1,
+                      "wins": 0,
+                      "tail": 1,
+                      "pass": false
+                    }
+                  },
+                  "proven": false,
+                  "eligible": false
+                },
+                "js": {
+                  "medianNs": 648169625,
+                  "p95Ns": 670627459,
+                  "payback": 30,
+                  "compared": {
+                    "original": {
+                      "ratio": 0.30343927717748775,
+                      "wins": 10,
+                      "tail": 0.31153009435455115,
+                      "pass": true
+                    }
+                  },
+                  "proven": true,
+                  "eligible": true
+                },
+                "fixed": {
+                  "medianNs": 544674208,
+                  "p95Ns": 583680542,
+                  "payback": 28,
+                  "compared": {
+                    "original": {
+                      "ratio": 0.25386754779154785,
+                      "wins": 10,
+                      "tail": 0.271140186525192,
+                      "pass": true
+                    },
+                    "js": {
+                      "ratio": 0.8389219156942962,
+                      "wins": 10,
+                      "tail": 0.8703499001820622,
+                      "pass": true
+                    }
+                  },
+                  "proven": true,
+                  "eligible": true
+                },
+                "adaptive": {
+                  "medianNs": 650655458,
+                  "p95Ns": 682227125,
+                  "payback": 30,
+                  "compared": {
+                    "original": {
+                      "ratio": 0.3059390241797523,
+                      "wins": 10,
+                      "tail": 0.31691854810031594,
+                      "pass": true
+                    },
+                    "js": {
+                      "ratio": 1.0054144699758194,
+                      "wins": 4,
+                      "tail": 1.0172967358319875,
+                      "pass": false
+                    }
+                  },
+                  "proven": false,
+                  "eligible": false
+                },
+                "workload": {
+                  "medianNs": 531153354,
+                  "p95Ns": 573772583,
+                  "payback": 28,
+                  "compared": {
+                    "original": {
+                      "ratio": 0.2510768686750714,
+                      "wins": 10,
+                      "tail": 0.26653759031367746,
+                      "pass": true
+                    },
+                    "js": {
+                      "ratio": 0.8293102732159974,
+                      "wins": 10,
+                      "tail": 0.8555757377659062,
+                      "pass": true
+                    }
+                  },
+                  "proven": true,
+                  "eligible": true
+                }
+              },
+              "ranking": [
+                "workload",
+                "fixed",
+                "js"
+              ]
+            }
+          },
+          "decision": {
+            "candidate": "workload",
+            "selected": "workload",
+            "reason": "qualified-pilot",
+            "evidence": {
+              "output": "9cdc06e6d782eaee917e941c816e07afb506f3d8adecfaf9929985384ae7a0ac",
+              "costs": {
+                "original": {
+                  "medianNs": 2461080770.5,
+                  "p95Ns": 2498790916,
+                  "payback": null,
+                  "compared": {
+                    "original": {
+                      "ratio": 1,
+                      "wins": 0,
+                      "tail": 1,
+                      "pass": false
+                    }
+                  },
+                  "proven": false,
+                  "eligible": false
+                },
+                "js": {
+                  "medianNs": 680144291.5,
+                  "p95Ns": 719506875,
+                  "payback": 25,
+                  "compared": {
+                    "original": {
+                      "ratio": 0.2762795143206687,
+                      "wins": 20,
+                      "tail": 0.2879420084301283,
+                      "pass": true
+                    }
+                  },
+                  "proven": true,
+                  "eligible": true
+                },
+                "fixed": {
+                  "medianNs": 546679749.5,
+                  "p95Ns": 580453750,
+                  "payback": 23,
+                  "compared": {
+                    "original": {
+                      "ratio": 0.22173396785640564,
+                      "wins": 20,
+                      "tail": 0.2322938451085677,
+                      "pass": true
+                    },
+                    "js": {
+                      "ratio": 0.8041596382605604,
+                      "wins": 20,
+                      "tail": 0.8067382955861263,
+                      "pass": true
+                    }
+                  },
+                  "proven": true,
+                  "eligible": true
+                },
+                "adaptive": {
+                  "medianNs": 677675813,
+                  "p95Ns": 718315583,
+                  "payback": 25,
+                  "compared": {
+                    "original": {
+                      "ratio": 0.2765519422358519,
+                      "wins": 20,
+                      "tail": 0.28746526105908093,
+                      "pass": true
+                    },
+                    "js": {
+                      "ratio": 1.0032408191167272,
+                      "wins": 10,
+                      "tail": 0.9983442937914944,
+                      "pass": false
+                    }
+                  },
+                  "proven": false,
+                  "eligible": false
+                },
+                "workload": {
+                  "medianNs": 545078270.5,
+                  "p95Ns": 576912584,
+                  "payback": 23,
+                  "compared": {
+                    "original": {
+                      "ratio": 0.22196870002837504,
+                      "wins": 20,
+                      "tail": 0.23087669332634952,
+                      "pass": true
+                    },
+                    "js": {
+                      "ratio": 0.8044186585597328,
+                      "wins": 20,
+                      "tail": 0.8018166386526884,
+                      "pass": true
+                    }
+                  },
+                  "proven": true,
+                  "eligible": true
+                }
+              },
+              "ranking": [
+                "workload",
+                "fixed",
+                "js"
+              ]
+            }
+          }
+        }
+      ],
+      "economics": {
+        "schema": "rustbucket/economics-v1",
+        "asOf": 1798741330344,
+        "receipt": "03b945ddb1577c6a135895745ba49b8dd0baf42eb3195537d9d524133671a2b4",
+        "kind": "rehearsal",
+        "days": 365,
+        "jobs": [
+          {
+            "job": "includes",
+            "observed": {
+              "ok": 2,
+              "failed": 0,
+              "meanMs": 508,
+              "windowMs": 3914
+            },
+            "perDay": null,
+            "projected": null,
+            "qualificationNs": 279999919959,
+            "estimatedQualificationFloor": false,
+            "candidate": "original",
+            "options": {
+              "fixed": {
+                "eligible": false,
+                "cost": {
+                  "qualificationUsd": 0.03888887777208333,
+                  "engineeringUsd": 2400,
+                  "maintenanceUsd": 1216.6666666666667,
+                  "oneTimeUsd": 0,
+                  "totalUsd": 3616.705555544439
+                },
+                "vsOriginal": {
+                  "savedNs": -37004708,
+                  "unitUsd": -3.854657083333334e-06,
+                  "extraCostUsd": 3616.705555544439,
+                  "grossUsd": null,
+                  "netUsd": null,
+                  "breakEvenRuns": null
+                },
+                "vsJs": null
+              },
+              "adaptive": {
+                "eligible": false,
+                "cost": {
+                  "qualificationUsd": 0.03888887777208333,
+                  "engineeringUsd": 2400,
+                  "maintenanceUsd": 1216.6666666666667,
+                  "oneTimeUsd": 0,
+                  "totalUsd": 3616.705555544439
+                },
+                "vsOriginal": {
+                  "savedNs": -32485917,
+                  "unitUsd": -3.3839496875000004e-06,
+                  "extraCostUsd": 3616.705555544439,
+                  "grossUsd": null,
+                  "netUsd": null,
+                  "breakEvenRuns": null
+                },
+                "vsJs": null
+              }
+            },
+            "blockers": [
+              "rehearsal",
+              "short-window",
+              "coverage-unconfirmed",
+              "outputs-unreviewed",
+              "uncontrolled",
+              "sparse",
+              "no-qualified-change"
+            ],
+            "selected": "original"
+          },
+          {
+            "job": "repair",
+            "observed": {
+              "ok": 1,
+              "failed": 0,
+              "meanMs": 2567,
+              "windowMs": 3914
+            },
+            "perDay": null,
+            "projected": null,
+            "qualificationNs": 279999919959,
+            "estimatedQualificationFloor": false,
+            "candidate": "workload",
+            "options": {
+              "js": {
+                "eligible": true,
+                "cost": {
+                  "qualificationUsd": 0.03888887777208333,
+                  "engineeringUsd": 800,
+                  "maintenanceUsd": 304.1666666666667,
+                  "oneTimeUsd": 0,
+                  "totalUsd": 1104.2055555444388
+                },
+                "vsOriginal": {
+                  "savedNs": 1461649917,
+                  "unitUsd": 0.0001522551996875,
+                  "extraCostUsd": 1104.2055555444388,
+                  "grossUsd": null,
+                  "netUsd": null,
+                  "breakEvenRuns": 7252334
+                },
+                "vsJs": null
+              },
+              "fixed": {
+                "eligible": true,
+                "cost": {
+                  "qualificationUsd": 0.03888887777208333,
+                  "engineeringUsd": 2400,
+                  "maintenanceUsd": 1216.6666666666667,
+                  "oneTimeUsd": 0,
+                  "totalUsd": 3616.705555544439
+                },
+                "vsOriginal": {
+                  "savedNs": 1554804458,
+                  "unitUsd": 0.00016195879770833333,
+                  "extraCostUsd": 3616.705555544439,
+                  "grossUsd": null,
+                  "netUsd": null,
+                  "breakEvenRuns": 22331023
+                },
+                "vsJs": {
+                  "savedNs": 93154541,
+                  "unitUsd": 9.703598020833332e-06,
+                  "extraCostUsd": 2512.5,
+                  "grossUsd": null,
+                  "netUsd": null,
+                  "breakEvenRuns": 258924576
+                }
+              },
+              "adaptive": {
+                "eligible": false,
+                "cost": {
+                  "qualificationUsd": 0.03888887777208333,
+                  "engineeringUsd": 2400,
+                  "maintenanceUsd": 1216.6666666666667,
+                  "oneTimeUsd": 0,
+                  "totalUsd": 3616.705555544439
+                },
+                "vsOriginal": {
+                  "savedNs": 1458513709,
+                  "unitUsd": 0.00015192851135416665,
+                  "extraCostUsd": 3616.705555544439,
+                  "grossUsd": null,
+                  "netUsd": null,
+                  "breakEvenRuns": 23805312
+                },
+                "vsJs": {
+                  "savedNs": -14596376,
+                  "unitUsd": -1.5204558333333336e-06,
+                  "extraCostUsd": 2512.5,
+                  "grossUsd": null,
+                  "netUsd": null,
+                  "breakEvenRuns": null
+                }
+              },
+              "workload": {
+                "eligible": true,
+                "cost": {
+                  "qualificationUsd": 0.03888887777208333,
+                  "engineeringUsd": 2400,
+                  "maintenanceUsd": 1216.6666666666667,
+                  "oneTimeUsd": 0,
+                  "totalUsd": 3616.705555544439
+                },
+                "vsOriginal": {
+                  "savedNs": 1580355832,
+                  "unitUsd": 0.00016462039916666666,
+                  "extraCostUsd": 3616.705555544439,
+                  "grossUsd": null,
+                  "netUsd": null,
+                  "breakEvenRuns": 21969972
+                },
+                "vsJs": {
+                  "savedNs": 97171125,
+                  "unitUsd": 1.01219921875e-05,
+                  "extraCostUsd": 2512.5,
+                  "grossUsd": null,
+                  "netUsd": null,
+                  "breakEvenRuns": 248221887
+                }
+              }
+            },
+            "blockers": [
+              "rehearsal",
+              "short-window",
+              "coverage-unconfirmed",
+              "outputs-unreviewed",
+              "uncontrolled",
+              "sparse"
+            ],
+            "selected": "original"
+          }
+        ],
+        "summaryPin": "c79424a780ff13c2a5fd68ed4efe631ac19af83981547281a4f23a63ae89974c",
+        "costPin": "d0f7b8a348eacbdd0fa7b4096dafc8e29edd4a42c4afed65087f39bb612e65dd"
+      },
+      "economicsPin": "65fb875a33925ba65518217f5bdac5e689eef8dfa93f9b67851505fb227138c0"
+    },
+    "sql": {
+      "adapter": "c0cb7d9f7fb49acab54701cd7ccfa599ef99b1f55caa1c16de94e6c6cf5cbc34",
+      "machine": [
+        "darwin",
+        "arm64",
+        "25.6.0",
+        "Apple M4 Pro",
+        14,
+        "v26.13.1",
+        "14.6.202.34-node.40"
+      ],
+      "power": "Battery",
+      "candidate": "fd539c009dacb0f861de984543af53df08b3ec22987a3023872cc33b23d04394",
+      "verified": "783943d91cf3ec3e3cb9c9ec95e3734b269510282a5f7f154edcae05aa1f52fb",
+      "profile": "a1c2ee0c6753224bd053ad21cd097c56944cc4b1fd25a44e775b297791028354",
+      "rules": {
+        "equalizeWhitespace": {
+          "threshold": null,
+          "maximum": 1048576
+        },
+        "isMultiline": {
+          "threshold": null,
+          "maximum": 1048576
+        }
+      },
+      "results": {
+        "equalizeWhitespace": {
+          "cases": 134,
+          "items": 134,
+          "negativeControls": 2,
+          "disabled": true,
+          "binary": "c63471ff90ab214021c46ecbc25a6cebbab06f7b0e7efe14b73fcb7bc81e116f",
+          "manifest": "b580db91a897f811511bbd041eee599ef6b9e3139eda3eaefe4650832ceec278",
+          "build": "2b54ed1c8a0b52d77336267b5ece75727334c41454802fdb8679df93092dde18"
+        },
+        "isMultiline": {
+          "cases": 134,
+          "items": 134,
+          "negativeControls": 2,
+          "disabled": true,
+          "binary": "e82fb061c5faac9186d11564465678b15b48ee168f4773ef7ff579273309f67a",
+          "manifest": "fa7a024ec67ec0279cbb2addd91ffb80f3a3fe08daf370106584d6dc06f77e04",
+          "build": "db58fe09ebb99dbda234e0dfba6f5f79ae71cc01debbdd445bcae3fc0abe1e3c"
+        }
+      },
+      "tests": {
+        "original": {
+          "passed": 5922,
+          "failed": 0,
+          "titles": "5ed2dfe0495092e8d1c469b72b4a4cb8187942bdda731f015a0e518f3b9f159b",
+          "pending": 1,
+          "snapshots": 63,
+          "files": "428dcdd901da19cb26a98f845d9d559f616b9726c30bb1e49f3786ccb85c6d40"
+        },
+        "patched": {
+          "passed": 5922,
+          "failed": 0,
+          "titles": "5ed2dfe0495092e8d1c469b72b4a4cb8187942bdda731f015a0e518f3b9f159b",
+          "pending": 1,
+          "snapshots": 63,
+          "files": "428dcdd901da19cb26a98f845d9d559f616b9726c30bb1e49f3786ccb85c6d40"
+        },
+        "restored": {
+          "passed": 5922,
+          "failed": 0,
+          "titles": "5ed2dfe0495092e8d1c469b72b4a4cb8187942bdda731f015a0e518f3b9f159b",
+          "pending": 1,
+          "snapshots": 63,
+          "files": "428dcdd901da19cb26a98f845d9d559f616b9726c30bb1e49f3786ccb85c6d40"
+        }
+      },
+      "restored": true,
+      "receipt": {
+        "pin": "96ec9920be2593606874bfee2a887381a04a2b27443686908cd758f389c98f03",
+        "decisions": [
+          {
+            "job": "mysql",
+            "selected": "original",
+            "reason": "no-training-winner"
+          }
+        ],
+        "restored": true
+      },
+      "jobs": [
+        {
+          "spec": {
+            "id": "mysql",
+            "horizon": 1000,
+            "inputs": {
+              "train": "84ec3b0dd18993571d9a9524d5bb78bd768ed8940d255b50c02aec1d6836c540",
+              "validate": "89e57d3f671da1d8f019d3f9ead2dd181c353e2932a9fd8f18a447fea5ac26b0"
+            },
+            "modes": [
+              "original",
+              "off",
+              "fixed",
+              "adaptive"
+            ],
+            "setupNs": 33405892124
+          },
+          "routes": {
+            "fixed": "lazy"
+          },
+          "lock": {
+            "candidate": "original",
+            "evidence": {
+              "output": "13a67369a17d80201d51df2c7bb234dd1a5344e7549bc423b8eb2376d6bbe4aa",
+              "costs": {
+                "original": {
+                  "medianNs": 61806937,
+                  "p95Ns": 66059542,
+                  "payback": null,
+                  "compared": {
+                    "original": {
+                      "ratio": 1,
+                      "wins": 0,
+                      "tail": 1,
+                      "pass": false
+                    }
+                  },
+                  "proven": false,
+                  "eligible": false
+                },
+                "off": {
+                  "medianNs": 62741104.5,
+                  "p95Ns": 85844541,
+                  "payback": null,
+                  "compared": {
+                    "original": {
+                      "ratio": 1.0235100219569113,
+                      "wins": 3,
+                      "tail": 1.2995025154730864,
+                      "pass": false
+                    }
+                  },
+                  "proven": false,
+                  "eligible": false
+                },
+                "fixed": {
+                  "medianNs": 70437125,
+                  "p95Ns": 73495458,
+                  "payback": null,
+                  "compared": {
+                    "original": {
+                      "ratio": 1.1430608893608074,
+                      "wins": 0,
+                      "tail": 1.1125638442967103,
+                      "pass": false
+                    },
+                    "off": {
+                      "ratio": 1.1267550059374012,
+                      "wins": 1,
+                      "tail": 0.8561459720542975,
+                      "pass": false
+                    }
+                  },
+                  "proven": true,
+                  "eligible": false
+                },
+                "adaptive": {
+                  "medianNs": 67623646,
+                  "p95Ns": 70274000,
+                  "payback": null,
+                  "compared": {
+                    "original": {
+                      "ratio": 1.099043594204998,
+                      "wins": 0,
+                      "tail": 1.0637978688983343,
+                      "pass": false
+                    },
+                    "off": {
+                      "ratio": 1.0827374746414726,
+                      "wins": 1,
+                      "tail": 0.8186193225728821,
+                      "pass": false
+                    }
+                  },
+                  "proven": false,
+                  "eligible": false
+                }
+              },
+              "ranking": []
+            }
+          },
+          "decision": {
+            "candidate": "original",
+            "selected": "original",
+            "reason": "no-training-winner",
+            "evidence": {
+              "output": "c7891cf54b10bb65cb9b4b12d12d38a8e0bc3807c6a980f29a97d84a577551a2",
+              "costs": {
+                "original": {
+                  "medianNs": 82869520.5,
+                  "p95Ns": 88527458,
+                  "payback": null,
+                  "compared": {
+                    "original": {
+                      "ratio": 1,
+                      "wins": 0,
+                      "tail": 1,
+                      "pass": false
+                    }
+                  },
+                  "proven": false,
+                  "eligible": false
+                },
+                "off": {
+                  "medianNs": 82749854.5,
+                  "p95Ns": 90138125,
+                  "payback": 279160,
+                  "compared": {
+                    "original": {
+                      "ratio": 1.0130428350415692,
+                      "wins": 7,
+                      "tail": 1.0181939822557653,
+                      "pass": false
+                    }
+                  },
+                  "proven": false,
+                  "eligible": false
+                },
+                "fixed": {
+                  "medianNs": 91376271,
+                  "p95Ns": 98702208,
+                  "payback": null,
+                  "compared": {
+                    "original": {
+                      "ratio": 1.111417014516031,
+                      "wins": 1,
+                      "tail": 1.1149332673711245,
+                      "pass": false
+                    },
+                    "off": {
+                      "ratio": 1.1110863134818638,
+                      "wins": 0,
+                      "tail": 1.0950106628022271,
+                      "pass": false
+                    }
+                  },
+                  "proven": true,
+                  "eligible": false
+                },
+                "adaptive": {
+                  "medianNs": 90143583.5,
+                  "p95Ns": 93656875,
+                  "payback": null,
+                  "compared": {
+                    "original": {
+                      "ratio": 1.0755298531149677,
+                      "wins": 1,
+                      "tail": 1.0579415371895124,
+                      "pass": false
+                    },
+                    "off": {
+                      "ratio": 1.0678613756859852,
+                      "wins": 0,
+                      "tail": 1.039037310793851,
+                      "pass": false
+                    }
+                  },
+                  "proven": false,
+                  "eligible": false
+                }
+              },
+              "ranking": []
+            }
+          }
+        }
+      ],
+      "economics": {
+        "schema": "rustbucket/economics-v1",
+        "asOf": 1798741326165,
+        "receipt": "96ec9920be2593606874bfee2a887381a04a2b27443686908cd758f389c98f03",
+        "kind": "rehearsal",
+        "days": 365,
+        "jobs": [
+          {
+            "job": "mysql",
+            "observed": {
+              "ok": 3,
+              "failed": 0,
+              "meanMs": 92.66666666666667,
+              "windowMs": 626
+            },
+            "perDay": null,
+            "projected": null,
+            "qualificationNs": 53713514375,
+            "estimatedQualificationFloor": false,
+            "candidate": "original",
+            "options": {
+              "fixed": {
+                "eligible": false,
+                "cost": {
+                  "qualificationUsd": 0.007460210329861111,
+                  "engineeringUsd": 2400,
+                  "maintenanceUsd": 1216.6666666666667,
+                  "oneTimeUsd": 0,
+                  "totalUsd": 3616.674126876997
+                },
+                "vsOriginal": {
+                  "savedNs": -11619083,
+                  "unitUsd": -1.2103211458333335e-06,
+                  "extraCostUsd": 3616.674126876997,
+                  "grossUsd": null,
+                  "netUsd": null,
+                  "breakEvenRuns": null
+                },
+                "vsJs": null
+              },
+              "adaptive": {
+                "eligible": false,
+                "cost": {
+                  "qualificationUsd": 0.007460210329861111,
+                  "engineeringUsd": 2400,
+                  "maintenanceUsd": 1216.6666666666667,
+                  "oneTimeUsd": 0,
+                  "totalUsd": 3616.674126876997
+                },
+                "vsOriginal": {
+                  "savedNs": -8918125,
+                  "unitUsd": -9.289713541666667e-07,
+                  "extraCostUsd": 3616.674126876997,
+                  "grossUsd": null,
+                  "netUsd": null,
+                  "breakEvenRuns": null
+                },
+                "vsJs": null
+              }
+            },
+            "blockers": [
+              "rehearsal",
+              "short-window",
+              "coverage-unconfirmed",
+              "outputs-unreviewed",
+              "uncontrolled",
+              "sparse",
+              "no-qualified-change"
+            ],
+            "selected": "original"
+          }
+        ],
+        "summaryPin": "efffe5980410d63062bf43770e6b4e8301332f8466a8e95f963f93020ce726a1",
+        "costPin": "d0f7b8a348eacbdd0fa7b4096dafc8e29edd4a42c4afed65087f39bb612e65dd"
+      },
+      "economicsPin": "94dc3f5866da19f12a56b53c70fc85c415f2d95ba8e3c37f5d5fe7e8603a757a"
+    }
+  },
+  "independent": {
+    "typedoc": {
+      "sourceFiles": 693,
+      "outputs": 3958,
+      "timed": 270,
+      "warmups": 18,
+      "observations": 2,
+      "rollback": 2,
+      "jobs": {
+        "includes": {
+          "training": "original",
+          "selected": "original",
+          "breakEven": null
+        },
+        "repair": {
+          "training": "workload",
+          "selected": "workload",
+          "breakEven": 23
+        }
+      },
+      "suiteCalls": {
+        "dedent": 47,
+        "editDistance": 3003
+      }
+    },
+    "sql": {
+      "sourceFiles": 219,
+      "outputs": 129,
+      "timed": 120,
+      "warmups": 8,
+      "observations": 0,
+      "rollback": 1,
+      "jobs": {
+        "mysql": {
+          "training": "original",
+          "selected": "original",
+          "breakEven": null
+        }
+      },
+      "suiteCalls": {
+        "equalizeWhitespace": 38980,
+        "isMultiline": 2373
+      }
+    }
+  },
+  "independentCosts": {
+    "typedoc": {
+      "controlSamples": 611,
+      "captured": 3,
+      "files": 40,
+      "breakEven": {
+        "includes": {
+          "fixed": {
+            "original": null
+          },
+          "adaptive": {
+            "original": null
+          }
+        },
+        "repair": {
+          "js": {
+            "original": 7252334
+          },
+          "fixed": {
+            "original": 22331023,
+            "js": 258924576
+          },
+          "adaptive": {
+            "original": 23805312,
+            "js": null
+          },
+          "workload": {
+            "original": 21969972,
+            "js": 248221887
+          }
+        }
+      }
+    },
+    "sql": {
+      "controlSamples": 285,
+      "captured": 3,
+      "files": 3,
+      "breakEven": {
+        "mysql": {
+          "fixed": {
+            "original": null
+          },
+          "adaptive": {
+            "original": null
+          }
+        }
+      }
+    }
+  },
+  "exampleCosts": {
+    "schema": "rustbucket/costs-v1",
+    "days": 365,
+    "engineeringUsdPerHour": 100,
+    "computeUsdPerHour": 0.5,
+    "realizableFraction": 0.75,
+    "volumeFloor": 0.8,
+    "representative": false,
+    "outputsReviewed": false,
+    "native": {
+      "implementationHours": 16,
+      "reviewHours": 4,
+      "rolloutHours": 4,
+      "maintenanceHoursPerMonth": 1,
+      "oneTimeUsd": 0,
+      "monthlyUsd": 0
+    },
+    "js": {
+      "implementationHours": 4,
+      "reviewHours": 2,
+      "rolloutHours": 2,
+      "maintenanceHoursPerMonth": 0.25,
+      "oneTimeUsd": 0,
+      "monthlyUsd": 0
+    }
+  },
+  "commands": [
+    "git status -sb",
+    "git rev-parse HEAD",
+    "uname -a",
+    "pmset -g batt",
+    "pmset -g therm",
+    "node -v",
+    "npm -v",
+    "rustc -V",
+    "python3 -V",
+    "mkdir -p work/g616 qualification/economics examples/migration/economics",
+    "python3 qualification/strategy/check.py work/g615/portable work/g610 >work/g616/prior.json && cmp work/g616/prior.json work/g615/independent.json",
+    "set -e",
+    "npx prettier --write distribution/implement/cli.mjs",
+    "mktemp -d /private/tmp/rbe-XXXXXX >work/g616/short",
+    "root=$(cat work/g616/short)",
+    "prior=$(cat work/g615/short)",
+    "cp -cR \"$prior/base\" \"$root/base\"",
+    "cp -cR \"$root/base\" \"$root/app\"",
+    "cp -cR \"$prior/sqlbase\" \"$root/sqlbase\"",
+    "cp -cR \"$root/sqlbase\" \"$root/sqlapp\"",
+    "cp \"$prior\"/{distance-apply-tests.json,sqlbase.json,baseline.json} \"$root/\"",
+    "tool=distribution/implement/cli.mjs",
+    "node \"$tool\" check-environment >work/g616/host.json",
+    "if node \"$tool\" qualify-controlled qualification/strategy/sql.mjs \"$root\" \"$root/rejected\" \"$(node -p \"require('./work/g616/host.json').reading.target\")\" --dedicated >work/g616/preflight.log 2>&1; then exit 1;fi",
+    "grep 'controlled environment rejected' work/g616/preflight.log",
+    "test ! -e \"$root/rejected\"",
+    "set -e",
+    "export DOC_BIN=\"$(sed -n 's/^Fresh installation //p' work/g614/install.log)/node_modules/.bin\" SQL_BIN=\"$PWD/work/g613/manager/node_modules/.bin\"",
+    "root=$(cat work/g616/short)",
+    "for key in sql typedoc;do",
+    "caffeinate -i node distribution/implement/cli.mjs qualify \"qualification/strategy/$key.mjs\" \"$root\" \"$root/$key\" >\"$root/$key.json\" 2>\"work/g616/$key.log\" || { tail -10 \"work/g616/$key.log\";exit 1; }",
+    "cat \"$root/$key.json\"",
+    "done",
+    "npx prettier --check distribution/implement/*.mjs distribution/{pack,verify}.mjs qualification/economics/*.mjs examples/migration/economics/costs.json",
+    "node --test qualification/economics/*.test.mjs",
+    "set -e",
+    "root=$(cat work/g616/short)",
+    "python3 qualification/strategy/check.py \"$root\" work/g610 >work/g616/independent.json",
+    "cat work/g616/independent.json",
+    "node qualification/strategy/negative.mjs \"$root/typedoc/evidence.json\" work/g616 >work/g616/negative.json",
+    "node qualification/economics/rehearse.mjs \"$root\"",
+    "root=$(cat work/g616/short)",
+    "python3 qualification/economics/check.py \"$root\" examples/migration/economics/costs.json >work/g616/economics.json && cat work/g616/economics.json",
+    "node qualification/economics/negative.mjs \"$(cat work/g616/short)\" examples/migration/economics/costs.json >work/g616/rejected.json",
+    "export PATH=\"$PWD/../work/toolchains/k6-v2.4.0-macos-arm64:$PATH\"; caffeinate -i make verify test-bench test-report test-migration-scope >work/g616/check.log 2>&1; result=$?;tail -12 work/g616/check.log;exit $result",
+    "caffeinate -i make migration-qualification MIGRATION_PACKAGE=work/g616/release >work/g616/install.log 2>&1; result=$?;tail -8 work/g616/install.log|cut -c1-210;exit $result",
+    "set -e",
+    "consumer=$(sed -n 's/^Fresh installation //p' work/g616/install.log)",
+    "export PATH=\"$consumer/node_modules/.bin:$PATH\"",
+    "root=$(cat work/g616/short)",
+    "cost=examples/migration/economics/costs.json",
+    "cmp \"$cost\" \"$consumer/node_modules/@rustbucket/migration/$cost\"",
+    "for key in typedoc sql; do",
+    " d=\"$root/usage-$key\"",
+    " meta=\"$d/summary.json\"",
+    " pin=$(node -p \"require('$meta').receipt\")",
+    " rustbucket-implement audit-qualification \"$root/$key/evidence.json\" \"$pin\"",
+    " rustbucket-implement audit-profile \"$root/$key/profile.json\" \"$(node -p \"require('$root/$key/evidence.json').profile\")\"",
+    " rustbucket-implement audit-economics \"$d/economics.json\" \"$(node -p \"require('$meta').economics\")\" \"$root/$key/evidence.json\" \"$pin\" \"$d/session/capture.json\" \"$(node -p \"require('$meta').capture\")\" \"$cost\" \"$(node -p \"require('$meta').costs\")\"",
+    "done",
+    "rustbucket-implement check-environment",
+    "set -e",
+    "consumer=$(sed -n 's/^Fresh installation //p' work/g616/install.log)",
+    "export PATH=\"$consumer/node_modules/.bin:$PATH\"",
+    "node qualification/economics/contention.mjs \"$(cat work/g616/short)\" >work/g616/contention.json",
+    "cat work/g616/contention.json",
+    "set -e",
+    "python3 work/g616/archive.py",
+    "python3 qualification/strategy/check.py work/g616/portable work/g610 >work/g616/offline.json",
+    "cmp work/g616/{independent,offline}.json",
+    "python3 qualification/economics/check.py work/g616/portable work/g616/portable/costs.json >work/g616/economics-replay.json",
+    "cmp work/g616/{economics,economics-replay}.json",
+    "python3 work/g616/deliver.py",
+    "set -e",
+    "repo=\"$PWD\"",
+    "scratch=$(mktemp -d /private/tmp/rb616-review-XXXXXX)",
+    "unzip -q ../outputs/RustBucket-G6.16-evidence.zip -d \"$scratch\"",
+    "(cd \"$scratch\" && python3 check.py . \"$repo/work/g610\" >replayed.json && cmp independent.json replayed.json && python3 check-economics.py . costs.json >cost-replay.json && cmp verification/economics.json cost-replay.json)",
+    "git diff --check",
+    "git status --short --branch |head -1",
+    "git rev-parse HEAD",
+    "git diff --stat HEAD -- spec services tests/contract",
+    "python3 - <<'PY'",
+    "from pathlib import Path",
+    "import json,hashlib,zipfile",
+    "gate=json.load(open('docs/evidence/migration-economics-v1-gate.json'))",
+    "for f,h in gate['artifacts'].items():",
+    " assert hashlib.sha256((Path('../outputs')/f).read_bytes()).hexdigest()==h",
+    "with zipfile.ZipFile('../outputs/RustBucket-G6.16-changes.zip') as z:",
+    " assert len(z.namelist())==gate['cumulativePending']",
+    " assert all(z.read(f)==Path(f).read_bytes() for f in z.namelist())",
+    "print('Replayed both applications and cost reports and verified artifact hashes and pending files')",
+    "PY"
+  ],
+  "notes": [
+    "Commands grouped by task in separate shells with pinned toolchain on PATH. Disposable originals and upstream receipts from previous qualification. Local work/g616 delivery scripts outside Git.",
+    "Apple M4 Pro Darwin arm64. Shell initially reported AC and discharging. Both exploratory qualifications recorded Battery. No thermal reading. Node 26.13.1 npm 11.20.0 Rust 1.100.0 Python 3.15.2. Controlled preflight stopped before application changes. No dedicated target supplied.",
+    "Early import collision fixed before qualification. Corrected a sparse unit fixture with an impossible duration. Sandbox denied uv_uptime, verified the original clock check with permission, switched to system monotonic ticks for sandbox compatibility, then repeated tests in both environments. No acceptance rule relaxed.",
+    "Independent offline replay uses inventories, deduplicated outputs and sealed aggregates. Live replay also checked original source bytes and private SQLite state. Rehearsal invocations are functional checks only. Their durations are not matched benchmarks. Only upstream include and SQL fixtures and constructed repair inputs were wrapped.",
+    "The price scenario is illustrative. No volume projection or production recommendation. Controlled Linux environment, operator consent, representative frequency observations and project costs remain outstanding. No Git history, service, remote or deployment changes."
+  ]
+}

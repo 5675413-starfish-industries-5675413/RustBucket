@@ -24,6 +24,37 @@ The example's decision reasons apply only to these reviewed repository-authored
 clients. They are not a policy for automatically acknowledging another project's
 findings, nor independently maintained third-party application qualification.
 
+## Discover a project before assessment
+
+In the local 0.14.0 package use `rustbucket-assess discover PROJECT NEW_DIR`.
+From a built checkout use these commands with an original source tree.
+
+```sh
+make migration-discover MIGRATION_PROJECT=/absolute/project MIGRATION_DISCOVERY=work/inventory-01
+node -p "require('./work/inventory-01/report.json').report.inventory"
+```
+
+The sealed `rustbucket/discovery-v1` report suggests entries, sources,
+manifests and text lockfiles for the assessment configuration. It requires
+review and cannot authorize a build, handoff or cutover. Copy the reviewed
+inventory fields into a configuration, set its project path and supply
+the four project-specific checks described below. No scripts run. Discovery
+does not infer test commands or approval from a package manifest.
+
+The scan sorts JS/TS files (including tests), reads package main, module, bin
+and nested export hints, and looks for corresponding TypeScript sources
+under src. Zero or several candidates stay unresolved. When no hint exists
+a unique conventional entry may be suggested. Check generated output,
+workspace packages, declarations, ignored files and worker entries yourself.
+Symlinks, dot-prefixed entries, binary bun.lockb and directories named
+node_modules, dist, build, target, coverage, out and vendor are skipped
+and listed. Other resources must be explicitly added. Limits include
+10,000 visited entries, 500 paths per field and 1,000 inventory paths.
+Choose a smaller component if these limits are exceeded. Use a fresh output
+directory outside the project. A discovery report is advisory only.
+Re-run discovery after source changes. The subsequent assessment hashes
+all selected inputs and is the first auditable verification step.
+
 ## Assess another project
 
 Copy and adapt the generated `command/assessment.json` or `http/assessment.json`.
@@ -65,16 +96,24 @@ The analyzer uses the already pinned Prettier 3.10.1 TypeScript parser through i
 TypeScript 7 package does not expose the older `createSourceFile` API. Parser,
 analyzer and supporting-verifier hashes are recorded; qualification tests cover
 imports, re-exports, CommonJS, import-equals, type imports, dynamic imports, JSX,
-worker/resource URLs and source locations. No new dependency or upstream code copy
-was required.
+worker/resource URLs and source locations. The 0.14.0 toolkit feeds this AST to the pinned
+`@typescript-eslint/scope-manager` 8.79.0 for lexical value references.
+The engine records the adapter hash and analyzer version and selected module
+hashes. For older live evidence use the original installed verifier at its
+original location. Reassess and review before using new handoffs.
 
 Resolution is deliberately limited to recognized literal references in the supplied
 inventory: exact relative paths, common JS-to-TS extensions and index files;
 Node builtins; and declared package names. Ambiguous/missing paths, dynamic imports
 and aliases remain findings. This does not execute bundler resolution, evaluate
 package exports, infer entry points exhaustively, type-check a call graph or inspect
-transitive/native dependency internals. Runtime/global references are lexical
-indicators; shadowed names can produce conservative findings. Actual build/test
+transitive/native dependency internals. The analyzer
+distinguishes local names, parameters and shadowed globals. It keeps ambient
+and type-only names visible at runtime use sites and recognizes simple const
+aliases, named Node createRequire factories and worker imports. A resolved
+binding does not determine an arbitrary value's behavior. Member calls,
+reassignment, closures, injected parameters and indirect aliases may still
+produce false positives or omissions. The coverage finding always remains. Actual build/test
 commands remain required even when parsing succeeds.
 
 All supplied JS/TS sources are scanned. Files without a recognized path from the

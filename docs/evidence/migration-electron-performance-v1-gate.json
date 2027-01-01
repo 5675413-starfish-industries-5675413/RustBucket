@@ -1,0 +1,402 @@
+{
+  "schema": "rustbucket/electron-performance-gate-v1",
+  "phase": "G6.7",
+  "localDate": "2026-12-29",
+  "scope": "Exploratory macOS arm64, battery, opt-in LosslessCut interval integration",
+  "decision": "retain-typescript",
+  "base": "c052b7fc7d5e4448c45e32c67b693b148a874edb",
+  "branch": "main",
+  "pendingFiles": 91,
+  "changesSinceG66": [
+    "Makefile",
+    "README.md",
+    "docs/MIGRATION_PRODUCT_PLAN.md",
+    "docs/evidence/migration-electron-performance-v1-gate.json",
+    "docs/evidence/migration-electron-performance-v1.svg",
+    "docs/migration-electron-performance-v1.md",
+    "docs/progress.md",
+    "qualification/electron/performance/audit.test.mjs",
+    "qualification/electron/performance/build.mjs",
+    "qualification/electron/performance/crosscheck.py",
+    "qualification/electron/performance/media.mjs",
+    "qualification/electron/performance/plan.json",
+    "qualification/electron/performance/plot.mjs",
+    "qualification/electron/performance/probe.ts",
+    "qualification/electron/performance/protocol.mjs",
+    "qualification/electron/performance/protocol.test.mjs",
+    "qualification/electron/performance/run.mjs"
+  ],
+  "commands": [
+    "make migration-electron-audit MIGRATION_ELECTRON=work/g66-final",
+    "node qualification/electron/performance/media.mjs work/g66-final work/g67/media",
+    "node qualification/electron/performance/build.mjs work/g66-final work/g67/diagnostic",
+    "node qualification/electron/performance/run.mjs pilot work/g67/ready-pilot work/g67/diagnostic work/g67/media",
+    "node qualification/electron/performance/run.mjs collect work/g67/adoption work/g67/diagnostic work/g67/media",
+    "make verify test-bench test-report test-migration-scope migration-binding-example MIGRATION_BINDING=work/g67/regression",
+    "make test-electron-performance migration-electron-profile-audit MIGRATION_ELECTRON_PROFILE=work/g67/extracted",
+    "node qualification/electron/performance/run.mjs audit work/g67/extracted/pilot",
+    "make migration-electron-profile-audit MIGRATION_ELECTRON_PROFILE=work/g67",
+    "node qualification/electron/performance/plot.mjs work/g67/adoption/report.json > docs/evidence/migration-electron-performance-v1.svg",
+    "node qualification/electron/performance/plot.mjs work/g67/extracted/adoption/report.json >work/g67/paired.svg",
+    "cmp work/g67/paired.svg docs/evidence/migration-electron-performance-v1.svg",
+    "git diff --check",
+    "git diff --exit-code -- services spec storage tests/verification qualification/json-server"
+  ],
+  "checks": {
+    "upstreamPerRoute": 167,
+    "typescriptBuild": true,
+    "localSignatureVerified": true,
+    "regression": {
+      "node": 417,
+      "rust": 11,
+      "python": 72
+    },
+    "protocol": 17,
+    "diskAudit": 8,
+    "independentRecalculation": "Python from indexed raw rows",
+    "frozenServiceDiff": "empty",
+    "pilotPairsExcluded": 1,
+    "matchedPairs": 12,
+    "acceptedInterruptions": 0,
+    "measuredJobs": 216,
+    "warmupJobs": 72,
+    "postDisableJobs": 24,
+    "measuredReplays": 72,
+    "measuredNativeMediaCalls": 46188,
+    "measuredNativeReplayCalls": 147456,
+    "skips": 0
+  },
+  "evidence": {
+    "archive": "RustBucket-G6.7-evidence.zip",
+    "sha256": "51b6d46a59c7790339347b71b06444c203ea50bce938010262ff01cf9c8ea8da",
+    "index": "8b924fe995c40d6a420c4e37b2c5f4d045735882f2c87818c4c0ec52bfde3095",
+    "report": "d584fcef76bfde87961803d6c3ad1344218a9a9acc3139efb58c19e33caafb09",
+    "manifest": "af1cfc8106209e532bbacdd214ce5b2ed937e0c7343839a9942d964df0a3dc4b",
+    "pilotIndex": "6b701428de377c26adc15083f3d85d9b0c342aa2ce500cba282d6e46b6641899",
+    "pilotReport": "a635834953f1a565df386b21b3d19210ab1207308edaa81dbf6e298e1af8baf1",
+    "chart": "be8bf6ab17269b70cd49e67a705bdf983e8d0f00fbf6597ba7c176bc8e1ce90b",
+    "artifacts": {
+      "app.asar": "9a9fede2710a7fab3acf665b8899babefa175f276956b90de61e4e368e399d46",
+      "rustbucket/native.node": "61f87a70077010b5c824108f1359210251fd226526a18009d33a318baad18dbc",
+      "ffmpeg": "334dd65685b464f444d5c35404654973a3062347c749284457862b3b3c728f2c",
+      "ffprobe": "cd66e5c49c01a9634dd05b7ab796caebbfa0484a24dbeca425656b85ee854c4f"
+    },
+    "tools": {
+      "plan.json": "f69f2af1f5149af2bc716945a58656c76b5ae55d5ec534150f5159c2a24d88c0",
+      "probe.ts": "8c7b65f915fc38cf4e72c961a9bdf5d64e1be9fd9defe8142a2979ce7a61ffdd",
+      "protocol.mjs": "b3f447a97a755330035fef7bf737a2487f4328709c99f51afc090357922cc9d4",
+      "run.mjs": "e708a77dfd5782edaacf512039fc3dfc6638c39ca5693f76b807f11495231ed5",
+      "build.mjs": "5b3df062d236d1293ab68c93c42ffb4781de705aba4b497e55228245817f3717",
+      "media.mjs": "f87ee6de8b276693a89a377d2ba860135be51eb346558d28ee92bf59d172646d",
+      "../package.mjs": "e2b0f8e58e84e6d795e4ac210d250c8132ec2416c2ebd88d9f49cae7ca6742d7"
+    },
+    "upstreamTests": {
+      "typescript": {
+        "passed": 167,
+        "sha256": "70a2e5cac10770ed1e253b0f3feefc4e93f717deae28fc27555cbeabb5f115f8"
+      },
+      "rust": {
+        "passed": 167,
+        "sha256": "86995657257c608fc2ff471ccd7aed62da64ba293433fb57f84a9b3ebb7e5d74"
+      }
+    },
+    "media": "731e309cf6fccdba58ed60bc67eecbc4353c32ecc50467df28d52f6db1d666f3",
+    "segmentHashes": {
+      "meeting": "0157b5acea144c251c91c7f2536fde8be814ea56c1b7ea607fc5a8b8dfe32411",
+      "speech": "4abb5dbc1c2850e1a131883ffa4b9234ed44d8a8121dfba8fb10c6eb4763d7d1",
+      "dense": "287d6e87556c3ee3553143446c8a189d25d50c49ba878d4a9fc4419064945d96"
+    }
+  },
+  "host": {
+    "hardware": "machdep.cpu.brand_string: Apple M4 Pro\nhw.ncpu: 14\nhw.memsize: 51539607552",
+    "os": "ProductName:\t\tmacOS\nProductVersion:\t\t26.6.2\nBuildVersion:\t\t25G83",
+    "node": "v26.13.1",
+    "electron": "45.0.0",
+    "embeddedNode": "24.22.0",
+    "batteryPercent": [
+      67,
+      66
+    ],
+    "powerMode": 0
+  },
+  "metrics": {
+    "meeting": {
+      "ms": {
+        "ts": 164.685604,
+        "rust": 165.43427099999985,
+        "paired": 1.0053426948950968,
+        "range": [
+          0.9355480121695193,
+          1.0675599598923364
+        ],
+        "wins": 5,
+        "p95ts": 176.67220799999996,
+        "p95rust": 179.12195800000018
+      },
+      "mainCpu": {
+        "ts": 5.2125,
+        "rust": 5.4295,
+        "paired": 1.0505106912199897,
+        "range": [
+          0.7816533497234173,
+          1.3277511961722488
+        ],
+        "wins": 2,
+        "p95ts": 6.508,
+        "p95rust": 6.67
+      },
+      "ffCpu": {
+        "ts": 1370,
+        "rust": 1369,
+        "paired": 0.9985380085710316,
+        "range": [
+          0.9735336194563661,
+          1.013868613138686
+        ],
+        "wins": 7,
+        "p95ts": 1398.0000000000002,
+        "p95rust": 1389
+      },
+      "cpu": {
+        "ts": 1375.0549999999998,
+        "rust": 1374.479,
+        "paired": 0.998808870868503,
+        "range": [
+          0.9725358003509734,
+          1.0147647815059568
+        ],
+        "wins": 7,
+        "p95ts": 1404.665,
+        "p95rust": 1395.921
+      },
+      "rss": {
+        "ts": 208.7109375,
+        "rust": 211.578125,
+        "paired": 1.0137396123057902,
+        "range": [
+          1.011985916548056,
+          1.0186377245508982
+        ],
+        "wins": 0,
+        "p95ts": 209.421875,
+        "p95rust": 217.078125
+      },
+      "timer": {
+        "p95ts": 1.5051250000001346,
+        "p95rust": 1.3876250000002983
+      },
+      "screen": false
+    },
+    "speech": {
+      "ms": {
+        "ts": 172.30354199999988,
+        "rust": 173.34185399999978,
+        "paired": 1.0073776468525086,
+        "range": [
+          0.9183779258698704,
+          1.0505002488538149
+        ],
+        "wins": 5,
+        "p95ts": 181.9789579999997,
+        "p95rust": 189.30295900000056
+      },
+      "mainCpu": {
+        "ts": 5.88,
+        "rust": 6.1850000000000005,
+        "paired": 1.0121403874757786,
+        "range": [
+          0.90574749243751,
+          1.3150388156706987
+        ],
+        "wins": 6,
+        "p95ts": 7.083,
+        "p95rust": 8.276
+      },
+      "ffCpu": {
+        "ts": 719.5,
+        "rust": 718,
+        "paired": 0.9993017001914787,
+        "range": [
+          0.9344919786096259,
+          1.0322128851540617
+        ],
+        "wins": 6,
+        "p95ts": 749,
+        "p95rust": 757
+      },
+      "cpu": {
+        "ts": 725.398,
+        "rust": 723.8299999999999,
+        "paired": 0.999178655718207,
+        "range": [
+          0.9336330229499852,
+          1.0335157185691144
+        ],
+        "wins": 6,
+        "p95ts": 755.664,
+        "p95rust": 765.098
+      },
+      "rss": {
+        "ts": 208.7890625,
+        "rust": 211.7421875,
+        "paired": 1.0148650172935565,
+        "range": [
+          1.0113023952095808,
+          1.0169060442848594
+        ],
+        "wins": 0,
+        "p95ts": 209.484375,
+        "p95rust": 216.984375
+      },
+      "timer": {
+        "p95ts": 1.4712500000000546,
+        "p95rust": 1.5905000000002474
+      },
+      "screen": false
+    },
+    "dense": {
+      "ms": {
+        "ts": 292.10193700000013,
+        "rust": 292.55025,
+        "paired": 1.005248099534736,
+        "range": [
+          0.8862307572024336,
+          1.0644313381584911
+        ],
+        "wins": 5,
+        "p95ts": 334.10208299999977,
+        "p95rust": 312.63270799999964
+      },
+      "mainCpu": {
+        "ts": 68.5055,
+        "rust": 76.0175,
+        "paired": 1.1047140776605822,
+        "range": [
+          0.9532630414839205,
+          1.1833031120546047
+        ],
+        "wins": 1,
+        "p95ts": 79.573,
+        "p95rust": 97.992
+      },
+      "ffCpu": {
+        "ts": 1047.5,
+        "rust": 1046.5,
+        "paired": 1.005849432241915,
+        "range": [
+          0.8962025316455696,
+          1.0495710200190658
+        ],
+        "wins": 6,
+        "p95ts": 1185,
+        "p95rust": 1108
+      },
+      "cpu": {
+        "ts": 1116.0230000000001,
+        "rust": 1129.7505,
+        "paired": 1.0170852864729976,
+        "range": [
+          0.9087715774415553,
+          1.0639612189109742
+        ],
+        "wins": 4,
+        "p95ts": 1264.573,
+        "p95rust": 1197.472
+      },
+      "rss": {
+        "ts": 208.8671875,
+        "rust": 212.0859375,
+        "paired": 1.0149287251832946,
+        "range": [
+          1.013988629563136,
+          1.017894579215334
+        ],
+        "wins": 0,
+        "p95ts": 209.46875,
+        "p95rust": 217.03125
+      },
+      "timer": {
+        "p95ts": 1.139791999999943,
+        "p95rust": 1.1168339999994714
+      },
+      "screen": false
+    },
+    "replay": {
+      "ms": {
+        "ts": 0.249707999999373,
+        "rust": 6.920250000000124,
+        "paired": 27.574461183683525,
+        "range": [
+          24.629836456424247,
+          30.924065907932174
+        ],
+        "wins": 0,
+        "p95ts": 0.4731659999997646,
+        "p95rust": 7.887541000000056
+      },
+      "mainCpu": {
+        "ts": 0.3885,
+        "rust": 6.9365000000000006,
+        "paired": 17.925591135268554,
+        "range": [
+          15.807017543859649,
+          21.447976878612717
+        ],
+        "wins": 0,
+        "p95ts": 0.513,
+        "p95rust": 7.999
+      }
+    }
+  },
+  "excluded": {
+    "campaign": {
+      "time": "2026-12-30T01:12:34.323Z",
+      "error": "1-typescript failed\n\nnull !== 0\n"
+    },
+    "complete": {
+      "time": "2026-12-30T01:21:21.686Z",
+      "error": "5-0-rust failed SIGTERM\n\nnull !== 0\n"
+    },
+    "control-pilot": {
+      "time": "2026-12-30T07:00:30.372Z",
+      "error": "0-0-typescript failed SIGKILL\n\nnull !== 0\n"
+    },
+    "matched": {
+      "time": "2026-12-30T01:15:57.825Z",
+      "error": "0-typescript failed 1\n\n1 !== 0\n"
+    },
+    "pilot": {
+      "time": "2026-12-30T01:11:26.509Z",
+      "error": "0-typescript failed\n\n1 !== 0\n"
+    },
+    "pilot3": {
+      "time": "2026-12-30T01:14:37.505Z",
+      "error": "0-rust failed 1\n\n1 !== 0\n"
+    },
+    "qualified": {
+      "time": "2026-12-30T01:20:19.439Z",
+      "error": "Expected values to be strictly equal:\n\n0 !== 1\n"
+    },
+    "series": {
+      "time": "2026-12-30T01:16:43.084Z",
+      "error": "2-rust failed 1\n\n1 !== 0\n"
+    },
+    "signal-pilot": {
+      "time": "2026-12-30T01:17:57.042Z",
+      "error": "Expected values to be strictly equal:\n\n0 !== 1\n"
+    },
+    "verified-pilot": {
+      "time": "2026-12-30T06:58:42.518Z",
+      "error": "0-0-typescript failed SIGKILL\n\nnull !== 0\n"
+    }
+  },
+  "development": "Initial probe type check corrected. Earlier builds candidate and background superseded. Successful pilot2, hidden-pilot and pilot-final excluded. Window restoration disabled per invocation after a modal startup block. SIGTERM sender unknown. Retain prior attempts locally.",
+  "limitations": [
+    "Hidden renderer and warm jobs only",
+    "Single laptop without controlled thermals or AC",
+    "Edited recordings plus synthetic stress and replay",
+    "Main-process and FFmpeg CPU only, sampled main RSS and timer proxy",
+    "No production cutover, publication or Git history change"
+  ],
+  "next": "Keep TypeScript. Profile representative longer projects before any bounded batch experiment and repeat G6.6 and G6.7 if the boundary changes."
+}

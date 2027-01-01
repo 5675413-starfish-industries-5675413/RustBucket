@@ -1,0 +1,49 @@
+use crate::model::{Input, Output};
+
+fn space(c: char) -> bool {
+    matches!(c, '\u{9}'..='\u{d}' | ' ' | '\u{a0}' | '\u{1680}' | '\u{2000}'..='\u{200a}' | '\u{2028}' | '\u{2029}' | '\u{202f}' | '\u{205f}' | '\u{3000}' | '\u{feff}')
+}
+
+pub fn run(input: Input) -> Result<Output, String> {
+    if input.text.len() > 1_048_576 {
+        return Err("text domain".into());
+    }
+    let lines = || {
+        input.text.split_inclusive('\n').map(|s| {
+            if let Some(t) = s.strip_suffix('\n') {
+                t.strip_suffix('\r').unwrap_or(t)
+            } else {
+                s
+            }
+        })
+    };
+    let mut start = None;
+    let mut end = 0;
+    let mut indent = usize::MAX;
+    let mut pending_space = false;
+    for (i, line) in lines().enumerate() {
+        let prefix = line.chars().take_while(|&c| space(c)).count();
+        if line.chars().all(space) {
+            if start.is_some() && !line.is_empty() {
+                pending_space = true;
+            }
+        } else {
+            start.get_or_insert(i);
+            end = i;
+            // A nonempty blank internal line makes JS search return -1.
+            // substring clamps that minimum to zero.
+            indent = if pending_space { 0 } else { indent.min(prefix) };
+        }
+    }
+    let mut value = String::with_capacity(input.text.len());
+    if let Some(first) = start {
+        for (i, line) in lines().enumerate().take(end + 1).skip(first) {
+            if i != first {
+                value.push('\n');
+            }
+            // All ECMAScript whitespace is one UTF-16 unit.
+            value.extend(line.chars().skip(indent));
+        }
+    }
+    Ok(Output { value })
+}

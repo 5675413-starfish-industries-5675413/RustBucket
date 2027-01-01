@@ -1,0 +1,233 @@
+{
+  "schema": "rustbucket/opportunity-gate-v1",
+  "date": "2026-12-30",
+  "scope": "Local macOS arm64 exploratory qualification, battery 54% to 53%, thermals uncontrolled. No rollout or history changes.",
+  "toolkit": {
+    "version": "0.6.0",
+    "file": "rustbucket-migration-0.6.0.tgz",
+    "sha256": "58dcdb8bfbe55baa9b0d70d9fe8fab73c106f8a4db25f860492e0dff36729e82",
+    "integrity": "sha512-CfouyAFKJecJrNUHD7et5b7YHplnE2rVF+dR5k1Z4bY8OghDbxqoJ6SAl0KyhL/J+8kriyf3BzIDoEZ9vfb/IQ==",
+    "commands": [
+      "rustbucket-command",
+      "rustbucket-http",
+      "rustbucket-assess",
+      "rustbucket-adopt",
+      "rustbucket-qualify",
+      "rustbucket-bind",
+      "rustbucket-decide",
+      "rustbucket-opportunities"
+    ]
+  },
+  "evidence": {
+    "archive": "RustBucket-G6.9-evidence.zip",
+    "sha256": "83432977b68e4a5898ff51d10b47d53140240c9d4e24d3ccd71db02575795a02",
+    "series": {
+      "readings": {
+        "scan": {
+          "candidates": 17,
+          "indexSha256": "4614bc4ed01406b41cbcb81708a61ee22a1a56a2c5c958bd82658e0516183c2b"
+        },
+        "blind": {
+          "status": "audited",
+          "indexSha256": "c60dc8c5ffdd7c54fd707ff4f92a4503d7847dafbbe76d3d902c8a2806181a17",
+          "observed": 2,
+          "plans": [
+            "fn-534cb8a286ebf2e0"
+          ],
+          "ready": []
+        },
+        "profile": {
+          "status": "audited",
+          "indexSha256": "d9cc03d5ac1c05bb925a4353c1b2883421fec33d750252a68093772241742afd",
+          "observed": 2,
+          "plans": [
+            "fn-534cb8a286ebf2e0"
+          ],
+          "ready": [
+            "fn-534cb8a286ebf2e0"
+          ]
+        },
+        "decision": {
+          "schema": "rustbucket/opportunity-decision-v1",
+          "profile": "d9cc03d5ac1c05bb925a4353c1b2883421fec33d750252a68093772241742afd",
+          "candidate": "fn-534cb8a286ebf2e0",
+          "status": "audited",
+          "component": "fn-534cb8a286ebf2e0",
+          "blocks": 12,
+          "launches": 72,
+          "decision": {
+            "action": "retain-typescript",
+            "reason": "no-material-gain",
+            "strategy": "original"
+          },
+          "indexSha256": "a1b0815a151877ada9189831c84c7ad5e222d84657038b0ff9a9d4b31eaafea5"
+        }
+      },
+      "filter": {
+        "scan": {
+          "candidates": 12,
+          "indexSha256": "0fa91336aa8f6769b9c1c24bcce5b2ee44f364a78dde6365981e711d21a8f062"
+        },
+        "blind": {
+          "status": "audited",
+          "indexSha256": "438517f7f81d8d615eeb16348b99a67dc38174c10477d250361521677d4ffbb4",
+          "observed": 5,
+          "plans": [
+            "fn-996dc96f2405236d"
+          ],
+          "ready": []
+        },
+        "profile": {
+          "status": "audited",
+          "indexSha256": "156c4306a3d622729a031c9d6cdb5159fc21e7515e2e6499ae6f0b537cd92fb9",
+          "observed": 5,
+          "plans": [
+            "fn-996dc96f2405236d"
+          ],
+          "ready": [
+            "fn-996dc96f2405236d"
+          ]
+        },
+        "decision": {
+          "schema": "rustbucket/opportunity-decision-v1",
+          "profile": "156c4306a3d622729a031c9d6cdb5159fc21e7515e2e6499ae6f0b537cd92fb9",
+          "candidate": "fn-996dc96f2405236d",
+          "status": "audited",
+          "component": "fn-996dc96f2405236d",
+          "blocks": 12,
+          "launches": 24,
+          "decision": {
+            "action": "optimize-typescript",
+            "reason": "verified-typescript-gain",
+            "strategy": "optimized"
+          },
+          "indexSha256": "91eef52ddacda509df6b359092e34471b20151d06a9dc09f550549d17b350d0b"
+        }
+      },
+      "installed": {
+        "profile": {
+          "status": "audited",
+          "indexSha256": "5521bdefdacf8789846bcb51062ea597b23a899fe92a1ba5b71a0750c0960b0b",
+          "observed": 2,
+          "plans": [
+            "fn-534cb8a286ebf2e0"
+          ],
+          "ready": [
+            "fn-534cb8a286ebf2e0"
+          ]
+        },
+        "decision": {
+          "schema": "rustbucket/opportunity-decision-v1",
+          "profile": "5521bdefdacf8789846bcb51062ea597b23a899fe92a1ba5b71a0750c0960b0b",
+          "candidate": "fn-534cb8a286ebf2e0",
+          "status": "audited",
+          "component": "fn-534cb8a286ebf2e0",
+          "blocks": 12,
+          "launches": 72,
+          "decision": {
+            "action": "retain-typescript",
+            "reason": "no-material-gain",
+            "strategy": "original"
+          },
+          "indexSha256": "1d3773534c82b5db88d4e2505d46a166919f5428344ef148259e9555512e00ad"
+        }
+      }
+    }
+  },
+  "offlineCommands": [
+    "node distribution/opportunity/cli.mjs audit work/g69/extracted/readings/discovery c60dc8c5ffdd7c54fd707ff4f92a4503d7847dafbbe76d3d902c8a2806181a17",
+    "python3 qualification/opportunity/crosscheck.py work/g69/extracted/readings/discovery c60dc8c5ffdd7c54fd707ff4f92a4503d7847dafbbe76d3d902c8a2806181a17",
+    "node distribution/opportunity/cli.mjs audit work/g69/extracted/readings/profile d9cc03d5ac1c05bb925a4353c1b2883421fec33d750252a68093772241742afd",
+    "python3 qualification/opportunity/crosscheck.py work/g69/extracted/readings/profile d9cc03d5ac1c05bb925a4353c1b2883421fec33d750252a68093772241742afd",
+    "node distribution/opportunity/cli.mjs link work/g69/extracted/readings/profile d9cc03d5ac1c05bb925a4353c1b2883421fec33d750252a68093772241742afd fn-534cb8a286ebf2e0 work/g69/extracted/readings/check/evidence a1b0815a151877ada9189831c84c7ad5e222d84657038b0ff9a9d4b31eaafea5",
+    "python3 qualification/decision/crosscheck.py work/g69/extracted/readings/check/evidence a1b0815a151877ada9189831c84c7ad5e222d84657038b0ff9a9d4b31eaafea5",
+    "node distribution/opportunity/cli.mjs audit work/g69/extracted/filter/discovery 438517f7f81d8d615eeb16348b99a67dc38174c10477d250361521677d4ffbb4",
+    "python3 qualification/opportunity/crosscheck.py work/g69/extracted/filter/discovery 438517f7f81d8d615eeb16348b99a67dc38174c10477d250361521677d4ffbb4",
+    "node distribution/opportunity/cli.mjs audit work/g69/extracted/filter/profile 156c4306a3d622729a031c9d6cdb5159fc21e7515e2e6499ae6f0b537cd92fb9",
+    "python3 qualification/opportunity/crosscheck.py work/g69/extracted/filter/profile 156c4306a3d622729a031c9d6cdb5159fc21e7515e2e6499ae6f0b537cd92fb9",
+    "node distribution/opportunity/cli.mjs link work/g69/extracted/filter/profile 156c4306a3d622729a031c9d6cdb5159fc21e7515e2e6499ae6f0b537cd92fb9 fn-996dc96f2405236d work/g69/extracted/filter/check/evidence 91eef52ddacda509df6b359092e34471b20151d06a9dc09f550549d17b350d0b",
+    "python3 qualification/decision/crosscheck.py work/g69/extracted/filter/check/evidence 91eef52ddacda509df6b359092e34471b20151d06a9dc09f550549d17b350d0b",
+    "node distribution/opportunity/cli.mjs audit work/g69/extracted/installed/profile 5521bdefdacf8789846bcb51062ea597b23a899fe92a1ba5b71a0750c0960b0b",
+    "python3 qualification/opportunity/crosscheck.py work/g69/extracted/installed/profile 5521bdefdacf8789846bcb51062ea597b23a899fe92a1ba5b71a0750c0960b0b",
+    "node distribution/opportunity/cli.mjs link work/g69/extracted/installed/profile 5521bdefdacf8789846bcb51062ea597b23a899fe92a1ba5b71a0750c0960b0b fn-534cb8a286ebf2e0 work/g69/extracted/installed/check/evidence 1d3773534c82b5db88d4e2505d46a166919f5428344ef148259e9555512e00ad",
+    "python3 qualification/decision/crosscheck.py work/g69/extracted/installed/check/evidence 1d3773534c82b5db88d4e2505d46a166919f5428344ef148259e9555512e00ad"
+  ],
+  "base": "c052b7fc7d5e4448c45e32c67b693b148a874edb",
+  "branch": "main",
+  "changedSinceG68": [
+    "Makefile",
+    "README.md",
+    "distribution/README.md",
+    "distribution/opportunity/cli.mjs",
+    "distribution/opportunity/probe.rs",
+    "distribution/opportunity/probe.ts",
+    "distribution/opportunity/rank.mjs",
+    "distribution/opportunity/scan.mjs",
+    "distribution/opportunity/worker.mjs",
+    "distribution/pack.mjs",
+    "distribution/package-lock.json",
+    "distribution/package.json",
+    "distribution/verify.mjs",
+    "docs/MIGRATION_PRODUCT_PLAN.md",
+    "docs/evidence/migration-opportunity-v1-gate.json",
+    "docs/migration-assessment-v1.md",
+    "docs/migration-binding-v1.md",
+    "docs/migration-decision-v1.md",
+    "docs/migration-native-v1.md",
+    "docs/migration-opportunity-results-v1.md",
+    "docs/migration-opportunity-v1.md",
+    "docs/migration-qualification-v1.md",
+    "docs/progress.md",
+    "examples/migration/opportunity/setup.mjs",
+    "qualification/opportunity/cli.test.mjs",
+    "qualification/opportunity/crosscheck.py",
+    "qualification/opportunity/rank.test.mjs",
+    "qualification/opportunity/verify.mjs",
+    "scripts/migration/discovery.ts"
+  ],
+  "cumulativePending": 120,
+  "checks": {
+    "node": 471,
+    "python": 72,
+    "rust": 11,
+    "opportunityTestsIncluded": 13,
+    "skipped": 0,
+    "profilePreviewsWithoutTargets": 2,
+    "linkedDeliveryLaunches": 96,
+    "timedDeliveryJobs": 49920,
+    "installedLinkedLaunches": 72,
+    "preservedJsonServer": {
+      "official": 127,
+      "nested": 2,
+      "differential": 10206,
+      "rollback": "passed"
+    },
+    "mismatchedProfileSameCandidate": "rejected",
+    "independentProfileAndDecisionCrosschecks": "passed after extraction",
+    "remoteCI": "not run"
+  },
+  "commands": [
+    "npm run build",
+    "node --test qualification/opportunity/*.test.mjs",
+    "node distribution/opportunity/cli.mjs scan work/g69/readings work/g69/static",
+    "make migration-opportunity-example MIGRATION_BINDING=work/g69/example-binding MIGRATION_OPPORTUNITY=work/g69/delivery",
+    "caffeinate -i node qualification/opportunity/verify.mjs readings work/g69/example-binding work/g69/delivery/calibration work/g69/sensors-final",
+    "caffeinate -i node qualification/opportunity/verify.mjs filter work/g68/filter work/g69/delivery/calibration work/g69/filter-final",
+    "caffeinate -i make migration-qualification MIGRATION_PACKAGE=work/g69/package",
+    "caffeinate -i make verify test-bench test-report test-migration-scope",
+    "git diff --check",
+    "git diff --exit-code -- services spec storage tests/verification qualification/json-server",
+    "npx prettier --check \"distribution/opportunity/*.{ts,mjs}\" \"distribution/*.mjs\" \"examples/migration/opportunity/*.mjs\" \"qualification/opportunity/*.mjs\""
+  ],
+  "exclusions": [
+    "Relative path in test-r-bench rejected during staging. Canonicalized the staged root and repeated the pilot.",
+    "First example timed out in calibration after a host clock discontinuity. Private diagnostics remain at work/g69/delivery/readings/profile/invalid.json. No prior samples included.",
+    "Fresh install, development pilots and standalone guide smoke are excluded from deployment recommendations."
+  ],
+  "limitations": [
+    "Each project had one eligible hot export. Additional ordering and recursion exercised by deterministic unit tests.",
+    "Node V8 main isolate only. No automatic source-map attribution, transitive purity proof or generation of independent oracles.",
+    "Numeric echo scenarios are illustrative. Exact routing and setup differences require application validation."
+  ],
+  "next": "Verify ranking and generated benchmarks on a larger independent project with several eligible exports."
+}

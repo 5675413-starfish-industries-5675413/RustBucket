@@ -1,0 +1,362 @@
+{
+  "phase": "G6.1 and G6.2",
+  "status": "local correctness passed, retain TypeScript",
+  "scope": "exploratory synthetic synchronous Service.find, JSON Server 89a34a44b7a6a5311dc84f3b8a1b8b45c0905aea",
+  "parentCommit": "c052b7fc7d5e4448c45e32c67b693b148a874edb",
+  "host": {
+    "node": "v26.13.1",
+    "os": "darwin",
+    "release": "25.6.0",
+    "cpu": "Apple M4 Pro",
+    "arch": "arm64"
+  },
+  "start": "2026-12-28T21:22:49.750Z",
+  "end": "2026-12-28T21:23:03.335Z",
+  "changedFiles": [
+    ".github/workflows/ci.yml",
+    "Makefile",
+    "README.md",
+    "docs/MIGRATION_PRODUCT_PLAN.md",
+    "docs/evidence/migration-performance-v1-gate.json",
+    "docs/migration-performance-v1.md",
+    "docs/progress.md",
+    "qualification/performance/filter/edges.mjs",
+    "qualification/performance/filter/enable.mjs",
+    "qualification/performance/filter/lib.rs",
+    "qualification/performance/filter/matcher.mjs",
+    "qualification/performance/filter/plan.ts",
+    "qualification/performance/measure.mjs",
+    "qualification/performance/protocol.mjs",
+    "qualification/performance/protocol.test.mjs",
+    "qualification/performance/qualify.mjs",
+    "qualification/performance/run.mjs"
+  ],
+  "codeSha256": {
+    ".github/workflows/ci.yml": "7d4346e42b2c74f10f7ee657b695833046ddac12b2c7d36f432138fe2a9f96c7",
+    "Makefile": "65ba1af1c42cbde6ad0e6f0e3f3806ad9f9d12c3498a7cc98f4fe86fc3b7ff1c",
+    "qualification/performance/filter/edges.mjs": "c152545faffdfd0774f1a27d78e85cc6d47029f34c7f8b601809223a29ecca00",
+    "qualification/performance/filter/enable.mjs": "09246c118873a6356dee9aa16fb5bb8732c4cfb85b626c06c5aa743686f450a3",
+    "qualification/performance/filter/lib.rs": "edc4daa6380d035e473beecc7c7a6853dbbc84ee17a29e72b0b6f46dc2d831cf",
+    "qualification/performance/filter/matcher.mjs": "31231423f777f67096fd76c7815dd343a6deb97c7a9c2f19cdcc3e90072c5dd9",
+    "qualification/performance/filter/plan.ts": "743c1b62819aae59102a3fa9010bc7c1315eba0baf3faaa6985627b43f2b5f2d",
+    "qualification/performance/measure.mjs": "269178b8f812eabd48e1fae999db29c9295ed31a6fabd9cbd2719f8a254ab9e3",
+    "qualification/performance/protocol.mjs": "f63f9465c3bb3e6863bc2f24e8beea0ac4e53987195319ea87f43b79a349857f",
+    "qualification/performance/protocol.test.mjs": "f02ccf9df5992e70fbb14cd0f51f8c5733eea0ea983908f3f1d43c2803a9d2ee",
+    "qualification/performance/qualify.mjs": "0e3a6aa2bff3367bc31cead0738e04d9d7638d13791d0cd53a2f43b35b7d79cf",
+    "qualification/performance/run.mjs": "5a766ee266cca89a56a01dea55e41c73cda52be66d1b73fa941dd079259f7679"
+  },
+  "commands": [
+    "make test-migration-performance",
+    "make migration-profile migration-profile-audit MIGRATION_CONSUMER=\"$CONSUMER\" MIGRATION_PROFILE=work/g61-verified",
+    "make migration-compare MIGRATION_CONSUMER=\"$CONSUMER\" MIGRATION_PROFILE=work/g62-a",
+    "make migration-compare MIGRATION_CONSUMER=\"$CONSUMER\" MIGRATION_PROFILE=work/g62-b",
+    "make migration-compare MIGRATION_CONSUMER=\"$CONSUMER\" MIGRATION_PROFILE=work/g62-c",
+    "make migration-compare MIGRATION_CONSUMER=\"$CONSUMER\" MIGRATION_PROFILE=work/g62-verified",
+    "make migration-profile-audit MIGRATION_PROFILE=work/g62-verified",
+    "node dist/scripts/assess-migration.js audit work/g62-verified/batch/checked",
+    "node dist/scripts/assess-migration.js audit work/g62-verified/planned/checked",
+    "cargo clippy --manifest-path work/g62-verified/batch/app/bridge/native/Cargo.toml --locked --offline -- -D warnings",
+    "make verify test-bench test-report",
+    "git diff --check"
+  ],
+  "repositoryChecks": {
+    "node": 375,
+    "rust": 11,
+    "python": 72
+  },
+  "differentialRequestsPerTarget": 193,
+  "mutantsDetected": 6,
+  "gates": {
+    "planned": {
+      "variant": "planned",
+      "originalFiles": 33,
+      "tests": 129,
+      "scans": 10,
+      "batches": 0,
+      "direct": 10206,
+      "edges": {
+        "cases": 110,
+        "batches": 0
+      },
+      "http": 14,
+      "adoption": {
+        "requests": 6,
+        "patches": 3,
+        "rows": 3,
+        "failedEnable": "gate-rejected",
+        "rollback": "passed",
+        "digest": "fd1c38e5e2ec5a850466a92c90425a2a9e0acf2b9cf546d9c368cafb7eba6902"
+      }
+    },
+    "batch": {
+      "variant": "batch",
+      "originalFiles": 33,
+      "tests": 129,
+      "scans": 10,
+      "batches": 5,
+      "direct": 10206,
+      "edges": {
+        "cases": 110,
+        "batches": 130
+      },
+      "http": 14,
+      "adoption": {
+        "requests": 6,
+        "patches": 3,
+        "rows": 3,
+        "failedEnable": "gate-rejected",
+        "rollback": "passed",
+        "digest": "fd1c38e5e2ec5a850466a92c90425a2a9e0acf2b9cf546d9c368cafb7eba6902"
+      }
+    }
+  },
+  "variants": [
+    "original",
+    "native",
+    "planned",
+    "batch"
+  ],
+  "compiled": {
+    "original": {
+      "lib/service.js": "057a27ae8cdd30b38c0715ae475e86f9b812a9d24b8c02136d000e73a074d622",
+      "lib/matches-where.js": "3e78ad5801f9d2435592d89634028530661e87b775c2f362fcd95f0d998269f3",
+      "lib/where-operators.js": "8793c9bbcc5222ebe053eac27a4913933a28917ba1e2b7085bb2232b4a9e3bfa",
+      "bridge/enable.mjs": "69444eab03e75b2b0b452e66a8c4acefc827d353d058e78cbe6059b31ecb290b",
+      "bridge/matcher.mjs": "5d308e06f0cfc3eeb4514cc6f00c90bebdfefdd0bc4d8989eada56c1f58a237e",
+      "bridge/matcher.node": "d449df4180b8bf4892e36d865d77166a06e3c7c35f3bb9fc7d40f2d77ffe583f"
+    },
+    "native": {
+      "lib/service.js": "057a27ae8cdd30b38c0715ae475e86f9b812a9d24b8c02136d000e73a074d622",
+      "lib/matches-where.js": "3e78ad5801f9d2435592d89634028530661e87b775c2f362fcd95f0d998269f3",
+      "lib/where-operators.js": "8793c9bbcc5222ebe053eac27a4913933a28917ba1e2b7085bb2232b4a9e3bfa",
+      "bridge/enable.mjs": "69444eab03e75b2b0b452e66a8c4acefc827d353d058e78cbe6059b31ecb290b",
+      "bridge/matcher.mjs": "5d308e06f0cfc3eeb4514cc6f00c90bebdfefdd0bc4d8989eada56c1f58a237e",
+      "bridge/matcher.node": "d449df4180b8bf4892e36d865d77166a06e3c7c35f3bb9fc7d40f2d77ffe583f"
+    },
+    "planned": {
+      "lib/service.js": "057a27ae8cdd30b38c0715ae475e86f9b812a9d24b8c02136d000e73a074d622",
+      "lib/matches-where.js": "3e78ad5801f9d2435592d89634028530661e87b775c2f362fcd95f0d998269f3",
+      "lib/where-operators.js": "8793c9bbcc5222ebe053eac27a4913933a28917ba1e2b7085bb2232b4a9e3bfa",
+      "bridge/enable.mjs": "09246c118873a6356dee9aa16fb5bb8732c4cfb85b626c06c5aa743686f450a3",
+      "bridge/matcher.mjs": "31231423f777f67096fd76c7815dd343a6deb97c7a9c2f19cdcc3e90072c5dd9",
+      "bridge/variant.mjs": "2b910238b27dc9913b3e03effdbcccb3b47a9a9be52a7217e6134693b13b6346",
+      "bridge/build/plan.js": "cd334d11d65ea09b9507fc9b98eed87389b3d52b97f30353ff90fc2677015351"
+    },
+    "batch": {
+      "lib/service.js": "057a27ae8cdd30b38c0715ae475e86f9b812a9d24b8c02136d000e73a074d622",
+      "lib/matches-where.js": "3e78ad5801f9d2435592d89634028530661e87b775c2f362fcd95f0d998269f3",
+      "lib/where-operators.js": "8793c9bbcc5222ebe053eac27a4913933a28917ba1e2b7085bb2232b4a9e3bfa",
+      "bridge/enable.mjs": "09246c118873a6356dee9aa16fb5bb8732c4cfb85b626c06c5aa743686f450a3",
+      "bridge/matcher.mjs": "31231423f777f67096fd76c7815dd343a6deb97c7a9c2f19cdcc3e90072c5dd9",
+      "bridge/matcher.node": "7a2fd8f0f0646102625013f4d28ce02ce172277bb7876dcd454a1e283fbe3b28",
+      "bridge/variant.mjs": "b0f7adc30f1d07e802d65511881d732173092233501ca70ca0b96d181e57ea15",
+      "bridge/build/plan.js": "cd334d11d65ea09b9507fc9b98eed87389b3d52b97f30353ff90fc2677015351"
+    }
+  },
+  "rows": 10000,
+  "rounds": 8,
+  "timedScansPerQueryPerVariant": 80,
+  "timedScans": 1600,
+  "queryOrder": [
+    "all",
+    "equal",
+    "range",
+    "text",
+    "nested"
+  ],
+  "screen": "lower paired median and p95 time on every nonempty query vs each TS control",
+  "decision": "retain-typescript",
+  "statistics": {
+    "all": {
+      "original": {
+        "medianMs": 0.10338525,
+        "p95Ms": 0.133291,
+        "medianCpuUs": 109.25,
+        "p95TurnMs": 0.187041,
+        "maxSampledRssBytes": 76283904
+      },
+      "native": {
+        "medianMs": 1.4145832500000002,
+        "p95Ms": 1.525625,
+        "medianCpuUs": 1431.75,
+        "p95TurnMs": 1.719083,
+        "maxSampledRssBytes": 76201984
+      },
+      "planned": {
+        "medianMs": 0.006999999999999999,
+        "p95Ms": 0.02425,
+        "medianCpuUs": 10.5,
+        "p95TurnMs": 0.363708,
+        "maxSampledRssBytes": 73990144
+      },
+      "batch": {
+        "medianMs": 0.011958,
+        "p95Ms": 0.023916,
+        "medianCpuUs": 13.5,
+        "p95TurnMs": 0.237917,
+        "maxSampledRssBytes": 74317824
+      }
+    },
+    "equal": {
+      "original": {
+        "medianMs": 1.4653127499999998,
+        "p95Ms": 1.561916,
+        "medianCpuUs": 1492.25,
+        "p95TurnMs": 1.567958,
+        "maxSampledRssBytes": 78249984
+      },
+      "native": {
+        "medianMs": 6.77881275,
+        "p95Ms": 7.035625,
+        "medianCpuUs": 6788.25,
+        "p95TurnMs": 7.104666,
+        "maxSampledRssBytes": 76857344
+      },
+      "planned": {
+        "medianMs": 0.1087185,
+        "p95Ms": 0.164666,
+        "medianCpuUs": 173.25,
+        "p95TurnMs": 0.237625,
+        "maxSampledRssBytes": 77611008
+      },
+      "batch": {
+        "medianMs": 0.7333855,
+        "p95Ms": 0.823292,
+        "medianCpuUs": 734.5,
+        "p95TurnMs": 0.894667,
+        "maxSampledRssBytes": 75677696
+      }
+    },
+    "range": {
+      "original": {
+        "medianMs": 1.5149585,
+        "p95Ms": 1.619291,
+        "medianCpuUs": 1533.25,
+        "p95TurnMs": 1.645541,
+        "maxSampledRssBytes": 78823424
+      },
+      "native": {
+        "medianMs": 9.4072815,
+        "p95Ms": 9.628875,
+        "medianCpuUs": 9384.75,
+        "p95TurnMs": 9.683,
+        "maxSampledRssBytes": 76939264
+      },
+      "planned": {
+        "medianMs": 0.12625,
+        "p95Ms": 0.19275,
+        "medianCpuUs": 127.25,
+        "p95TurnMs": 0.213875,
+        "maxSampledRssBytes": 78102528
+      },
+      "batch": {
+        "medianMs": 0.8901045,
+        "p95Ms": 0.979375,
+        "medianCpuUs": 894.5,
+        "p95TurnMs": 1.001,
+        "maxSampledRssBytes": 76283904
+      }
+    },
+    "text": {
+      "original": {
+        "medianMs": 1.804281,
+        "p95Ms": 1.969291,
+        "medianCpuUs": 1833.5,
+        "p95TurnMs": 1.997125,
+        "maxSampledRssBytes": 79282176
+      },
+      "native": {
+        "medianMs": 11.254854250000001,
+        "p95Ms": 11.652458,
+        "medianCpuUs": 11272.75,
+        "p95TurnMs": 11.671,
+        "maxSampledRssBytes": 77070336
+      },
+      "planned": {
+        "medianMs": 0.2118855,
+        "p95Ms": 0.271916,
+        "medianCpuUs": 212.5,
+        "p95TurnMs": 0.299625,
+        "maxSampledRssBytes": 78643200
+      },
+      "batch": {
+        "medianMs": 1.27342725,
+        "p95Ms": 1.357334,
+        "medianCpuUs": 1274.25,
+        "p95TurnMs": 1.409542,
+        "maxSampledRssBytes": 77037568
+      }
+    },
+    "nested": {
+      "original": {
+        "medianMs": 6.1460729999999995,
+        "p95Ms": 9.493333,
+        "medianCpuUs": 6319.5,
+        "p95TurnMs": 11.220375,
+        "maxSampledRssBytes": 114327552
+      },
+      "native": {
+        "medianMs": 37.058333250000004,
+        "p95Ms": 39.339208,
+        "medianCpuUs": 37194.75,
+        "p95TurnMs": 39.762625,
+        "maxSampledRssBytes": 91602944
+      },
+      "planned": {
+        "medianMs": 0.54559375,
+        "p95Ms": 0.635167,
+        "medianCpuUs": 546.75,
+        "p95TurnMs": 0.670042,
+        "maxSampledRssBytes": 78872576
+      },
+      "batch": {
+        "medianMs": 2.3536045000000003,
+        "p95Ms": 2.587708,
+        "medianCpuUs": 2354.5,
+        "p95TurnMs": 2.611083,
+        "maxSampledRssBytes": 77660160
+      }
+    }
+  },
+  "batchToPlannedRatios": {
+    "all": {
+      "median": 1.1066257475605916,
+      "min": 0.8096126624630035,
+      "max": 2.13212927756654
+    },
+    "equal": {
+      "median": 6.6661480978948395,
+      "min": 4.71251050181925,
+      "max": 7.068894613583138
+    },
+    "range": {
+      "median": 7.015079169136252,
+      "min": 6.15159052140637,
+      "max": 7.446050882344415
+    },
+    "text": {
+      "median": 5.975900777474643,
+      "min": 5.429496984002099,
+      "max": 6.503164027865737
+    },
+    "nested": {
+      "median": 4.286361706019472,
+      "min": 4.215938047138047,
+      "max": 4.469929289135906
+    }
+  },
+  "localEvidenceSha256": {
+    "work/g61-verified/raw.json": "0100a898df092daf505ccc1c7723428314656656d6ba0eb78c2aae14d003ee99",
+    "work/g61-verified/report.json": "d119eafe5a11ab994d9982f87151fc91aa1115ccd200529f32aa728ad70b0149",
+    "work/g62-verified/raw.json": "7a7cf7f9669144d15bfbf078c2f09a1daa4f01c2b56525350d3e0216d40295c8",
+    "work/g62-verified/report.json": "3eaabcdcc1091167421613492b207a8880132ba917952257c8e651caa2d7323c",
+    "work/g62-verified/verify.log": "f5187fe3cb3754bdd74164be1a822c5cc606cbd1d01c6ff4766d3c2bdf551fb7",
+    "../outputs/RustBucket-G6-filter-evidence.zip": "5dcdc71db5ea9dc6a65014919fb8d1913f21953355de2e485e637550236660dc"
+  },
+  "limitations": [
+    "Single Mac. No controlled power or thermals. No HTTP latency or throughput claim.",
+    "No remote CI execution, publishing or routing change.",
+    "The G5 consumer and its locked dependency installation were reused.",
+    "Batch and planned variants share JS planning and some comparison logic."
+  ]
+}

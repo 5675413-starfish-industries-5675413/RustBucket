@@ -1,0 +1,23 @@
+{
+  "schema": "rustbucket/orchestration-v1",
+  "application": "typedoc-0.28.20",
+  "library": "src/lib",
+  "source": "utils-common/string.ts",
+  "symbol": "editDistance",
+  "target": {
+    "file": "batch.mjs",
+    "name": "scoreOptions",
+    "fixtures": "fixtures.json",
+    "helpers": "helpers.mjs",
+    "binding": "generated",
+    "optimized": true,
+    "widths": [1, 64]
+  },
+  "inputs": [
+    "workload.mjs",
+    "batch.mjs",
+    "helpers.mjs",
+    "bridge.mjs",
+    "probe.mjs"
+  ]
+}
