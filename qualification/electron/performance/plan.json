@@ -1,0 +1,25 @@
+{
+  "schema": "rustbucket/electron-profile-v1",
+  "pairs": 12,
+  "maxInterruptedPairs": 12,
+  "orders": [
+    ["meeting", "speech", "dense"],
+    ["dense", "meeting", "speech"],
+    ["speech", "dense", "meeting"],
+    ["speech", "meeting", "dense"],
+    ["meeting", "dense", "speech"],
+    ["dense", "speech", "meeting"]
+  ],
+  "warmups": 1,
+  "trials": 3,
+  "replayLines": 4096,
+  "timerMs": 5,
+  "settleMs": 1000,
+  "primary": ["meeting", "speech"],
+  "candidateMaxRatio": 0.9,
+  "minimumWins": 10,
+  "tailMaxRatio": 1.05,
+  "cpuMaxRatio": 1.05,
+  "rssExtraMiB": 10,
+  "lagExtraMs": 2
+}

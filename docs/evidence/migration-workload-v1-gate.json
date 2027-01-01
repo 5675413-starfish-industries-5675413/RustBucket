@@ -1,0 +1,685 @@
+{
+  "schema": "rustbucket/workload-gate-v1",
+  "date": "2026-12-30",
+  "base": "c052b7fc7d5e4448c45e32c67b693b148a874edb",
+  "relativeTo": "G6.13 local delivery",
+  "changedFiles": [
+    "Makefile",
+    "README.md",
+    "distribution/README.md",
+    "distribution/implement/batch-route.mjs",
+    "distribution/implement/cli.mjs",
+    "distribution/implement/planner.mjs",
+    "distribution/implement/profile.mjs",
+    "distribution/pack.mjs",
+    "distribution/package-lock.json",
+    "distribution/package.json",
+    "distribution/verify.mjs",
+    "docs/MIGRATION_PRODUCT_PLAN.md",
+    "docs/evidence/migration-workload-v1-gate.json",
+    "docs/migration-assessment-v1.md",
+    "docs/migration-batch-v1.md",
+    "docs/migration-binding-v1.md",
+    "docs/migration-decision-v1.md",
+    "docs/migration-implementation-v1.md",
+    "docs/migration-native-v1.md",
+    "docs/migration-opportunity-v1.md",
+    "docs/migration-qualification-v1.md",
+    "docs/migration-workload-results-v1.md",
+    "docs/migration-workload-v1.md",
+    "docs/progress.md",
+    "qualification/workload/check.py",
+    "qualification/workload/guards.mjs",
+    "qualification/workload/installed.mjs",
+    "qualification/workload/protocol.mjs",
+    "qualification/workload/setup.mjs",
+    "qualification/workload/study.mjs",
+    "qualification/workload/workload.test.mjs"
+  ],
+  "cumulativePending": 204,
+  "upstream": [
+    {
+      "name": "TypeDoc 0.28.20",
+      "revision": "6d8c856bbb46b089371952981f113c3e318818fd",
+      "pnpm": "10.28.0",
+      "archive": "80e7806164ff700a149ad910332abd64e7d40d242d8e803e63586079863480f4"
+    },
+    {
+      "name": "SQL Formatter 15.10.1",
+      "revision": "ccbe8345ce1316cf3fb03ae6c76e1a9bdbabddc9",
+      "pnpm": "11.9.0",
+      "archive": "3c381d4bc6fb2b48e224112dd2d5703596e89107abe2ecb257732424f34b8877"
+    }
+  ],
+  "toolkit": {
+    "version": "0.11.0",
+    "integrity": "sha512-oBCVPsi7TZmXakc6WcCKuD+LOaQT2WeBwR6fUqiAgoewkGEHi6dvpTPqVDHy6mYxb58LNEH8U3l6Ds+pt25RDQ==",
+    "commands": [
+      "rustbucket-command",
+      "rustbucket-http",
+      "rustbucket-assess",
+      "rustbucket-adopt",
+      "rustbucket-qualify",
+      "rustbucket-bind",
+      "rustbucket-decide",
+      "rustbucket-opportunities",
+      "rustbucket-migrate",
+      "rustbucket-implement"
+    ],
+    "launch": {
+      "mode": "original",
+      "options": 0,
+      "badPinRejected": true
+    }
+  },
+  "artifacts": {
+    "rustbucket-migration-0.11.0.tgz": "9879ba267af3b205b1611aa2c7b04704ddd51d79f51865a817ac7eb478391fc5",
+    "RustBucket-G6.14-candidates.zip": "f9cf411f5fa7f991511f1447d5f15d9a5920dee4f3a7f4206e2be8e4a9e768c0",
+    "RustBucket-G6.14-evidence.zip": "7546c95f8695ab3351e3b491b80cc66585baeb42681183ddc69cd4c34f290e11"
+  },
+  "checks": {
+    "node": 508,
+    "python": 72,
+    "rust": 11,
+    "negative": {
+      "pinRejections": 4,
+      "observationRejections": 4,
+      "missing": {
+        "mode": "workload",
+        "calls": 0,
+        "loads": 0,
+        "native": 0,
+        "js": 64,
+        "fallback": 0,
+        "small": 0,
+        "work": 2560000,
+        "unavailable": true,
+        "disabled": false,
+        "profile": "8a565742e424e3f9948978c9a4592f028b56556bf03e39e6054072578631efce",
+        "projected": 0
+      }
+    },
+    "upstream": {
+      "sql": {
+        "apply": {
+          "passes": 5922,
+          "pending": 1,
+          "failures": 0,
+          "snapshots": 63,
+          "titles": "5ed2dfe0495092e8d1c469b72b4a4cb8187942bdda731f015a0e518f3b9f159b",
+          "source": "16e84562a6a8861dbf5725cf3150bb39348ceaf1bc01569d792290e65bec6a5d",
+          "compiled": "03f307a752d4d658271235a27d68074d8e3d70e6e464d11c07e04a0ed823c8a3"
+        },
+        "rollback": {
+          "passes": 5922,
+          "pending": 1,
+          "failures": 0,
+          "snapshots": 63,
+          "titles": "5ed2dfe0495092e8d1c469b72b4a4cb8187942bdda731f015a0e518f3b9f159b",
+          "source": "6cdfea8fea43c30c3fecde5d2ae479e05cbbb6c7cf6958789ed29c4ccc4f21f7",
+          "compiled": "e31d22eec139723db11db6c67b36be8629c323b542582effbf38c29138cc5524"
+        }
+      },
+      "distance": {
+        "apply": {
+          "passes": 1059,
+          "pending": 4,
+          "failures": 0,
+          "files": "6e06497e0224df1379332a8f0ed406a5eafe9db6b5c2ad3b296c751ef520bf80",
+          "titles": "c88afba48a41e922e7d38e8f2ec025d06d54f3468d808a78f8572cbdf3d05d4d",
+          "source": "0bf306bd979440510a6c597b2b842a4a476b2eb08ee0db72cde542fa9c9faba9",
+          "compiled": "54d93ae5eb9e8b311aca76db7f5b644607aa1cc35f114da3f795a666738b76eb"
+        },
+        "rollback": {
+          "passes": 1059,
+          "pending": 4,
+          "failures": 0,
+          "files": "6e06497e0224df1379332a8f0ed406a5eafe9db6b5c2ad3b296c751ef520bf80",
+          "titles": "c88afba48a41e922e7d38e8f2ec025d06d54f3468d808a78f8572cbdf3d05d4d",
+          "source": "18f29c756e4ba1fe543f8d5e0ea47df98a8b62a0e7c9f3544f31d6368c9b758f",
+          "compiled": "93d71852992921d6c363cb955a985b95c7d99cffca77d98481356511837b0a2a"
+        }
+      }
+    }
+  },
+  "profiles": {
+    "sql": {
+      "rules": {
+        "equalizeWhitespace": {
+          "threshold": null,
+          "maximum": 1048576
+        },
+        "isMultiline": {
+          "threshold": null,
+          "maximum": 1048576
+        }
+      },
+      "profile": "6ca57a7ffa3f8bb639b31c955bce9f438a5099dca14c289b08a04832d29bc562"
+    },
+    "distance": {
+      "rules": {
+        "editDistance": {
+          "threshold": 1638400,
+          "maximum": 4194304
+        }
+      },
+      "profile": "8a565742e424e3f9948978c9a4592f028b56556bf03e39e6054072578631efce"
+    }
+  },
+  "study": {
+    "source": "AC",
+    "machine": [
+      "darwin",
+      "arm64",
+      "25.6.0",
+      "Apple M4 Pro",
+      14,
+      "v26.13.1",
+      "14.6.202.34-node.40"
+    ],
+    "protocol": {
+      "schema": "rustbucket/workload-study-v1",
+      "jobs": {
+        "clean": 0,
+        "single": 1,
+        "mixed": 16,
+        "bulk": 48,
+        "short": null,
+        "report": null
+      },
+      "docModes": [
+        "original",
+        "js",
+        "auto",
+        "adaptive",
+        "planned"
+      ],
+      "sqlModes": [
+        "original",
+        "off",
+        "lazy",
+        "adaptive",
+        "planned"
+      ],
+      "blocks": 20,
+      "ratio": 0.9,
+      "wins": 17,
+      "tail": 1.05
+    },
+    "fixtures": {
+      "clean/reference.md": "bfe533b68b6faadeb29886e4ac97cc900e70b7c9687f5c25d3d8c6672dadad11",
+      "clean/main.ts": "e2aa4ec49c2ecb42713cb1c0005ff56259dc64225af89a639aa6c6a467177758",
+      "clean/tsconfig.json": "c033adcaa8c5eb3ca227457b6bb7d6c3abcded286d6f506822e933be52c33ae2",
+      "single/reference.md": "05ed1344d332fa04eb1d39763c1c05a125356f8a5983d36571745e4aa9b4deea",
+      "single/main.ts": "e2aa4ec49c2ecb42713cb1c0005ff56259dc64225af89a639aa6c6a467177758",
+      "single/tsconfig.json": "c033adcaa8c5eb3ca227457b6bb7d6c3abcded286d6f506822e933be52c33ae2",
+      "mixed/reference.md": "d6699fe6f60a2f42178ce4bc32f1945c7403528d998107e5c847d141c05e09bf",
+      "mixed/main.ts": "e2aa4ec49c2ecb42713cb1c0005ff56259dc64225af89a639aa6c6a467177758",
+      "mixed/tsconfig.json": "c033adcaa8c5eb3ca227457b6bb7d6c3abcded286d6f506822e933be52c33ae2",
+      "bulk/reference.md": "9932d7d1c7bb35fe882ef2a96ea652a214b8f5a7444e96ab05a9d0a96b49d771",
+      "bulk/main.ts": "e2aa4ec49c2ecb42713cb1c0005ff56259dc64225af89a639aa6c6a467177758",
+      "bulk/tsconfig.json": "c033adcaa8c5eb3ca227457b6bb7d6c3abcded286d6f506822e933be52c33ae2",
+      "short.sql": "d68c299d70dbf6d6a844ac8b46d752387f8e4202de5fbaffb6792d1d866d5002",
+      "report.sql": "36912ae463539416e82950c2c3aa4e4550428fafc98070f25958dea4606223d5"
+    },
+    "plans": {
+      "clean": {
+        "schema": "rustbucket/launch-plan-v1",
+        "mode": "original",
+        "exports": [],
+        "candidate": "b2f8dec1277b55844710e3abb6acc8ac3fbebe88d3d72cb9304cef826a01ff64",
+        "verified": "cb61663f2f01cefe605d06f185fb1c8921aa9a6fd87e5f1867167b484a7e7438",
+        "profile": "8a565742e424e3f9948978c9a4592f028b56556bf03e39e6054072578631efce",
+        "observation": "d14cd647c1c8e108d883a3f131d708574a3a57233400cb22ff22d829c8364804",
+        "preloads": 0,
+        "variables": []
+      },
+      "single": {
+        "schema": "rustbucket/launch-plan-v1",
+        "mode": "original",
+        "exports": [],
+        "candidate": "b2f8dec1277b55844710e3abb6acc8ac3fbebe88d3d72cb9304cef826a01ff64",
+        "verified": "cb61663f2f01cefe605d06f185fb1c8921aa9a6fd87e5f1867167b484a7e7438",
+        "profile": "8a565742e424e3f9948978c9a4592f028b56556bf03e39e6054072578631efce",
+        "observation": "42745a981a7f625332f249011c4be783d4e142e939c56f921f206ac4ec20814d",
+        "preloads": 0,
+        "variables": []
+      },
+      "mixed": {
+        "schema": "rustbucket/launch-plan-v1",
+        "mode": "workload",
+        "exports": [
+          "editDistance"
+        ],
+        "candidate": "b2f8dec1277b55844710e3abb6acc8ac3fbebe88d3d72cb9304cef826a01ff64",
+        "verified": "cb61663f2f01cefe605d06f185fb1c8921aa9a6fd87e5f1867167b484a7e7438",
+        "profile": "8a565742e424e3f9948978c9a4592f028b56556bf03e39e6054072578631efce",
+        "observation": "e101ef972a5bc672e93ef47b311ab1b6a0d7e00d5cc8e6e07ed10c185b861c7e",
+        "preloads": 1,
+        "variables": [
+          "RB_BATCH_MODE",
+          "RB_CANDIDATE_PIN",
+          "RB_PROFILE_FILE",
+          "RB_PROFILE_PIN",
+          "RB_VERIFIED_PIN",
+          "RB_WORKLOAD_EXPORTS"
+        ]
+      },
+      "bulk": {
+        "schema": "rustbucket/launch-plan-v1",
+        "mode": "workload",
+        "exports": [
+          "editDistance"
+        ],
+        "candidate": "b2f8dec1277b55844710e3abb6acc8ac3fbebe88d3d72cb9304cef826a01ff64",
+        "verified": "cb61663f2f01cefe605d06f185fb1c8921aa9a6fd87e5f1867167b484a7e7438",
+        "profile": "8a565742e424e3f9948978c9a4592f028b56556bf03e39e6054072578631efce",
+        "observation": "7d9d5a5a7ab0806206b8116e71dfa0ce247ad3a91fcf4c9c9d62f80c8494be87",
+        "preloads": 1,
+        "variables": [
+          "RB_BATCH_MODE",
+          "RB_CANDIDATE_PIN",
+          "RB_PROFILE_FILE",
+          "RB_PROFILE_PIN",
+          "RB_VERIFIED_PIN",
+          "RB_WORKLOAD_EXPORTS"
+        ]
+      },
+      "short": {
+        "schema": "rustbucket/launch-plan-v1",
+        "mode": "original",
+        "exports": [],
+        "candidate": "e594134fdd0d0b3ee663d9064aa370c1f50b26aaf52e1d9c2c4a7552d1557070",
+        "verified": "0a50b8576f4d71a9cec9ab4c5dc92731f388255163c86cc38af25e74a18b959c",
+        "profile": "6ca57a7ffa3f8bb639b31c955bce9f438a5099dca14c289b08a04832d29bc562",
+        "observation": null,
+        "preloads": 0,
+        "variables": []
+      },
+      "report": {
+        "schema": "rustbucket/launch-plan-v1",
+        "mode": "original",
+        "exports": [],
+        "candidate": "e594134fdd0d0b3ee663d9064aa370c1f50b26aaf52e1d9c2c4a7552d1557070",
+        "verified": "0a50b8576f4d71a9cec9ab4c5dc92731f388255163c86cc38af25e74a18b959c",
+        "profile": "6ca57a7ffa3f8bb639b31c955bce9f438a5099dca14c289b08a04832d29bc562",
+        "observation": null,
+        "preloads": 0,
+        "variables": []
+      }
+    }
+  },
+  "results": {
+    "clean": {
+      "routed": false,
+      "comparisons": {
+        "original": {
+          "ms": 392.511416,
+          "ratio": 0.9919795216197279,
+          "wins": 14,
+          "tail": 0.9835684183050237,
+          "pass": false
+        },
+        "js": {
+          "ms": 400.06370849999996,
+          "ratio": 0.9711334776698641,
+          "wins": 16,
+          "tail": 0.9454609557418651,
+          "pass": false
+        },
+        "auto": {
+          "ms": 405.69258349999996,
+          "ratio": 0.9634481123404153,
+          "wins": 18,
+          "tail": 0.9545346973717368,
+          "pass": false
+        },
+        "adaptive": {
+          "ms": 408.02756250000004,
+          "ratio": 0.9580978743460002,
+          "wins": 18,
+          "tail": 0.9544511216878678,
+          "pass": false
+        },
+        "planned": {
+          "ms": 394.44458299999997,
+          "ratio": 1,
+          "wins": 0,
+          "tail": 1,
+          "pass": false
+        }
+      },
+      "decision": "retain-typescript"
+    },
+    "single": {
+      "routed": false,
+      "comparisons": {
+        "original": {
+          "ms": 434.453896,
+          "ratio": 0.9973598667786868,
+          "wins": 12,
+          "tail": 0.9881259025895256,
+          "pass": false
+        },
+        "js": {
+          "ms": 413.566354,
+          "ratio": 1.0445856734519279,
+          "wins": 0,
+          "tail": 1.0356619280687893,
+          "pass": false
+        },
+        "auto": {
+          "ms": 412.356,
+          "ratio": 1.0357292962205888,
+          "wins": 1,
+          "tail": 1.0260633711410767,
+          "pass": false
+        },
+        "adaptive": {
+          "ms": 420.54606249999995,
+          "ratio": 1.0377837393609617,
+          "wins": 2,
+          "tail": 1.0351776175979024,
+          "pass": false
+        },
+        "planned": {
+          "ms": 432.810167,
+          "ratio": 1,
+          "wins": 0,
+          "tail": 1,
+          "pass": false
+        }
+      },
+      "decision": "retain-typescript"
+    },
+    "mixed": {
+      "routed": true,
+      "comparisons": {
+        "original": {
+          "ms": 969.5374375,
+          "ratio": 0.46740769979514807,
+          "wins": 20,
+          "tail": 0.4610114303234238,
+          "pass": true
+        },
+        "js": {
+          "ms": 455.95670800000005,
+          "ratio": 0.9961943306725489,
+          "wins": 12,
+          "tail": 0.9996893724377202,
+          "pass": false
+        },
+        "auto": {
+          "ms": 428.936104,
+          "ratio": 1.0664837975509538,
+          "wins": 0,
+          "tail": 1.0582209659921473,
+          "pass": false
+        },
+        "adaptive": {
+          "ms": 457.813521,
+          "ratio": 0.9853247674235073,
+          "wins": 15,
+          "tail": 0.9856707533625315,
+          "pass": false
+        },
+        "planned": {
+          "ms": 452.73737500000004,
+          "ratio": 1,
+          "wins": 0,
+          "tail": 1,
+          "pass": false
+        }
+      },
+      "decision": "retain-typescript"
+    },
+    "bulk": {
+      "routed": true,
+      "comparisons": {
+        "original": {
+          "ms": 2136.4033535,
+          "ratio": 0.2207843168683089,
+          "wins": 20,
+          "tail": 0.2308771079517082,
+          "pass": true
+        },
+        "js": {
+          "ms": 594.5607494999999,
+          "ratio": 0.7985550913979853,
+          "wins": 20,
+          "tail": 0.8191326072016675,
+          "pass": true
+        },
+        "auto": {
+          "ms": 466.2209585,
+          "ratio": 1.0179614053949035,
+          "wins": 6,
+          "tail": 1.0374158258131192,
+          "pass": false
+        },
+        "adaptive": {
+          "ms": 595.185604,
+          "ratio": 0.7997421568729706,
+          "wins": 20,
+          "tail": 0.8095126686552728,
+          "pass": true
+        },
+        "planned": {
+          "ms": 473.030583,
+          "ratio": 1,
+          "wins": 0,
+          "tail": 1,
+          "pass": false
+        }
+      },
+      "decision": "pilot-only"
+    },
+    "short": {
+      "routed": false,
+      "comparisons": {
+        "original": {
+          "ms": 50.9047705,
+          "ratio": 1.0036193196236511,
+          "wins": 8,
+          "tail": 1.0162118798367032,
+          "pass": false
+        },
+        "off": {
+          "ms": 50.6370415,
+          "ratio": 1.0025748497015101,
+          "wins": 9,
+          "tail": 0.9991250970814736,
+          "pass": false
+        },
+        "lazy": {
+          "ms": 57.050062,
+          "ratio": 0.8840217331560472,
+          "wins": 20,
+          "tail": 0.9010381615616514,
+          "pass": true
+        },
+        "adaptive": {
+          "ms": 55.310646000000006,
+          "ratio": 0.9151175139009965,
+          "wins": 20,
+          "tail": 0.9073010734186036,
+          "pass": false
+        },
+        "planned": {
+          "ms": 50.685375,
+          "ratio": 1,
+          "wins": 0,
+          "tail": 1,
+          "pass": false
+        }
+      },
+      "decision": "retain-typescript"
+    },
+    "report": {
+      "routed": false,
+      "comparisons": {
+        "original": {
+          "ms": 78.65718749999999,
+          "ratio": 1.0031353747332301,
+          "wins": 7,
+          "tail": 1.0062601759465175,
+          "pass": false
+        },
+        "off": {
+          "ms": 78.3475205,
+          "ratio": 1.0034843639609337,
+          "wins": 8,
+          "tail": 1.0103338877688293,
+          "pass": false
+        },
+        "lazy": {
+          "ms": 90.795271,
+          "ratio": 0.8675625098520618,
+          "wins": 20,
+          "tail": 0.8740923083950961,
+          "pass": true
+        },
+        "adaptive": {
+          "ms": 84.223167,
+          "ratio": 0.9283984489777554,
+          "wins": 20,
+          "tail": 0.915188966150514,
+          "pass": false
+        },
+        "planned": {
+          "ms": 78.803708,
+          "ratio": 1,
+          "wins": 0,
+          "tail": 1,
+          "pass": false
+        }
+      },
+      "decision": "retain-typescript"
+    }
+  },
+  "independent": {
+    "inventories": {
+      "distance": 693,
+      "sql": 219
+    },
+    "timed": 600,
+    "warmup": 30,
+    "rollback": 6,
+    "files": 6148,
+    "bypassed": 80,
+    "usage": {
+      "mixed": {
+        "js": 5208,
+        "native": 2648,
+        "calls": 44
+      },
+      "bulk": {
+        "js": 875,
+        "native": 22693,
+        "calls": 370
+      }
+    },
+    "decisions": {
+      "clean": "retain-typescript",
+      "single": "retain-typescript",
+      "mixed": "retain-typescript",
+      "bulk": "pilot-only",
+      "short": "retain-typescript",
+      "report": "retain-typescript"
+    }
+  },
+  "commands": [
+    "git status -sb",
+    "git rev-parse HEAD",
+    "node -v",
+    "npm -v",
+    "rustc -V",
+    "cargo -V",
+    "python3 -V",
+    "pmset -g batt",
+    "mkdir -p work/g614 qualification/workload",
+    "cp -cR \"$(cat work/g612/app)\" work/g614/doc",
+    "cp -cR work/g614/doc work/g614/base",
+    "cp -cR work/g613/app work/g614/sqlapp",
+    "cp -cR work/g614/sqlapp work/g614/sqlbase",
+    "cp work/g612/baseline.json work/g614/baseline.json",
+    "cp work/g613/base.json work/g614/sqlbase.json",
+    "set -e",
+    "d=work/g614",
+    "tool=distribution/implement/cli.mjs",
+    "node \"$tool\" batch \"$d/doc\" src/lib/utils-common/string.ts \"$d/distance\" editDistance >\"$d/distance.json\"",
+    "node \"$tool\" batch \"$d/sqlapp\" src/utils.ts \"$d/sql\" equalizeWhitespace isMultiline >\"$d/sql.json\"",
+    "for n in distance sql; do",
+    " app=doc; module=dist/utils-common.js",
+    " if [ \"$n\" = sql ];then app=sqlapp; module=dist/cjs/utils.js;fi",
+    " pin=$(node -p \"require('./$d/$n.json').candidate\")",
+    " node \"$tool\" build \"$d/$app\" \"$d/$n\" \"$pin\" \"$module\" >\"$d/$n-check.json\"",
+    " verified=$(node -p \"require('./$d/$n-check.json').verified\")",
+    " node \"$tool\" calibrate \"$d/$app\" \"$d/$n\" \"$pin\" \"$verified\" \"$d/$n-profile.json\" >\"$d/$n-pin.json\"",
+    " cat \"$d/$n-pin.json\"",
+    " node \"$tool\" plan-route \"$d/$n\" \"$pin\" \"$verified\" \"$d/$n-profile.json\" \"$(node -p \"require('./$d/$n-pin.json').profile\")\" >\"$d/$n-plan.json\"",
+    "done",
+    "d=work/g614;mktemp -d /private/tmp/rbw-XXXXXX >\"$d/short\"",
+    "root=$(cat \"$d/short\")",
+    "mv \"$d/doc\" \"$root/app\";mv \"$d/base\" \"$root/base\"",
+    "export DOC_BIN=\"$(sed -n 's/^Fresh installation //p' work/g613/install.log)/node_modules/.bin\" SQL_BIN=\"$PWD/work/g613/manager/node_modules/.bin\"",
+    "node qualification/workload/setup.mjs work/g614 apply",
+    "node qualification/workload/study.mjs work/g614 train",
+    "caffeinate -i node qualification/workload/study.mjs work/g614 run",
+    "node qualification/workload/setup.mjs work/g614 rollback",
+    "npx prettier --write qualification/workload/*.mjs distribution/verify.mjs",
+    "node --test qualification/workload/*.test.mjs",
+    "node qualification/workload/guards.mjs work/g614",
+    "d=work/g614; mkdir \"$d/excluded\"; mv \"$d\"/{sqlapp,sql-apply.json,sql-apply-tests.json,rollback.log} \"$d/excluded/\"",
+    "cp -cR \"$d/sqlbase\" \"$d/sqlapp\"",
+    "node distribution/implement/cli.mjs apply \"$d/sqlapp\" \"$d/sql\" \"$(node -p \"require('./$d/sql.json').candidate\")\" \"$(node -p \"require('./$d/sql-check.json').verified\")\"",
+    "(cd \"$d/sqlapp\"; node_modules/.bin/prettier src/utils.ts >../excluded/prettier.ts)",
+    "cmp \"$d/excluded/prettier.ts\" \"$d/excluded/sqlapp/src/utils.ts\"",
+    "node qualification/workload/setup.mjs work/g614 apply sql",
+    "export DOC_BIN=\"$(sed -n 's/^Fresh installation //p' work/g613/install.log)/node_modules/.bin\" SQL_BIN=\"$PWD/work/g613/manager/node_modules/.bin\"",
+    "set -e",
+    "caffeinate -i node qualification/workload/study.mjs work/g614 repeat-sql",
+    "node qualification/workload/setup.mjs work/g614 rollback sql >work/g614/rollback.log 2>&1",
+    "node qualification/workload/study.mjs work/g614 rollback",
+    "python3 qualification/workload/check.py work/g614 work/g610",
+    "caffeinate -i make verify test-bench test-report test-migration-scope",
+    "caffeinate -i make migration-qualification MIGRATION_PACKAGE=work/g614/release",
+    "python3 work/g614/archive.py",
+    "python3 qualification/workload/check.py work/g614/portable work/g610 >work/g614/offline.json",
+    "cmp work/g614/{offline,independent}.json",
+    "set -e",
+    "d=work/g614",
+    "consumer=$(sed -n 's/^Fresh installation //p' \"$d/install.log\")",
+    "export PATH=\"$consumer/node_modules/.bin:$PATH\"",
+    "td=$(cat \"$d/short\")",
+    "rustbucket-implement batch \"$td/app\" src/lib/utils-common/string.ts \"$d/fresh-distance\" editDistance",
+    "rustbucket-implement batch \"$d/sqlapp\" src/utils.ts \"$d/fresh-sql\" equalizeWhitespace isMultiline",
+    "for n in sql distance; do",
+    " pin=$(node -p \"require('./$d/$n.json').candidate\")",
+    " verified=$(node -p \"require('./$d/$n-check.json').verified\")",
+    " profile=$(node -p \"require('./$d/$n-pin.json').profile\")",
+    " rustbucket-implement audit-profile \"$d/$n-profile.json\" \"$profile\"",
+    " rustbucket-implement plan-route \"$d/$n\" \"$pin\" \"$verified\" \"$d/$n-profile.json\" \"$profile\" >\"$d/$n-installed.json\"",
+    " cmp \"$d/$n-installed.json\" \"$d/$n-plan.json\"",
+    "done",
+    "for job in clean single mixed bulk; do",
+    " trace=\"$td/training/train-$job.trace\"",
+    " rustbucket-implement plan-route \"$d/distance\" \"$pin\" \"$verified\" \"$d/distance-profile.json\" \"$profile\" \"$trace\" \"$(shasum -a 256 \"$trace\" | cut -d' ' -f1)\" >\"$d/installed-$job.json\"",
+    " node -e \"require('node:assert/strict').deepEqual(require('./$d/installed-$job.json'),require('./$d/plans.json').$job)\"",
+    "done",
+    "set -e",
+    "for name in sql/equalizeWhitespace sql/isMultiline distance/editDistance; do",
+    " cargo fmt --manifest-path work/g614/$name/binding/Cargo.toml --check",
+    " cargo clippy --locked --release --manifest-path work/g614/$name/binding/Cargo.toml -- -D warnings",
+    "done >work/g614/clippy.log 2>&1",
+    "git diff --check",
+    "python3 work/g614/deliver.py"
+  ],
+  "notes": [
+    "Exploratory local arm64 Mac run. AC sampled with declining charge. Thermals uncontrolled. Node 26.13.1, npm 11.20.0, Rust 1.100.0, Python 3.15.2. Inputs are synthetic. The warmup, training and measured phases are separate.",
+    "Initial CLI error from importing realpathSync from node:path corrected to node:fs before use. Sandbox denied tsx local Unix socket. Full upstream testing reran with permission. Initial nested document probe found parent package artifacts. Moved to an isolated temporary parent, kept four-page assertion. Separated training and validation directories after an existing-directory guard stopped before trials.",
+    "The first SQL apply triggered upstream pnpm prepare. Prettier reproduced the changed source byte for byte. All other 218 upstream files matched. Digest guard stopped rollback in that disposable copy. Retained all 210 superseded launches under study. Reprovisioned a separate SQL copy and disabled implicit dependency installation for pnpm runs. No test changes. Checked source hashes after build and suite and the compiled utility on rollback. Repeated the full SQL arm schedule, preserving the original TypeDoc rows. Final SQL evidence under repeat-sql.",
+    "Both applications use the G6.13/G6.12 original suite receipts. The original TypeDoc and SQL commands ran from clean copies. Planned routes are trials. Only bulk passed the pilot thresholds against original, optimized JS and per-batch adaptive. The fixed route was slightly faster on bulk. No general acceleration claim.",
+    "The private consumer repeated both bundle generations and all planning decisions. The gate omits local paths and raw measurements. Next validate across independent documents, including observation costs. Git history, tags and remote unchanged."
+  ]
+}

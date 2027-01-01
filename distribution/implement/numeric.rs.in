@@ -1,0 +1,13 @@
+use crate::model::{Input, Output};
+
+pub fn run(input: Input) -> Result<Output, String> {
+    if input.values.len() > 1024 || input.values.iter().any(|x| x.abs() > 1e6) {
+        return Err("numeric domain".into());
+    }
+    $INIT
+    for x in input.values {
+        $MAP
+        $EMIT
+    }
+    Ok(Output { $OUTPUT })
+}

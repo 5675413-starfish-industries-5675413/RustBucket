@@ -22,3 +22,14 @@ The original application provides an independently maintained executable oracle
 and a meaningful path from HTTP queries to filtering, sort, pagination and
 persisted updates. See the [qualification procedure](migration-qualification-v1.md)
 for what was measured and what remains in TypeScript.
+
+## Subsequent toolkit work
+
+G6.3 added an [Oxc cross-check](migration-scope.md) for discovery. G6.4
+uses Neon 1.1.1 with an explicit [TypeScript-owned interface](migration-binding-v1.md).
+It keeps binary64 numbers and distinguishes missing fields from null. The
+generator is intentionally limited to ordinary value trees. JSON Server's
+dynamic predicate still needs its separately verified handwritten adapter.
+G6.5 keeps Neon and adds [local platform packages](migration-native-v1.md)
+with explicit installation and a verified fallback. G6.6 separately qualifies a
+[LosslessCut Electron component](migration-electron-v1.md) with a runtime-specific build.

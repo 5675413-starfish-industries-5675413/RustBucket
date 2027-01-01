@@ -303,7 +303,14 @@ test("A04 blocking decisions prevent command execution", async () =>
     assert.equal(r.results.length, 0);
     await assert.rejects(access(join(dir, "marker")));
   }));
-for (const fault of ["source", "manifest", "lock", "findings", "engine"])
+for (const fault of [
+  "source",
+  "manifest",
+  "lock",
+  "findings",
+  "engine",
+  "scope",
+])
   test(`A05 ${fault} drift cannot pass resealed assessment`, async () =>
     fixture(async (dir, c, v) => {
       await setup(dir, c, v);
@@ -320,6 +327,8 @@ for (const fault of ["source", "manifest", "lock", "findings", "engine"])
         const p = join(dir, "assessment/report.json"),
           e = JSON.parse(await readFile(p, "utf8"));
         if (fault === "findings") e.report.findings = [];
+        else if (fault === "scope")
+          e.report.engine.scope.hashes["analyze.js"] = "changed";
         else e.report.engine.version = "wrong";
         e.sha256 = digest(e.report);
         await writeFile(p, JSON.stringify(e));
@@ -845,3 +854,98 @@ test("A25 build launcher preserves argv0 through an executable symlink", async (
     assert.equal(r.status, "passed");
     assert.ok(r.results[0]!.provenance.command[0]!.endsWith("named-node"));
   }));
+
+async function assessSource(code: string) {
+  let result!: Awaited<ReturnType<typeof analyze>>;
+  await fixture(async (dir, c) => {
+    await writeFile(join(dir, "entry.ts"), code);
+    c.entries = c.sources = ["entry.ts"];
+    result = await analyze(c, dir);
+  });
+  return result;
+}
+test("scope retains only genuine globals in the G5 regression", async () => {
+  const a = await assessSource(`export function local() {
+ const fetch = (x:string) => x;
+ const require = (x:string) => x;
+ return [fetch("local"), require("./local-only.js")];
+ }
+ export function remote(url:string){return fetch(url)}`);
+  assert.deepEqual(a.imports, []);
+  assert.deepEqual(
+    a.findings.map((f) => [f.kind, f.line]),
+    [
+      ["coverage", 0],
+      ["runtime-boundary", 6],
+    ],
+  );
+  assert.equal(a.engine.scope.version, "8.79.0");
+});
+test("scope preserves dynamic imports, ambiguous loaders and aliases", async () => {
+  const a =
+    await assessSource(`import {createRequire as factory} from "node:module";
+ import {Worker as Thread} from "node:worker_threads";
+ const read=factory(import.meta.url); read("./file");
+ const get=fetch; get("remote"); new Thread("task");
+ module["require"]("pkg"); require(path); import(name);
+ const other=require; other("node:fs");`);
+  assert.deepEqual(
+    a.imports.map((i) => i.specifier),
+    [
+      "node:module",
+      "node:worker_threads",
+      "./file",
+      "pkg",
+      null,
+      null,
+      "node:fs",
+    ],
+  );
+  assert.deepEqual(
+    a.findings
+      .filter((f) => f.kind === "runtime-boundary")
+      .map((f) => f.detail)
+      .sort(),
+    ["Worker", "fetch"],
+  );
+  assert.equal(a.imports.filter((i) => i.resolution === "dynamic").length, 2);
+  assert.equal(
+    a.imports.filter((i) => i.resolution === "unresolved").length,
+    2,
+  );
+});
+test("scope retains ambient, erased type-only and reassigned host references", async () => {
+  const a = await assessSource(`import type {fetch} from './types';
+ declare const process:{env:unknown};
+ type URL={}; fetch("real"); process.env; new URL("./worker",import.meta.url);
+ let require=()=>false;require=source;require("unknown");`);
+  for (const kind of [
+    "host-api",
+    "asset-url",
+    "runtime-boundary",
+    "unresolved",
+    "coverage",
+  ])
+    assert.ok(
+      a.findings.some((f) => f.kind === kind),
+      kind,
+    );
+  assert.equal(a.imports[0]!.typeOnly, true);
+  assert.equal(a.imports.at(-1)!.specifier, "unknown");
+});
+test("scope separates nested functions, hoisting, catch and destructuring", async () => {
+  const a = await assessSource(`function f({window}:any, require:Function) {
+ window.test; require("local"); new Worker(); function Worker(){}
+ }
+ { const {process}=obj; (()=>process.env)(); }
+ try{}catch(document){document.title}
+ function run(){ fetch(); var fetch = () => 1; }
+ window.test;process.env;document.title;new Worker();`);
+  assert.deepEqual(a.imports, []);
+  assert.equal(a.findings.filter((f) => f.kind === "host-api").length, 3);
+  assert.equal(
+    a.findings.filter((f) => f.kind === "runtime-boundary").length,
+    1,
+  );
+  assert.ok(a.findings.every((f) => f.line === 7 || f.kind === "coverage"));
+});

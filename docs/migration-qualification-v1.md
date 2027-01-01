@@ -63,14 +63,14 @@ alone. See the bundled README for installation from the tarball.
 
 ## Interface and limits
 
-The private npm package `@rustbucket/migration` is version 0.1.0. The CLI
+The private npm package `@rustbucket/migration` is version 0.14.0 with scope-aware discovery and [typed binding generation](migration-binding-v1.md). The CLI
 contracts for commands, HTTP, assessment and adoption are v1. The new
 `rustbucket-qualify NEW_DIRECTORY` interface emits
 `rustbucket/json-server-qualification-v1` on success, exits nonzero on a failed
 check and refuses existing output. Its summary records revision, tools, platform,
 test hashes and counts, native calls, binary hash, HTTP observations and rollback.
 `rustbucket/install-v1` records the installed version, tarball integrity,
-commands and qualification summary. Internal JS modules are not a public API.
+commands, discovery, typed consumer checks, decision audit, opportunity profile and qualification summary. Internal JS modules are not a public API.
 
 The scope is JSON data and ordinary JSON query objects on this pinned app.
 Custom prototypes, proxies, getters, non-JSON values, CLI file watching, JSON5,

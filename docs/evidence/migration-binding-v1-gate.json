@@ -1,0 +1,321 @@
+{
+  "phase": "G6.4",
+  "date": "2026-12-28",
+  "status": "passed locally on macOS arm64",
+  "base": "c052b7fc7d5e4448c45e32c67b693b148a874edb",
+  "changedFilesThisPhase": [
+    ".github/workflows/ci.yml",
+    "Makefile",
+    "README.md",
+    "distribution/README.md",
+    "distribution/bind.ts",
+    "distribution/binding/Cargo.lock",
+    "distribution/binding/Cargo.toml",
+    "distribution/binding/bridge.rs",
+    "distribution/binding/build.mjs",
+    "distribution/binding/index.mjs",
+    "distribution/binding/integrity.mjs",
+    "distribution/binding/lib.rs",
+    "distribution/binding/rust-toolchain.toml",
+    "distribution/pack.mjs",
+    "distribution/package-lock.json",
+    "distribution/package.json",
+    "distribution/verify.mjs",
+    "docs/MIGRATION_PRODUCT_PLAN.md",
+    "docs/evidence/migration-binding-v1-gate.json",
+    "docs/migration-assessment-v1.md",
+    "docs/migration-binding-review.md",
+    "docs/migration-binding-v1.md",
+    "docs/migration-qualification-v1.md",
+    "docs/progress.md",
+    "examples/migration/binding/component.rs",
+    "examples/migration/binding/consumer.mts",
+    "examples/migration/binding/contract.ts",
+    "examples/migration/binding/original.ts",
+    "examples/migration/binding/verify.mjs",
+    "qualification/binding.mjs",
+    "scripts/bind-migration.ts",
+    "tests/migration/binding.test.ts"
+  ],
+  "filesIncludingG61ThroughG64": [
+    ".github/workflows/ci.yml",
+    "Makefile",
+    "README.md",
+    "distribution/README.md",
+    "distribution/bind.ts",
+    "distribution/binding/Cargo.lock",
+    "distribution/binding/Cargo.toml",
+    "distribution/binding/bridge.rs",
+    "distribution/binding/build.mjs",
+    "distribution/binding/index.mjs",
+    "distribution/binding/integrity.mjs",
+    "distribution/binding/lib.rs",
+    "distribution/binding/rust-toolchain.toml",
+    "distribution/pack.mjs",
+    "distribution/package-lock.json",
+    "distribution/package.json",
+    "distribution/scope.ts",
+    "distribution/verify.mjs",
+    "docs/MIGRATION_PRODUCT_PLAN.md",
+    "docs/evidence/migration-binding-v1-gate.json",
+    "docs/evidence/migration-performance-v1-gate.json",
+    "docs/evidence/migration-scope-v1-gate.json",
+    "docs/migration-assessment-v1.md",
+    "docs/migration-binding-review.md",
+    "docs/migration-binding-v1.md",
+    "docs/migration-performance-v1.md",
+    "docs/migration-qualification-v1.md",
+    "docs/migration-scope.md",
+    "docs/progress.md",
+    "examples/migration/binding/component.rs",
+    "examples/migration/binding/consumer.mts",
+    "examples/migration/binding/contract.ts",
+    "examples/migration/binding/original.ts",
+    "examples/migration/binding/verify.mjs",
+    "qualification/binding.mjs",
+    "qualification/performance/filter/edges.mjs",
+    "qualification/performance/filter/enable.mjs",
+    "qualification/performance/filter/lib.rs",
+    "qualification/performance/filter/matcher.mjs",
+    "qualification/performance/filter/plan.ts",
+    "qualification/performance/measure.mjs",
+    "qualification/performance/protocol.mjs",
+    "qualification/performance/protocol.test.mjs",
+    "qualification/performance/qualify.mjs",
+    "qualification/performance/run.mjs",
+    "qualification/scope/Cargo.lock",
+    "qualification/scope/Cargo.toml",
+    "qualification/scope/check.mjs",
+    "qualification/scope/src/main.rs",
+    "scripts/assess-migration.ts",
+    "scripts/bind-migration.ts",
+    "scripts/migration/assessment.ts",
+    "scripts/migration/discovery.ts",
+    "tests/migration/assessment.test.ts",
+    "tests/migration/binding.test.ts",
+    "tests/migration/discovery.test.ts"
+  ],
+  "commands": [
+    "make build-harness",
+    "node --test dist/tests/migration/binding.test.js",
+    "npm run lint",
+    "make verify test-bench test-report test-migration-scope migration-binding-example MIGRATION_BINDING=work/g64/verified",
+    "npx prettier --check \"distribution/*.mjs\" \"qualification/json-server/*.mjs\"",
+    "make migration-qualification MIGRATION_PACKAGE=work/g64/final",
+    "consumer=$(sed -n 's/^Fresh installation //p' work/g64/final-install.log)",
+    "(cd \"$consumer\" && sh -e guide.sh)  # second shell block in the installed docs/migration-binding-v1.md",
+    "make migration-compare migration-profile-audit MIGRATION_CONSUMER=\"$consumer\" MIGRATION_PROFILE=work/g64/final-replay",
+    "git diff --exit-code -- package-lock.json package.json services spec storage qualification/json-server tests/verification",
+    "git diff --check"
+  ],
+  "cleanSourceCommands": [
+    "git ls-files --cached --others --exclude-standard -z | tar -cf - --null -T - | tar -xf - -C \"$tmp\"",
+    "cd \"$tmp\"",
+    "npm ci --ignore-scripts --no-audit --no-fund --offline",
+    "npm_config_offline=true CARGO_NET_OFFLINE=true make migration-binding-example MIGRATION_BINDING=work/clean",
+    "node --test dist/tests/migration/binding.test.js",
+    "npm_config_cache=\"$repo/work/g64/pack-cache\" npm_config_offline=true make migration-pack MIGRATION_PACKAGE=work/package",
+    "cmp work/package/rustbucket-migration-0.3.0.tgz \"$repo/work/g64/final/rustbucket-migration-0.3.0.tgz\""
+  ],
+  "checks": {
+    "node": 407,
+    "rust": 11,
+    "python": 72
+  },
+  "total": 490,
+  "additionalChecks": [
+    {
+      "differential": "passed",
+      "targets": 2,
+      "requestsPerTarget": 193,
+      "mismatches": 0,
+      "executionErrors": 0
+    },
+    {
+      "gateSelfTest": "passed",
+      "detected": 6
+    },
+    {
+      "files": 16,
+      "references": 30,
+      "oxc": "0.165.1",
+      "status": "passed"
+    }
+  ],
+  "cleanSource": {
+    "focusedTests": 24,
+    "bindingIdentitiesMatch": true,
+    "identicalNpmArchive": true
+  },
+  "package": {
+    "filename": "rustbucket-migration-0.3.0.tgz",
+    "bytes": 71087,
+    "entries": 54,
+    "integrity": "sha512-4DtpNbLJlJr9qCxBOLJKoONxhDqzIDcYVdZpL/F2sElCmLlYbaViIefzDvXiujNKKl5DBCkiUSe7VoDIVL1oKQ==",
+    "sha256": "e52ccf06935fb78562fed684da8299832b55eece47956ff24a6883ba8830451c",
+    "commands": [
+      "rustbucket-command",
+      "rustbucket-http",
+      "rustbucket-assess",
+      "rustbucket-adopt",
+      "rustbucket-qualify",
+      "rustbucket-bind"
+    ],
+    "npm": "11.20.0"
+  },
+  "installedBinding": {
+    "schema": "rustbucket/binding-example-v1",
+    "owners": [
+      "typescript",
+      "rust",
+      "typescript"
+    ],
+    "comparisons": 256,
+    "invalidInputs": 15,
+    "nativeFailures": 2,
+    "replays": 0,
+    "artifactChecks": 3,
+    "build": {
+      "compiler": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "identity": "1e1487adfb09e07a77e1aa745d508e50a59a5f5615885fc501fac9b0a1354766",
+      "sha256": "4fa949aa82cd9820bb21fcd6b41286c7180e9ff8e5d05ab2cf308ffdae5b0104",
+      "os": "darwin",
+      "arch": "arm64"
+    },
+    "roundtrip": {
+      "comparisons": 4,
+      "rejectedMismatch": {
+        "owner": "typescript",
+        "reason": "verification-failed",
+        "checked": 0
+      },
+      "build": {
+        "compiler": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+        "identity": "8b0373eee0239db7be17ffe881122f6e6933696bf4e5f4f469dbc2ce020de84b",
+        "sha256": "ba039322f943e011bc43f3862a18d813d385d8ad45a8aa154d1dfbeb80af9c3b",
+        "os": "darwin",
+        "arch": "arm64"
+      }
+    }
+  },
+  "installedDiscovery": {
+    "status": "review-required",
+    "entries": [
+      "index.js",
+      "main.js"
+    ],
+    "files": 2,
+    "unresolvedHints": 0
+  },
+  "jsonServer": {
+    "schema": "rustbucket/json-server-qualification-v1",
+    "revision": "89a34a44b7a6a5311dc84f3b8a1b8b45c0905aea",
+    "archive": "a318787b10ffda614c946f4d97d5f2a1c1c19e5da1b350ee4317f34d89b2ef52",
+    "node": "v26.13.1",
+    "pnpm": "10.28.0",
+    "rust": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "platform": [
+      "darwin",
+      "arm64"
+    ],
+    "unchangedFiles": 33,
+    "findings": 41,
+    "baseline": {
+      "stage": "original",
+      "official": 127,
+      "nested": 2,
+      "calls": 0,
+      "comparison": null
+    },
+    "candidate": {
+      "stage": "replacement",
+      "official": 127,
+      "nested": 2,
+      "calls": 60,
+      "comparison": {
+        "checked": 10206,
+        "nativeCalls": 10206
+      }
+    },
+    "addonSha256": "ec22375e5d5ac2067196858d106a6d70b71e84ac8d38187e8b8b89d48b30fb5c",
+    "observationsPerTarget": 14,
+    "gate": "checked",
+    "adoption": {
+      "requests": 6,
+      "patches": 3,
+      "rows": 3,
+      "failedEnable": "gate-rejected",
+      "rollback": "passed",
+      "digest": "fd1c38e5e2ec5a850466a92c90425a2a9e0acf2b9cf546d9c368cafb7eba6902"
+    }
+  },
+  "regression": {
+    "variants": [
+      {
+        "variant": "planned",
+        "originalFiles": 33,
+        "tests": 129,
+        "scans": 10,
+        "batches": 0,
+        "direct": 10206,
+        "edges": {
+          "cases": 110,
+          "batches": 0
+        },
+        "http": 14,
+        "adoption": {
+          "requests": 6,
+          "patches": 3,
+          "rows": 3,
+          "failedEnable": "gate-rejected",
+          "rollback": "passed",
+          "digest": "fd1c38e5e2ec5a850466a92c90425a2a9e0acf2b9cf546d9c368cafb7eba6902"
+        }
+      },
+      {
+        "variant": "batch",
+        "originalFiles": 33,
+        "tests": 129,
+        "scans": 10,
+        "batches": 5,
+        "direct": 10206,
+        "edges": {
+          "cases": 110,
+          "batches": 130
+        },
+        "http": 14,
+        "adoption": {
+          "requests": 6,
+          "patches": 3,
+          "rows": 3,
+          "failedEnable": "gate-rejected",
+          "rollback": "passed",
+          "digest": "fd1c38e5e2ec5a850466a92c90425a2a9e0acf2b9cf546d9c368cafb7eba6902"
+        }
+      }
+    ],
+    "audit": {
+      "status": "audited",
+      "decision": "retain-typescript"
+    }
+  },
+  "localHashes": {
+    "work/g64/full.log": "5c4f9d46092bed54185b0c23b99596b7f59fca52ae69155d2a21ed6b7df60761",
+    "work/g64/one-clippy.log": "cc2b1caf359db7c501dd15adce1f72eca114732341955e3207459a81f8e00d51",
+    "work/g64/doc-test.log": "0249e3740cb3f213a821f4ae633b99861cded1e746724df69248e88983ec72c5",
+    "work/g64/final-clean.log": "57ac6d833a6e8daac76c5c5bd2d5eeb1b150a855936bbab36e0163135b4656fc",
+    "work/g64/final-install.log": "c950103b7edf25ee95783d7e2e6b6475de4cc33ff1f9d77a4e96f8beb3d51754",
+    "work/g64/guide.log": "ab13c5549d66a78df9dbf6a259a11389287d7a8db42ac49039b3f6b4f15d42e0",
+    "work/g64/final-replay.log": "0bdcb843cb3e2473e498ac4ab54f59aba62f3d19da06119f1782149927fb543b",
+    "work/g64/verified/evidence.json": "3be97a658de026bcefeb270f3ccd651425ba53c2fcb1dde3a7a7ca16f743da68",
+    "work/g64/final/pack.json": "90d397b0a0e97dfab7de58c24dc51eec17748a1f217f3f8812a882a4cddf38f7",
+    "work/g64/final/verified/install.json": "699cda93538c57bdbc7a5290142c40f473227877c1d4c9865e8fa2aa4a10ffd6",
+    "work/g64/final/verified/restart.json": "9581c93de5f8019da0708c72b62dc91c70f842dd256047108d83ee26e8d18eeb"
+  },
+  "limits": [
+    "The supplied Rust function must be trusted, pure and synchronous. Only the documented value types are supported.",
+    "Fixture agreement does not ensure equivalence on other inputs. Native crashes cannot be caught in process.",
+    "The npm source archive reproduced. Native binary hashes differed across builds. No prebuilt distribution, remote CI, Linux or Electron qualification.",
+    "Concurrent work makes these regression runs unsuitable for new performance claims."
+  ]
+}

@@ -1,0 +1,469 @@
+{
+  "schema": "rustbucket/batch-gate-v1",
+  "date": "2026-12-30",
+  "base": "c052b7fc7d5e4448c45e32c67b693b148a874edb",
+  "relativeTo": "G6.11 delivery",
+  "changedFiles": [
+    "Makefile",
+    "README.md",
+    "distribution/README.md",
+    "distribution/implement/algorithms.mjs",
+    "distribution/implement/batch-route.mjs",
+    "distribution/implement/batch-test.mjs",
+    "distribution/implement/cli.mjs",
+    "distribution/implement/distance.rs.in",
+    "distribution/implement/kernels.mjs",
+    "distribution/implement/lower.mjs",
+    "distribution/implement/numeric.rs.in",
+    "distribution/pack.mjs",
+    "distribution/package-lock.json",
+    "distribution/package.json",
+    "distribution/verify.mjs",
+    "docs/MIGRATION_PRODUCT_PLAN.md",
+    "docs/evidence/migration-batch-v1-gate.json",
+    "docs/migration-assessment-v1.md",
+    "docs/migration-batch-results-v1.md",
+    "docs/migration-batch-v1.md",
+    "docs/migration-binding-v1.md",
+    "docs/migration-decision-v1.md",
+    "docs/migration-implementation-v1.md",
+    "docs/migration-native-v1.md",
+    "docs/migration-opportunity-v1.md",
+    "docs/migration-qualification-v1.md",
+    "docs/progress.md",
+    "qualification/batch/batch.test.mjs",
+    "qualification/batch/crosscheck.py",
+    "qualification/batch/guards.mjs",
+    "qualification/batch/installed.mjs",
+    "qualification/batch/measure.mjs",
+    "qualification/batch/numbers.mjs",
+    "qualification/batch/numeric.ts",
+    "qualification/batch/pilot.mjs",
+    "qualification/batch/prepare.mjs",
+    "qualification/batch/probe.mjs",
+    "qualification/batch/protocol.mjs",
+    "qualification/batch/study.mjs"
+  ],
+  "cumulativePending": 175,
+  "upstream": {
+    "name": "TypeDoc 0.28.20",
+    "revision": "6d8c856bbb46b089371952981f113c3e318818fd",
+    "archive": "80e7806164ff700a149ad910332abd64e7d40d242d8e803e63586079863480f4"
+  },
+  "toolkit": {
+    "version": "0.9.0",
+    "integrity": "sha512-qswbSJREodYk4aRzFpIwTuyw0fiwc53m6tBvsS5Xnk1kZzuAy4h2P+hQacqOZBH8FwJEFo0JjbvXqepE0O6Elw==",
+    "commands": [
+      "rustbucket-command",
+      "rustbucket-http",
+      "rustbucket-assess",
+      "rustbucket-adopt",
+      "rustbucket-qualify",
+      "rustbucket-bind",
+      "rustbucket-decide",
+      "rustbucket-opportunities",
+      "rustbucket-migrate",
+      "rustbucket-implement"
+    ],
+    "numeric": {
+      "candidate": "43b29a76f43c3f82023d5da43f9f3d79c76f9e7fa64055d36ba33756bd133f69",
+      "verified": "2cb204f123c63f2c5ae0b511d8b121913045d6dab5d4e0083a10cec9cd5bfec3",
+      "results": {
+        "deviations": {
+          "cases": 131,
+          "items": 7396,
+          "negativeControls": 2,
+          "disabled": true,
+          "binary": "d89d1fa279660a18d1b46ef6fa7c737d41572fb76921e1f51c2af00e9e7bcdaf",
+          "manifest": "8ea78adc8a1ce1175eb89d41c8a1d5d00c488b8dfc45df0e6d13fb988e26e212",
+          "build": "20c81057874f9778c4c9f25d76d7366ee919f9cabdb46e06f41c896b190fdce9"
+        },
+        "energy": {
+          "cases": 131,
+          "items": 7396,
+          "negativeControls": 2,
+          "disabled": true,
+          "binary": "373f958b3069b31b79ec1027edcb72995c06dd9103b30846982c6628e68a9582",
+          "manifest": "b0e42d20b9fcbe309df348edf9bc5d9c78c416a45544bcba68b6c281afaff85c",
+          "build": "24c39ddbb0545880e09f1587eeec6cb8a5034ba0e906d4f3e6e97e84ea070688"
+        }
+      },
+      "probes": {
+        "active": {
+          "deviations": {
+            "mode": "auto",
+            "calls": 5,
+            "loads": 1,
+            "native": 4137,
+            "js": 0,
+            "fallback": 7,
+            "small": 2,
+            "work": 4137,
+            "unavailable": false,
+            "disabled": true
+          },
+          "energy": {
+            "mode": "auto",
+            "calls": 5,
+            "loads": 1,
+            "native": 4137,
+            "js": 0,
+            "fallback": 7,
+            "small": 2,
+            "work": 4137,
+            "unavailable": false,
+            "disabled": true
+          }
+        },
+        "missing": {
+          "deviations": {
+            "mode": "auto",
+            "calls": 5,
+            "loads": 1,
+            "native": 4137,
+            "js": 0,
+            "fallback": 7,
+            "small": 2,
+            "work": 4137,
+            "unavailable": false,
+            "disabled": true
+          },
+          "energy": {
+            "mode": "auto",
+            "calls": 0,
+            "loads": 0,
+            "native": 0,
+            "js": 4137,
+            "fallback": 7,
+            "small": 2,
+            "work": 4137,
+            "unavailable": true,
+            "disabled": true
+          }
+        }
+      },
+      "restored": true
+    }
+  },
+  "artifacts": {
+    "rustbucket-migration-0.9.0.tgz": "99ce427e11222d8a412a45a30bc64defc879931af14294f2394ea4178171647a",
+    "RustBucket-G6.12-candidates.zip": "20c358298525f6e97453ce43f0360dbc45be91f54dd2a341c9c8d512d8821bbd",
+    "RustBucket-G6.12-evidence.zip": "34408b4d9109288109954044180e6c0f20b3fc4c3e768e59152e8fb2624b1b57"
+  },
+  "checks": {
+    "node": 494,
+    "python": 72,
+    "rust": 11,
+    "upstreamPerStage": {
+      "passed": 1059,
+      "pending": 4,
+      "failed": 0
+    },
+    "probe": {
+      "checks": 50,
+      "state": {
+        "mode": "auto",
+        "calls": 1581,
+        "loads": 1,
+        "native": 9363,
+        "js": 5,
+        "fallback": 4682,
+        "small": 0,
+        "work": 88466,
+        "unavailable": false,
+        "disabled": true
+      }
+    },
+    "negative": {
+      "changedCosts": true,
+      "renamed": true,
+      "sourceRejections": 8,
+      "tamperRejections": 8
+    }
+  },
+  "studyPin": "bde67f2abf43814f6c37f01131a46da6370a77f9d14c0f19874d0fcbb59b4d77",
+  "generation": {
+    "candidate": "aa8a67d432066dc677494e411ecdf8d40bc1eb62e8d21de35fc6059e8d5dd8ae",
+    "verified": "290e2b6b3bd86eedb6383785f91d9b9db73bccceda2af3eea4d1a2564afa42c9",
+    "results": {
+      "editDistance": {
+        "cases": 143,
+        "items": 1019,
+        "negativeControls": 2,
+        "disabled": true,
+        "binary": "7041d866484e3d23cd438f38c9fe86a4bd3746b7e27f205eea2282846a52ff43",
+        "manifest": "a2b329fd13f6072bccebb379a1090cb0d99924a00ead125d0c7e484e8295925f",
+        "build": "60759fa06d6831151fcfea919fbc50be45cd7f177e0d2ebed40d91b61dbf3ee5"
+      }
+    }
+  },
+  "fixture": "bdc64c3fa36f61ffb44c6a1179beac928ffb44671c8ae6082969671599c04c9a",
+  "protocol": {
+    "schema": "rustbucket/cli-batches-v1",
+    "arms": [
+      "original",
+      "js",
+      "scalar",
+      "eager",
+      "auto"
+    ],
+    "workloads": {
+      "clean": 0,
+      "sparse": 1,
+      "repair": 96,
+      "typo": null
+    },
+    "blocks": 20,
+    "threshold": 0.9,
+    "wins": 17,
+    "tail": 1.05
+  },
+  "host": {
+    "node": "v26.13.1",
+    "arch": "arm64",
+    "os": "darwin",
+    "release": "25.6.0",
+    "cpu": "Apple M4 Pro",
+    "cores": 14,
+    "memory": 51539607552,
+    "ci": false
+  },
+  "results": {
+    "results": {
+      "clean": {
+        "comparisons": {
+          "original": {
+            "medianMs": 373.422979,
+            "p95Ms": 388.419917,
+            "ratio": 1.0316816716254666,
+            "wins": 4,
+            "tail": 1.0443316376075535,
+            "pass": false
+          },
+          "js": {
+            "medianMs": 387.7447085,
+            "p95Ms": 398.779583,
+            "ratio": 0.9858548692369482,
+            "wins": 13,
+            "tail": 1.017201545145304,
+            "pass": false
+          },
+          "scalar": {
+            "medianMs": 391.7824375,
+            "p95Ms": 406.904708,
+            "ratio": 0.9773246180851443,
+            "wins": 17,
+            "tail": 0.9968899352228678,
+            "pass": false
+          },
+          "eager": {
+            "medianMs": 394.481417,
+            "p95Ms": 415.291875,
+            "ratio": 0.9729787690243481,
+            "wins": 18,
+            "tail": 0.9767569086199916,
+            "pass": false
+          },
+          "auto": {
+            "medianMs": 383.9401255,
+            "p95Ms": 405.639208,
+            "ratio": 1,
+            "wins": 0,
+            "tail": 1,
+            "pass": false
+          }
+        },
+        "benefit": false
+      },
+      "sparse": {
+        "comparisons": {
+          "original": {
+            "medianMs": 411.654312,
+            "p95Ms": 425.380958,
+            "ratio": 0.9509340828030031,
+            "wins": 19,
+            "tail": 0.9468153226548518,
+            "pass": false
+          },
+          "js": {
+            "medianMs": 397.04875000000004,
+            "p95Ms": 411.215,
+            "ratio": 0.9814873205681275,
+            "wins": 14,
+            "tail": 0.9794321924054327,
+            "pass": false
+          },
+          "scalar": {
+            "medianMs": 399.08410449999997,
+            "p95Ms": 413.453583,
+            "ratio": 0.9863192792919433,
+            "wins": 17,
+            "tail": 0.9741292023099967,
+            "pass": false
+          },
+          "eager": {
+            "medianMs": 396.036209,
+            "p95Ms": 413.468375,
+            "ratio": 0.985457315265384,
+            "wins": 12,
+            "tail": 0.9740943524398934,
+            "pass": false
+          },
+          "auto": {
+            "medianMs": 390.5844585,
+            "p95Ms": 402.757209,
+            "ratio": 1,
+            "wins": 0,
+            "tail": 1,
+            "pass": false
+          }
+        },
+        "benefit": false
+      },
+      "repair": {
+        "comparisons": {
+          "original": {
+            "medianMs": 3776.0070834999997,
+            "p95Ms": 3805.639334,
+            "ratio": 0.13587913034465982,
+            "wins": 20,
+            "tail": 0.13671139178949848,
+            "pass": true
+          },
+          "js": {
+            "medianMs": 749.3783965,
+            "p95Ms": 774.443958,
+            "ratio": 0.6765841532090955,
+            "wins": 20,
+            "tail": 0.671803614226144,
+            "pass": true
+          },
+          "scalar": {
+            "medianMs": 564.315396,
+            "p95Ms": 579.261209,
+            "ratio": 0.8954895370341032,
+            "wins": 20,
+            "tail": 0.8981686360427426,
+            "pass": true
+          },
+          "eager": {
+            "medianMs": 511.3416455,
+            "p95Ms": 526.697542,
+            "ratio": 0.985935971268916,
+            "wins": 11,
+            "tail": 0.9878045908936481,
+            "pass": false
+          },
+          "auto": {
+            "medianMs": 507.895125,
+            "p95Ms": 520.27425,
+            "ratio": 1,
+            "wins": 0,
+            "tail": 1,
+            "pass": false
+          }
+        },
+        "benefit": true
+      },
+      "typo": {
+        "comparisons": {
+          "original": {
+            "medianMs": 185.26164599999998,
+            "p95Ms": 192.162458,
+            "ratio": 1.0095376815176107,
+            "wins": 5,
+            "tail": 1.0085318434051256,
+            "pass": false
+          },
+          "js": {
+            "medianMs": 187.6085625,
+            "p95Ms": 194.770041,
+            "ratio": 1.0004365796285177,
+            "wins": 9,
+            "tail": 0.9950296103290343,
+            "pass": false
+          },
+          "scalar": {
+            "medianMs": 197.4499165,
+            "p95Ms": 204.751959,
+            "ratio": 0.9615800034368696,
+            "wins": 20,
+            "tail": 0.9465206533139935,
+            "pass": false
+          },
+          "eager": {
+            "medianMs": 198.375146,
+            "p95Ms": 202.077958,
+            "ratio": 0.9569729412973258,
+            "wins": 20,
+            "tail": 0.9590455085655607,
+            "pass": false
+          },
+          "auto": {
+            "medianMs": 187.819604,
+            "p95Ms": 193.801958,
+            "ratio": 1,
+            "wins": 0,
+            "tail": 1,
+            "pass": false
+          }
+        },
+        "benefit": false
+      }
+    },
+    "qualified": [
+      "repair"
+    ],
+    "decision": "workload-specific-only"
+  },
+  "independent": {
+    "measured": 400,
+    "warmup": 20,
+    "cold": 4,
+    "restoredFiles": 693,
+    "trees": 318,
+    "files": 4452,
+    "qualified": [
+      "repair"
+    ]
+  },
+  "commands": [
+    "git status -sb",
+    "git rev-parse HEAD",
+    "node -v",
+    "npm -v",
+    "rustc -V",
+    "cargo -V",
+    "python3 -V",
+    "node qualification/typedoc/setup.mjs work/g610/typedoc.tgz >work/g612/app",
+    "node qualification/typedoc/verify.mjs baseline \"$app\" \"$PWD/work/g612/study\" >work/g612/baseline.json",
+    "cp -cR \"$app\" \"$(dirname \"$app\")/base\"",
+    "node distribution/implement/cli.mjs batch work/g612/numbers numeric.ts work/g612/num deviations energy",
+    "node distribution/implement/cli.mjs build work/g612/numbers work/g612/num \"$(node -p \"require('./work/g612/num.json').candidate\")\" numeric.ts",
+    "caffeinate -i node qualification/batch/prepare.mjs \"$(cat work/g612/app)\" work/g612/study work/g612/baseline.json",
+    "caffeinate -i node qualification/batch/pilot.mjs \"$(cat work/g612/app)\" work/g612/study pilot",
+    "caffeinate -i node qualification/batch/study.mjs run \"$(cat work/g612/app)\" work/g612/study",
+    "node qualification/batch/study.mjs audit work/g612/study/evidence bde67f2abf43814f6c37f01131a46da6370a77f9d14c0f19874d0fcbb59b4d77",
+    "python3 qualification/batch/crosscheck.py \"$(cat work/g612/app)\" work/g610/typedoc.tgz work/g612/study/evidence bde67f2abf43814f6c37f01131a46da6370a77f9d14c0f19874d0fcbb59b4d77",
+    "node qualification/batch/probe.mjs work/g612/study work/g612/original.mjs work/g612/patched.mjs",
+    "node qualification/batch/guards.mjs \"$(cat work/g612/app)\" work/g612/study bde67f2abf43814f6c37f01131a46da6370a77f9d14c0f19874d0fcbb59b4d77 work/g612/guards",
+    "cargo fmt --manifest-path work/g612/$name/binding/Cargo.toml --check",
+    "cargo clippy --locked --release --manifest-path work/g612/$name/binding/Cargo.toml -- -D warnings",
+    "node --test qualification/batch/*.test.mjs",
+    "caffeinate -i make migration-qualification MIGRATION_PACKAGE=work/g612/release",
+    "caffeinate -i make verify test-bench test-report test-migration-scope",
+    "rustbucket-implement inspect \"$app\" src/lib/utils-common/string.ts",
+    "rustbucket-implement batch \"$app\" src/lib/utils-common/string.ts work/g612/installed editDistance",
+    "cmp work/g612/study/bundle/candidate.json work/g612/installed/candidate.json",
+    "rustbucket-implement batch work/g612/numbers numeric.ts work/g612/installed-numeric deviations energy",
+    "cmp work/g612/num/candidate.json work/g612/installed-numeric/candidate.json",
+    "git diff --check"
+  ],
+  "notes": [
+    "Node 26.13.1, npm 11.20.0, pnpm 10.28.0, Rust 1.100.0. Battery 33% to 31%, uncontrolled thermals. Independent from the service AC-only campaign.",
+    "Initial grammar comparison included Prettier offsets and conflated local variable names. Corrected before generating the measured candidate. Scope-manager checks were added to reject shadowed builtins. The installed package regenerated both bundles byte-for-byte.",
+    "One standalone 20-launch preflight preceded the recorded warmup and 20 measured blocks. Native activation is deferred by a heuristic, not a fitted cost estimate. CLI includes preload, tracing and output writes.",
+    "Cargo verification covered study/bundle/editDistance, num/deviations and num/energy under work/g612. Numeric controls test correctness only. Candidate code and traces are excluded from Git.",
+    "Only the constructed stress job passed both controls. Workload prevalence is unknown. No production adoption, deployment or Git history changes."
+  ]
+}

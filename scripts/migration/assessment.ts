@@ -22,6 +22,7 @@ import {
 } from "./config.js";
 import { strictJson } from "./http-config.js";
 import { hash } from "./runner.js";
+import { runtimeNames, scopeEngine } from "../../distribution/scope.js";
 import { canonical } from "../../tests/verification/compare.js";
 
 export interface AssessmentConfig {
@@ -178,6 +179,7 @@ export function validateAssessmentConfig(
 async function engine() {
   const supportSha256: Record<string, string> = {};
   for (const file of [
+    "../../distribution/scope.js",
     "config.js",
     "process.js",
     "runner.js",
@@ -188,6 +190,7 @@ async function engine() {
   ])
     supportSha256[file] = hash(await readFile(new URL(file, import.meta.url)));
   return {
+    scope: await scopeEngine(),
     parser: "prettier/typescript",
     version,
     node: process.version,
@@ -400,6 +403,7 @@ export async function analyze(
         `Cannot assess ${file}: ${e instanceof Error ? e.message : String(e)}`,
       );
     }
+    const runtime = runtimeNames(ast);
     const stack: unknown[] = [ast];
     while (stack.length) {
       assert.ok(++visited <= 200000, "AST node limit");
@@ -407,6 +411,7 @@ export async function analyze(
       if (!n) continue;
       const t = n.type,
         callee = node(n.callee),
+        name = runtime(callee),
         property = node(callee?.property);
       if (
         [
@@ -436,10 +441,11 @@ export async function analyze(
         );
       if (
         t === "CallExpression" &&
-        (callee?.name === "require" || property?.name === "require")
+        (name === "require" ||
+          (callee?.computed ? literal(property) : property?.name) === "require")
       )
         addImport(file, n, "require()", (n.arguments as unknown[])?.[0]);
-      if (t === "NewExpression" && callee?.name === "URL")
+      if (t === "NewExpression" && name === "URL")
         addImport(file, n, "asset-url", (n.arguments as unknown[])?.[0]);
       const loc = node(node(n.loc)?.start),
         location = {
@@ -456,20 +462,20 @@ export async function analyze(
           "document",
           "navigator",
           "localStorage",
-        ].includes(String(node(n.object)?.name))
+        ].includes(String(runtime(node(n.object))))
       )
         finding(
           "host-api",
-          `${String(node(n.object)?.name)}.${String(node(n.property)?.name ?? literal(n.property) ?? "[computed]")}`,
+          `${String(runtime(node(n.object)))}.${String(node(n.property)?.name ?? literal(n.property) ?? "[computed]")}`,
           location,
         );
       if (
         (t === "CallExpression" || t === "NewExpression") &&
         ["eval", "Function", "Worker", "fetch", "WebSocket"].includes(
-          String(callee?.name),
+          String(name),
         )
       )
-        finding("runtime-boundary", String(callee?.name), location);
+        finding("runtime-boundary", String(name), location);
       if (typeof t === "string" && t.startsWith("JSX"))
         finding(
           "ui",

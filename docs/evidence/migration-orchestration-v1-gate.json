@@ -1,0 +1,323 @@
+{
+  "schema": "rustbucket/orchestration-gate-v1",
+  "date": "2026-12-30",
+  "base": "c052b7fc7d5e4448c45e32c67b693b148a874edb",
+  "relativeTo": "G6.9 delivery",
+  "changedFiles": [
+    "Makefile",
+    "README.md",
+    "distribution/README.md",
+    "distribution/orchestrate.mjs",
+    "distribution/orchestration.mjs",
+    "distribution/pack.mjs",
+    "distribution/package-lock.json",
+    "distribution/package.json",
+    "distribution/verify.mjs",
+    "docs/MIGRATION_PRODUCT_PLAN.md",
+    "docs/evidence/migration-orchestration-v1-gate.json",
+    "docs/migration-assessment-v1.md",
+    "docs/migration-binding-v1.md",
+    "docs/migration-decision-v1.md",
+    "docs/migration-native-v1.md",
+    "docs/migration-opportunity-v1.md",
+    "docs/migration-orchestration-v1.md",
+    "docs/migration-qualification-v1.md",
+    "docs/progress.md",
+    "qualification/typedoc/batch.mjs",
+    "qualification/typedoc/bridge.mjs",
+    "qualification/typedoc/component.rs",
+    "qualification/typedoc/contract.ts",
+    "qualification/typedoc/crosscheck.py",
+    "qualification/typedoc/helpers.mjs",
+    "qualification/typedoc/orchestration.test.mjs",
+    "qualification/typedoc/prepare.mjs",
+    "qualification/typedoc/probe.mjs",
+    "qualification/typedoc/recipe.json",
+    "qualification/typedoc/setup.mjs",
+    "qualification/typedoc/tamper.mjs",
+    "qualification/typedoc/verify.mjs",
+    "qualification/typedoc/workload.mjs"
+  ],
+  "cumulative": 138,
+  "host": "macOS arm64 Apple M4 Pro, Node 26.13.1, npm 11.20.0, pnpm 10.28.0, Rust 1.100.0, battery, uncontrolled thermals",
+  "application": {
+    "name": "TypeDoc 0.28.20",
+    "revision": "6d8c856bbb46b089371952981f113c3e318818fd",
+    "archive": "80e7806164ff700a149ad910332abd64e7d40d242d8e803e63586079863480f4",
+    "libraryFiles": 191,
+    "unparsed": 35,
+    "functions": 343
+  },
+  "package": {
+    "version": "0.7.0",
+    "commands": [
+      "rustbucket-command",
+      "rustbucket-http",
+      "rustbucket-assess",
+      "rustbucket-adopt",
+      "rustbucket-qualify",
+      "rustbucket-bind",
+      "rustbucket-decide",
+      "rustbucket-opportunities",
+      "rustbucket-migrate"
+    ],
+    "integrity": "sha512-G+FNHdgwFSMaRJGbYgfXWafFfvuhL67Ovj3fDwkcVrxDqpciDK2k2Plemf7vrr/wh+04s9gkx1hjB9+b9AuDsA==",
+    "sha256": "08bd47c0615716edc7b398286cb6d9002fd3ee6219deae50e3dd0389840b281f"
+  },
+  "checks": {
+    "node": 479,
+    "python": 72,
+    "rust": 11,
+    "negativeEvidenceChecks": 8
+  },
+  "commands": [
+    "git status -sb",
+    "git rev-parse HEAD",
+    "git tag -l 'baseline/*'",
+    "curl -fsSL --retry 2 https://codeload.github.com/TypeStrong/typedoc/tar.gz/6d8c856bbb46b089371952981f113c3e318818fd -o work/g610/typedoc.tgz",
+    "pnpm install --ignore-scripts --frozen-lockfile",
+    "pnpm run build",
+    "pnpm run test:full --reporter json --reporter-option output=../original.json",
+    "pnpm run test:full --reporter json --reporter-option output=../base.json",
+    "node distribution/opportunity/cli.mjs scan \"$(cat work/g610/short)/app/src/lib\" work/g610/library",
+    "node qualification/typedoc/prepare.mjs \"$(cat work/g610/short)/app\" work/g610/pilot",
+    "node distribution/opportunity/cli.mjs profile work/g610/pilot/blind.json work/g610/pilot-profile",
+    "node dist/scripts/bind-migration.js generate qualification/typedoc/contract.ts qualification/typedoc/component.rs work/g610/trial-binding",
+    "node work/g610/trial-binding/build.mjs",
+    "node qualification/typedoc/verify.mjs baseline \"$(cat work/g610/short)/app\" \"$PWD/work/g610/pilot2\"",
+    "node qualification/typedoc/verify.mjs adoption \"$(cat work/g610/short)/app\" \"$PWD/work/g610/pilot2\"",
+    "node qualification/typedoc/setup.mjs work/g610/typedoc.tgz >work/g610/app",
+    "caffeinate -i node distribution/orchestrate.mjs run qualification/typedoc \"$(cat work/g610/app)\" work/g610/run1",
+    "cargo clippy --locked --release --manifest-path work/g610/run1/binding/Cargo.toml -- -D warnings",
+    "caffeinate -i make verify test-bench test-report test-migration-scope",
+    "caffeinate -i make migration-qualification MIGRATION_PACKAGE=work/g610/package",
+    "rustbucket-migrate audit work/g610/run1/evidence 4d93cf32f9b386d968e49686755cfb73f7bff0ead750031ed6fdeb3c6aa9f4c1",
+    "node \"$recipe/setup.mjs\" work/g610/typedoc.tgz >work/g610/app2",
+    "caffeinate -i rustbucket-migrate run \"$recipe\" \"$(cat work/g610/app2)\" work/g610/run2",
+    "make test-migration-orchestration",
+    "bash work/g610/independent.sh run1 app",
+    "bash work/g610/independent.sh run2 app2",
+    "node distribution/orchestrate.mjs audit \"$e\" \"$pin\"",
+    "python3 qualification/typedoc/crosscheck.py \"$(cat work/g610/$2)\" work/g610/typedoc.tgz \"$e\" \"$pin\"",
+    "python3 qualification/opportunity/crosscheck.py \"$e/$stage\" \"$(node -p \"require('./$e/journey.json').profiles.$stage\")\"",
+    "python3 qualification/decision/crosscheck.py \"$e/benchmark/evidence\" \"$(node -p \"require('./$e/journey.json').decision.indexSha256\")\"",
+    "node qualification/typedoc/tamper.mjs work/g610/run2/evidence 27d8f0f2341ebca71eebf10fa363f4d1bd28f3e61e9f34be65ac8d7497633fa6 work/g610/tamper",
+    "git diff --check"
+  ],
+  "studies": [
+    {
+      "run": "run1",
+      "journey": "4d93cf32f9b386d968e49686755cfb73f7bff0ead750031ed6fdeb3c6aa9f4c1",
+      "profiles": {
+        "blind": "ac65632628cbc98707d613fc8e0ca34ff3a6e85dd70c0c5923a69826ad01548a",
+        "reviewed": "342ff38c72cd516d7d9e177617dc5b6be64aed37eeb509b74f67023a0dad7bb3"
+      },
+      "decision": {
+        "schema": "rustbucket/opportunity-decision-v1",
+        "profile": "342ff38c72cd516d7d9e177617dc5b6be64aed37eeb509b74f67023a0dad7bb3",
+        "candidate": "fn-e7c633528a420e37",
+        "status": "audited",
+        "component": "fn-e7c633528a420e37",
+        "blocks": 12,
+        "launches": 72,
+        "decision": {
+          "action": "pilot-rust",
+          "reason": "beats-typescript-controls",
+          "strategy": "rust-64"
+        },
+        "indexSha256": "74cb766a0612b28167602cf46f116af55a6bf392a47b7266afa333554da65597"
+      },
+      "results": [
+        {
+          "name": "options",
+          "ms": {
+            "original": 0.96546484375,
+            "optimized": 0.055798828125,
+            "rust-64": 0.050676421875
+          },
+          "againstOptimized": {
+            "control": "optimized",
+            "ratio": 0.8879965493394177,
+            "wins": 11,
+            "tail": 0.6410452193094086,
+            "cpuRatio": 0.8998663339817388,
+            "rssDelta": 2.3046875,
+            "reasons": [],
+            "pass": true
+          }
+        },
+        {
+          "name": "exports",
+          "ms": {
+            "original": 1.24060546875,
+            "optimized": 0.08392773437500001,
+            "rust-64": 0.05616796875
+          },
+          "againstOptimized": {
+            "control": "optimized",
+            "ratio": 0.6689158759250262,
+            "wins": 12,
+            "tail": 0.59835417849563,
+            "cpuRatio": 0.6740192094632311,
+            "rssDelta": 2.4765625,
+            "reasons": [],
+            "pass": true
+          }
+        }
+      ],
+      "independent": {
+        "sourceFiles": 693,
+        "testFiles": 48,
+        "passed": 1059,
+        "pending": [
+          "paths.ts normalizePath Checks for unix style paths",
+          "paths.ts normalizePath Normalizes drive letters",
+          "paths.ts normalizePath Returns paths with forward slashes",
+          "paths.ts normalizePath fast-path still normalizes when input has backslashes"
+        ],
+        "document": "0f51d04ce7e7d3e756a2b6d6aa7ced01c1fc9b85cecd14ee5571319f08c87cc6",
+        "stages": {
+          "baseline": {
+            "calls": {
+              "cli": 0,
+              "suite": 0,
+              "probe": 0
+            },
+            "testDigests": 46,
+            "checks": 816
+          },
+          "adoption": {
+            "calls": {
+              "cli": 4,
+              "suite": 54,
+              "probe": 632
+            },
+            "testDigests": 46,
+            "checks": 816
+          },
+          "rollback": {
+            "calls": {
+              "cli": 0,
+              "suite": 0,
+              "probe": 0
+            },
+            "testDigests": 46,
+            "checks": 816
+          }
+        }
+      }
+    },
+    {
+      "run": "run2",
+      "journey": "27d8f0f2341ebca71eebf10fa363f4d1bd28f3e61e9f34be65ac8d7497633fa6",
+      "profiles": {
+        "blind": "115d6c2d0f5217be57bcd5d7431a4fd2bedcd1750d241767469ca343212c715e",
+        "reviewed": "ea74b4ae924edca75641623b08e7b4f076fb4e56b8337089f0df1b249b1605fe"
+      },
+      "decision": {
+        "schema": "rustbucket/opportunity-decision-v1",
+        "profile": "ea74b4ae924edca75641623b08e7b4f076fb4e56b8337089f0df1b249b1605fe",
+        "candidate": "fn-e7c633528a420e37",
+        "status": "audited",
+        "component": "fn-e7c633528a420e37",
+        "blocks": 12,
+        "launches": 72,
+        "decision": {
+          "action": "pilot-rust",
+          "reason": "beats-typescript-controls",
+          "strategy": "rust-64"
+        },
+        "indexSha256": "3a75f4f7b0c6acf8e9ba0a975749364801be6027b72ae49a1607f6dcd571ede6"
+      },
+      "results": [
+        {
+          "name": "options",
+          "ms": {
+            "original": 0.9904693906250001,
+            "optimized": 0.062904953125,
+            "rust-64": 0.055108078125
+          },
+          "againstOptimized": {
+            "control": "optimized",
+            "ratio": 0.873334709746366,
+            "wins": 10,
+            "tail": 0.9238951297076299,
+            "cpuRatio": 0.8651066092827282,
+            "rssDelta": 2.796875,
+            "reasons": [],
+            "pass": true
+          }
+        },
+        {
+          "name": "exports",
+          "ms": {
+            "original": 1.260864578125,
+            "optimized": 0.089529953125,
+            "rust-64": 0.058923828125
+          },
+          "againstOptimized": {
+            "control": "optimized",
+            "ratio": 0.6571973133445537,
+            "wins": 12,
+            "tail": 0.5049188877240296,
+            "cpuRatio": 0.6814788991222381,
+            "rssDelta": 2.0546875,
+            "reasons": [],
+            "pass": true
+          }
+        }
+      ],
+      "independent": {
+        "sourceFiles": 693,
+        "testFiles": 48,
+        "passed": 1059,
+        "pending": [
+          "paths.ts normalizePath Checks for unix style paths",
+          "paths.ts normalizePath Normalizes drive letters",
+          "paths.ts normalizePath Returns paths with forward slashes",
+          "paths.ts normalizePath fast-path still normalizes when input has backslashes"
+        ],
+        "document": "0f51d04ce7e7d3e756a2b6d6aa7ced01c1fc9b85cecd14ee5571319f08c87cc6",
+        "stages": {
+          "baseline": {
+            "calls": {
+              "cli": 0,
+              "suite": 0,
+              "probe": 0
+            },
+            "testDigests": 48,
+            "checks": 816
+          },
+          "adoption": {
+            "calls": {
+              "cli": 4,
+              "suite": 54,
+              "probe": 632
+            },
+            "testDigests": 48,
+            "checks": 816
+          },
+          "rollback": {
+            "calls": {
+              "cli": 0,
+              "suite": 0,
+              "probe": 0
+            },
+            "testDigests": 48,
+            "checks": 816
+          }
+        }
+      }
+    }
+  ],
+  "evidence": {
+    "file": "RustBucket-G6.10-evidence.zip",
+    "sha256": "28fa6932104dcfc184ba72ea2744a18a0c781885f1049c53e35e39d8641fd165"
+  },
+  "limitations": [
+    "Initial long-path run failed one socket test. Fresh short paths permitted the unchanged suite.",
+    "Pilot CLI expected one suggestion lookup. TypeDoc performs two. Required both plus all four dispatches.",
+    "First online checksum included 46 TS tests. Independent source comparison covered all 48 including TSX. Installed repeat pins all 48 at each stage.",
+    "Mixed profile is synthetic, screens time scoring only. No production speedup, Windows, Linux or deployment claim."
+  ]
+}

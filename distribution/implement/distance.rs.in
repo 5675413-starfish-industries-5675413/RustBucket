@@ -1,0 +1,34 @@
+use crate::model::{Input, Output};
+
+pub fn run(input: Input) -> Result<Output, String> {
+    let valid = |s: &str| s.is_ascii() && s.len() <= 256;
+    if !valid(&input.query) || input.values.len() > 64 || !input.values.iter().all(|v| valid(v)) {
+        return Err("distance domain".into());
+    }
+    let q = input.query.as_bytes();
+    let mut row = [0_u16; 257];
+    let mut values = Vec::with_capacity(input.values.len());
+    for word in input.values {
+        for (i, cell) in row[..=q.len()].iter_mut().enumerate() {
+            *cell = i as u16;
+        }
+        for (i, a) in word.bytes().enumerate() {
+            let mut diagonal = row[0];
+            row[0] = (i + 1) as u16;
+            for (j, &b) in q.iter().enumerate() {
+                let above = row[j + 1];
+                let cost = if a == b {
+                    0
+                } else if a.eq_ignore_ascii_case(&b) {
+                    $CASE
+                } else {
+                    $MISMATCH
+                };
+                row[j + 1] = (1 + above.min(row[j])).min(diagonal + cost);
+                diagonal = above;
+            }
+        }
+        values.push(f64::from(row[q.len()]));
+    }
+    Ok(Output { values })
+}

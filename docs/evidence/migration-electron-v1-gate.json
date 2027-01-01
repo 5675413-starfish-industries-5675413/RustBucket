@@ -1,0 +1,522 @@
+{
+  "phase": "G6.6",
+  "date": "2026-12-29",
+  "base": "c052b7fc7d5e4448c45e32c67b693b148a874edb",
+  "status": "Passed locally on macOS arm64",
+  "changedFilesThisPhase": [
+    "Makefile",
+    "README.md",
+    "docs/MIGRATION_PRODUCT_PLAN.md",
+    "docs/evidence/migration-electron-v1-gate.json",
+    "docs/migration-binding-review.md",
+    "docs/migration-electron-v1.md",
+    "docs/progress.md",
+    "qualification/electron/adapter.ts",
+    "qualification/electron/audit.mjs",
+    "qualification/electron/audit.test.mjs",
+    "qualification/electron/build-binding.mjs",
+    "qualification/electron/compare.mjs",
+    "qualification/electron/component.rs",
+    "qualification/electron/contract.ts",
+    "qualification/electron/desktop.mjs",
+    "qualification/electron/overlay.mjs",
+    "qualification/electron/package.mjs",
+    "qualification/electron/probe.ts",
+    "qualification/electron/run.mjs",
+    "qualification/electron/sign.mjs"
+  ],
+  "filesIncludingG61ThroughG66": [
+    ".github/workflows/ci.yml",
+    "Makefile",
+    "README.md",
+    "distribution/README.md",
+    "distribution/bind.ts",
+    "distribution/binding/Cargo.lock",
+    "distribution/binding/Cargo.toml",
+    "distribution/binding/bridge.rs",
+    "distribution/binding/build.mjs",
+    "distribution/binding/index.mjs",
+    "distribution/binding/integrity.mjs",
+    "distribution/binding/lib.rs",
+    "distribution/binding/platform.mjs",
+    "distribution/binding/rust-toolchain.toml",
+    "distribution/native.mjs",
+    "distribution/pack.mjs",
+    "distribution/package-lock.json",
+    "distribution/package.json",
+    "distribution/scope.ts",
+    "distribution/verify.mjs",
+    "docs/MIGRATION_PRODUCT_PLAN.md",
+    "docs/evidence/migration-binding-v1-gate.json",
+    "docs/evidence/migration-electron-v1-gate.json",
+    "docs/evidence/migration-native-v1-gate.json",
+    "docs/evidence/migration-performance-v1-gate.json",
+    "docs/evidence/migration-scope-v1-gate.json",
+    "docs/migration-assessment-v1.md",
+    "docs/migration-binding-review.md",
+    "docs/migration-binding-v1.md",
+    "docs/migration-electron-v1.md",
+    "docs/migration-native-v1.md",
+    "docs/migration-performance-v1.md",
+    "docs/migration-qualification-v1.md",
+    "docs/migration-scope.md",
+    "docs/progress.md",
+    "examples/migration/binding/component.rs",
+    "examples/migration/binding/consumer.mts",
+    "examples/migration/binding/contract.ts",
+    "examples/migration/binding/original.ts",
+    "examples/migration/binding/verify.mjs",
+    "qualification/binding.mjs",
+    "qualification/electron/adapter.ts",
+    "qualification/electron/audit.mjs",
+    "qualification/electron/audit.test.mjs",
+    "qualification/electron/build-binding.mjs",
+    "qualification/electron/compare.mjs",
+    "qualification/electron/component.rs",
+    "qualification/electron/contract.ts",
+    "qualification/electron/desktop.mjs",
+    "qualification/electron/overlay.mjs",
+    "qualification/electron/package.mjs",
+    "qualification/electron/probe.ts",
+    "qualification/electron/run.mjs",
+    "qualification/electron/sign.mjs",
+    "qualification/native-consumer.mjs",
+    "qualification/native.mjs",
+    "qualification/performance/filter/edges.mjs",
+    "qualification/performance/filter/enable.mjs",
+    "qualification/performance/filter/lib.rs",
+    "qualification/performance/filter/matcher.mjs",
+    "qualification/performance/filter/plan.ts",
+    "qualification/performance/measure.mjs",
+    "qualification/performance/protocol.mjs",
+    "qualification/performance/protocol.test.mjs",
+    "qualification/performance/qualify.mjs",
+    "qualification/performance/run.mjs",
+    "qualification/scope/Cargo.lock",
+    "qualification/scope/Cargo.toml",
+    "qualification/scope/check.mjs",
+    "qualification/scope/src/main.rs",
+    "scripts/assess-migration.ts",
+    "scripts/bind-migration.ts",
+    "scripts/migration/assessment.ts",
+    "scripts/migration/discovery.ts",
+    "tests/migration/assessment.test.ts",
+    "tests/migration/binding.test.ts",
+    "tests/migration/discovery.test.ts",
+    "tests/migration/native.test.ts"
+  ],
+  "commands": [
+    "make migration-electron MIGRATION_ELECTRON=work/g66-final",
+    "make migration-electron-audit MIGRATION_ELECTRON=work/g66-final",
+    "make verify test-bench test-report test-migration-scope migration-binding-example MIGRATION_BINDING=work/g66/regression",
+    "npx prettier --check \"qualification/electron/*.{mjs,ts}\"",
+    "rustfmt --edition 2024 --check qualification/electron/component.rs",
+    "git diff --exit-code -- package.json package-lock.json services spec storage qualification/json-server tests/verification",
+    "git diff --check"
+  ],
+  "driver": "qualification/electron/run.mjs",
+  "desktopDriver": "qualification/electron/desktop.mjs",
+  "packageDriver": "qualification/electron/package.mjs",
+  "upstreamTestCommand": "node .yarn/releases/yarn-4.18.0.cjs test run --reporter=json --outputFile=../STAGE.json",
+  "repositoryTests": {
+    "node": 417,
+    "rust": 11,
+    "python": 72
+  },
+  "repositoryTestTotal": 500,
+  "additionalChecks": [
+    {
+      "differential": "passed",
+      "targets": 2,
+      "requestsPerTarget": 193,
+      "mismatches": 0,
+      "executionErrors": 0
+    },
+    {
+      "gateSelfTest": "passed",
+      "detected": 6
+    },
+    {
+      "files": 16,
+      "references": 30,
+      "oxc": "0.165.1",
+      "status": "passed"
+    }
+  ],
+  "auditControls": [
+    "changed test count",
+    "altered test digest",
+    "zero native calls",
+    "wrong fallback owner",
+    "wrong archive digest"
+  ],
+  "qualification": {
+    "schema": "rustbucket/losslesscut-qualification-v1",
+    "revision": "89a3d70d40ef6deaae8b7e72c283917b2289374e",
+    "archive": "1173631994d9050995a7d61610c449569a034441fd11e0575218af66654d7415",
+    "version": "3.70.3",
+    "license": "GPL-2.0-only",
+    "node": "v26.13.1",
+    "rust": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "platform": [
+      "darwin",
+      "arm64"
+    ],
+    "yarn": "yarn@4.18.0",
+    "lock": "f18d5313d49f49b01f8637469f08fdcd8b32249f8fe6625f28e37287a1b06b43",
+    "runtimeSha": "896c3a50b148e89a158dca08a6996a022ddf39b23aac871e107f5b4087f8caa9",
+    "mediaTools": {
+      "ffmpeg": "09fff5ab06c3530e3c6e0b205b4c07cf8c84d4f1b05b29889f7143e7c76f8bdc",
+      "ffprobe": "590608feb2ac445acf4eb20cfaa3bfa9e6bbd995bbbe648200729b5635c40f12"
+    },
+    "files": 400,
+    "overlay": [
+      "src/main/ffmpeg.ts",
+      "src/main/ffmpegUtil.ts",
+      "src/main/index.ts"
+    ],
+    "added": [
+      "rbBinding.d.mts",
+      "rbOriginal.ts",
+      "rbProbe.ts"
+    ],
+    "preserved": {
+      "src/common/util.test.ts": "b6feb517ea3aef849c4faff02fdf1549c69cd53786b45786adeeacf0a96c0c86",
+      "src/main/devirtualizePath.test.ts": "7f402caa9974f2a1c9688c7473904e6d0139a8fe994a7b39770f10783beaa944",
+      "src/main/ffmpegUtil.test.ts": "27ee3875c04de449b67091ee1a9954aae74fb597276eaf4f3149400a5fd39c41",
+      "src/main/httpServerUtil.test.ts": "1125d9265bd567d9577daac8ec3148185eab21faa32b7264adf3fde80560b854",
+      "src/main/pathToFileURL.test.ts": "ffeced247eb0c9890c3e7b557df4abe9bc3cf24b20cd286251f11e54f6d133ba",
+      "src/main/progress.test.ts": "d9609c0b74ba1648b0eec12f42c61f170c4ef1fffc344bdac4fecb568172777c",
+      "src/main/util.test.ts": "776674b0b44ad99668eebe08d141c2512876247d8fa0c23b856a95f8d311ae1c",
+      "src/renderer/src/edl.test.ts": "1f8fd3989a5a7d4b06acf01a723c6628e5df372f9a3455e1880c67f38dfe0e98",
+      "src/renderer/src/edlFormats.test.ts": "b3b9b9b77031c162160daada0a9d429e0b4eba4e2d9013d9ae072307e89606f0",
+      "src/renderer/src/segments.test.ts": "0e43123cbf879a47928c730af79e169ba1736459f77ad8be7b3d50b316ec353d",
+      "src/renderer/src/timelineWheel.test.ts": "dd6f866bd060fdd265270b0bb476dfc5958c05b86bf77f5f3e6b4482e6b54ae3",
+      "src/renderer/src/util/duration.test.ts": "cdc920a2c23cffd317cc1d25e641e7ddc15605063a829a6268e69eea1b03970d",
+      "src/renderer/src/util/frames.test.ts": "e352c987b19d839f417a6135d7d8127fa2e8e894f62aeecdff7a76cbf8d7a0d2",
+      "src/renderer/src/util/metadata.test.ts": "ef7f30b71ef6865cc8384ef9e021fdc4034276cbc34eb0d92f0922710e422ad1",
+      "src/renderer/src/util/previewSync.test.ts": "ad30874fc84272e5bad489969c72e8af6ee693979f8560bdff551b116125c34b",
+      "src/renderer/src/util/rate-calculator.test.ts": "7fafd526214735422060fef99a9373fd9351c1d870992e4502aa1fcbf2832bcd",
+      "src/renderer/src/util/streams.test.ts": "136b17833b91682b78801c12990c20727c06b3a32546ec2b27626c8fced2051e",
+      "src/renderer/src/util/templateLiteral.test.ts": "9a512267954ce2b9e2826cde54501144820833db703dff9ae374c03ec1d5fec9",
+      "src/renderer/src/whatsNew.test.ts": "88a0a2e765ad7f682920d98fd200e8fc361a6d76456f074833a5509fda5fa454",
+      "src/renderer/src/__snapshots__/edl.test.ts.snap": "7324501c68fee20218ea3a83c5f162ccf64076e61c7ac5f68439059b5ec65fcd",
+      "src/renderer/src/__snapshots__/edlFormats.test.ts.snap": "f74ccebffe801d67204bd930d00372306fd8778e156b7018ba6507dbe18ca445",
+      "src/renderer/src/__snapshots__/segments.test.ts.snap": "a818fa52b74c2287c96ff5a86dd5c57e749f99946a4eea9d8f8d4eef15863e41",
+      "src/renderer/src/test/fixtures/DV Analyzer Summary.txt": "b14967b206200aa15d754ea50756d91d76787595f4742d3123572bd03b9e9c06",
+      "src/renderer/src/test/fixtures/FCPXML_1_9.fcpxml": "4701d0eba4693f186407d5327bc415137dd150cd64481f898697fc410565fa8b",
+      "src/renderer/src/test/fixtures/Final Cut Pro XMEML 2.xml": "afc0120f586b69cee76182a906cc6d1145090ca20d4818fcb75e5a2673a59bd7",
+      "src/renderer/src/test/fixtures/Final Cut Pro XMEML 3.xml": "1bee40faca976843cbc0e9f14b4b1038806ae62effb946266558eef65de170c4",
+      "src/renderer/src/test/fixtures/Final Cut Pro XMEML.xml": "515b1169ad568859d065fb846dd4b46a350ea74dc24977fe7d01147bca7e49ea",
+      "src/renderer/src/test/fixtures/cmx3600.edl": "8a01cc1e1270011e065dcfb21b30749f72e23bb0ea89e1771b38811eaff47e2b",
+      "src/renderer/src/test/fixtures/edl/070816_EG101_HEISTS_ROUGH_CUT_SOURCES_PART 1.edl": "b1a4e828223546f825ba6bbdeeb1e54f00345ca59eb5e37498b8c0d7646f2dc3",
+      "src/renderer/src/test/fixtures/edl/12_16 TL01 MUSIC.edl": "2fce6ef26be3fd8a3011e52d8770b4bc41be836d7c644da8a907a6e36227b3af",
+      "src/renderer/src/test/fixtures/edl/README.md": "b90a488a48c9108824a9ffb508118da71b2ea63af61e838f88064e2514820a7f",
+      "src/renderer/src/test/fixtures/edl/cmx3600.edl": "a8c10e8e353c1499a0cd43e4b6da4b9e0e1752fb3d8b98406c93fade7f3afd33",
+      "src/renderer/src/test/fixtures/edl/cmx3600_5994.edl": "d004ab91690ff51b04437f2814d2103a84f1f376f87b355f8d8ea8fe42f3fb21",
+      "src/renderer/src/test/fixtures/edl/file32.edl": "891461310fa314a49324e9eb23e05b49295098ff75976ba00bb52ccc2bf5eb7b",
+      "src/renderer/src/test/fixtures/edl/pull001_201109_exr.edl": "2f0c51f197da2748bdeacddc68c0b8d4e23e388614d11b6d4c87aa8c6ee7cc24",
+      "src/renderer/src/test/fixtures/mplayer.edl": "8f89e856fdef8be4f3d66bb29bdf182dfdd64459be062b5ab361714bf9cf31cb",
+      "src/renderer/src/test/fixtures/otio.otio": "56938ecf2e73c4f2984065faaadca8c50794d3c62ac829ffd759d129b2e3d2c7",
+      "src/renderer/src/test/fixtures/otio.ts": "d6af3e32bbe3bdebb33b08461b2d7dbc8b4d12ae9f9e323589db99059e94b35b",
+      "src/renderer/src/test/fixtures/potplayer bookmark format utf16le issue 867.pbf": "75a320848fe38a79abf67ab85b4f3cd2173dc95bca665512081c1dba279ed901",
+      "src/renderer/src/test/fixtures/sample.srt": "10330f6e2b12f95ae94a8f030525231af29c464f249dfe557f1325e66f1d73bb",
+      "src/renderer/src/test/fixtures/sample.vtt": "2df7e973bda8833e267efec78766af3a30402d8ad73c08dddf06ef8213f3a027",
+      "src/renderer/src/test/fixtures/test1.csv": "da946d9c49f5214cb4d5640488a47112c8d7b6906ed7532b3836fa050708f539",
+      "src/renderer/src/test/fixtures/test1.pbf": "88366e0ef0e5918a5e978562c913ae1dc75c8d9a32638ee49c5122f83f2cd94d",
+      "src/renderer/src/test/fixtures/test2.csv": "100f07b5d90916e16334e5c12e6bf0c42ae5df6e6c3dfa943b715c43a17ecc67",
+      "src/renderer/src/test/fixtures/test2.pbf": "1b2c97372045ee66065805f35537c1a1dcc6cbab403bdd62fb405f58a3293789",
+      "src/renderer/src/test/fixtures/test3.csv": "479a99853f4c12389c7e4a192cb472426283a1022224ba0865bb2911e041f512",
+      "src/renderer/src/test/fixtures/test3.pbf": "803400406c48b0e33e24665fc48d8c9628f05eb784d8bd43dfb455cbaa2d2d99"
+    },
+    "counts": {
+      "original": {
+        "passed": 167,
+        "native": false,
+        "namesSha256": "4c3ad08700845d9db3ea2790050a384b0638743ab9bd5bba773f0cc3600d022e"
+      },
+      "candidate": {
+        "passed": 167,
+        "native": true,
+        "namesSha256": "4c3ad08700845d9db3ea2790050a384b0638743ab9bd5bba773f0cc3600d022e"
+      },
+      "disabled": {
+        "passed": 167,
+        "native": false,
+        "namesSha256": "4c3ad08700845d9db3ea2790050a384b0638743ab9bd5bba773f0cc3600d022e"
+      },
+      "restored": {
+        "passed": 167,
+        "native": false,
+        "namesSha256": "4c3ad08700845d9db3ea2790050a384b0638743ab9bd5bba773f0cc3600d022e"
+      }
+    },
+    "comparison": {
+      "comparisons": 4100,
+      "segments": 1222,
+      "rejectedMismatch": true,
+      "rollback": true
+    },
+    "desktop": {
+      "schema": "rustbucket/electron-package-v1",
+      "electron": "45.0.0",
+      "node": "24.22.0",
+      "zip": "86a1c28d91d07c11f1044e6d7c561f95ecefc01e64d13c7e88abcf80afe71e7a",
+      "asar": "ca80529d46325f5b8767512f346736fa4634d08b1913a970870a57b94a1dc8ea",
+      "native": "61f87a70077010b5c824108f1359210251fd226526a18009d33a318baad18dbc",
+      "media": "e7707a0be2ac558165906d880156a7ed166f5df00881e96ea0dd57bd5b3a6f71",
+      "stages": [
+        {
+          "stage": "default",
+          "initial": {
+            "owner": "typescript",
+            "reason": "default",
+            "checked": 0,
+            "calls": 0,
+            "skipped": 0
+          },
+          "after": {
+            "owner": "typescript",
+            "reason": "default",
+            "checked": 0,
+            "calls": 0,
+            "skipped": 0
+          },
+          "final": {
+            "owner": "typescript",
+            "reason": "disabled",
+            "checked": 0,
+            "calls": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "stage": "native",
+          "initial": {
+            "owner": "rust",
+            "reason": "verified",
+            "checked": 5,
+            "calls": 0,
+            "skipped": 0
+          },
+          "after": {
+            "owner": "rust",
+            "reason": "verified",
+            "checked": 5,
+            "calls": 112,
+            "skipped": 0
+          },
+          "final": {
+            "owner": "typescript",
+            "reason": "disabled",
+            "checked": 0,
+            "calls": 112,
+            "skipped": 0
+          }
+        },
+        {
+          "stage": "restart",
+          "initial": {
+            "owner": "typescript",
+            "reason": "default",
+            "checked": 0,
+            "calls": 0,
+            "skipped": 0
+          },
+          "after": {
+            "owner": "typescript",
+            "reason": "default",
+            "checked": 0,
+            "calls": 0,
+            "skipped": 0
+          },
+          "final": {
+            "owner": "typescript",
+            "reason": "disabled",
+            "checked": 0,
+            "calls": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "stage": "missing",
+          "initial": {
+            "owner": "typescript",
+            "reason": "artifact-unavailable",
+            "checked": 0,
+            "calls": 0,
+            "skipped": 0
+          },
+          "after": {
+            "owner": "typescript",
+            "reason": "artifact-unavailable",
+            "checked": 0,
+            "calls": 0,
+            "skipped": 0
+          },
+          "final": {
+            "owner": "typescript",
+            "reason": "disabled",
+            "checked": 0,
+            "calls": 0,
+            "skipped": 0
+          }
+        }
+      ],
+      "observations": [
+        {
+          "segments": [
+            {
+              "start": 1,
+              "end": 2
+            },
+            {
+              "start": 3,
+              "end": 4
+            }
+          ],
+          "progress": [
+            0,
+            1
+          ]
+        },
+        {
+          "segments": [
+            {
+              "start": 0.25,
+              "end": 1.5
+            },
+            {
+              "start": 1.5,
+              "end": 3.5
+            },
+            {
+              "start": 3.5,
+              "end": 4.75
+            }
+          ],
+          "progress": [
+            0,
+            1
+          ]
+        },
+        {
+          "segments": [
+            {
+              "start": 0.768,
+              "end": 1.258667
+            },
+            {
+              "start": 2.517333,
+              "end": 3.52
+            }
+          ],
+          "progress": [
+            0,
+            1
+          ]
+        },
+        {
+          "segments": [
+            {
+              "start": 0.25,
+              "end": 1.0133334999999999
+            },
+            {
+              "start": 1.0133334999999999,
+              "end": 3.0186665
+            },
+            {
+              "start": 3.0186665,
+              "end": 4.75
+            }
+          ],
+          "progress": [
+            0,
+            1
+          ]
+        }
+      ],
+      "scans": 32
+    },
+    "sourceRollback": true
+  },
+  "buildReceipts": [
+    {
+      "kind": "node",
+      "compiler": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "target": {
+        "os": "darwin",
+        "arch": "arm64",
+        "node": "26.13.1",
+        "napi": "10",
+        "runtime": "darwin-25"
+      },
+      "identity": "ad804e676f4317bc3b34a4497f2b2c15970b234563b1c1a85155548d3a54ad0a",
+      "sha256": "926211b18881b84254bf8f0e326ad614208e65c8fcb9e239f04fad00873b392e",
+      "os": "darwin",
+      "arch": "arm64"
+    },
+    {
+      "kind": "desktop",
+      "compiler": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "target": {
+        "os": "darwin",
+        "arch": "arm64",
+        "node": "24.22.0",
+        "napi": "10",
+        "runtime": "darwin-25"
+      },
+      "identity": "ad804e676f4317bc3b34a4497f2b2c15970b234563b1c1a85155548d3a54ad0a",
+      "sha256": "2c5186b194c02c225ac7f9fd38bd6948828e6bbfdf8d31e1f66aa1f2cdfae4f0",
+      "os": "darwin",
+      "arch": "arm64"
+    }
+  ],
+  "signedReceipt": {
+    "compiler": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "target": {
+      "os": "darwin",
+      "arch": "arm64",
+      "node": "24.22.0",
+      "napi": "10",
+      "runtime": "darwin-25"
+    },
+    "identity": "ad804e676f4317bc3b34a4497f2b2c15970b234563b1c1a85155548d3a54ad0a",
+    "sha256": "61f87a70077010b5c824108f1359210251fd226526a18009d33a318baad18dbc",
+    "os": "darwin",
+    "arch": "arm64",
+    "compilerSha256": "2c5186b194c02c225ac7f9fd38bd6948828e6bbfdf8d31e1f66aa1f2cdfae4f0"
+  },
+  "artifacts": {
+    "RustBucket-G6.6-LosslessCut-source.zip": "929afc183904db1600c13016093eeb76385ad880514e1e2fe4d113ae9b18cb3b",
+    "RustBucket-G6.6-LosslessCut-arm64.zip": "86a1c28d91d07c11f1044e6d7c561f95ecefc01e64d13c7e88abcf80afe71e7a"
+  },
+  "localHashes": {
+    "work/g66-final/summary.json": "e23c20977263098f4000f7ee9b40ecd630bc870663a65d4e3577917564f9d9c6",
+    "work/g66-final/desktop.json": "dc0c211c8099f9bf96254fba3578593e95d7e2a0c45b9681bafb0231a988b8d7",
+    "work/g66-final/sign.log": "61ebd5c2618ef3540460ba5baec748d495e7ff27d29057bbebdee9e627c88521",
+    "work/g66-final/original.json": "5e37da731ea1daa5216edbd3e756c2a9715fddb88c3f9b371e722dee9b52a25e",
+    "work/g66-final/candidate.json": "d993dc613c4ddc2b2fd8fd697957c0ea342ca6998171baea289dc5306b446e7b",
+    "work/g66-final/disabled.json": "1a452ac1dc174a9692f0dd6b7dd2cfbd7988c0d36ede7229bd9ba4f413caa662",
+    "work/g66-final/restored.json": "aadcfbe7cdde67501c8ee36505caaa880fb0d5df7c9447b1223d256cacec08c8",
+    "work/g66-final/compare.log": "22b7ad6b39306682ecd5b60569adce013096e651652aef794672ec00c1a8ffd0",
+    "work/g66-final/native.log": "bb108721ade607d729f593c2d2708738ff32c2ff968bfa61733697c146aaf2aa",
+    "work/g66-final/source/yarn.lock": "f18d5313d49f49b01f8637469f08fdcd8b32249f8fe6625f28e37287a1b06b43",
+    "work/g66/reproduce.log": "67faa1a4beac652199d9aa56b3778979685d8a0c7ec5dd4db9056dbe37d668d7",
+    "work/g66/stale.log": "0ea8f3db7fe776bc69d28f09a463516ca3f1da13008d94a6e52237175af73aa0",
+    "work/g66/regression.log": "eadf245d1929bc765199b12874bc631bf1d03e573e6d1c440a7295b7d0fe2c67",
+    "work/g66/audit-controls.log": "c011e3afcd683f716f51a44f7f5ff358dd5e178f42df7854b520d327d447e789",
+    "work/g66/audit-final.log": "ea211f5654ff994c01d476019ea80696b53777577cf9f2911d8cd3cdec29a4db",
+    "work/g66-final/desktop-checks/default.log": "0f89d5b6d07fd3aca5ddd469e839f1a6c3bbfd024f3527c3f026e44fe29d6356",
+    "work/g66-final/desktop-checks/missing.log": "7a23e844ab434d48846c59ec05c75847f023ed53a1d1850ce2b1374f931f0070",
+    "work/g66-final/desktop-checks/native.log": "7947e91910c6a2ba07093a53fdc033a8b6edfec3f4637df177e34353584f1848",
+    "work/g66-final/desktop-checks/restart.log": "26b3856a2793108be017719f0dc9d9c8f871b5695e7577a5729424d207f55df8"
+  },
+  "limits": [
+    "macOS arm64 and Electron 45.0.0 only. Ad-hoc signing without notarization.",
+    "The Rust component handles detector line parsing and interval generation. FFmpeg still processes media and TypeScript controls jobs.",
+    "Verification covers synthetic media and the original test suite. No speed or general migration claims."
+  ],
+  "next": "Measure complete jobs on a controlled host before changing the default."
+}

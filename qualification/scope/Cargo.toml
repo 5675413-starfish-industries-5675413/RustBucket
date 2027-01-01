@@ -1,0 +1,11 @@
+[package]
+name = "rustbucket-scope-check"
+version = "0.1.0"
+edition = "2024"
+publish = false
+[workspace]
+[dependencies]
+oxc_allocator = "=0.165.1"
+oxc_parser = "=0.165.1"
+oxc_span = "=0.165.1"
+oxc_semantic = "=0.165.1"

@@ -1,3 +1,4 @@
+import { discover } from "./migration/discovery.js";
 import { writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import {
@@ -16,7 +17,17 @@ import {
 } from "./migration/handoff.js";
 try {
   const [mode, ...a] = process.argv.slice(2);
-  if (mode === "assess" && a.length === 2) {
+  if (mode === "discover" && a.length === 2) {
+    const { inventory, hints } = await discover(a[0]!, a[1]!);
+    console.log(
+      JSON.stringify({
+        status: "review-required",
+        entries: inventory.entries,
+        files: inventory.sources.length,
+        unresolvedHints: hints.filter((h) => h.candidates.length !== 1).length,
+      }),
+    );
+  } else if (mode === "assess" && a.length === 2) {
     const r = await assessProject(a[0]!, a[1]!);
     await writeFile(
       resolve(a[1]!, "decisions.template.json"),
@@ -80,7 +91,7 @@ try {
     );
   } else
     throw new Error(
-      "Usage: assess-migration assess CONFIG NEW_DIR | handoff ASSESSMENT DECISIONS NEW_DIR | verify HANDOFF original|replacement NEW_DIR | status HANDOFF ORIGINAL_CHECKS_OR_- REPLACEMENT_CHECKS_OR_- BASELINE_OR_- CANDIDATE_OR_- NEW_DIR | audit DIR [HANDOFF]",
+      "Usage: assess-migration discover PROJECT NEW_DIR | assess CONFIG NEW_DIR | handoff ASSESSMENT DECISIONS NEW_DIR | verify HANDOFF original|replacement NEW_DIR | status HANDOFF ORIGINAL_CHECKS_OR_- REPLACEMENT_CHECKS_OR_- BASELINE_OR_- CANDIDATE_OR_- NEW_DIR | audit DIR [HANDOFF]",
     );
 } catch (e) {
   console.error(e instanceof Error ? e.message : String(e));

@@ -40,14 +40,24 @@ jobs:
           set -euo pipefail
           mkdir -p work/ci
           make verify test-bench test-report 2>&1 | tee work/ci/verification.log
+          make test-migration-scope 2>&1 | tee work/ci/scope.log
           make demo 2>&1 | tee work/ci/demo.log
+          make migration-binding-example 2>&1 | tee work/ci/binding.log
+          pin=$(node -p "require('./work/migration-binding/evidence.json').native.release.releaseSha256")
+          node dist/scripts/bind-migration.js verify work/migration-binding/release "$pin" | tee work/ci/native-package.json
           make migration-example 2>&1 | tee work/ci/migration-example.log
           make migration-http-example 2>&1 | tee work/ci/migration-http-example.log
           make migration-adoption-example 2>&1 | tee work/ci/migration-adoption-example.log
           cargo fmt --manifest-path qualification/json-server/native/Cargo.toml --check
           cargo clippy --manifest-path qualification/json-server/native/Cargo.toml --locked -- -D warnings
           npx prettier --check "distribution/*.mjs" "qualification/json-server/*.mjs"
-          make migration-qualification 2>&1 | tee work/ci/migration-qualification.log
+          make migration-release 2>&1 | tee work/ci/migration-qualification.log
+          # Exercise dispatch, rollback and report reproducibility only. No timing threshold in CI.
+          consumer=$(sed -n 's/^Fresh installation //p' work/ci/migration-qualification.log)
+          test -d "$consumer/evidence/app"
+          node qualification/decision/native-check.mjs "$consumer/typed-consumer" work/ci-decision-negative
+          make migration-compare migration-profile-audit MIGRATION_CONSUMER="$consumer" MIGRATION_PROFILE=work/ci-profile 2>&1 | tee work/ci/profile.log
+          cargo clippy --manifest-path work/ci-profile/batch/app/bridge/native/Cargo.toml --locked --offline -- -D warnings
           .venv/bin/python bench/runner/campaign.py --campaign-id ci-plan-only --dry-run > work/ci/campaign-plan.json
       - name: Preserve synthetic diagnostics
         if: always()
@@ -57,12 +67,16 @@ jobs:
           path: |
             work/ci/
             work/verification/
+            work/migration-binding/evidence.json
+            work/migration-binding/release/release.json
             work/migration-example/
             work/migration-http-example/
             work/migration-assessment-example/
             work/migration-adoption-example/
             work/migration-package/*.tgz
             work/migration-package/pack.json
+            work/migration-package/offline*.json
+            work/migration-package/SHA256SUMS
             work/migration-package/verified/
           if-no-files-found: ignore
           retention-days: 7

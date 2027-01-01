@@ -1,0 +1,312 @@
+{
+  "schema": "rustbucket/implementation-gate-v1",
+  "date": "2026-12-30",
+  "base": "c052b7fc7d5e4448c45e32c67b693b148a874edb",
+  "relativeTo": "G6.10 delivery",
+  "changedFiles": [
+    "Makefile",
+    "README.md",
+    "distribution/README.md",
+    "distribution/implement/cli.mjs",
+    "distribution/implement/differential.mjs",
+    "distribution/implement/lower.mjs",
+    "distribution/implement/route.mjs",
+    "distribution/pack.mjs",
+    "distribution/package-lock.json",
+    "distribution/package.json",
+    "distribution/verify.mjs",
+    "docs/MIGRATION_PRODUCT_PLAN.md",
+    "docs/evidence/migration-implementation-v1-gate.json",
+    "docs/migration-assessment-v1.md",
+    "docs/migration-binding-v1.md",
+    "docs/migration-decision-v1.md",
+    "docs/migration-implementation-results-v1.md",
+    "docs/migration-implementation-v1.md",
+    "docs/migration-native-v1.md",
+    "docs/migration-opportunity-v1.md",
+    "docs/migration-qualification-v1.md",
+    "docs/progress.md",
+    "qualification/implementation/common.mjs",
+    "qualification/implementation/crosscheck.py",
+    "qualification/implementation/implementation.test.mjs",
+    "qualification/implementation/installed.mjs",
+    "qualification/implementation/prepare.mjs",
+    "qualification/implementation/probe.mjs",
+    "qualification/implementation/protocol.mjs",
+    "qualification/implementation/study.mjs",
+    "qualification/implementation/tamper.mjs"
+  ],
+  "cumulativePending": 154,
+  "upstream": {
+    "name": "TypeDoc 0.28.20",
+    "revision": "6d8c856bbb46b089371952981f113c3e318818fd",
+    "archive": "80e7806164ff700a149ad910332abd64e7d40d242d8e803e63586079863480f4"
+  },
+  "toolkit": {
+    "version": "0.8.0",
+    "commands": [
+      "rustbucket-command",
+      "rustbucket-http",
+      "rustbucket-assess",
+      "rustbucket-adopt",
+      "rustbucket-qualify",
+      "rustbucket-bind",
+      "rustbucket-decide",
+      "rustbucket-opportunities",
+      "rustbucket-migrate",
+      "rustbucket-implement"
+    ],
+    "integrity": "sha512-JDO5yBCdFUKa392YT3rjbVEJ9v1h9tcGbK0AKR6UZhfGu//ufVZLANTbNImZR+vVQcliYgjlIPto9uHe6SBp+w==",
+    "smoke": {
+      "candidate": "9f316931e5d8fc8f0429845fbfc7dbca3b4304486ed69b8eb792ea66bd87935b",
+      "verified": "6e0b6d199eec909157bbc0560624d97b201f7e64a8c57aa75665c755ea9be6df",
+      "cases": 651,
+      "rollback": true
+    }
+  },
+  "artifacts": {
+    "rustbucket-migration-0.8.0.tgz": "db2c277ba443da8f20042ccd13487454201c46e10cc4eec4726f0ec057be8062",
+    "RustBucket-G6.11-candidates.zip": "70cba88b819f7601b8d2090cec03db21a96fd1fc58d430869f8105dec3718473",
+    "RustBucket-G6.11-evidence.zip": "541fb419cc0feb5bf75c08cb6932aaf86253d6e5d6206a74cba903f022ab1cec"
+  },
+  "checks": {
+    "node": 488,
+    "python": 72,
+    "rust": 11,
+    "upstreamPerStage": {
+      "passed": 1059,
+      "pending": 4,
+      "failed": 0
+    },
+    "stages": [
+      "original",
+      "scorer",
+      "generated",
+      "rollback"
+    ],
+    "tamperRejections": 13
+  },
+  "generation": {
+    "candidate": "6745fccefb303cb6aec32d9058ea41c9ff6a6d3585a5e43997f2c3e130232e9c",
+    "verified": "7f85680ad65970dd52d3d0be5b5e36635b524a5459ce178154424e08c3ac0dcb",
+    "results": {
+      "escapeHtml": {
+        "cases": 672,
+        "negativeControls": 2,
+        "disabled": true,
+        "binary": "012f4777efbfec698398e44feb85ec4f0aba2b5285a3eb2d13b3a5278baf5c6a",
+        "manifest": "048985be3fabd3a90e9d728961c6a765a7697a34dec16f6d9da8e812418e0d29",
+        "build": "596e787ff2121c23066b91b3d338cb5973cb1f3be81b1e165ec45bb5f155444c"
+      },
+      "escapeRegExp": {
+        "cases": 843,
+        "negativeControls": 2,
+        "disabled": true,
+        "binary": "5f480c8336ad49b7f7ddcbfc963684e227afad9d43c2f6fdb4ebf455a616dea1",
+        "manifest": "e816371e1b83c63d001c97aec2b26452b7c5e88e80030515be0384d1dffb4759",
+        "build": "a4f4be1e27d4ec7b23f7d2d02dd1df7b7b1ccc9cee99eff13b8cc6cf6da33809"
+      }
+    }
+  },
+  "studyPin": "e7db8b99f42af4bc806efb03720094914038106342efe26095c29cb0bb6f7a83",
+  "protocol": {
+    "schema": "rustbucket/typedoc-cli-v1",
+    "blocks": 12,
+    "warmupBlocks": 1,
+    "arms": [
+      "original",
+      "off",
+      "generated",
+      "scorer"
+    ],
+    "jobs": [
+      "api",
+      "include",
+      "typo"
+    ],
+    "threshold": 0.9,
+    "wins": 10,
+    "tailLimit": 1.05,
+    "entry": "src/lib/index.ts",
+    "include": "src/test/converter2/behavior/includeTag/includeTag.ts",
+    "option": "--entryPints",
+    "pages": {
+      "api": 288,
+      "include": 8
+    }
+  },
+  "host": {
+    "node": "v26.13.1",
+    "arch": "arm64",
+    "os": "darwin",
+    "release": "25.6.0",
+    "cpu": "Apple M4 Pro",
+    "cores": 14,
+    "memory": 51539607552,
+    "ci": false
+  },
+  "results": {
+    "workloads": {
+      "api": {
+        "original": {
+          "medianMs": 1635.8883959999998,
+          "ratio": 1,
+          "wins": 0,
+          "tail": 1,
+          "pass": false
+        },
+        "off": {
+          "medianMs": 1626.661479,
+          "ratio": 0.9971696656299949,
+          "wins": 7,
+          "tail": 0.9993557761839886,
+          "pass": false
+        },
+        "generated": {
+          "medianMs": 1725.9920415000001,
+          "ratio": 1.0560663671880266,
+          "wins": 0,
+          "tail": 1.009573146123993,
+          "pass": false
+        },
+        "scorer": {
+          "medianMs": 1636.4012505,
+          "ratio": 0.9961249685221063,
+          "wins": 7,
+          "tail": 0.9182713463311367,
+          "pass": false
+        }
+      },
+      "include": {
+        "original": {
+          "medianMs": 406.16110449999996,
+          "ratio": 1,
+          "wins": 0,
+          "tail": 1,
+          "pass": false
+        },
+        "off": {
+          "medianMs": 398.616479,
+          "ratio": 1.0013255533011938,
+          "wins": 6,
+          "tail": 0.9793422337213377,
+          "pass": false
+        },
+        "generated": {
+          "medianMs": 424.04725,
+          "ratio": 1.0523464973404282,
+          "wins": 0,
+          "tail": 1.0281165921912787,
+          "pass": false
+        },
+        "scorer": {
+          "medianMs": 424.1207915,
+          "ratio": 1.051984501191066,
+          "wins": 1,
+          "tail": 1.0052206711233405,
+          "pass": false
+        }
+      },
+      "typo": {
+        "original": {
+          "medianMs": 192.698125,
+          "ratio": 1,
+          "wins": 0,
+          "tail": 1,
+          "pass": false
+        },
+        "off": {
+          "medianMs": 191.969625,
+          "ratio": 0.9915100049340968,
+          "wins": 7,
+          "tail": 0.9641481338707908,
+          "pass": false
+        },
+        "generated": {
+          "medianMs": 205.583667,
+          "ratio": 1.0729465944066718,
+          "wins": 1,
+          "tail": 1.0291805439389672,
+          "pass": false
+        },
+        "scorer": {
+          "medianMs": 210.589854,
+          "ratio": 1.086589098069533,
+          "wins": 0,
+          "tail": 1.087162915188156,
+          "pass": false
+        }
+      }
+    },
+    "counts": {
+      "typo": {
+        "escapeHtml": 0,
+        "escapeRegExp": 0
+      },
+      "api": {
+        "escapeHtml": 130585,
+        "escapeRegExp": 0
+      },
+      "include": {
+        "escapeHtml": 374,
+        "escapeRegExp": 1
+      }
+    },
+    "decision": "retain-typescript",
+    "pilot": []
+  },
+  "independent": {
+    "timed": 144,
+    "warmups": 12,
+    "rollback": 3,
+    "restored": 693,
+    "trees": 106,
+    "files": 16748,
+    "decision": "retain-typescript"
+  },
+  "commands": [
+    "git status -sb",
+    "git rev-parse HEAD",
+    "node -v",
+    "npm -v",
+    "rustc -V",
+    "cargo -V",
+    "pnpm -v",
+    "node qualification/typedoc/setup.mjs work/g610/typedoc.tgz >work/g611/app",
+    "pnpm run build",
+    "pnpm run test:full --reporter json --reporter-option output=../initial.json",
+    "node distribution/implement/cli.mjs generate \"$app\" src/lib/utils-common/string.ts work/g611/bundle escapeHtml escapeRegExp",
+    "node distribution/implement/cli.mjs build \"$app\" work/g611/bundle \"$pin\" dist/utils-common.js",
+    "git apply --check \"$bundle/apply.patch\"",
+    "node distribution/implement/cli.mjs apply \"$app\" \"$bundle\" \"$pin\" \"$verified\"",
+    "git apply --check \"$bundle/rollback.patch\"",
+    "node distribution/implement/cli.mjs rollback \"$app\" \"$bundle\" \"$pin\"",
+    "node qualification/typedoc/setup.mjs work/g610/typedoc.tgz >work/g611/final-app",
+    "caffeinate -i node qualification/implementation/prepare.mjs \"$(cat work/g611/final-app)\" work/g611/study",
+    "caffeinate -i node qualification/implementation/study.mjs pilot \"$(cat work/g611/final-app)\" work/g611/study",
+    "caffeinate -i node qualification/implementation/study.mjs run \"$(cat work/g611/final-app)\" work/g611/study",
+    "node qualification/implementation/study.mjs audit work/g611/study/evidence e7db8b99f42af4bc806efb03720094914038106342efe26095c29cb0bb6f7a83",
+    "python3 qualification/implementation/crosscheck.py \"$(cat work/g611/final-app)\" work/g610/typedoc.tgz work/g611/study/evidence e7db8b99f42af4bc806efb03720094914038106342efe26095c29cb0bb6f7a83",
+    "node qualification/implementation/tamper.mjs work/g611/study \"$(cat work/g611/final-app)\" e7db8b99f42af4bc806efb03720094914038106342efe26095c29cb0bb6f7a83 work/g611/tamper",
+    "cargo fmt --manifest-path work/g611/study/bundle/$name/binding/Cargo.toml --check",
+    "cargo clippy --release --locked --manifest-path work/g611/study/bundle/$name/binding/Cargo.toml -- -D warnings",
+    "node --test qualification/implementation/*.test.mjs",
+    "caffeinate -i make verify test-bench test-report test-migration-scope",
+    "caffeinate -i make migration-qualification MIGRATION_PACKAGE=work/g611/package",
+    "caffeinate -i make migration-qualification MIGRATION_PACKAGE=work/g611/release",
+    "rustbucket-implement generate \"$(cat work/g611/final-app)\" src/lib/utils-common/string.ts work/g611/regenerated escapeHtml escapeRegExp",
+    "cmp work/g611/study/bundle/candidate.json work/g611/regenerated/candidate.json",
+    "rustbucket-implement generate work/g611/extra/implementation wrong.ts work/g611/wrong escapeText",
+    "rustbucket-implement build work/g611/extra/implementation work/g611/wrong \"$(node -p \"require('./work/g611/wrong.json').candidate\")\" stale.mjs",
+    "npx prettier --check distribution/*.mjs qualification/implementation/*.mjs",
+    "git diff --check"
+  ],
+  "notes": [
+    "Node 26.13.1, npm 11.20.0, pnpm 10.28.0, Rust 1.100.0. Mac battery power 46% to 45%, uncontrolled thermals. The separate AC-only service campaign was not run.",
+    "Initial pilot wrote the export name without JSON quoting and stopped before patching. Fixed serialization and rebuilt both candidates.",
+    "Default tsconfig excludes the upstream include fixture. The dedicated fixture config was used identically on all arms. The first pilot CLI dispatch selected audit and stopped before launching any trial. Corrected and ran 12 preflight launches.",
+    "The installed smoke fixture emitted a module type warning. Set the smoke app module type explicitly and verified it again. A deliberately stale module was rejected before issuance of the verification receipt.",
+    "The package adds a TypeScript-only source extension guard after application measurement. Freshly installed generator output matched every measured candidate file byte for byte.",
+    "Generated pair timed together. Full CLI timing includes initialization and tracing. Per-function cost and performance on other machines are unknown. No push, release or history change."
+  ]
+}

@@ -1,6 +1,623 @@
 # Verified progress
 
-## Current state — G5, December 14, 2026
+## G6.17 — Developer onboarding and release readiness, December 31, 2026
+
+**Local release checks passed. GitHub review is prepared locally.** Private
+0.14.0 provides the [unified CLI](migration-cli-v1.md), ten compatible
+commands, project initialization, a drift-checked assessment and Markdown
+or JSON decision reports. Generated check commands require review. Static
+discovery, planning and reporting do not run application code.
+
+[Application results](migration-cli-results-v1.md) cover SQL Formatter,
+TypeDoc's library and JSON Server. SQL Formatter and JSON Server passed
+assessment audits. The full TypeDoc tree exceeded the existing inventory
+limit. Its library identified two patterns and one uninspected file.
+Missing commands prevented planning. G6.16 evidence replay retained the
+originals in all three jobs and rejected six invalid pins per installer.
+
+`make verify test-bench test-report test-migration-scope` passed 537 Node,
+72 Python and 11 Rust checks including nine new CLI tests. The
+`make migration-release` checks exercised fresh installations and JSON
+Server rollback. The offline package installed with an empty cache. A
+clean source copy received the local patch over the checked GitHub base.
+The [gate record](evidence/migration-onboarding-v1-gate.json) catalogs exact
+file changes, commands, artifact hashes and packaging fixes.
+
+The sibling outputs directory holds the standard and offline tarballs,
+checksums, sample reports, a patch against main and a draft PR description.
+No Git history, tags, staging, remote, npm registry or deployment changed.
+
+**Next** review the cumulative changes and authorize publication of a
+review branch and draft PR before starting hosted CI. Keep the production
+qualification and controlled service campaign separate. No suitable
+dedicated Linux host or production observation window is available.
+
+
+## G6.16 — Workload qualification and migration economics, December 31, 2026
+
+**Local implementation and rehearsal passed. Controlled production
+qualification remains blocked.** The [private 0.13.0 workflow](migration-economics-v1.md)
+adds explicit opt-in, bounded SQLite counters, a dedicated-host preflight,
+per-trial monitoring and a cost gate with pinned offline decision replay.
+The [gate record](evidence/migration-economics-v1-gate.json) contains exact
+files relative to G6.15, commands, test counts, pins and delivery hashes.
+
+The [new results](migration-economics-results-v1.md) retain the originals
+for all three jobs. Windowed Rust passed the timing gate only for constructed
+TypeDoc repair. Under the illustrative one-year costs it would take
+248,221,887 runs to cover incremental cost versus optimized JS. The six
+opted-in rehearsal commands did not authorize any volume projection or
+production recommendation. No user activity was sampled.
+
+Both applications passed unchanged tests and rollback. Independent live and
+portable replay checked 390 timed launches, 896 environment readings,
+4,087 qualification outputs and 43 additional files from wrapped commands.
+Twenty-one invalid reports or pins were rejected. Twelve concurrent CLI
+writers completed. A separate injected counter failure preserved child
+success, produced the side effect once and blocked closing that window.
+
+`make verify test-bench test-report test-migration-scope` passed 528 Node,
+72 Python and 11 Rust checks. `make migration-qualification
+MIGRATION_PACKAGE=work/g616/release` passed in a new consumer. The installed
+CLI also replayed both real application receipts, profiles and economic
+reports. The sibling `outputs` directory contains the private package,
+cumulative source ZIP and replayable evidence. No Git history changes,
+push, deployment or public release.
+
+**Next** qualify on an available dedicated Linux x86_64 target with checked
+power, CPU governor, load and thermal readings. Obtain consent and a reviewed
+mapping for a representative 7–90 day workload window. Replace example costs
+with actual project rates. This Mac failed controlled preflight and both
+exploratory applications recorded battery power. The original SQLite Linux
+campaign is a separate outstanding gate.
+
+
+## G6.15 — Automatic strategy selection and qualification, December 31, 2026
+
+**Passed locally for exploratory use.** Private toolkit 0.12.0 adds
+[qualification and offline replay](migration-strategy-v1.md) for trusted
+Node CLI adapters. It locks a training choice before validation and
+returns to the original when validation fails. Added a TypeDoc-style
+dedent kernel and three trim operations with reversible TypeScript patches.
+
+[Application results](migration-strategy-results-v1.md) support keeping
+TypeScript for TypeDoc includes and SQL Formatter. Only the constructed
+TypeDoc anchor-repair stress case qualified for an opt-in fixed Rust pilot.
+Held-out medians were 543.77 ms for fixed, 676.99 ms for optimized JS and
+2,458.73 ms for original. Both runs recorded battery power on the local Mac.
+The 1,000-launch horizon is an assumption. No production performance claim.
+
+Independent live and portable checks reproduced three decisions, 390 timed
+launches, 26 warmups, two observations and three rollback launches. They
+verified 4,087 persisted outputs and checked 912 upstream file hashes.
+At each stage 1,059 TypeDoc tests and 5,922 SQL Formatter tests passed.
+Eleven report or pin mutations and three portable artifact mutations were
+rejected. Injected post-patch failure restored the original source.
+
+`make verify test-bench test-report test-migration-scope` passed 516 Node,
+72 Python and 11 Rust checks. Seven generated bindings passed formatting,
+Clippy and 1,363 differential cases. `make migration-qualification
+MIGRATION_PACKAGE=work/g615/release` passed in a new consumer. The installed
+CLI regenerated byte-identical source bundles and replayed both profiles
+and all strategy decisions. The [gate](evidence/migration-strategy-v1-gate.json)
+records the file delta from G6.14, commands, hashes, checks and limitations.
+The private package and G6.15 changes, candidates and evidence ZIPs are
+in the sibling `outputs` directory. No history change, push or release.
+
+**Next** qualify real opt-in project traces with observed job frequencies
+and controlled target hosts. Compare the full adoption cost against the
+optimized JS alternative before any rollout. The original controlled Linux
+service campaign still needs a prepared host.
+
+
+## G6.14 — Workload-aware launches and application validation, December 30, 2026
+
+**Passed locally with one pilot recommendation.** The private 0.11.0
+[planner](migration-workload-v1.md) checks calibration and optional
+observation pins before startup. Unqualified work keeps the original
+command. Dense scoring can accumulate work across 32 recent batches.
+Sparse shapes reset the window. Eight invalid pin or observation checks
+were rejected. An unavailable addon returned 64 verified JS results.
+
+[Application evidence](migration-workload-results-v1.md) covers six jobs
+across TypeDoc and SQL Formatter. Only bulk TypeDoc link repair passed the
+Rust pilot gate. Its planned median was 473.03 ms, compared with 594.56 ms
+for one-row JS and 466.22 ms for the fixed heuristic. Four jobs avoided
+preloads across all 80 timed planned launches. Mixed input failed against
+optimized JS. Retain TypeScript outside the bulk pilot.
+
+The final campaign has 600 timed launches, 30 warmups and six rollback
+checks. Independent live and portable replay verified 6,148 persisted
+files and 912 upstream source or archive files. Both applications passed
+their upstream suites with the pinned patch and again after restoration
+(1,059 TypeDoc, four pending, 5,922 SQL Formatter, one pending, 63
+snapshots). A pnpm prepare hook reformatted the first SQL patch. Rollback
+correctly refused it. We verified the difference, added source integrity
+checks, preserved the excluded measurements and reran all SQL blocks.
+
+All 591 repository checks passed (508 Node, 72 Python, 11 Rust).
+A fresh installation verified the private package and reproduced both
+bundles and plans. The [gate record](evidence/migration-workload-v1-gate.json)
+lists changed files, commands, digests, results and exceptions.
+No commit, tag change, publication, push or deployment.
+
+Next, validate the fixed route and recent-batch policy on representative
+third-party document sets including the cost of profiling. Keep the
+original command for unqualified and one-off jobs.
+
+
+## G6.13 — Adaptive activation and SQL Formatter, December 30, 2026
+
+**Passed locally. Keep SQL Formatter on TypeScript.** The private 0.10.0
+package adds [calibration and offline audit](migration-adaptive-v1.md),
+per-batch and per-input routing, Unicode whitespace normalization and
+line-feed detection. Held-out SQL gaps vetoed a size-only threshold.
+The TypeDoc scorer qualified at 1,638,400 cells per batch in the
+component experiment. This does not change the earlier CLI claims.
+
+[Results and reproduction](migration-adaptive-results-v1.md) cover the
+balanced 320 timed runs, 16 warmups, four rollback outputs and excluded
+pilot. Each of four upstream stages passed 5,922 tests and 63 snapshots
+with one upstream skip. Python independently checked 219 upstream files,
+340 persisted outputs and 216 calibration pairs. All 584 repository
+checks passed (501 Node, 72 Python and 11 Rust). The fresh npm install
+exercised calibration, audit and rollback, and regenerated both candidate
+bundles byte for byte. The [gate](evidence/migration-adaptive-v1-gate.json)
+lists the exact changes, commands, evidence hashes, caveats and controls.
+
+Next, compare adaptive and fixed scoring on representative TypeDoc jobs
+with short and mixed batches, including preload overhead. Keep adoption
+opt-in. No Git history change, publication, deployment or push.
+
+
+## G6.12 — Batch translation and lazy loading, December 30, 2026
+
+**Passed locally with a workload-specific benefit.** The private 0.9.0
+package adds [inspection and batch generation](migration-batch-v1.md) for
+bounded numeric map pipelines, ordered sums and a recognized weighted
+edit-distance loop. It selects an outer caller when multiple scores share
+one query. Each export can defer loading its own addon. The
+[gate record](evidence/migration-batch-v1-gate.json) lists the exact file
+delta from G6.11, commands, evidence pins, failures and assumptions.
+
+On [TypeDoc 0.28.20](migration-batch-results-v1.md), 400 timed launches
+followed 20 warmups. Automatic routing qualified only on the synthetic
+96-missing-anchor job. Its median was 507.9 ms against 749.4 ms for
+optimized JS and 3,776.0 ms for original TypeScript. It won 20/20 comparisons
+against each. Per-job native calls fell from 47,136 to 768. Clean builds,
+one bad anchor and a mistyped option failed the benefit gate. Keep TypeScript
+as the default. Next, measure real broken-link frequency and document sizes
+before deciding whether a narrowly scoped pilot is warranted.
+
+Each upstream suite run passed 1,059 tests, with four inherited pending
+and no failures. The patched suite made 46 native dispatches covering 2,555
+names. All 48 test sources matched their baseline digest. Four cold CLI
+checks passed. Independent verification covered 318 persisted render trees,
+4,452 files and 693 restored source files. Fifty additional routing checks
+covered Unicode, oversized data, iterator consumption and live disable.
+Eight source mutations and eight evidence changes were rejected.
+
+`make verify test-bench test-report test-migration-scope` passed 494 Node,
+72 Python and 11 Rust checks. All three generated crates passed formatting
+and release Clippy. `make migration-qualification MIGRATION_PACKAGE=work/g612/release`
+verified installation, numeric batching, isolated missing-addon fallback,
+rollback and prior package behavior. The installed generator reproduced
+the measured candidate bundles. Numeric performance is unqualified.
+Local Mac battery measurements do not establish controlled Linux performance.
+No commit, push, deployment or public release occurred.
+
+## G6.11 — Generated candidates and application qualification, December 30, 2026
+
+**Passed locally. Keep TypeScript in TypeDoc.** The private 0.8.0 toolkit
+adds [rustbucket-implement](migration-implementation-v1.md). It recognizes
+a bounded string-replacement subset, emits Rust, contracts, deterministic
+tests and reversible diffs, verifies the original module against a release
+addon and requires matching digests before applying edits. Native routing is
+opt-in. The [gate record](evidence/migration-implementation-v1-gate.json)
+lists the exact changes relative to G6.10, commands, pins and failed pilots.
+
+The [application study](migration-implementation-results-v1.md) compared
+original TypeDoc 0.28.20, the patch with hooks off, two generated Rust
+replacements and the previous scorer. Both generated functions passed
+1,515 differential cases in total. All four upstream suite executions
+had 1,059 passes, four inherited pending cases and zero failures. All 48
+test files matched their pinned digest. The independent checker re-read
+16,748 output files and verified all 693 upstream source files after rollback.
+
+The 144 timed launches followed 12 warmups. Three additional cold rollback
+checks passed. Generated Rust took 5.6%, 5.2% and 7.3% longer at paired
+medians on the API, include and typo jobs respectively. The previous scorer
+took 8.7% longer on the typo job. This exploratory battery-powered macOS
+study does not establish Linux performance. No production rollout or Git
+history change occurred. Next, evaluate a coarser boundary only with
+representative demand and measure whole-process costs before adoption.
+
+`make verify test-bench test-report test-migration-scope` passed 488 Node,
+72 Python and 11 Rust checks. Both generated crates passed release Clippy
+and formatting. The private package test exercised a third generated export
+with 651 differential cases. Thirteen evidence and candidate mutations
+were rejected. A stale original failed verification. Removing a native addon
+from an isolated copy still allowed exact source restoration.
+
+## G6.10 — End-to-end orchestration and larger application, December 30, 2026
+
+**Passed locally on macOS arm64.** The [workflow guide](migration-orchestration-v1.md)
+describes the private 0.7.0 package and its new `rustbucket-migrate` command.
+The [gate record](evidence/migration-orchestration-v1-gate.json) lists the exact
+file delta from the G6.9 delivery, commands, hashes, limitations and audit pins.
+Both independently staged TypeDoc 0.28.20 runs completed discovery, profiling,
+reviewed binding generation, comparison, temporary adoption and restoration.
+No production switch, publication, Git history change or frozen service change.
+
+- Scanned 191 library files and found 343 functions. 35 files were outside
+  parser coverage. The focused workload had two eligible candidates. The
+  reviewed batch adapter over TypeDoc's weighted edit distance ranked first
+  ahead of HTML escaping. Workload frequencies were synthetic.
+- Ran the unchanged upstream suite at baseline, with the addon enabled and
+  after restoring and rebuilding TypeScript. Each stage in both studies had
+  1,059 passes, four inherited pending tests and zero failures. Each stage
+  also checked 816 ordered suggestion cases, the CLI's misspelled option and
+  persisted documentation. Each adoption observed 54 upstream test batches,
+  four CLI batches and 632 probe batches. A bad activation stayed on TypeScript.
+  Live disable and reactivation worked. Restored applications had zero native calls.
+- The first study hashed 46 TypeScript tests online. The installed repeat
+  pinned all 48 including TSX. An independent archive comparison verified
+  all 693 original source files after each rollback. The first long-path socket
+  error and the pilot CLI count mismatch are documented in the gate record.
+- `make verify test-bench test-report test-migration-scope` passed 479 Node,
+  72 Python and 11 Rust checks. Release Clippy passed with warnings denied.
+  `make migration-qualification MIGRATION_PACKAGE=work/g610/package` verified
+  the fresh nine-command package and the existing JSON Server migration.
+  Both studies passed independent profile and decision recalculation.
+  Eight evidence mutations were rejected on a separate copy.
+
+| Study | Workload | Original ms/job | Optimized JS | Rust 64 | Paired Rust / optimized | Rust wins |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Checkout | Options | 0.965 | 0.056 | 0.051 | 0.888 | 11/12 |
+| Checkout | Exports | 1.241 | 0.084 | 0.056 | 0.669 | 12/12 |
+| Installed | Options | 0.990 | 0.063 | 0.055 | 0.873 | 10/12 |
+| Installed | Exports | 1.261 | 0.090 | 0.059 | 0.657 | 12/12 |
+
+Each study used six strategies and 12 matched blocks on battery power with
+uncontrolled thermals. Both selected `pilot-rust` at width 64. The incremental
+savings over the optimized control were only microseconds per query. Keep
+TypeScript as default. The next decision requires representative whole-CLI
+workloads including startup, successful builds, invalid-option frequency and
+addon loading costs. The controlled Linux service study remains separate.
+
+## G6.9 — Automated opportunity discovery, December 30, 2026
+
+**Passed locally.** The [opportunity guide](migration-opportunity-v1.md)
+covers static scanning, trusted V8 profiles, call counts, local calibration,
+generated plans and the link to G6.8. The private 0.6.0 tarball adds
+`rustbucket-opportunities`. The [gate record](evidence/migration-opportunity-v1-gate.json)
+lists the exact 29 changed files relative to G6.8, commands, failed attempts,
+evidence hashes and pins. There are 120 cumulative pending files. No commit,
+push, deployment, public npm release or change to the frozen services.
+
+- Unlabeled profiles ranked the readings export and the JSON Server filter
+  adapter first. Both produced drafts without assuming any expected answer.
+  Reviewed fixtures unlocked generated plans. The [paired results](migration-opportunity-results-v1.md)
+  support retaining TypeScript for readings and optimizing the TypeScript filter.
+  The two comparisons used 96 fresh launches and 49,920 timed jobs.
+- `caffeinate -i make migration-qualification MIGRATION_PACKAGE=work/g69/package`
+  installed all eight commands and exercised an additional 72-launch linked
+  comparison. The JSON Server gate retained 127 original and two nested cases,
+  10,206 differential comparisons and rollback. The CLI rejected an attempt
+  to attach the fresh comparison to a different profile of the same function.
+- `caffeinate -i make verify test-bench test-report test-migration-scope`
+  passed 554 checks, 471 Node including 13 new tests, 72 Python and 11 Rust.
+  No skips. Node and independent Python audits passed for all five profiles
+  and all three linked comparisons extracted from the separate archive
+  `../outputs/RustBucket-G6.9-evidence.zip`. Remote CI was not run.
+- Rejected a relative staging path in development and fixed canonicalization.
+  A first host calibration timed out during a long clock gap. Excluded it,
+  retained diagnostics and ran fresh series with unchanged criteria and
+  idle sleep inhibition. Exploratory M4 Pro on battery, 54% to 53%.
+  CPU sampling estimates and numeric echo costs cannot predict real speedup.
+- Next, evaluate a larger independent application with several competing
+  eligible functions and representative input distributions before using
+  ranks to allocate migration work. No production routing change is justified.
+
+## G6.8 — Generalized migration decisions, December 29–30, 2026
+
+**Passed locally.** The [decision CLI](migration-decision-v1.md) ships in
+the private 0.5.0 tarball. It compares synchronous jobs with independent
+expected values, optional optimized TypeScript, generated native bindings,
+per-call and batch strategies and matched TypeScript wrappers. The
+[gate record](evidence/migration-decision-v1-gate.json) lists all 29 files
+changed since G6.7, commands, checksums, results, rejected attempts and
+limitations. There are 106 cumulative pending files.
+
+- `make verify test-bench test-report test-migration-scope` passed 541 checks
+  (458 Node including 24 decision tests, 11 Rust, 72 Python), zero skips.
+  `make migration-qualification MIGRATION_PACKAGE=work/g68/package` built
+  and installed all seven CLI commands in a new consumer. The readings
+  screen and audit passed there, as did the existing 127 official and two
+  nested JSON Server cases per route, 10,206 comparisons and rollback.
+  Four additional native negative controls rejected broken candidates in
+  both the checkout and fresh installation. Remote CI was not run.
+- `make migration-decision MIGRATION_DECISION_PLAN=work/g68/binding/plan.json MIGRATION_DECISION=work/g68/native-final`
+  ran 72 fresh processes. The [worked results](migration-decision-results-v1.md)
+  show that batching helped relative to per-call Rust while direct TypeScript
+  remained faster. Investigate JSON preparation. The optimized TS variant
+  missed the 10% threshold on one primary workload.
+- `make migration-decision MIGRATION_DECISION_PLAN=work/g68/filter/plan.json MIGRATION_DECISION=work/g68/filter-final`
+  ran 24 processes on pinned JSON Server filters. Optimized TypeScript won
+  12/12 pairs for each query. The two delivery series measured 49,920 jobs.
+  Offline Node audit and independent Python recalculation passed on both
+  and the installed consumer run after extraction. Raw measurements remain
+  outside Git in `../outputs/RustBucket-G6.8-evidence.zip`.
+- An earlier 63-launch partial series was rejected on a stage probe. Absent
+  stages now use explicit nulls. The two accepted comparisons ran on one
+  Mac on battery, 60% to 59%, with no thermal control. No changes to the
+  service, application routing, upstream repositories or Git history.
+  No push, deployment or public release.
+- Next, profile input preparation with representative readings. Validate
+  the optimized filters at the host application boundary before rollout.
+
+## G6.7 — LosslessCut performance decision, December 29, 2026
+
+**Exploratory comparison complete. Keep TypeScript.** In the accepted series
+Rust won 5/12 pairs for each recorded workload. Paired median time increased
+0.53% for meeting video and 0.74% for speech. Neither met the 10% reduction
+and 10/12 wins required for further adoption. Dense audio was +0.52%.
+The current integrated Rust path took 27.57× as long on the 4,096-line replay.
+The [report](migration-electron-performance-v1.md) gives the scope, resource
+results, limitations, plot and reproduction steps.
+
+- The [gate record](evidence/migration-electron-performance-v1-gate.json)
+  enumerates all 17 changed files relative to the prior delivery, exact
+  commands, accepted hashes, metrics and excluded attempts. There are 91
+  pending files across milestones. No commit, push or deployment.
+- Re-audited G6.6, built a separate signed benchmark copy, passed 167
+  original tests per route and checked the same native addon. Ran
+  `node qualification/electron/performance/run.mjs collect work/g67/adoption work/g67/diagnostic work/g67/media`
+  after a separate pilot. All 24 fresh launches, 216 timed media jobs,
+  72 warm-ups, 24 post-disable jobs and 72 timed replays verified.
+  Zero interruptions or skips in the accepted run. Ten failed earlier
+  attempts remain excluded, including terminations and startup timeouts.
+- `make verify test-bench test-report test-migration-scope migration-binding-example MIGRATION_BINDING=work/g67/regression`
+  passed 500 checks. The new protocol tests passed separately (17).
+  `make test-electron-performance migration-electron-profile-audit MIGRATION_ELECTRON_PROFILE=work/g67/extracted`
+  passed on extracted evidence, including eight disk audit checks and a
+  separate Python recomputation. The protocol tests now join `make verify`.
+  The raw archive is outside Git in `../outputs/RustBucket-G6.7-evidence.zip`.
+- One M4 Pro on battery (67% to 66%), hidden renderer, warm jobs, uncontrolled
+  thermals. No claim about other platforms, UI responsiveness or service results.
+  Keep Rust opt-in. Next, profile long-file application workloads before
+  investing in a batched parser. Requalify any changed boundary.
+
+## G6.6 — independent Electron migration, December 29, 2026
+
+**Passed locally on macOS arm64.** The [LosslessCut guide](migration-electron-v1.md)
+describes the component, opt-in, package and rollback. The [gate record](evidence/migration-electron-v1-gate.json)
+lists 20 files changed in this phase, 78 pending files across G6.1–G6.6,
+commands, hashes, limitations and remaining work. No Git history change,
+push, upstream edit, registry publication or deployment. G6.5 distribution
+files match the earlier source snapshot. This workflow is in the checkout.
+
+- Selected LosslessCut 3.70.3 at `89a3d70d40ef6deaae8b7e72c283917b2289374e`.
+  Rust parses the two FFmpeg detector formats, validates intervals and
+  computes offset and midpoint segments with per-job state. Electron still
+  handles process lifecycle, callbacks and UI. TypeScript owns calls until
+  explicit opt-in and five verified activation cases.
+- `make migration-electron MIGRATION_ELECTRON=work/g66-final` ran on a fresh
+  archive with the original immutable Yarn lock. All 167 Vitest tests passed
+  in each of four stages. All 19 test files, snapshots and fixtures stayed
+  unchanged. After restoring the original main source, all 400 upstream
+  files matched the reference. Type checking, both app builds and Clippy
+  passed. The direct comparator checked 4,100 transitions and rejected a
+  wrong expectation.
+- A first signed package changed the addon's digest. Its safe TypeScript
+  fallback is retained in `work/g66/stale.log`. The final run signs the copy
+  before embedding its pin, verifies the final bytes, and checks both app
+  signatures. A fresh ZIP extraction and separate missing-addon package
+  produced identical segments and progress across 32 real FFmpeg scans. The
+  Rust run recorded 112 calls and zero skipped values. Live rollback, restart
+  and missing-addon recovery returned to TypeScript with no additional
+  native calls. The isolated media fixture was unchanged.
+- `make migration-electron-audit MIGRATION_ELECTRON=work/g66-final` passed
+  and detected all five altered claims. The first audit test's symlinked
+  evidence directory confused absolute Vitest paths. The corrected audit
+  resolves the app directory before comparing the test inventory.
+- `make verify test-bench test-report test-migration-scope migration-binding-example MIGRATION_BINDING=work/g66/regression`
+  passed 500 repository checks (417 Node, 11 Rust, 72 Python). The 193
+  differential requests per service matched. Six negative controls were
+  detected. The Oxc cross-check matched 30 references across 16 files.
+- Local ad-hoc signing only. No notarization, cross-platform verification,
+  speed claim or automatic desktop conversion. Next compare the full
+  interval jobs under a separate controlled workload before recommending
+  adoption. Keep TypeScript as default. Linux qualification remains pending.
+
+## G6.5 — native package distribution, December 29, 2026
+
+**Passed locally on macOS arm64, Darwin 25. Linux verification pending.**
+[Installation guide](migration-native-v1.md) and [gate record](evidence/migration-native-v1-gate.json)
+cover the commands, hashes and exact 26 files changed since G6.4. There are
+63 pending files across G6.1–G6.5 relative to `c052b7f`. The service code,
+root dependency lock, shared verification suite and G5 application remain
+unchanged. No commit, push, publication, deployment or remote CI run.
+
+- Toolkit 0.4.0 adds `rustbucket-bind pack` and `verify`. The wrapper and
+  target companion are separate, private archives. Verification requires a
+  trusted receipt digest and checks the current runtime and both tarballs.
+  Each wrapper pins its companion. Generate fresh output with the same
+  toolkit version. The source package itself still contains no binary.
+- The first CPU simulation using npm's `--cpu` flag installed successfully
+  and failed the negative control in `work/g65/probe.log`. We instead packed
+  a separate fixture with incompatible CPU metadata. The real host rejected
+  it with EBADPLATFORM. The corrected probe is in `work/g65/probe2.log`.
+- `make verify test-bench test-report test-migration-scope migration-binding-example MIGRATION_BINDING=work/g65/verified`
+  passed 417 Node, 11 Rust and 72 Python tests. Both services matched on
+  193 requests each. Six gate failures were detected as intended. Oxc matched
+  30 references. The generated bindings retained 256 comparisons plus four
+  nested round trips, invalid input checks and no replay on native errors.
+- The offline npm consumer had no Rust tools on PATH. It type-checked the
+  installed wrapper with the checkout's compiler and passed initial install,
+  restoration and locked reinstall. Nine fallback scenarios stayed on
+  TypeScript with zero native loads. Both archives and the receipt failed
+  verification after separate changes. Packaging rejected target, binary
+  digest and embedded identity mismatches, plus an existing destination.
+- `make migration-qualification MIGRATION_PACKAGE=work/g65/toolkit` ran both
+  the installed package tests and JSON Server qualification. All 33 upstream
+  files stayed unchanged. Both implementations passed 127 official and two
+  nested tests, with 10,206 direct comparisons, 14 observations each and all
+  three writes retained after rollback. The packaged walkthrough passed.
+  The separate comparison and report audit in `work/g65/replay` are regression
+  checks only. Concurrent activity precludes new performance claims.
+- A clean source copy passed 34 focused tests and produced a byte-identical
+  toolkit tarball from offline dependencies. Native binary hashes differ
+  between builds. The local sample ZIP passed independent receipt verification
+  and offline installation after extraction. The scoped wrapper and addon
+  are intended for this example and runtime only.
+- No Linux host was supplied. Docker Desktop's local socket was unavailable
+  inside and outside the sandbox. The Ubuntu workflow includes the new
+  checks. Next run the same gate on Linux x64 with glibc and record its
+  independent target evidence. G6.6 is a separate Electron qualification.
+  No broad platform, signing or application-conversion claim.
+
+## G6.4 — typed Node bindings, December 28, 2026
+
+**Passed locally on macOS arm64.** The private 0.3.0 package adds
+`rustbucket-bind describe|generate|check`. The [guide](migration-binding-v1.md)
+covers supported data types and ownership. The [gate record](evidence/migration-binding-v1-gate.json)
+lists the 32 files changed since G6.3, all 56 pending files relative to
+`c052b7f`, exact verification commands, tool versions, results and hashes.
+No change to service code, frozen tests, schema, root manifests or Git history.
+
+- `make verify test-bench test-report test-migration-scope migration-binding-example MIGRATION_BINDING=work/g64/verified`
+  passed 407 Node, 11 Rust and 72 Python checks. These include 24 generator
+  tests. Both services matched on 193 requests each, all six negative controls
+  were detected and Oxc agreed on 30 references in 16 files.
+- Two generated Neon addons exercised strict TypeScript declarations, 256
+  comparisons plus four nested value round trips, 15 rejected inputs, three
+  artifact checks and an intentionally wrong Rust result. A Rust error and
+  non-finite result both disabled the native path without replay. Explicit
+  rollback restored TypeScript.
+- Clippy initially rejected camel case in Rust. The generator maps fields
+  to snake case and rejects collisions. The initial installed walkthrough
+  imported a TypeScript file inside node_modules, which Node rejected. The
+  corrected example copies it into the consumer. See `work/g64/one-clippy.log`
+  and `work/g64/doc-test.log`. Earlier tarballs are superseded.
+- `make migration-qualification MIGRATION_PACKAGE=work/g64/final` installed
+  all six commands in an empty consumer and tested the packaged examples with
+  the checkout's locked compiler. The installed walkthrough passed separately.
+  JSON Server retained 33 original files, with 127 official and two nested
+  checks per implementation, 10,206 direct comparisons, 14 HTTP observations
+  per target and verified rollback of ownership with all three writes retained.
+- A clean offline copy rebuilt both addons, passed the 24 focused tests and
+  produced the identical 0.3.0 npm tarball. Generated source identities matched.
+  Native binary hashes differed. The package ships source and builds explicitly.
+- `make migration-compare migration-profile-audit` in `work/g64/final-replay`
+  verified the additional TypeScript and batched Rust variants, including
+  persisted state and rollback. The audited decision remains retain TypeScript.
+  Treat this as regression evidence only. No new speed claim.
+- These are synchronous value functions with developer-written Rust logic.
+  Fixtures cannot guarantee behavior on every input or recover a process
+  crash. No remote CI, publication or deployment. Next is G6.5, local
+  platform-specific packaging with wrong-target and missing-binary tests,
+  followed by Linux verification when available. G6.6 remains an independent
+  Electron application qualification.
+
+## G6.3 — project discovery and scope resolution, December 28, 2026
+
+**Local gate passed.** [Reproduction and limits](migration-scope.md) and the
+[phase record](evidence/migration-scope-v1-gate.json) cover 24 files touched in
+G6.3, the 36-file combined working tree from G6.1–G6.3, commands and hashes.
+The local toolkit is now 0.2.0. No commit, publication or remote CI run.
+
+- Installed CLI and checkout removed exactly two false positives for local
+  fetch and require on line 4. The real line 6 fetch and coverage warning
+  remained. Oxc 0.165.1 and the TypeScript scope adapter matched all 30
+  independently marked references across 16 files after correcting handling
+  of erased imports and for-of declarations. Oxc is a separate development
+  check. The consumer uses the existing parser with scope-manager 8.79.0.
+- Discovery on the original JSON Server archive found 16 source/test files,
+  a package manifest, a pnpm lockfile and src/bin.ts. With emitted lib/bin.js
+  present, both candidates were reported for review. Both toolkit versions
+  produced identical G5 inventory, 45 imports and 41 findings.
+- An initial root dependency change tripped the frozen lockfile gate in
+  `work/g63-lab/full.log`. Restored the original root manifests byte-for-byte
+  and isolated toolkit dependencies under distribution. The first sandboxed
+  pack also failed on npm cache permissions. The final installation and
+  socket tests ran with access enabled. Earlier trial builds are superseded.
+- `make verify test-bench test-report test-migration-scope` passed 466 checks
+  (383 Node, 11 Rust, 72 Python), differential verification of 193 requests
+  per service and all six negative controls. A separate clean source copy
+  passed the offline locked harness build, eight focused tests and discovery.
+- `make migration-qualification MIGRATION_PACKAGE=work/g63-isolated` passed a
+  fresh 0.2.0 install, CLI discovery and audit, upstream tests, 10,206
+  comparisons, HTTP verification, fallback and rollback. A compatibility
+  replay in `work/g63-isolated-replay` qualified both G6.2 candidates and
+  audited its report. Use these fresh live gates with this engine. The
+  earlier timing evidence remains historical. Concurrent verification makes
+  the replay unsuitable for new performance conclusions.
+- Limits include explicit inventory review, indirect aliases and bundler
+  resolution. No Linux or Windows execution in this phase. Next is G6.4,
+  a reusable typed binding workflow with bidirectional conversion fixtures,
+  explicit unsupported shapes and rollback before any recommendation to
+  replace a component.
+
+## G6.2 — batched filtering comparison, December 28, 2026
+
+**Local correctness passed. Retain TypeScript for this workload.** The
+[comparison guide](migration-performance-v1.md) covers setup and measurement.
+The [gate record](evidence/migration-performance-v1-gate.json) lists all 17
+changed files, commands, hashes, test counts, metrics and limitations. This is
+a checkout-only extension from `c052b7f`. The package, original application,
+G5 reference, frozen service implementations and protocol are unchanged.
+
+- Each new variant passed the same 129 upstream tests with matching names,
+  10,206 predicate comparisons, 110 size and identity cases, 14 HTTP
+  observations, fallback and rollback. Restored records held values 31, 32,
+  33 after three PATCH requests per variant. The two live gate audits passed.
+- Ran `make migration-compare MIGRATION_CONSUMER="$CONSUMER" MIGRATION_PROFILE=work/g62-verified`
+  then `make migration-profile-audit MIGRATION_PROFILE=work/g62-verified`.
+  All 1,600 timed scans matched. The four nonempty queries used three native
+  batches per scan versus 10,000 individual calls in G5. Median paired batch
+  time ratios were 0.38–0.70× the original TS and 4.29–7.02× the planned TS.
+  The latter also had lower p95 on every nonempty query. Empty queries shared
+  a JS shortcut. A separate Python calculation reproduced all 20 medians,
+  20 p95s and 15 paired batch ratios. The portable evidence ZIP audited from
+  an extracted copy and a modified trial was rejected.
+- Kept failed runs under `work/g62-a` (sandbox denied upstream port check)
+  and `work/g62-b` (early candidate TS file changed the upstream compiler's
+  output layout). Used local socket access and staged the plan only after
+  recording the original build. `work/g62-c` passed an earlier comparison
+  before per-query batch counts and lazy text normalization were added.
+  Use only `work/g62-verified` for the final four-way results.
+- `make verify test-bench test-report` passed 458 checks (375 Node, 11 Rust,
+  72 Python), 193 requests per service with zero mismatches and six detected
+  mutants. The staged Rust crate passed locked offline Clippy with warnings
+  denied. CI YAML parsed locally. Remote CI has not run for these changes.
+  Profile data stays outside Git. All timings are exploratory Mac arm64
+  synchronous measurements. No end-to-end or Linux performance claim.
+- **Next — G6.3.** Test scope-aware discovery against shadowed require and
+  fetch plus a true global fetch. Compare the existing analyzer with Oxc
+  before changing dependencies. Retain unresolved and coverage warnings.
+
+## G6.1 — exploratory filtering profile, passed
+
+Starting at `c052b7f`, added `qualification/performance/{measure,protocol,protocol.test,run}.mjs`, Makefile targets and this log. No service, G5 or package changes.
+Using the pinned Node 26.13.1 and the retained G5 fresh installation as
+`CONSUMER`, ran `make test-migration-performance` (9/9 including seven
+negative controls, formatting passed) and
+`make migration-profile migration-profile-audit MIGRATION_CONSUMER="$CONSUMER" MIGRATION_PROFILE=work/g61-verified`.
+The installed gate audited before and after the run. The offline report audit
+passed with raw SHA-256 `0100a898df092daf505ccc1c7723428314656656d6ba0eb78c2aae14d003ee99`.
+An earlier collection in `work/g61-first` also audited successfully.
+Eight alternating pairs, five queries and 800 timed scans matched the
+independent ordered-ID oracle and original object references. Native median
+paired time ratios were 12.96, 4.69, 6.21, 6.27 and 6.05 for empty, equality,
+range, text and nested filters. Separate untimed diagnostic runs from
+`$CONSUMER/evidence/app` used `node --cpu-prof --cpu-prof-dir="$REPO/work/g61-verified" --cpu-prof-name="$v.cpuprofile" "$REPO/qualification/performance/measure.mjs" "$v"` for original and native.
+723 of 757 native process CPU profile samples landed in matchesWhere.
+This includes native work and does not isolate boundary costs. Mac arm64
+synthetic synchronous scans only. Retain TS. Next compare a per-query TS
+plan and a batched Rust variant after qualifying both.
+
+## G5, December 14, 2026
 
 **Third-party component qualification and local distribution passed on macOS
 arm64.** Starting from G4 main `6ebec89`, the
