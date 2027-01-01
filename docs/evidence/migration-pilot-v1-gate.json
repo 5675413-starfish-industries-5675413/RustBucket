@@ -1,0 +1,285 @@
+{
+  "schema": "rustbucket/pilot-gate-v1",
+  "dateUTC": "2027-01-01",
+  "base": "4c9f888e096a940ac3ccd394fafad9d04ee8ea04",
+  "changedFiles": [
+    ".github/workflows/ci.yml",
+    "Makefile",
+    "README.md",
+    "docs/MIGRATION_PRODUCT_PLAN.md",
+    "docs/evidence/migration-pilot-v1-gate.json",
+    "docs/progress.md",
+    "qualification/pilot/README.md",
+    "qualification/pilot/check.py",
+    "qualification/pilot/pack.py",
+    "qualification/pilot/pilot.mjs",
+    "qualification/pilot/pilot.test.mjs",
+    "qualification/pilot/test_pack.py"
+  ],
+  "status": {
+    "privateMacTrial": "passed",
+    "hostedCI": "pending",
+    "production": "blocked",
+    "published": false
+  },
+  "tools": {
+    "platform": "darwin-arm64",
+    "node": "v26.13.1",
+    "npm": "11.20.0",
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+    "python3": "Python 3.15.2"
+  },
+  "commands": [
+    "caffeinate -i make migration-release MIGRATION_PACKAGE=work/g619/qualified",
+    "cmp work/g619/qualified/SHA256SUMS ../outputs/RustBucket-G6.17-SHA256SUMS",
+    "make test-migration-pilot",
+    "caffeinate -i make verify test-bench test-report test-migration-scope",
+    "python3 qualification/pilot/pack.py work/g619/qualified work/g619/pilot --offline",
+    "python3 qualification/pilot/check.py work/g619/pilot --keep \"$root/consumer test\"",
+    "sh -n ../outputs/rustbucket-pilot",
+    "Run the local outputs/rustbucket-pilot launcher from the home directory",
+    "export PATH=\"$root/consumer test/discovery/tools/node_modules/.bin:$PATH\"",
+    "tar -xzf work/g610/sql.tgz -C \"$root/consumer test/sqlbase\" --strip-components=1",
+    "tar -xzf work/g610/typedoc.tgz -C \"$root/consumer test/base\" --strip-components=1",
+    "node qualification/cli/projects.mjs \"$root/consumer test\" work/g616/portable work/g619/projects",
+    "python3 work/g619/typedoc.py",
+    "rustbucket assess assess library.json scoped",
+    "python3 work/g619/component.py",
+    "rustbucket assess assess component.json scoped",
+    "rustbucket assess audit scoped",
+    "git diff --check",
+    "git archive HEAD | tar -xf - -C \"$clean\"",
+    "git apply --check --whitespace=error \"$patch\"",
+    "git apply --whitespace=error \"$patch\"",
+    "npm ci --offline --ignore-scripts --no-audit --no-fund",
+    "make test-migration-pilot",
+    "CARGO_NET_OFFLINE=true make migration-pilot MIGRATION_PACKAGE=\"$repo/work/g619/qualified\" MIGRATION_PILOT=work/clean",
+    "cmp work/clean/rustbucket-pilot-v1.zip \"$repo/../outputs/rustbucket-pilot-v1.zip\"",
+    "cmp work/clean/receipt.json \"$repo/../outputs/RustBucket-G6.19-receipt.json\""
+  ],
+  "commandsContext": "Run Make from the repository. Consumer and clean workspaces were fresh private directories. The clean build reused verified release inputs. Temporary helpers and the Mac launcher are local delivery artifacts.",
+  "verification": {
+    "checks": {
+      "node": 556,
+      "python": 78,
+      "rust": 11
+    },
+    "total": 645,
+    "logSha256": "62a9fe6dec1bfa7d2fb5a9df7436039b5bf9463a11bb2abde6db5980b92b99ab",
+    "pilotUnitChecks": 14,
+    "differential": {
+      "differential": "passed",
+      "targets": 2,
+      "requestsPerTarget": 193,
+      "mismatches": 0,
+      "executionErrors": 0
+    },
+    "scope": {
+      "files": 16,
+      "references": 30,
+      "oxc": "0.165.1",
+      "status": "passed"
+    }
+  },
+  "release": {
+    "version": "0.14.0",
+    "packageSha256": {
+      "rustbucket-migration-0.14.0-offline.tgz": "7c790c8552c8a7bf8bcabec3f943acc6224dab0c61769db637042a195d56452c",
+      "rustbucket-migration-0.14.0.tgz": "dccbaebf1aaa47333df55bbb625ea7dc2c3426c5c2974068746e94a97bcd85f0"
+    },
+    "jsonServer": {
+      "revision": "89a34a44b7a6a5311dc84f3b8a1b8b45c0905aea",
+      "unchangedFiles": 33,
+      "baseline": {
+        "stage": "original",
+        "official": 127,
+        "nested": 2,
+        "calls": 0,
+        "comparison": null
+      },
+      "candidate": {
+        "stage": "replacement",
+        "official": 127,
+        "nested": 2,
+        "calls": 60,
+        "comparison": {
+          "checked": 10206,
+          "nativeCalls": 10206
+        }
+      },
+      "gate": "checked",
+      "adoption": {
+        "requests": 6,
+        "patches": 3,
+        "rows": 3,
+        "failedEnable": "gate-rejected",
+        "rollback": "passed",
+        "digest": "fd1c38e5e2ec5a850466a92c90425a2a9e0acf2b9cf546d9c368cafb7eba6902"
+      }
+    }
+  },
+  "kit": {
+    "archive": "rustbucket-pilot-v1.zip",
+    "files": 1105,
+    "manifest": "cfb247e797638de8be3bcd295bebd246b42e80496f1b3bfb1d6495d83b7839fa",
+    "npm": 5,
+    "rust": 20,
+    "schema": "rustbucket/pilot-build-v1",
+    "sha256": "ef6112b436d3d4c6d7cb93dbcaec4253afd7c60491b4dfbd3a9fe45054d7fb70"
+  },
+  "privateTrial": {
+    "archive": "ef6112b436d3d4c6d7cb93dbcaec4253afd7c60491b4dfbd3a9fe45054d7fb70",
+    "independent": true,
+    "rejected": [
+      "manifest mismatch",
+      "install outside the kit",
+      "EEXIST",
+      "trial receipt mismatch",
+      "review drift",
+      "source differs",
+      "test drift",
+      "evidence drift",
+      "persisted output mismatch",
+      "native trace drift",
+      "binding drift",
+      "changed kit file"
+    ],
+    "schema": "rustbucket/pilot-check-v1",
+    "trial": {
+      "archive": "rustbucket-migration-0.14.0-offline.tgz",
+      "binary": "7e4fe6bfec0e342b7177e53374279e9681bb8e900b3620aa45e3b10b2943c9e3",
+      "commands": [
+        "rustbucket",
+        "rustbucket-command",
+        "rustbucket-http",
+        "rustbucket-assess",
+        "rustbucket-adopt",
+        "rustbucket-qualify",
+        "rustbucket-bind",
+        "rustbucket-decide",
+        "rustbucket-opportunities",
+        "rustbucket-migrate",
+        "rustbucket-implement"
+      ],
+      "differential": 238,
+      "doctor": true,
+      "evidence": "de898b656cd7c244a50902a6ca820c8060d953da7f43b68804736df5334b9bb5",
+      "files": 1105,
+      "nativeValidation": 20,
+      "offline": true,
+      "outputs": 129,
+      "pin": "cfb247e797638de8be3bcd295bebd246b42e80496f1b3bfb1d6495d83b7839fa",
+      "platform": [
+        "darwin",
+        "arm64"
+      ],
+      "receipt": "aab14e4cc17ced306e7432a375295a84317bf117554fc91a82a0e64f4ef55a04",
+      "restored": true,
+      "review": "fb965a7376dd2c74afa9548c812aabd5edc8d93d0453d1d0a9c5f4cc9633d7d7",
+      "schema": "rustbucket/pilot-trial-v1",
+      "selected": "original",
+      "source": "8e31d7d52bc0824380b8538d29541ece920ea47cc108a26127e85c7119d44d51",
+      "version": "0.14.0"
+    }
+  },
+  "localLauncher": {
+    "receipt": "5d499be1b8a084c459cbc8ed5eb9150aaac2978b09179d8cb1142ad3c692a0a9",
+    "evidence": "51e2a3d9116562c899ff8ce4869d7acb6febcb3951961a5f4f56dda85fc90ae6",
+    "restored": true,
+    "selected": "original"
+  },
+  "cleanBuild": {
+    "identicalZipAndReceipt": true,
+    "trialReceipt": "2650dc5519ff09c702fed0400074f2799f1c7b7086ec6d10ec2523fa8c5676c7"
+  },
+  "discovery": {
+    "sql": {
+      "sources": 170,
+      "entries": 2,
+      "candidates": 2,
+      "uninspected": 0,
+      "unresolved": 1,
+      "boundaries": [
+        {
+          "file": "src/utils.ts",
+          "name": "equalizeWhitespace",
+          "kind": "text"
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isMultiline",
+          "kind": "line"
+        }
+      ],
+      "jobs": [
+        [
+          "mysql",
+          "original",
+          "original"
+        ]
+      ],
+      "invalidPins": 3,
+      "sourceArchive": "3c381d4bc6fb2b48e224112dd2d5703596e89107abe2ecb257732424f34b8877"
+    },
+    "typedoc": {
+      "sources": 191,
+      "entries": 1,
+      "candidates": 2,
+      "uninspected": 1,
+      "unresolved": 0,
+      "boundaries": [
+        {
+          "file": "utils-common/string.ts",
+          "name": "dedent",
+          "kind": "dedent"
+        },
+        {
+          "file": "utils-common/string.ts",
+          "name": "editDistance",
+          "kind": "distance"
+        }
+      ],
+      "jobs": [
+        [
+          "includes",
+          "original",
+          "original"
+        ],
+        [
+          "repair",
+          "workload",
+          "original"
+        ]
+      ],
+      "invalidPins": 3,
+      "sourceArchive": "80e7806164ff700a149ad910332abd64e7d40d242d8e803e63586079863480f4"
+    }
+  },
+  "scope": {
+    "sql": {
+      "inventory": "pristine archive",
+      "imports": 788,
+      "findings": 190,
+      "audited": true
+    },
+    "typedoc": {
+      "component": "src/lib/utils-common, utils/index, IncludePlugin and related build inputs",
+      "testTsFiles": 46,
+      "configSha256": "3facda6dc096baddcbd5bdc5f2007db63c6ef7cf5b8dd5829415d4e52ca2dcc2",
+      "files": 73,
+      "imports": 294,
+      "findings": 338,
+      "allBlocked": true,
+      "audited": true
+    }
+  },
+  "limits": [
+    "Two earlier release attempts timed out during calibration and a power probe. Preserved logs. The fresh full retry passed unchanged.",
+    "TypeDoc root exceeded discovery limits. Its src/lib starter lacks check commands and one translation screen was incomplete. Library plus test sources exceeded the AST budget. Only the explicit component inventory passed assessment.",
+    "The packaged reports replay G6.16 evidence. Discovery did not run upstream test scripts. The native trial uses a disposable fixture. No performance conclusion follows.",
+    "Fresh package caches, offline npm and Cargo and preinstalled compilers. No OS network isolation or public release. The ZIP is reproducible on this toolchain. Native binaries and trial timings can vary.",
+    "No dedicated Linux host, reviewed production capture, workload window or approved costs. No production recommendation or deployment."
+  ],
+  "next": "Review the change and run hosted correctness CI with authorization. Keep G6.18 pending dedicated hardware, explicit consent, workload mapping, production window, price review and independent output checks."
+}

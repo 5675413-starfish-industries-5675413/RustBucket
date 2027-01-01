@@ -1,5 +1,56 @@
 # Verified progress
 
+## G6.19 — Private offline pilot, 2027-01-01 UTC
+
+**Passed locally on macOS arm64. G6.18 remains blocked.** Based on
+`4c9f888` after PR #11, the [pilot guide](../qualification/pilot/README.md)
+covers discovery, a disposable native migration and read-only replay.
+The [gate record](evidence/migration-pilot-v1-gate.json) lists all 12
+changed files, commands, digests, results and exclusions. No service,
+contract, existing test, benchmark, dependency lock or published package changed.
+
+**Release and installation.** Two release attempts timed out during
+calibration and a power probe. Kept both logs under local `work/g619`.
+A fresh `caffeinate -i make migration-release MIGRATION_PACKAGE=work/g619/qualified`
+passed unchanged. Both archives matched the reviewed private 0.14.0
+checksums. JSON Server passed 127 official and two nested tests on each
+side, 10,206 native comparisons, rejected enablement and rollback.
+
+The kit adds the 20 locked Rust crates to the offline npm distribution.
+It checks each registry archive against Cargo.lock, compares vendored files
+and records both omitted Windows test DLLs. A fresh consumer built the addon
+with offline package managers, empty package caches and existing compilers.
+For the trim fixture, 238 differential cases passed. All 20 measured fixed
+Rust launches used native code. Independent Python checks verified 129
+persisted outputs, dispatch, test results, the binary digest and restored
+source. All 12 negative cases were rejected. The recommendation kept the
+original. This exercise verifies installation and rollback only.
+
+**Project checks.** Static onboarding of pristine SQL Formatter inspected
+170 sources and left 190 findings blocked. One package hint was unresolved.
+TypeDoc exceeded the full-tree discovery limit. Its 191-source library
+draft lacked commands, and one file could not be screened for translation.
+A larger explicit assessment hit the AST limit. A narrower assessment of
+the utility component, IncludePlugin, build inputs and 46 test files passed
+audit with 73 files, 294 imports and 338 blocked findings. The check commands
+were recorded without execution. Replaying G6.16 reports kept the originals
+for all three jobs and rejected six altered pins.
+
+**Verification.** `make verify test-bench test-report test-migration-scope`
+passed 556 Node, 78 Python and 11 Rust checks. Both backends handled 193
+differential requests each with zero mismatches or execution errors. A clean
+source copy passed `make test-migration-pilot` and `make migration-pilot`
+using the verified release inputs. The archive and receipt matched byte
+for byte. A workspace launcher ran successfully from the Mac home directory.
+Native binary digests and timings vary between runs. No OS network isolation
+or dedicated hardware performance claim follows from these checks.
+
+**Next** review the patch and run the new hosted CI step after authorization.
+The controlled study still needs a dedicated Linux x86_64 machine, approved
+workload mapping, consent, 7–90 days of representative observations,
+reviewed prices and independent output verification. No production capture,
+Git history change, push, public npm release or deployment occurred here.
+
 ## G6.18 — Controlled application qualification, 2027-01-01 UTC
 
 **Partial. Preparation and rehearsal passed. The production gate is blocked.**

@@ -347,3 +347,17 @@ test-migration-production: build-harness
 	$(NODE) --test qualification/production/*.test.mjs
 migration-production-preflight:
 	$(NODE) qualification/production/host.mjs
+
+MIGRATION_PILOT ?= work/migration-pilot
+.PHONY: test-migration-pilot migration-pilot
+verify: test-migration-pilot
+test-migration-pilot:
+	python3 -m py_compile qualification/pilot/pack.py qualification/pilot/check.py
+	python3 qualification/pilot/test_pack.py
+	npx prettier --check "qualification/pilot/*.mjs"
+	$(NODE) --test qualification/pilot/*.test.mjs
+
+# Reuse the verified migration-release directory. Never overwrite a previous pilot.
+migration-pilot:
+	python3 qualification/pilot/pack.py "$(MIGRATION_PACKAGE)" "$(MIGRATION_PILOT)"
+	python3 qualification/pilot/check.py "$(MIGRATION_PILOT)"

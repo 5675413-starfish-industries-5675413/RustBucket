@@ -52,6 +52,10 @@ every language parser, profiler or binding generator inside RustBucket.
 | G6.16 | [Workload capture and migration economics](migration-economics-v1.md) | Count opt-in CLI work, qualify controlled environments and use observed frequency and full migration costs to gate a pilot. |
 | G6.17 | [Developer onboarding and release checks](migration-cli-v1.md) | Keep ten existing commands, generate reviewable configuration without executing the project, replay evidence, test regular and offline installs, and prepare a local review patch. |
 | G6.18 | [Controlled production qualification](migration-production-v1.md) | Verify both pinned applications on dedicated Linux hardware, check representative opt-in workload windows and reviewed prices, and independently reproduce pilot or retain decisions. |
+| G6.19 | [Offline pilot kit](../qualification/pilot/README.md) | Verify private CLI installation and a native trial with fresh caches, check dispatch and persisted data independently, restore source and reject altered evidence. |
+
+G6.19 is a parallel distribution check. It leaves the G6.18 hardware,
+representativeness, consent and economics requirements in force.
 
 G1 is delivered as `scripts/migrate.ts`, with a standalone text-statistics
 TypeScript/Rust example. G2 adds `scripts/migrate-http.ts` and a configured
