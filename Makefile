@@ -336,3 +336,14 @@ test-migration-cli: build-harness
 migration-release: migration-qualification
 	$(NODE) distribution/offline.mjs "$(MIGRATION_PACKAGE)"
 	$(NODE) qualification/cli/offline.mjs "$(MIGRATION_PACKAGE)"
+
+.PHONY: test-migration-production migration-production-preflight
+verify: test-migration-production
+test-migration-production: build-harness
+	bash -n qualification/production/linux-setup.sh
+	bash -n qualification/production/replay.sh
+	python3 -m py_compile qualification/production/audit.py
+	npx prettier --check "qualification/production/*.mjs" "qualification/production/workloads.json"
+	$(NODE) --test qualification/production/*.test.mjs
+migration-production-preflight:
+	$(NODE) qualification/production/host.mjs
