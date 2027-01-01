@@ -30,6 +30,26 @@ To build and verify both packages from this checkout, run
 tools and dependencies. This includes the networked third-party qualification.
 The packages stay local. Use a fresh output directory each time.
 
+### Run a private offline pilot
+
+To try a native migration without a populated Cargo cache, use the
+[offline pilot kit](qualification/pilot/README.md). It builds a real addon
+for a small TypeScript function in a disposable project, compares results
+and restores the source. The trial needs the pinned compilers and linker.
+For static discovery on your own project, use the kit's install command.
+
+After the release check above, assemble and test the kit from the same
+checkout with Python 3.11 or later. Assembly can fetch missing locked crates.
+
+```sh
+make migration-pilot MIGRATION_PACKAGE=work/release-01 MIGRATION_PILOT=work/pilot-01
+```
+
+The new directory contains `rustbucket-pilot-v1.zip`, `receipt.json` and
+`check.json`. Keep the receipt separately for verification. The bundle is
+private and contains source for one locked binding template. The trial
+cannot establish a production performance advantage.
+
 ## Migration workflows
 
 **Try the independent migration.** With the [prerequisites](docs/migration-qualification-v1.md)

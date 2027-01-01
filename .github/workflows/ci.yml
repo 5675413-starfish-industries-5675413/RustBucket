@@ -53,6 +53,7 @@ jobs:
           npx prettier --check "distribution/*.mjs" "qualification/json-server/*.mjs"
           make migration-release 2>&1 | tee work/ci/migration-qualification.log
           # Exercise dispatch, rollback and report reproducibility only. No timing threshold in CI.
+          make migration-pilot 2>&1 | tee work/ci/migration-pilot.log
           consumer=$(sed -n 's/^Fresh installation //p' work/ci/migration-qualification.log)
           test -d "$consumer/evidence/app"
           node qualification/decision/native-check.mjs "$consumer/typed-consumer" work/ci-decision-negative
