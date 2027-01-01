@@ -2,6 +2,7 @@
 import hashlib
 import json
 import math
+import re
 import sqlite3
 import sys
 from pathlib import Path
@@ -10,7 +11,7 @@ if not __debug__:
     raise RuntimeError("Assertions required")
 
 root, window, prices, result = map(Path, sys.argv[1:5])
-study_pin, review_pin = sys.argv[5:]
+study_pin, review_pin, *approval_args = sys.argv[5:]
 day = 86400000
 
 
@@ -37,6 +38,7 @@ def lower(job, mode, baseline):
 
 
 study = checked(root / 'study.json', study_pin)
+assert study['schema'] == 'rustbucket/study-v1' and study['mode'] in ('controlled', 'rehearse')
 out = checked(result, review_pin)
 assert out['study'] == study_pin and out['schema'] == 'rustbucket/production-review-v1'
 key = out['key']
@@ -45,7 +47,10 @@ receipt = study['receipts'][key]
 data = checked(root / key / 'evidence.json', receipt)
 capture = checked(window / 'capture.json', out['capturePin'])
 session = checked(window / 'session.json', out['sessionPin'])
-assert capture['session'] == out['sessionPin']
+assert capture['schema'] == 'rustbucket/capture-v1' and session['schema'] == 'rustbucket/session-v1'
+assert capture['session'] == out['sessionPin'] and session['host'] == capture['host']
+jobs = [j['spec']['id'] for j in data['jobs']]
+assert jobs and session['jobs'] == jobs == [c['job'] for c in capture['counts']]
 assert session['receipt'] == capture['receipt'] == receipt
 duration = capture['durationMs']
 assert 0 < duration <= 90 * day and session['start'] == capture['ended'] - duration
@@ -53,11 +58,29 @@ controlled = study['mode'] == 'controlled'
 assert data['controls']['dedicated'] is controlled
 assert capture['kind'] == session['kind'] == ('production' if controlled else 'rehearsal')
 if controlled:
-    assert data['controls']['target'] == study['before']['reading']['target']
+    # The operator supplies this pin separately from the report and the counter store.
+    assert len(approval_args) == 2, 'production audit requires PLAN and PLAN_PIN'
+    path, pin = approval_args
+    assert out['approval'] == pin
+    plan = checked(Path(path), pin)
+    assert set(plan) == {'schema', 'key', 'study', 'target', 'pricing', 'mapping',
+                         'consent', 'earliestMs', 'latestMs'}
+    assert plan['schema'] == 'rustbucket/approval-v1'
+    assert plan['key'] == key and plan['study'] == study_pin
+    assert plan['target'] == data['controls']['target'] == study['before']['reading']['target']
+    assert plan['pricing'] == out['costPin']
+    assert set(plan['mapping']) == set(jobs)
+    refs = [plan['consent'], plan['pricing'], *plan['mapping'].values()]
+    assert all(isinstance(v, str) and re.fullmatch('[0-9a-f]{64}', v) and len(set(v)) > 1 for v in refs)
+    assert len(set(refs)) == len(refs)
+    begin, end = plan['earliestMs'], plan['latestMs']
+    assert type(begin) is int and type(end) is int and 0 < begin < end <= 2**53 - 1
+    assert begin <= session['start'] <= end - 7 * day and end - begin <= 90 * day
+    assert capture['ended'] <= end
     auth = json.loads((window / 'authorization.json').read_bytes())
     assert auth == dict(approval=out['approval'], session=out['sessionPin'])
 else:
-    assert out['approval'] is None
+    assert not approval_args and out['approval'] is None
 db = sqlite3.connect((window / 'counts.sqlite').resolve().as_uri() + '?mode=ro', uri=True)
 db.execute('pragma trusted_schema=off')
 assert db.execute('pragma integrity_check').fetchall() == [('ok',)]

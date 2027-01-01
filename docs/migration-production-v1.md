@@ -152,17 +152,20 @@ Compare actual coverage, input sizes, mix, seasonality, wrapper overhead,
 upstream tests and independently verified output before attesting. Require
 at least 30 successes per class, no failures and the existing duration and
 freshness criteria. If review fails, retain the originals. Otherwise choose
-a new private `REPORT` file, record its SHA-256 as `REPORT_PIN` after creation
-and check the results independently.
+a new private `REPORT` file. Record its SHA-256 as `REPORT_PIN` after creation.
+Supply the plan and the original operator-approved pin
+from the separate approval record. Never derive that pin from the report
+or the capture directory.
 
 ```sh
 node "$q/gate.mjs" report "$ROOT" "$STUDY" "$KEY" "$WINDOW" "$SESSION" "$CAPTURE" "$COSTS" "$COST_PIN" "$PLAN" "$PLAN_PIN" --coverage-and-outputs-reviewed > "$REPORT"
 sha256sum "$REPORT"
-python3 "$q/audit.py" "$ROOT" "$WINDOW" "$COSTS" "$REPORT" "$STUDY" "$REPORT_PIN"
+python3 "$q/audit.py" "$ROOT" "$WINDOW" "$COSTS" "$REPORT" "$STUDY" "$REPORT_PIN" "$PLAN" "$PLAN_PIN"
 ```
 
 The Node gate checks approvals, original receipts, session identity and the
-closed SQLite counts. Python independently recomputes costs, paired lower
+closed SQLite counts. Python verifies the approved project, host, job
+mapping, time window and price digest before recomputing costs, paired lower
 quartiles, break-even, projections, blockers and selection using those pins.
 The base case follows the [economic model](migration-economics-v1.md).
 Zero recoverable compute, half discounted volume and double labor are

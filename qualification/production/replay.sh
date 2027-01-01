@@ -12,12 +12,12 @@ field() {
 for key in sql typedoc; do
   usage="$root/usage-$key"
   pins="$usage/summary.json"
-  report="$usage/sensitivity.json"
+  report=$(mktemp "$usage/sensitivity.XXXXXXXX")
   node qualification/production/gate.mjs replay "$root" "$study" "$key" \
     "$usage/session" "$(field "$pins" session)" "$(field "$pins" capture)" \
-    "$costs" "$(field "$pins" costs)" > "$report.tmp"
-  pin=$(node -p 'require("node:crypto").createHash("sha256").update(require("node:fs").readFileSync(process.argv[1])).digest("hex")' "$report.tmp")
-  python3 qualification/production/audit.py "$root" "$usage/session" "$costs" "$report.tmp" "$study" "$pin"
+    "$costs" "$(field "$pins" costs)" > "$report"
+  pin=$(node -p 'require("node:crypto").createHash("sha256").update(require("node:fs").readFileSync(process.argv[1])).digest("hex")' "$report")
+  python3 qualification/production/audit.py "$root" "$usage/session" "$costs" "$report" "$study" "$pin"
+  mv "$report" "$usage/sensitivity-$pin.json"
   echo "$key $pin"
-  mv "$report.tmp" "$usage/sensitivity-$pin.json"
 done

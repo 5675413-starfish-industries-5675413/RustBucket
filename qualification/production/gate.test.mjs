@@ -1,7 +1,14 @@
 import test from "node:test";
+import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
 import { join } from "node:path";
-import { mkdtempSync, writeFileSync, rmSync, chmodSync } from "node:fs";
+import {
+  mkdirSync,
+  mkdtempSync,
+  writeFileSync,
+  rmSync,
+  chmodSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { DatabaseSync } from "node:sqlite";
 import {
@@ -258,4 +265,134 @@ test("consent is checked again for each job, including expiry and altered approv
   assert.throws(() => check("repair", 10 * day), /outside/);
   save("plan.json", { ...plan, latestMs: 11 * day });
   assert.throws(() => check("repair", day + 1), /pin/);
+});
+
+test("independent production audit requires the approved plan, price, jobs and window", (t) => {
+  // Synthetic blocked decision to exercise the Python entry point without capturing work.
+  const { dir, save } = fixture(t);
+  const start = day,
+    durationMs = 7 * day,
+    ended = start + durationMs;
+  const policy = { ...example, days: 180 };
+  const costPin = save("costs.json", policy);
+  const evidence = { costs: { original: { medianNs: 10e6 } } };
+  mkdirSync(join(dir, "sql"));
+  const receipt = save("sql/evidence.json", {
+    controls: { dedicated: true, target, elapsedNs: 1e9 },
+    jobs: [
+      {
+        spec: { id: "mysql", modes: ["original"] },
+        lock: { evidence },
+        decision: { selected: "original", evidence },
+      },
+    ],
+  });
+  const studyPin = save("study.json", {
+    schema: "rustbucket/study-v1",
+    mode: "controlled",
+    receipts: { sql: receipt },
+    before: { reading: { target } },
+  });
+  const common = { receipt, kind: "production", host: target };
+  const sessionPin = save("session.json", {
+    ...common,
+    schema: "rustbucket/session-v1",
+    jobs: ["mysql"],
+    start,
+  });
+  const capturePin = save("capture.json", {
+    ...common,
+    schema: "rustbucket/capture-v1",
+    session: sessionPin,
+    ended,
+    durationMs,
+    counts: [{ job: "mysql", ok: 1, failed: 0, totalMs: 10 }],
+  });
+  const db = new DatabaseSync(join(dir, "counts.sqlite"));
+  db.prepare("update state set pin=?").run(sessionPin);
+  db.close();
+  const approved = {
+    ...template("sql", studyPin, target),
+    consent: plan.consent,
+    pricing: costPin,
+    earliestMs: start,
+    latestMs: ended,
+    mapping: { mysql: digest("mysql") },
+  };
+  const planPin = save("approval.json", approved);
+  const scenarios = {};
+  for (const name of ["base", "fixedCompute", "halfVolume", "doubleLabor"]) {
+    const floor =
+      name === "halfVolume" ? policy.volumeFloor / 2 : policy.volumeFloor;
+    scenarios[name] = {
+      receipt,
+      kind: "production",
+      days: policy.days,
+      asOf: ended,
+      jobs: [
+        {
+          job: "mysql",
+          observed: { ok: 1, failed: 0, meanMs: 10, windowMs: durationMs },
+          perDay: 1 / 7,
+          projected: Math.floor((1 / 7) * policy.days * floor),
+          candidate: "original",
+          selected: "original",
+          options: {},
+          qualificationNs: 1e9,
+          estimatedQualificationFloor: false,
+          blockers: ["sparse", "no-qualified-change"],
+        },
+      ],
+    };
+  }
+  const runAudit = (change, trustNewPin = true) => {
+    const approval = save("approval.json", { ...approved, ...change });
+    save("authorization.json", { approval, session: sessionPin });
+    const pin = save("report.json", {
+      schema: "rustbucket/production-review-v1",
+      study: studyPin,
+      key: "sql",
+      sessionPin,
+      capturePin,
+      costPin,
+      approval,
+      scenarios,
+    });
+    return execFileSync(
+      "python3",
+      [
+        join(import.meta.dirname, "audit.py"),
+        dir,
+        dir,
+        join(dir, "costs.json"),
+        join(dir, "report.json"),
+        studyPin,
+        pin,
+        ...(trustNewPin === null
+          ? []
+          : [join(dir, "approval.json"), trustNewPin ? approval : planPin]),
+      ],
+      { stdio: "pipe", encoding: "utf8" },
+    );
+  };
+  assert.throws(
+    () => runAudit({ pricing: digest("unapproved") }, null),
+    /AssertionError/,
+  );
+  assert.equal(JSON.parse(runAudit({})).decisions.base.mysql, "original");
+  assert.throws(
+    () => runAudit({ consent: digest("other") }, false),
+    /AssertionError/,
+  );
+  for (const change of [
+    { pricing: digest("changed") },
+    { target: digest("other host") },
+    { study },
+    { key: "typedoc" },
+    { mapping: { repair: digest("wrong job") } },
+    { earliestMs: start + 1 },
+    { latestMs: ended - 1 },
+  ]) {
+    assert.throws(() => runAudit(change), /AssertionError/);
+  }
 });

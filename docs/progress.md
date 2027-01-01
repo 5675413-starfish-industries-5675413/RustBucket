@@ -31,12 +31,27 @@ fixed Rust. The example prices imply 236,212,182 launches to recover the
 incremental cost over JS. Six rehearsal invocations cannot support a volume
 or net savings projection. All four scenarios retained all three originals.
 
+**GitHub review.** [PR #11](https://github.com/5675413-starfish-industries-5675413/RustBucket/pull/11)
+opened with the 19 files in the local gate record at `ffb4f94`. Its initial
+[push](https://github.com/5675413-starfish-industries-5675413/RustBucket/actions/runs/53073795530)
+and [PR](https://github.com/5675413-starfish-industries-5675413/RustBucket/actions/runs/53073846445)
+runs each passed 630 checks. Review found that the Python audit could accept
+a synthetic production report without checking the original approval.
+The follow-up changes `qualification/production/audit.py`, `gate.test.mjs`
+and `replay.sh` in that directory, `docs/migration-production-v1.md` and this
+log. Production audits now require a separately pinned plan. Concurrent
+replays use private temporary files. `make test-migration-production` passed
+11 tests including the reproduced failure. Two concurrent executions of
+`bash qualification/production/replay.sh "$ROOT" "$STUDY"` verified both
+applications and retained the original routes in every scenario.
+[PR checks](https://github.com/5675413-starfish-industries-5675413/RustBucket/pull/11/checks)
+track the final revision.
+
 **Next** reserve a dedicated Linux x86_64 host with usable AC and CPU
 telemetry. Review the host fingerprint and workload match before collection.
 Project-specific prices, mapping and consent, a complete 7–90 day window
 and independent output review remain outstanding. No production capture,
-pilot, commit, push, publication or deployment occurred in G6.18.
-
+pilot, publication or deployment occurred in G6.18.
 
 ## G6.17 — Developer onboarding and release readiness, December 31, 2026
 
