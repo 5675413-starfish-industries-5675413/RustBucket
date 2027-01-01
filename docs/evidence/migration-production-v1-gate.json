@@ -1,0 +1,371 @@
+{
+  "schema": "rustbucket/production-gate-v1",
+  "dateUTC": "2027-01-01",
+  "base": "8b4ca7c093ac28b31575a8e09b609fb99acddab3",
+  "status": "partial",
+  "controlled": "blocked",
+  "productionCapture": false,
+  "productionRecommendation": null,
+  "changedFiles": [
+    "Makefile",
+    "README.md",
+    "docs/MIGRATION_PRODUCT_PLAN.md",
+    "docs/evidence/migration-production-v1-gate.json",
+    "docs/migration-production-v1.md",
+    "docs/progress.md",
+    "qualification/production/audit.py",
+    "qualification/production/gate.mjs",
+    "qualification/production/gate.test.mjs",
+    "qualification/production/host.mjs",
+    "qualification/production/linux-setup.sh",
+    "qualification/production/pnpm-10.28.0/package-lock.json",
+    "qualification/production/pnpm-10.28.0/package.json",
+    "qualification/production/pnpm-11.9.0/package-lock.json",
+    "qualification/production/pnpm-11.9.0/package.json",
+    "qualification/production/prepare.mjs",
+    "qualification/production/replay.sh",
+    "qualification/production/study.mjs",
+    "qualification/production/workloads.json"
+  ],
+  "commands": [
+    "git status -sb",
+    "git rev-parse HEAD",
+    "uname -a",
+    "node -v",
+    "npm -v",
+    "rustc -V",
+    "cargo -V",
+    "python3 --version",
+    "shasum -a256 work/g610/{sql,typedoc}.tgz",
+    "make migration-production-preflight",
+    "bash qualification/production/linux-setup.sh \"$NEW_DIR\" \"$PWD/work/g610\"",
+    "node qualification/production/prepare.mjs \"$ROOT\" work/g610",
+    "node qualification/production/study.mjs controlled \"$ROOT\" work/g610 \"$TARGET\" --dedicated",
+    "node qualification/production/study.mjs rehearse \"$ROOT\" work/g610",
+    "node qualification/economics/rehearse.mjs \"$ROOT\"",
+    "python3 qualification/economics/check.py \"$ROOT\" examples/migration/economics/costs.json",
+    "node qualification/economics/negative.mjs \"$ROOT\" examples/migration/economics/costs.json",
+    "bash qualification/production/replay.sh \"$ROOT\" \"$STUDY\"",
+    "node qualification/production/gate.mjs open \"$ROOT\" \"$STUDY\" typedoc \"$ROOT/unauthorized\" missing missing missing --opt-in-production",
+    "make verify test-bench test-report test-migration-scope",
+    "git diff --check",
+    "git apply --check --whitespace=error qualification.patch",
+    "git apply --whitespace=error qualification.patch",
+    "npm ci --no-audit --no-fund",
+    "make test-migration-production",
+    "python3 check.py . \"$ARCHIVES\"",
+    "python3 check-economics.py . costs.json",
+    "python3 audit.py . \"$WINDOW\" costs.json \"$REPORT\" \"$STUDY\" \"$REPORT_PIN\""
+  ],
+  "expectedRefusals": [
+    "Mac host preflight, Linux setup and controlled entry rejected before collection",
+    "Rehearsal pin rejected at production entry before opening a session"
+  ],
+  "preflight": {
+    "machine": [
+      "darwin",
+      "arm64",
+      "25.6.0",
+      "Apple M4 Pro",
+      14,
+      "v26.13.1",
+      "14.6.202.34-node.40"
+    ],
+    "reading": {
+      "target": "50b4289e32b4aec73dc712dec1e9ea9bc6696984b14ee5f2b55946449615ce7c",
+      "parallel": 14,
+      "ci": false,
+      "power": "AC",
+      "performance": false,
+      "temperatureC": null,
+      "loadPerCore": 0.30723353794642855
+    },
+    "issues": [
+      "linux-x64-required",
+      "governor-unverified",
+      "temperature-unverified-or-high"
+    ],
+    "tools": {
+      "node": "v26.13.1",
+      "npm": "11.20.0",
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+      "python3": "Python 3.15.2",
+      "cc": "Apple clang version 17.0.0 (clang-1700.6.3.2)",
+      "make": "GNU Make 3.81",
+      "tar": "bsdtar 3.5.3 - libarchive 3.7.4 zlib/1.2.12 liblzma/5.4.3 bz2lib/1.0.8"
+    }
+  },
+  "study": {
+    "schema": "rustbucket/study-v1",
+    "mode": "rehearse",
+    "before": {
+      "machine": [
+        "darwin",
+        "arm64",
+        "25.6.0",
+        "Apple M4 Pro",
+        14,
+        "v26.13.1",
+        "14.6.202.34-node.40"
+      ],
+      "reading": {
+        "target": "50b4289e32b4aec73dc712dec1e9ea9bc6696984b14ee5f2b55946449615ce7c",
+        "parallel": 14,
+        "ci": false,
+        "power": "Battery",
+        "performance": false,
+        "temperatureC": null,
+        "loadPerCore": 0.18146623883928573
+      },
+      "issues": [
+        "linux-x64-required",
+        "ac-unverified",
+        "governor-unverified",
+        "temperature-unverified-or-high"
+      ]
+    },
+    "tools": {
+      "node": "v26.13.1",
+      "npm": "11.20.0",
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+      "python3": "Python 3.15.2"
+    },
+    "receipts": {
+      "sql": "34f03949d30b25f0c4f52947988281d8bab58099e329eda0196da22c5639b897",
+      "typedoc": "7a5c27a656c0106db76113e00309e27560299a97f4e3bec743445b8ea509e996"
+    },
+    "after": {
+      "machine": [
+        "darwin",
+        "arm64",
+        "25.6.0",
+        "Apple M4 Pro",
+        14,
+        "v26.13.1",
+        "14.6.202.34-node.40"
+      ],
+      "reading": {
+        "target": "50b4289e32b4aec73dc712dec1e9ea9bc6696984b14ee5f2b55946449615ce7c",
+        "parallel": 14,
+        "ci": false,
+        "power": "Battery",
+        "performance": false,
+        "temperatureC": null,
+        "loadPerCore": 0.28041294642857145
+      },
+      "issues": [
+        "linux-x64-required",
+        "ac-unverified",
+        "governor-unverified",
+        "temperature-unverified-or-high"
+      ]
+    },
+    "independent": {
+      "typedoc": {
+        "sourceFiles": 693,
+        "outputs": 3958,
+        "timed": 270,
+        "warmups": 18,
+        "observations": 2,
+        "rollback": 2,
+        "jobs": {
+          "includes": {
+            "training": "original",
+            "selected": "original",
+            "breakEven": null
+          },
+          "repair": {
+            "training": "fixed",
+            "selected": "fixed",
+            "breakEven": 22
+          }
+        },
+        "suiteCalls": {
+          "dedent": 47,
+          "editDistance": 3003
+        }
+      },
+      "sql": {
+        "sourceFiles": 219,
+        "outputs": 129,
+        "timed": 120,
+        "warmups": 8,
+        "observations": 0,
+        "rollback": 1,
+        "jobs": {
+          "mysql": {
+            "training": "original",
+            "selected": "original",
+            "breakEven": null
+          }
+        },
+        "suiteCalls": {
+          "equalizeWhitespace": 38980,
+          "isMultiline": 2373
+        }
+      }
+    }
+  },
+  "studyPin": "9c92533adc11a909c0575bde452eeebdfb87ede2401fb494572d1c78ab1e696d",
+  "checks": {
+    "node": 547,
+    "python": 72,
+    "rust": 11
+  },
+  "differential": {
+    "differential": "passed",
+    "targets": 2,
+    "requestsPerTarget": 193,
+    "mismatches": 0,
+    "executionErrors": 0
+  },
+  "cleanCopyGateTests": 10,
+  "negative": [
+    "missingSample",
+    "partialCalibration",
+    "wrongTarget",
+    "spoofDedicated",
+    "invalidClock",
+    "powerDrift",
+    "changedCosts",
+    "falseBreakEven",
+    "unauthorizedRoute",
+    "fakeVolume"
+  ],
+  "independentAlteredRecommendationsRejected": 8,
+  "projects": {
+    "sql": {
+      "testsPerStage": {
+        "passed": 5922,
+        "failed": 0,
+        "titles": "5ed2dfe0495092e8d1c469b72b4a4cb8187942bdda731f015a0e518f3b9f159b",
+        "pending": 1,
+        "snapshots": 63,
+        "files": "428dcdd901da19cb26a98f845d9d559f616b9726c30bb1e49f3786ccb85c6d40"
+      },
+      "validationMedianNs": {
+        "mysql": {
+          "original": 85000708,
+          "off": 85459979,
+          "fixed": 92371833.5,
+          "adaptive": 90227521
+        }
+      },
+      "sensitivityPin": "35dafccf3c1051df207c6d5cb2fb7c38d7b74b10da0a6f7ef46c2674361b43c2",
+      "independentEconomics": {
+        "controlSamples": 285,
+        "captured": 3,
+        "files": 3,
+        "breakEven": {
+          "mysql": {
+            "fixed": {
+              "original": null
+            },
+            "adaptive": {
+              "original": null
+            }
+          }
+        }
+      },
+      "scenarios": {
+        "base": {
+          "mysql": "original"
+        },
+        "fixedCompute": {
+          "mysql": "original"
+        },
+        "halfVolume": {
+          "mysql": "original"
+        },
+        "doubleLabor": {
+          "mysql": "original"
+        }
+      }
+    },
+    "typedoc": {
+      "testsPerStage": {
+        "titles": "c88afba48a41e922e7d38e8f2ec025d06d54f3468d808a78f8572cbdf3d05d4d",
+        "passed": 1059,
+        "pending": 4,
+        "failed": 0,
+        "files": "6e06497e0224df1379332a8f0ed406a5eafe9db6b5c2ad3b296c751ef520bf80"
+      },
+      "validationMedianNs": {
+        "includes": {
+          "original": 497915229.5,
+          "off": 497909854.5,
+          "fixed": 514394354,
+          "adaptive": 515535604.5
+        },
+        "repair": {
+          "original": 2494094416.5,
+          "js": 693657396,
+          "fixed": 560774833.5,
+          "adaptive": 696377875.5,
+          "workload": 561473645.5
+        }
+      },
+      "sensitivityPin": "7ee785effcfadb3d0a23a3b925ccd3fe66487cf8d06f51c2808ce4925d110784",
+      "independentEconomics": {
+        "controlSamples": 611,
+        "captured": 3,
+        "files": 40,
+        "breakEven": {
+          "includes": {
+            "fixed": {
+              "original": null
+            },
+            "adaptive": {
+              "original": null
+            }
+          },
+          "repair": {
+            "js": {
+              "original": 7127947
+            },
+            "fixed": {
+              "original": 21803840,
+              "js": 236212182
+            },
+            "adaptive": {
+              "original": 23344274,
+              "js": null
+            },
+            "workload": {
+              "original": 21806858,
+              "js": 255240459
+            }
+          }
+        }
+      },
+      "scenarios": {
+        "base": {
+          "includes": "original",
+          "repair": "original"
+        },
+        "fixedCompute": {
+          "includes": "original",
+          "repair": "original"
+        },
+        "halfVolume": {
+          "includes": "original",
+          "repair": "original"
+        },
+        "doubleLabor": {
+          "includes": "original",
+          "repair": "original"
+        }
+      }
+    }
+  },
+  "economics": "Illustrative prices and a short rehearsal only. No production projection.",
+  "limitations": [
+    "Darwin arm64 battery rehearsal. Dedicated Linux positive path not run.",
+    "Full coverage, project prices, telemetry and real usage not established.",
+    "Constructed repair is not representative without independent mapping.",
+    "GitHub CI not run for the local G6.18 change."
+  ],
+  "evidenceZipSha256": "fe0b98b56530233aa691b026a9b2e1c295fe73481270e0acdd8027f84fda9740"
+}

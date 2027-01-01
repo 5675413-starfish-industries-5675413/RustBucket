@@ -1,5 +1,43 @@
 # Verified progress
 
+## G6.18 — Controlled application qualification, 2027-01-01 UTC
+
+**Partial. Preparation and rehearsal passed. The production gate is blocked.**
+Base `8b4ca7c`. Added a [Linux setup and study guide](migration-production-v1.md),
+a read-only host check, two locked application preparations, an approval-bound
+capture wrapper, cost sensitivity analysis and independent Python replay.
+The [gate record](evidence/migration-production-v1-gate.json) lists all changed
+files, commands, receipt hashes, exclusions and measured results.
+
+`make verify test-bench test-report test-migration-scope` passed 547 Node,
+72 Python and 11 Rust checks. A fresh source copy passed the 10 new gate
+tests separately. The service comparison had no mismatches or execution
+errors across 193 requests per backend. The frozen services, tests,
+benchmark and distributed toolkit remain unchanged.
+
+**Mac rehearsal only.** The shell preflight reported AC, while the study
+process and both application receipts reported battery. Darwin arm64 also
+lacks the required Linux CPU governor and temperature readings. Controlled
+setup and study entry both refused this host. The production wrapper rejected
+the rehearsal pin without opening a window.
+
+The unchanged SQL Formatter and TypeDoc suites passed at original, patched
+and restored stages with 5,922 and 1,059 successes per stage respectively.
+Python checked 390 timed launches, 26 warmups, two observation launches,
+three rollback jobs and 4,087 persisted output files. The constructed
+TypeDoc repair job alone qualified a Rust route on timing. Its validation
+medians were 2,494.09 ms original, 693.66 ms optimized JS and 560.77 ms
+fixed Rust. The example prices imply 236,212,182 launches to recover the
+incremental cost over JS. Six rehearsal invocations cannot support a volume
+or net savings projection. All four scenarios retained all three originals.
+
+**Next** reserve a dedicated Linux x86_64 host with usable AC and CPU
+telemetry. Review the host fingerprint and workload match before collection.
+Project-specific prices, mapping and consent, a complete 7–90 day window
+and independent output review remain outstanding. No production capture,
+pilot, commit, push, publication or deployment occurred in G6.18.
+
+
 ## G6.17 — Developer onboarding and release readiness, December 31, 2026
 
 **Local release checks passed.** Private

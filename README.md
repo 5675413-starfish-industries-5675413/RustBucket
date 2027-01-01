@@ -44,6 +44,8 @@ continues to own its HTTP and storage layers. See the
 uses local aggregate counts, controlled qualification and project costs to
 check whether a faster strategy would recover its costs. See the
 [rehearsal results](docs/migration-economics-results-v1.md).
+For controlled application studies, start with `make migration-production-preflight`
+and the [host, workload and pricing guide](docs/migration-production-v1.md).
 
 **Compare migration strategies.** The [qualification command](docs/migration-strategy-v1.md)
 builds and tests candidates, selects a strategy on training runs and verifies it

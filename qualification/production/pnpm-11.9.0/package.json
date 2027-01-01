@@ -1,0 +1,7 @@
+{
+  "name": "qualification-manager",
+  "private": true,
+  "dependencies": {
+    "pnpm": "11.9.0"
+  }
+}

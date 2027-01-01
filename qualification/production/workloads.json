@@ -1,0 +1,45 @@
+{
+  "sql": {
+    "name": "SQL Formatter 15.10.1",
+    "revision": "ccbe8345ce1316cf3fb03ae6c76e1a9bdbabddc9",
+    "pnpm": "11.9.0",
+    "archive": "3c381d4bc6fb2b48e224112dd2d5703596e89107abe2ecb257732424f34b8877",
+    "tests": {
+      "passed": 5922,
+      "failed": 0,
+      "titles": "5ed2dfe0495092e8d1c469b72b4a4cb8187942bdda731f015a0e518f3b9f159b",
+      "pending": 1,
+      "snapshots": 63,
+      "files": "428dcdd901da19cb26a98f845d9d559f616b9726c30bb1e49f3786ccb85c6d40"
+    },
+    "inputs": {
+      "mysql": {
+        "train": "84ec3b0dd18993571d9a9524d5bb78bd768ed8940d255b50c02aec1d6836c540",
+        "validate": "89e57d3f671da1d8f019d3f9ead2dd181c353e2932a9fd8f18a447fea5ac26b0"
+      }
+    }
+  },
+  "typedoc": {
+    "name": "TypeDoc 0.28.20",
+    "revision": "6d8c856bbb46b089371952981f113c3e318818fd",
+    "pnpm": "10.28.0",
+    "archive": "80e7806164ff700a149ad910332abd64e7d40d242d8e803e63586079863480f4",
+    "tests": {
+      "titles": "c88afba48a41e922e7d38e8f2ec025d06d54f3468d808a78f8572cbdf3d05d4d",
+      "passed": 1059,
+      "pending": 4,
+      "failed": 0,
+      "files": "6e06497e0224df1379332a8f0ed406a5eafe9db6b5c2ad3b296c751ef520bf80"
+    },
+    "inputs": {
+      "includes": {
+        "train": "f323443f7a382e558a519300374f2667be51c20f04e287d034a6d5028b764e1c",
+        "validate": "c87f1810b6ada7c6c69c80aa778fc1198e07b9488aab9de3b91f0ab05da5c965"
+      },
+      "repair": {
+        "train": "0b6e27efa872aa399f497a177494a35b06fe27696718bf89a78f8937e7012511",
+        "validate": "92e6203932043978c4c8583f59542c4b9de3fe84962930bb6cc4e87510322a1d"
+      }
+    }
+  }
+}
