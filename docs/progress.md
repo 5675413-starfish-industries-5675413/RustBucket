@@ -2,7 +2,7 @@
 
 ## G6.17 — Developer onboarding and release readiness, December 31, 2026
 
-**Local release checks passed. GitHub review is prepared locally.** Private
+**Local release checks passed.** Private
 0.14.0 provides the [unified CLI](migration-cli-v1.md), ten compatible
 commands, project initialization, a drift-checked assessment and Markdown
 or JSON decision reports. Generated check commands require review. Static
@@ -23,15 +23,27 @@ clean source copy received the local patch over the checked GitHub base.
 The [gate record](evidence/migration-onboarding-v1-gate.json) catalogs exact
 file changes, commands, artifact hashes and packaging fixes.
 
-The sibling outputs directory holds the standard and offline tarballs,
-checksums, sample reports, a patch against main and a draft PR description.
-No Git history, tags, staging, remote, npm registry or deployment changed.
+### GitHub integration and CI maintenance
 
-**Next** review the cumulative changes and authorize publication of a
-review branch and draft PR before starting hosted CI. Keep the production
-qualification and controlled service campaign separate. No suitable
-dedicated Linux host or production observation window is available.
+[PR #10](https://github.com/5675413-starfish-industries-5675413/RustBucket/pull/10)
+contains the 244-file toolkit change at `1516e98` on top of `c052b7f`.
+Both the initial [push](https://github.com/5675413-starfish-industries-5675413/RustBucket/actions/runs/53063479133)
+and [pull request](https://github.com/5675413-starfish-industries-5675413/RustBucket/actions/runs/53063527837)
+passed 620 checks each on Linux x64. Each run produced the same standard
+and offline package hashes as the Mac build. The local gate record captures
+the earlier pre-publication state.
 
+GitHub warned about four actions targeting Node 20. The follow-up changes
+`.github/workflows/ci.yml` and this log. Resolved the stable releases with
+`gh api`, checked the pinned action.yml files for Node 24, and compared
+the parsed workflow against the previous revision with Ruby YAML.
+Only action references changed. The application still uses Node 26.13.1.
+`git diff --check` passed. The [PR checks](https://github.com/5675413-starfish-industries-5675413/RustBucket/pull/10/checks)
+track verification of the updated workflow.
+
+**Next** keep production qualification separate from the CI gate. It still
+requires a dedicated Linux host, reviewed costs and an approved workload
+observation window. No npm publication or deployment is part of this PR.
 
 ## G6.16 — Workload qualification and migration economics, December 31, 2026
 
