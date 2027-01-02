@@ -40,7 +40,7 @@ def read(path):
 
 
 def packages(release):
-    pins = read(ROOT / 'docs/evidence/migration-onboarding-v1-gate.json')['artifacts']
+    pins = read(ROOT / 'docs/evidence/migration-repository-v1-gate.json')['artifacts']
     package = read(ROOT / 'distribution/package.json')
     version = package['version']
     name = f'rustbucket-migration-{version}'

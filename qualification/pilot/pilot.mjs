@@ -13,7 +13,7 @@ import {
 import { join, resolve, sep, delimiter, relative } from "node:path";
 
 const root = import.meta.dirname;
-const name = "rustbucket-migration-0.14.0-offline.tgz";
+const name = "rustbucket-migration-0.15.0-offline.tgz";
 const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const json = (path) => JSON.parse(readFileSync(path));
 function file(path) {
@@ -143,7 +143,7 @@ function install(destination, native, verification) {
   const manifest = json(join(pkg, "package.json"));
   assert.ok(
     manifest.private === true &&
-      manifest.version === "0.14.0" &&
+      manifest.version === "0.15.0" &&
       manifest.name === "@rustbucket/migration",
   );
   for (const [key, rel] of Object.entries(manifest.bin)) {

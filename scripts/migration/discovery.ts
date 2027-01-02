@@ -31,7 +31,7 @@ interface Hint {
 
 // This only proposes an inventory. No package script, build command or
 // verification decision can be inferred from a manifest.
-export async function inventory(project: string) {
+export async function enumerate(project: string, maxEntries: number) {
   const root = await realpath(project);
   const sources: string[] = [],
     manifests: string[] = [],
@@ -43,7 +43,7 @@ export async function inventory(project: string) {
     const dir = pending.pop()!;
     for await (const entry of await opendir(join(root, dir))) {
       assert.ok(
-        ++visited <= 10000,
+        ++visited <= maxEntries,
         "Discovery limit exceeded. Choose a smaller component.",
       );
       const name = entry.name,
@@ -67,6 +67,14 @@ export async function inventory(project: string) {
     }
   }
   for (const list of [sources, manifests, lockfiles, skipped]) list.sort();
+  return { root, sources, manifests, lockfiles, skipped };
+}
+
+export async function inventory(project: string) {
+  const { root, sources, manifests, lockfiles, skipped } = await enumerate(
+    project,
+    10000,
+  );
   assert.ok(
     Math.max(sources.length, manifests.length, lockfiles.length) <= 500 &&
       sources.length + manifests.length + lockfiles.length <= 1000,

@@ -69,6 +69,13 @@ export function smoke(cwd, env, manifest) {
       .name,
     "strip",
   );
+  const scope = run("scope", "original app", "component review");
+  assert.equal(scope.assessments, 1);
+  assert.equal(scope.candidates, 1);
+  assert.equal(
+    run("scope", "audit", "component review", scope.pin).status,
+    "audited",
+  );
   save("src/index.ts", "throw Error('changed')");
   assert.throws(
     () =>

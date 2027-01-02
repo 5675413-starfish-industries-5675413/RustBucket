@@ -1,6 +1,6 @@
 # Unified strategy qualification
 
-Private toolkit 0.14.0 adds `rustbucket-implement qualify` for a trusted
+Private toolkit 0.15.0 adds `rustbucket-implement qualify` for a trusted
 Node CLI and `audit-qualification` for offline decision replay. Use it on
 a disposable working tree with a separate original reference. A passing
 result permits an opt-in pilot only. It does not deploy a patch.
@@ -13,7 +13,7 @@ commands create two small disposable copies, a candidate and a report.
 
 ```sh
 npm init -y
-npm install --ignore-scripts /absolute/path/rustbucket-migration-0.14.0.tgz
+npm install --ignore-scripts /absolute/path/rustbucket-migration-0.15.0.tgz
 export PATH="$PWD/node_modules/.bin:$PATH"
 demo=node_modules/@rustbucket/migration/examples/migration/strategy
 node "$demo/setup.mjs" example

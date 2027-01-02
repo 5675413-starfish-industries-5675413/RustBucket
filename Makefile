@@ -361,3 +361,14 @@ test-migration-pilot:
 migration-pilot:
 	python3 qualification/pilot/pack.py "$(MIGRATION_PACKAGE)" "$(MIGRATION_PILOT)"
 	python3 qualification/pilot/check.py "$(MIGRATION_PILOT)"
+
+MIGRATION_SCOPES ?= work/migration-scopes
+.PHONY: migration-scope migration-scope-audit
+migration-scope: build-harness
+	@test -n "$(MIGRATION_PROJECT)" || { echo 'Set MIGRATION_PROJECT to the project root'; exit 1; }
+	$(NODE) distribution/cli/main.mjs scope "$(MIGRATION_PROJECT)" "$(MIGRATION_SCOPES)"
+
+migration-scope-audit: build-harness
+	@test -n "$(MIGRATION_PROJECT)" -a -n "$(MIGRATION_SCOPE_PIN)" || { echo 'Set MIGRATION_PROJECT and MIGRATION_SCOPE_PIN'; exit 1; }
+	$(NODE) distribution/cli/main.mjs scope audit "$(MIGRATION_SCOPES)" "$(MIGRATION_SCOPE_PIN)"
+	python3 qualification/cli/verify-scope.py "$(MIGRATION_PROJECT)" "$(MIGRATION_SCOPES)" "$(MIGRATION_SCOPE_PIN)"

@@ -1,7 +1,7 @@
 # RustBucket offline migration pilot
 
 Try a reversible TypeScript-to-Rust migration in a new directory. The kit
-contains private CLI 0.14.0, its five bundled JavaScript dependencies and
+contains private CLI 0.15.0, its five bundled JavaScript dependencies and
 source for the 20 crates locked by the Neon binding template. It includes
 no prebuilt addon. Use macOS arm64 or Linux x64 with Node 26.13.1 and npm
 11.20.0. A native trial also requires Rust 1.100.0, Cargo and a linker
