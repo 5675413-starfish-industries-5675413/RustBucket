@@ -32,6 +32,8 @@ const groups = {
 const builtins = {
   doctor:
     "[--native]   Check runtime and installation, optionally Rust and Cargo",
+  sequence:
+    "SCOPES PIN OUT | audit PLAN PIN | rehearse PLAN PIN BUNDLE PIN OUT --run-probe",
   scope:
     "PROJECT OUT | audit OUT PIN   Partition and assess a large repository",
   init: "PROJECT OUT   Discover a project and draft its assessment without running it",
@@ -131,6 +133,18 @@ async function main() {
     (!args.length || (args.length === 1 && args[0] === "--native"))
   )
     return doctor(args.length === 1);
+  if (name === "sequence") {
+    const { sequence, audit } = await import("./sequence.mjs");
+    if (
+      args[0] === "rehearse" &&
+      args.length === 7 &&
+      args[6] === "--run-probe"
+    )
+      return (await import("./rehearse.mjs")).rehearse(...args.slice(1, 6));
+    if (args.length === 3)
+      return args[0] === "audit" ? audit(args[1], args[2]) : sequence(...args);
+    throw Error(usage(name));
+  }
   if (name === "scope") {
     const { scope, auditScope } = await import("./repository.mjs");
     if (args.length === 3 && args[0] === "audit")

@@ -5,7 +5,7 @@ and switch back while retaining committed data.
 
 ## Assess a large project
 
-With the installed 0.15.0 CLI, run the following outside your project.
+With the installed 0.16.0 CLI, run the following outside your project.
 
 ```sh
 rustbucket scope /absolute/path/to/project scopes > scope-result.json
@@ -16,6 +16,19 @@ Open `scopes/review.md` to see dependencies, test paths and which components
 need explicit checks. The [large-project guide](docs/migration-repository-v1.md) explains
 coverage, limits and review steps. No project scripts run during assessment.
 
+## Plan migration waves
+
+Use the reviewed scope pin to generate dependency order, candidate priorities,
+affected checks and reverse rollback steps. These commands run no project code.
+
+```sh
+rustbucket sequence scopes "$(node -p 'require("./scope-result.json").pin')" plan > sequence-result.json
+rustbucket sequence audit plan "$(node -p 'require("./sequence-result.json").pin')"
+```
+
+Read `plan/review.md` and follow the [sequence guide](docs/migration-sequence-v1.md)
+for an opt-in rehearsal with verified Rust bindings in a disposable copy.
+
 ## Start with your project
 
 Use Node 26.13.1 and npm 11.20.0 in a new directory outside your app.
@@ -23,7 +36,7 @@ Check the [CLI guide](docs/migration-cli-v1.md) for prerequisites and the
 [assessment guide](docs/migration-assessment-v1.md) for handoff steps.
 
 ```sh
-npm install --prefix ./tools --offline --ignore-scripts --no-audit --no-fund ./rustbucket-migration-0.15.0-offline.tgz
+npm install --prefix ./tools --offline --ignore-scripts --no-audit --no-fund ./rustbucket-migration-0.16.0-offline.tgz
 export PATH="$PWD/tools/node_modules/.bin:$PATH"
 rustbucket doctor
 rustbucket init /absolute/path/to/project onboarding > init.json
@@ -148,7 +161,7 @@ remains TypeScript. These commands run from the checkout.
 **Inventory only.** Run
 `make migration-discover MIGRATION_PROJECT=/absolute/project MIGRATION_DISCOVERY=work/inventory-01`
 from this checkout or use `rustbucket-assess discover PROJECT NEW_DIR` in
-the local toolkit 0.15.0. Review the proposed inventory and package entry
+the local toolkit 0.16.0. Review the proposed inventory and package entry
 points before [assessment](docs/migration-assessment-v1.md). No project scripts
 run during discovery. See the [scope comparison](docs/migration-scope.md).
 

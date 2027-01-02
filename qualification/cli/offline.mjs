@@ -52,7 +52,25 @@ for (const p of deps) {
   );
   assert.ok(readFileSync(join(root, p, "LICENSE")).length);
 }
+const sequence = process.argv.includes("--native-sequence")
+  ? JSON.parse(
+      execFileSync(
+        process.execPath,
+        [
+          join(import.meta.dirname, "sequence-native.mjs"),
+          join(out, "sequence-check"),
+          join(root, "distribution/cli/main.mjs"),
+        ],
+        {
+          timeout: 600000,
+          encoding: "utf8",
+          stdio: ["ignore", "pipe", "inherit"],
+        },
+      ),
+    )
+  : undefined;
 const result = {
+  sequence,
   ...smoke(cwd, env, manifest),
   offline: true,
   bundled: deps.length,

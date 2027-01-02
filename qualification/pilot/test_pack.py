@@ -44,7 +44,7 @@ class ArchiveTests(unittest.TestCase):
             build(self.cache, self.cache, True)
 
     def test_unreviewed_npm_input(self):
-        (self.cache / 'rustbucket-migration-0.15.0.tgz').write_bytes(b'wrong')
+        (self.cache / 'rustbucket-migration-0.16.0.tgz').write_bytes(b'wrong')
         destination = self.cache / 'new'
         with self.assertRaisesRegex(ValueError, 'differs from the reviewed release'):
             build(self.cache, destination, True)

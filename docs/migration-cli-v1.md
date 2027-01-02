@@ -6,7 +6,7 @@ is optional for discovery and review. Install into a fresh tools directory,
 outside the application, using the integrity-checked package.
 
 ```sh
-npm install --prefix ./tools --offline --ignore-scripts --no-audit --no-fund ./rustbucket-migration-0.15.0-offline.tgz
+npm install --prefix ./tools --offline --ignore-scripts --no-audit --no-fund ./rustbucket-migration-0.16.0-offline.tgz
 export PATH="$PWD/tools/node_modules/.bin:$PATH"
 rustbucket doctor
 rustbucket --help
@@ -21,7 +21,7 @@ Cargo versions. Qualification recipes have their own additional prerequisites.
 
 ## Assess a large project
 
-With the installed 0.15.0 CLI, run the following outside your project.
+With the installed 0.16.0 CLI, run the following outside your project.
 
 ```sh
 rustbucket scope /absolute/path/to/project scopes > scope-result.json
@@ -31,6 +31,19 @@ rustbucket scope audit scopes "$(node -p 'require("./scope-result.json").pin')"
 Open `scopes/review.md` to see dependencies, test paths and which components
 need explicit checks. The [large-project guide](migration-repository-v1.md) explains
 coverage, limits and review steps. No project scripts run during assessment.
+
+## Plan migration waves
+
+Use the reviewed scope pin to generate dependency order, candidate priorities,
+affected checks and reverse rollback steps. These commands run no project code.
+
+```sh
+rustbucket sequence scopes "$(node -p 'require("./scope-result.json").pin')" plan > sequence-result.json
+rustbucket sequence audit plan "$(node -p 'require("./sequence-result.json").pin')"
+```
+
+Read `plan/review.md` and follow the [sequence guide](migration-sequence-v1.md)
+for an opt-in rehearsal with verified Rust bindings in a disposable copy.
 
 ## Start with a project
 

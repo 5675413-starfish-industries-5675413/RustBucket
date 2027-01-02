@@ -63,7 +63,7 @@ alone. See the bundled README for installation from the tarball.
 
 ## Interface and limits
 
-The private npm package `@rustbucket/migration` is version 0.15.0 with scope-aware discovery and [typed binding generation](migration-binding-v1.md). The CLI
+The private npm package `@rustbucket/migration` is version 0.16.0 with scope-aware discovery and [typed binding generation](migration-binding-v1.md). The CLI
 contracts for commands, HTTP, assessment and adoption are v1. The new
 `rustbucket-qualify NEW_DIRECTORY` interface emits
 `rustbucket/json-server-qualification-v1` on success, exits nonzero on a failed

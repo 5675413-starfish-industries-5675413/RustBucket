@@ -132,7 +132,7 @@ export function resolver(files, manifests) {
 
 // Iterative Kosaraju. Reverse finishing order on the transpose finds cycles
 // without consuming the JS stack on long re-export chains.
-function groups(nodes) {
+export function groups(nodes) {
   const edges = new Map(),
     reverse = new Map();
   for (const file of nodes.keys()) reverse.set(file, []);

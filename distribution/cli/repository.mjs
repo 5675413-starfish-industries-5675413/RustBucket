@@ -429,6 +429,11 @@ export async function scope(project, output) {
 }
 
 export async function auditScope(output, pin) {
+  const result = await replayScope(output, pin);
+  return { status: "audited", pin, ...result.totals };
+}
+
+export async function replayScope(output, pin) {
   const dir = realpathSync(output);
   const index = bytes(join(dir, "scope.json"), 16 * MiB);
   assert.equal(sha(index), pin, "Scope pin mismatch");
@@ -458,5 +463,5 @@ export async function auditScope(output, pin) {
       bytes(join(dir, name), 16 * MiB).equals(Buffer.from(data)),
       "Evidence changed: " + name,
     );
-  return { status: "audited", pin, ...result.totals };
+  return result;
 }

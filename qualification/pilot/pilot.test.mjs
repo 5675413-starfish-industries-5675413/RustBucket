@@ -19,7 +19,7 @@ function fixture(t) {
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const path = (name) => join(dir, name);
   const sha = (s) => createHash("sha256").update(s).digest("hex");
-  const archive = "rustbucket-migration-0.15.0-offline.tgz";
+  const archive = "rustbucket-migration-0.16.0-offline.tgz";
   const files = {};
   mkdirSync(path("vendor"));
   for (const name of [
