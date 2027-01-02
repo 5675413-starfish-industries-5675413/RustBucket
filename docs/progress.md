@@ -1,5 +1,26 @@
 # Verified progress
 
+## G6.20 — PR #13 review, 2027-01-02 UTC
+
+The [review branch](https://github.com/5675413-starfish-industries-5675413/RustBucket/pull/13)
+passed both Ubuntu runs at `d1f9c96` with 659 checks each. Review reproduced
+a discrepancy in `qualification/cli/verify-scope.py`. An unexpected empty
+directory failed CLI replay but passed the independent verifier. The verifier
+now checks the two-level layout, file types and size limits before hashing
+artifacts. It also propagates traversal errors and uses set membership in
+large project directories.
+
+The regression in `qualification/cli/repository.test.mjs` failed before the
+fix and passed afterward. It checks both output levels and linked evidence.
+`make test-migration-cli test-migration-pilot` passed 38 checks.
+`python3 qualification/cli/verify-scope.py PROJECT OUT PIN` reproduced the
+original verification output byte for byte for TypeDoc, SQL Formatter and
+the constructed large tree. `git diff --check` passed. Only the verifier,
+its test and this log changed during review. The original gate records the
+pre-review test count. The package and its pins are unchanged.
+
+**Next** verify both hosted runs on the corrected commit before merging.
+
 ## G6.20 — Large repository assessment, 2027-01-01 UTC
 
 **Passed locally on macOS arm64.** Private 0.15.0 adds

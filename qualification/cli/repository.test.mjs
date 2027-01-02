@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import {
   mkdtempSync,
   writeFileSync,
@@ -282,4 +282,30 @@ test("deleting an otherwise valid component report cannot pass the repository au
   const { pin } = await scope(app, out);
   rmSync(join(out, index().components[0].id, "report.json"));
   await assert.rejects(auditScope(out, pin), /Missing evidence/);
+});
+
+test("independent scope verification rejects unlisted directories and linked evidence", async (t) => {
+  const { app, out, put, index, root } = fixture(t);
+  put("main.ts", "export const x = 1;");
+  const { pin } = await scope(app, out);
+  const check = () =>
+    spawnSync("python3", ["qualification/cli/verify-scope.py", app, out, pin], {
+      encoding: "utf8",
+    });
+  assert.equal(check().status, 0);
+  const part = join(out, index().components[0].id);
+  for (const dir of [part, out]) {
+    const extra = join(dir, "unlisted");
+    mkdirSync(extra);
+    await assert.rejects(auditScope(out, pin), /Unexpected evidence/);
+    const result = check();
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /unexpected evidence/);
+    rmSync(extra, { recursive: true });
+  }
+  const original = join(root, "original.json");
+  const artifact = join(part, "analysis.json");
+  renameSync(artifact, original);
+  symlinkSync(original, artifact);
+  assert.match(check().stderr, /linked evidence/);
 });

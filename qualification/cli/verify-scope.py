@@ -21,21 +21,27 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def walk_error(error):
+    raise error
+
+
 def inventory(root):
     omit = {'build', 'out', 'coverage', 'dist', 'target', 'node_modules', 'vendor'}
     extra = {'package.json', 'package-lock.json', 'pnpm-lock.yaml', 'yarn.lock',
              'npm-shrinkwrap.json', 'bun.lock'}
     sources, selected, skipped = set(), {}, set()
-    for directory, directories, filenames in os.walk(root):
-        for name in directories[:] + filenames:
+    for directory, directories, filenames in os.walk(root, onerror=walk_error):
+        subdirs = set(directories)
+        directories.clear()
+        for name in sorted(subdirs) + filenames:
             path = Path(directory) / name
             rel = path.relative_to(root).as_posix()
             if (name.startswith('.') or path.is_symlink() or name == 'bun.lockb'
-                    or name in directories and name in omit):
-                if name in directories:
-                    directories.remove(name)
+                    or name in subdirs and name in omit):
                 skipped.add(rel)
-            elif name in filenames:
+            elif name in subdirs:
+                directories.append(name)
+            else:
                 if re.search(r'\.[cm]?[jt]sx?$', name):
                     sources.add(rel)
                 elif name not in extra:
@@ -47,22 +53,32 @@ def inventory(root):
 
 def verify(project, out, pin):
     path = out / 'scope.json'
+    require(not path.is_symlink() and path.is_file() and path.stat().st_size <= 16777216,
+            'invalid scope index')
     require(sha(path) == pin, 'untrusted index')
     index = read(path)
     require(index['schema'] == 'rustbucket/repository-v1' and index['reviewRequired']
             and index['project'] == str(project), 'project mismatch')
     sources, selected, skipped = inventory(project)
     require(index['inventory'] == selected and sorted(skipped) == sorted(index['skipped']), 'inventory drift')
-    actual = {}
-    for f in out.rglob('*'):
-        require(not f.is_symlink(), 'linked evidence')
-        if f.is_file() and f != path:
-            actual[f.relative_to(out).as_posix()] = sha(f)
-    require(actual == index['artifacts'], 'artifact drift')
     parts = {row['id']: row for row in index['components']}
+    require(len(parts) == len(index['components']) and all(re.fullmatch(r'part-\d+', k) for k in parts),
+            'invalid component')
+    # Check the two-level layout before opening any component artifacts.
+    actual = {}
+    for folder in [out, *(out / key for key in parts)]:
+        require(not folder.is_symlink() and folder.is_dir(), 'invalid evidence directory')
+        for f in folder.iterdir():
+            require(not f.is_symlink(), 'linked evidence')
+            if f == path or (folder == out and f.name in parts and f.is_dir()):
+                continue
+            name = f.relative_to(out).as_posix()
+            require(name in index['artifacts'] and f.is_file() and f.stat().st_size <= 4194304,
+                    'unexpected evidence')
+            actual[name] = sha(f)
+    require(actual == index['artifacts'], 'artifact drift')
     owners, analyses, counts = {}, {}, Counter()
     for key, row in parts.items():
-        require(re.fullmatch(r'part-\d+', key), 'invalid component')
         folder = out / key
         draft = read(folder / 'assessment.json')
         analysis = read(folder / 'analysis.json')
