@@ -76,6 +76,23 @@ export function smoke(cwd, env, manifest) {
     run("scope", "audit", "component review", scope.pin).status,
     "audited",
   );
+  const sequence = run("sequence", "component review", scope.pin, "sequence");
+  assert.equal(sequence.candidates, 1);
+  assert.equal(
+    run("sequence", "audit", "sequence", sequence.pin).status,
+    "audited",
+  );
+  const checkout = join(import.meta.dirname, "../../distribution/cli/main.mjs");
+  assert.equal(
+    JSON.parse(
+      execFileSync(
+        process.execPath,
+        [checkout, "sequence", "audit", "sequence", sequence.pin],
+        { cwd, env, timeout: 30000 },
+      ),
+    ).status,
+    "audited",
+  );
   save("src/index.ts", "throw Error('changed')");
   assert.throws(
     () =>

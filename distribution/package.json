@@ -1,6 +1,6 @@
 {
   "name": "@rustbucket/migration",
-  "version": "0.15.0",
+  "version": "0.16.0",
   "description": "Local TypeScript to Rust migration evidence and reversible HTTP adoption",
   "type": "module",
   "private": true,

@@ -1,5 +1,59 @@
 # Verified progress
 
+## G6.21 — Automated repository planning, 2027-01-02 UTC
+
+**Passed locally on macOS arm64.** The private 0.16.0 CLI adds
+[sequence planning and native rehearsal](migration-sequence-v1.md).
+The [gate evidence](evidence/migration-sequence-v1-gate.json) records the
+files relative to `87fa40d`, commands, counts, package pins, limitations
+and retained failures. No push, publication, deployment or history change.
+
+The planner replays a live scope, groups component cycles, ranks candidates
+by review effort and orders dependency waves. Each candidate unit has a
+deduplicated verification order covering all downstream components. Original,
+replacement and restoration stages reference the scoped commands and test
+hints. Missing checks remain explicit. Planning never executes project code.
+
+| Input | Sources | Components | Units | Waves | Exports | Missing check sets |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| TypeDoc | 638 | 17 | 17 | 3 | 2 | 9 |
+| SQL Formatter | 170 | 17 | 17 | 9 | 2 | 0 |
+| Constructed tree | 1,200 | 4 | 3 | 3 | 0 | 0 |
+
+All three inventories matched G6.20. Installed and checkout replay agreed
+and the Python verifier independently reconciled the graphs, commands,
+consumer coverage and reverse order. The two TypeDoc exports share four
+affected components. SQL Formatter's two exports share eleven. The 501-file
+split cycle in the constructed tree became one review and rollback unit.
+These results establish static planning only. Test filenames do not prove
+coverage, and priority does not measure production value.
+
+**Native rehearsal.** Two real addons built from a purpose-built application
+passed 238 differential cases each. Both dispatched in the second wave.
+Original, wave and restored outputs matched. An output mismatch, an unexercised
+native path and a damaged second binding all failed as expected. Each
+rehearsal verified restoration. Unknown edits are preserved as conflicts.
+Only a disposable application copy is patched. No live service or persistent
+data rollback is implied.
+
+**Checks.** The full suite passed 580 Node, 78 Python and 11 Rust checks.
+Both backends matched on 193 requests each. Fresh regular and offline installs
+passed, including JSON Server and its 10,206 native comparisons. A clean
+source copy passed 47 focused checks and reproduced both npm archives.
+The offline kit passed its independent pilot and 16 negative checks.
+
+Two earlier full runs timed out in the existing saturation test. The first
+cross-layout audit exposed a launcher digest discrepancy. Both layouts now
+hash the same npm launcher bytes and fresh installation tests exercise
+checkout replay. Two release attempts timed out during calibration, including
+a recorded host sleep. Final runs used temporary sleep prevention. No check
+or deadline was relaxed. Regenerate scopes with the current tool version.
+
+**Next** review the local patch and run hosted CI after authorization.
+Dedicated Linux production qualification still requires prepared hardware,
+representative workloads, consent and cost inputs.
+
+
 ## G6.20 — PR #13 review, 2027-01-02 UTC
 
 The [review branch](https://github.com/5675413-starfish-industries-5675413/RustBucket/pull/13)

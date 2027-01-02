@@ -1,6 +1,6 @@
 # Assessing a large TypeScript repository
 
-Use the private 0.15.0 CLI with Node 26.13.1. Start in an empty directory
+Use the private 0.16.0 CLI with Node 26.13.1. Start in an empty directory
 outside the application, with the CLI installed as in the [CLI guide](migration-cli-v1.md).
 
 ```sh

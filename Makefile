@@ -335,7 +335,7 @@ test-migration-cli: build-harness
 
 migration-release: migration-qualification
 	$(NODE) distribution/offline.mjs "$(MIGRATION_PACKAGE)"
-	$(NODE) qualification/cli/offline.mjs "$(MIGRATION_PACKAGE)"
+	$(NODE) qualification/cli/offline.mjs "$(MIGRATION_PACKAGE)" --native-sequence
 
 .PHONY: test-migration-production migration-production-preflight
 verify: test-migration-production
@@ -372,3 +372,14 @@ migration-scope-audit: build-harness
 	@test -n "$(MIGRATION_PROJECT)" -a -n "$(MIGRATION_SCOPE_PIN)" || { echo 'Set MIGRATION_PROJECT and MIGRATION_SCOPE_PIN'; exit 1; }
 	$(NODE) distribution/cli/main.mjs scope audit "$(MIGRATION_SCOPES)" "$(MIGRATION_SCOPE_PIN)"
 	python3 qualification/cli/verify-scope.py "$(MIGRATION_PROJECT)" "$(MIGRATION_SCOPES)" "$(MIGRATION_SCOPE_PIN)"
+
+MIGRATION_SEQUENCE ?= work/migration-sequence
+.PHONY: migration-sequence migration-sequence-audit
+migration-sequence: build-harness
+	@test -n "$(MIGRATION_SCOPE_PIN)" || { echo 'Set MIGRATION_SCOPE_PIN to the reviewed scope digest'; exit 1; }
+	$(NODE) distribution/cli/main.mjs sequence "$(MIGRATION_SCOPES)" "$(MIGRATION_SCOPE_PIN)" "$(MIGRATION_SEQUENCE)"
+
+migration-sequence-audit: build-harness
+	@test -n "$(MIGRATION_SEQUENCE_PIN)" || { echo 'Set MIGRATION_SEQUENCE_PIN to the reviewed plan digest'; exit 1; }
+	$(NODE) distribution/cli/main.mjs sequence audit "$(MIGRATION_SEQUENCE)" "$(MIGRATION_SEQUENCE_PIN)"
+	python3 qualification/cli/verify-sequence.py "$(MIGRATION_SEQUENCE)" "$(MIGRATION_SEQUENCE_PIN)"

@@ -1,0 +1,782 @@
+{
+  "schema": "rustbucket/sequence-gate-v1",
+  "dateUTC": "2027-01-02",
+  "status": "passed locally",
+  "base": "87fa40de951d8e7c5b990624c20ed78e87dad86b",
+  "changedFiles": [
+    "Makefile",
+    "README.md",
+    "distribution/README.md",
+    "distribution/cli/main.mjs",
+    "distribution/cli/partition.mjs",
+    "distribution/cli/probe.mjs",
+    "distribution/cli/rehearse.mjs",
+    "distribution/cli/repository.mjs",
+    "distribution/cli/sequence.mjs",
+    "distribution/pack.mjs",
+    "distribution/package-lock.json",
+    "distribution/package.json",
+    "docs/MIGRATION_PRODUCT_PLAN.md",
+    "docs/evidence/migration-sequence-v1-gate.json",
+    "docs/migration-cli-v1.md",
+    "docs/migration-qualification-v1.md",
+    "docs/migration-repository-v1.md",
+    "docs/migration-sequence-v1.md",
+    "docs/migration-strategy-v1.md",
+    "docs/progress.md",
+    "qualification/cli/installed.mjs",
+    "qualification/cli/offline.mjs",
+    "qualification/cli/sequence-native.mjs",
+    "qualification/cli/sequence.test.mjs",
+    "qualification/cli/verify-sequence.py",
+    "qualification/pilot/README.md",
+    "qualification/pilot/pack.py",
+    "qualification/pilot/pilot.mjs",
+    "qualification/pilot/pilot.test.mjs",
+    "qualification/pilot/test_pack.py"
+  ],
+  "versions": {
+    "node": "v26.13.1",
+    "npm": "11.20.0",
+    "rust": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "python": "3.15.2"
+  },
+  "platform": [
+    "Darwin",
+    "arm64"
+  ],
+  "tests": {
+    "node": 580,
+    "python": 78,
+    "rust": 11
+  },
+  "total": 669,
+  "differential": {
+    "differential": "passed",
+    "targets": 2,
+    "requestsPerTarget": 193,
+    "mismatches": 0,
+    "executionErrors": 0
+  },
+  "projects": {
+    "typedoc": {
+      "source": {
+        "name": "TypeDoc 0.28.20",
+        "archive": "80e7806164ff700a149ad910332abd64e7d40d242d8e803e63586079863480f4",
+        "revision": "6d8c856bbb46b089371952981f113c3e318818fd"
+      },
+      "inventoryMatchedG620": true,
+      "scope": {
+        "status": "review-required",
+        "pin": "a8c05b47df71ba71f2a0089d3a222f7ee0a963b2b7a850be2113f8e7c2de4353",
+        "sources": 638,
+        "testPaths": 399,
+        "ast": 265397,
+        "imports": 1465,
+        "components": 17,
+        "assessments": 8,
+        "links": 126,
+        "findings": 618,
+        "cycles": 2,
+        "splitCycles": 0,
+        "candidates": 2,
+        "uninspected": 4,
+        "skipped": 11
+      },
+      "sequence": {
+        "status": "review-required",
+        "pin": "8caa8afcd69791e132f5c1e7918cb7d136ab2f881282ab321dab8066c4005414",
+        "units": 17,
+        "waves": 3,
+        "candidates": 2,
+        "missingChecks": 9
+      },
+      "independent": {
+        "status": "verified",
+        "components": 17,
+        "waves": 3,
+        "units": 17,
+        "grouped": 0,
+        "candidates": 2
+      },
+      "checkoutAndInstalled": "audited",
+      "ranked": [
+        {
+          "file": "src/lib/utils-common/string.ts",
+          "component": "part-0005",
+          "name": "dedent",
+          "kind": "dedent",
+          "unit": "unit-00005",
+          "wave": 1,
+          "gaps": [],
+          "priority": [
+            0,
+            0,
+            0,
+            0,
+            4,
+            481
+          ],
+          "action": "review",
+          "rank": 1
+        },
+        {
+          "file": "src/lib/utils-common/string.ts",
+          "component": "part-0005",
+          "name": "editDistance",
+          "kind": "distance",
+          "unit": "unit-00005",
+          "wave": 1,
+          "gaps": [],
+          "priority": [
+            0,
+            0,
+            0,
+            0,
+            4,
+            481
+          ],
+          "action": "review",
+          "rank": 2
+        }
+      ],
+      "verification": {
+        "unit-00005": {
+          "affectedUnits": [
+            "unit-00005",
+            "unit-00006",
+            "unit-00007",
+            "unit-00008"
+          ],
+          "checkOrder": [
+            "part-0005",
+            "part-0006",
+            "part-0007",
+            "part-0008"
+          ],
+          "affected": 4,
+          "missing": 0,
+          "testPaths": 108,
+          "findings": 356,
+          "links": 125
+        }
+      },
+      "waves": [
+        [
+          "unit-00005",
+          "unit-00001",
+          "unit-00002",
+          "unit-00004",
+          "unit-00009",
+          "unit-00010",
+          "unit-00011",
+          "unit-00012",
+          "unit-00013",
+          "unit-00014",
+          "unit-00015",
+          "unit-00016",
+          "unit-00017"
+        ],
+        [
+          "unit-00003",
+          "unit-00006",
+          "unit-00007"
+        ],
+        [
+          "unit-00008"
+        ]
+      ],
+      "rollback": [
+        [
+          "unit-00008"
+        ],
+        [
+          "unit-00007",
+          "unit-00006",
+          "unit-00003"
+        ],
+        [
+          "unit-00017",
+          "unit-00016",
+          "unit-00015",
+          "unit-00014",
+          "unit-00013",
+          "unit-00012",
+          "unit-00011",
+          "unit-00010",
+          "unit-00009",
+          "unit-00004",
+          "unit-00002",
+          "unit-00001",
+          "unit-00005"
+        ]
+      ]
+    },
+    "sql": {
+      "source": {
+        "name": "SQL Formatter 15.10.1",
+        "archive": "3c381d4bc6fb2b48e224112dd2d5703596e89107abe2ecb257732424f34b8877",
+        "revision": "ccbe8345ce1316cf3fb03ae6c76e1a9bdbabddc9"
+      },
+      "inventoryMatchedG620": true,
+      "scope": {
+        "status": "review-required",
+        "pin": "1f4270b269880b7defe1f3c868c43cf74461a955d867353158c0858f2d411008",
+        "sources": 170,
+        "testPaths": 77,
+        "ast": 60830,
+        "imports": 788,
+        "components": 17,
+        "assessments": 17,
+        "links": 216,
+        "findings": 109,
+        "cycles": 1,
+        "splitCycles": 0,
+        "candidates": 2,
+        "uninspected": 0,
+        "skipped": 9
+      },
+      "sequence": {
+        "status": "review-required",
+        "pin": "d4ce8de876129b8be41b5483cc5964fc44996e9118ec48264753692a85a623f8",
+        "units": 17,
+        "waves": 9,
+        "candidates": 2,
+        "missingChecks": 0
+      },
+      "independent": {
+        "status": "verified",
+        "components": 17,
+        "waves": 9,
+        "units": 17,
+        "grouped": 0,
+        "candidates": 2
+      },
+      "checkoutAndInstalled": "audited",
+      "ranked": [
+        {
+          "file": "src/utils.ts",
+          "component": "part-0003",
+          "name": "equalizeWhitespace",
+          "kind": "text",
+          "unit": "unit-00003",
+          "wave": 1,
+          "gaps": [],
+          "priority": [
+            0,
+            0,
+            0,
+            0,
+            11,
+            288
+          ],
+          "action": "review",
+          "rank": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "component": "part-0003",
+          "name": "isMultiline",
+          "kind": "line",
+          "unit": "unit-00003",
+          "wave": 1,
+          "gaps": [],
+          "priority": [
+            0,
+            0,
+            0,
+            0,
+            11,
+            288
+          ],
+          "action": "review",
+          "rank": 2
+        }
+      ],
+      "verification": {
+        "unit-00003": {
+          "affectedUnits": [
+            "unit-00003",
+            "unit-00004",
+            "unit-00006",
+            "unit-00008",
+            "unit-00009",
+            "unit-00010",
+            "unit-00011",
+            "unit-00012",
+            "unit-00013",
+            "unit-00014",
+            "unit-00016"
+          ],
+          "checkOrder": [
+            "part-0003",
+            "part-0004",
+            "part-0006",
+            "part-0008",
+            "part-0009",
+            "part-0010",
+            "part-0011",
+            "part-0013",
+            "part-0012",
+            "part-0014",
+            "part-0016"
+          ],
+          "affected": 11,
+          "missing": 0,
+          "testPaths": 77,
+          "findings": 72,
+          "links": 216
+        }
+      },
+      "waves": [
+        [
+          "unit-00003",
+          "unit-00001",
+          "unit-00002",
+          "unit-00005",
+          "unit-00007",
+          "unit-00015",
+          "unit-00017"
+        ],
+        [
+          "unit-00004"
+        ],
+        [
+          "unit-00006",
+          "unit-00008"
+        ],
+        [
+          "unit-00009"
+        ],
+        [
+          "unit-00010"
+        ],
+        [
+          "unit-00011",
+          "unit-00013"
+        ],
+        [
+          "unit-00012"
+        ],
+        [
+          "unit-00014"
+        ],
+        [
+          "unit-00016"
+        ]
+      ],
+      "rollback": [
+        [
+          "unit-00016"
+        ],
+        [
+          "unit-00014"
+        ],
+        [
+          "unit-00012"
+        ],
+        [
+          "unit-00013",
+          "unit-00011"
+        ],
+        [
+          "unit-00010"
+        ],
+        [
+          "unit-00009"
+        ],
+        [
+          "unit-00008",
+          "unit-00006"
+        ],
+        [
+          "unit-00004"
+        ],
+        [
+          "unit-00017",
+          "unit-00015",
+          "unit-00007",
+          "unit-00005",
+          "unit-00002",
+          "unit-00001",
+          "unit-00003"
+        ]
+      ]
+    },
+    "large": {
+      "source": {
+        "name": "Synthetic large project"
+      },
+      "inventoryMatchedG620": true,
+      "scope": {
+        "status": "review-required",
+        "pin": "9c87ef9b2d807083bcb314cce0335f4120dcb6d99e6c26a309f379134f937076",
+        "sources": 1200,
+        "testPaths": 0,
+        "ast": 8400,
+        "imports": 1200,
+        "components": 4,
+        "assessments": 4,
+        "links": 4,
+        "findings": 0,
+        "cycles": 1,
+        "splitCycles": 1,
+        "candidates": 0,
+        "uninspected": 0,
+        "skipped": 0
+      },
+      "sequence": {
+        "status": "review-required",
+        "pin": "34320ac973581f971f99b854e09bfa4054a20fb7e1b4c7f2a48a28279832955f",
+        "units": 3,
+        "waves": 3,
+        "candidates": 0,
+        "missingChecks": 0
+      },
+      "independent": {
+        "status": "verified",
+        "components": 4,
+        "waves": 3,
+        "units": 3,
+        "grouped": 1,
+        "candidates": 0
+      },
+      "checkoutAndInstalled": "audited",
+      "ranked": [],
+      "verification": {},
+      "waves": [
+        [
+          "unit-00001"
+        ],
+        [
+          "unit-00002"
+        ],
+        [
+          "unit-00003"
+        ]
+      ],
+      "rollback": [
+        [
+          "unit-00003"
+        ],
+        [
+          "unit-00002"
+        ],
+        [
+          "unit-00001"
+        ]
+      ]
+    }
+  },
+  "artifacts": {
+    "rustbucket-migration-0.16.0.tgz": "e55b77cc7b0b39690b0eda5d163cde67d3541fdc520b483c43b9f9da4058cbd2",
+    "rustbucket-migration-0.16.0-offline.tgz": "1ab5288a472f9c5a80293c1a35a931d3d77b9bc3b83a02e200d7377fa9bbc355"
+  },
+  "kit": {
+    "archive": "rustbucket-pilot-v1.zip",
+    "files": 1105,
+    "manifest": "f5376ad3bac93bd99089d13048ac4aaf2bbdb3e7643a9c346229f6b31274bcb5",
+    "npm": 5,
+    "rust": 20,
+    "schema": "rustbucket/pilot-build-v1",
+    "sha256": "bed421a8eff315c421669ef014702fb75068cab4c7f77ac33219107710ce4745"
+  },
+  "pilot": {
+    "archive": "bed421a8eff315c421669ef014702fb75068cab4c7f77ac33219107710ce4745",
+    "independent": true,
+    "rejected": [
+      "manifest mismatch",
+      "install outside the kit",
+      "EEXIST",
+      "trial receipt mismatch",
+      "review drift",
+      "source differs",
+      "test drift",
+      "evidence drift",
+      "persisted output mismatch",
+      "native trace drift",
+      "native trace drift",
+      "native trace drift",
+      "binding drift: src/component.rs",
+      "binding drift",
+      "changed kit file",
+      "trace inventory drift"
+    ],
+    "schema": "rustbucket/pilot-check-v1",
+    "trial": {
+      "archive": "rustbucket-migration-0.16.0-offline.tgz",
+      "binary": "8752891a502aefee705ab7b6b69857531bea03aa250802ff29f252822b8523b8",
+      "bindingFiles": 13,
+      "commands": [
+        "rustbucket",
+        "rustbucket-command",
+        "rustbucket-http",
+        "rustbucket-assess",
+        "rustbucket-adopt",
+        "rustbucket-qualify",
+        "rustbucket-bind",
+        "rustbucket-decide",
+        "rustbucket-opportunities",
+        "rustbucket-migrate",
+        "rustbucket-implement"
+      ],
+      "differential": 238,
+      "doctor": true,
+      "evidence": "27ba09b65afbab69468028570e8754eca44c6508246552fb75a5809d941e0d46",
+      "files": 1105,
+      "nativeValidation": 20,
+      "offline": true,
+      "outputs": 129,
+      "pin": "f5376ad3bac93bd99089d13048ac4aaf2bbdb3e7643a9c346229f6b31274bcb5",
+      "platform": [
+        "darwin",
+        "arm64"
+      ],
+      "receipt": "b66904f29c846f943dbd22355f9fd31409ebd6b9930374e805cbdd0705c0bd77",
+      "restored": true,
+      "review": "4f14898d2bd31457d272ea1742b8191d53342b238970ba0435f49ccb52133f1f",
+      "schema": "rustbucket/pilot-trial-v1",
+      "selected": "original",
+      "source": "8e31d7d52bc0824380b8538d29541ece920ea47cc108a26127e85c7119d44d51",
+      "traces": 64,
+      "version": "0.16.0"
+    }
+  },
+  "cleanCopy": {
+    "tests": {
+      "node": 41,
+      "python": 6,
+      "rust": 0
+    },
+    "archivesReproduced": true
+  },
+  "native": {
+    "builds": [
+      238,
+      238
+    ],
+    "good": {
+      "status": "passed",
+      "restored": [
+        "client/right.ts",
+        "core/left.ts"
+      ],
+      "observations": 4
+    },
+    "mismatch": {
+      "status": "failed",
+      "reason": "Probe output mismatch",
+      "restored": [
+        "client/right.ts",
+        "core/left.ts"
+      ],
+      "observations": 4
+    },
+    "uncovered": {
+      "status": "failed",
+      "reason": "Missing native coverage or fallback",
+      "restored": [
+        "core/left.ts"
+      ],
+      "observations": 2
+    },
+    "partial": {
+      "status": "failed",
+      "reason": "release drift",
+      "restored": [
+        "client/right.ts",
+        "core/left.ts"
+      ],
+      "observations": 3
+    }
+  },
+  "receipts": {
+    "success": {
+      "sha256": "8a7b471863f0eddd0c2f03b4b7b3cc049918ba0f120947da1f67c886b0e238d7",
+      "applied": [
+        {
+          "file": "core/left.ts",
+          "unit": "unit-00001",
+          "wave": 1
+        },
+        {
+          "file": "client/right.ts",
+          "unit": "unit-00002",
+          "wave": 2
+        }
+      ],
+      "restored": {
+        "restored": [
+          "client/right.ts",
+          "core/left.ts"
+        ],
+        "conflicts": [],
+        "verified": true
+      },
+      "outputDigests": [
+        "c9f1426c53dd547ecd4bda92fd1539f15caf028d7310b88878e399efd4e813de",
+        "c9f1426c53dd547ecd4bda92fd1539f15caf028d7310b88878e399efd4e813de",
+        "c9f1426c53dd547ecd4bda92fd1539f15caf028d7310b88878e399efd4e813de",
+        "c9f1426c53dd547ecd4bda92fd1539f15caf028d7310b88878e399efd4e813de"
+      ]
+    },
+    "failed-wave": {
+      "sha256": "5a4183ab9975fa4a1b8b00170356e85cd034e3da5a69484d2ef066a0779268ff",
+      "applied": [
+        {
+          "file": "core/left.ts",
+          "unit": "unit-00001",
+          "wave": 1
+        },
+        {
+          "file": "client/right.ts",
+          "unit": "unit-00002",
+          "wave": 2
+        }
+      ],
+      "restored": {
+        "restored": [
+          "client/right.ts",
+          "core/left.ts"
+        ],
+        "conflicts": [],
+        "verified": true
+      },
+      "outputDigests": [
+        "c9f1426c53dd547ecd4bda92fd1539f15caf028d7310b88878e399efd4e813de",
+        "c9f1426c53dd547ecd4bda92fd1539f15caf028d7310b88878e399efd4e813de",
+        "28824e464e5cf82494caa6a50a738fc301063a0252117e9d19ee5243049c191a",
+        "c9f1426c53dd547ecd4bda92fd1539f15caf028d7310b88878e399efd4e813de"
+      ]
+    },
+    "missed-native": {
+      "sha256": "810c52605bd136ed40ac625430a7ec098f2c0fea40cd954012b37d47fe4ff2d5",
+      "applied": [
+        {
+          "file": "core/left.ts",
+          "unit": "unit-00001",
+          "wave": 1
+        }
+      ],
+      "restored": {
+        "restored": [
+          "core/left.ts"
+        ],
+        "conflicts": [],
+        "verified": true
+      },
+      "outputDigests": [
+        "e120cee0b7ed152c48e09c487025a13c856f16288e85d3958dace998019d794f",
+        "e120cee0b7ed152c48e09c487025a13c856f16288e85d3958dace998019d794f"
+      ]
+    },
+    "partial": {
+      "sha256": "66515c775b9a45cc95ea7b1186a806c0ce1fb2ac88d25dba47877d48f27942aa",
+      "applied": [
+        {
+          "file": "core/left.ts",
+          "unit": "unit-00001",
+          "wave": 1
+        }
+      ],
+      "restored": {
+        "restored": [
+          "client/right.ts",
+          "core/left.ts"
+        ],
+        "conflicts": [],
+        "verified": true
+      },
+      "outputDigests": [
+        "c9f1426c53dd547ecd4bda92fd1539f15caf028d7310b88878e399efd4e813de",
+        "c9f1426c53dd547ecd4bda92fd1539f15caf028d7310b88878e399efd4e813de",
+        "c9f1426c53dd547ecd4bda92fd1539f15caf028d7310b88878e399efd4e813de"
+      ]
+    }
+  },
+  "jsonServer": {
+    "revision": "89a34a44b7a6a5311dc84f3b8a1b8b45c0905aea",
+    "unchangedFiles": 33,
+    "baseline": {
+      "stage": "original",
+      "official": 127,
+      "nested": 2,
+      "calls": 0,
+      "comparison": null
+    },
+    "candidate": {
+      "stage": "replacement",
+      "official": 127,
+      "nested": 2,
+      "calls": 60,
+      "comparison": {
+        "checked": 10206,
+        "nativeCalls": 10206
+      }
+    },
+    "gate": "checked",
+    "adoption": {
+      "requests": 6,
+      "patches": 3,
+      "rows": 3,
+      "failedEnable": "gate-rejected",
+      "rollback": "passed",
+      "digest": "fd1c38e5e2ec5a850466a92c90425a2a9e0acf2b9cf546d9c368cafb7eba6902"
+    }
+  },
+  "commands": [
+    "node --test qualification/cli/sequence.test.mjs",
+    "CARGO_NET_OFFLINE=true node qualification/cli/sequence-native.mjs work/g621/native-1",
+    "caffeinate -is make migration-release MIGRATION_PACKAGE=work/g621/candidate",
+    "caffeinate -is make verify test-bench test-report test-migration-scope",
+    "CARGO_NET_OFFLINE=true caffeinate -is make migration-pilot MIGRATION_PACKAGE=work/g621/candidate MIGRATION_PILOT=work/g621/pilot-candidate",
+    "npm install --prefix CONSUMER --cache EMPTY_CACHE --offline --ignore-scripts --no-fund --no-audit OFFLINE_TARBALL",
+    "rustbucket scope PROJECT SCOPES",
+    "python3 qualification/cli/verify-scope.py PROJECT SCOPES SCOPE_PIN",
+    "rustbucket sequence SCOPES SCOPE_PIN PLAN",
+    "rustbucket sequence audit PLAN PLAN_PIN",
+    "python3 qualification/cli/verify-sequence.py PLAN PLAN_PIN",
+    "node distribution/cli/main.mjs sequence audit PLAN PLAN_PIN",
+    "npm ci --ignore-scripts --no-audit --no-fund",
+    "make test-migration-cli test-migration-pilot",
+    "make migration-pack MIGRATION_PACKAGE=work/clean",
+    "node distribution/offline.mjs work/clean",
+    "node qualification/cli/offline.mjs work/clean",
+    "CARGO_NET_OFFLINE=true caffeinate -is node qualification/cli/offline.mjs work/g621/recheck --native-sequence",
+    "git diff --check"
+  ],
+  "logs": {
+    "candidate.log": "51612fcc6577cf434010c1f59a810911be78fb0d13d0a74b2ce4762a75d9d96c",
+    "clean-candidate.log": "274fcfb5e00586868d9eb2350aa3eea431b5b8bc0da9d7a1ce82732442bf20ad",
+    "clean.log": "b9853b85b6f95f3b57c5d7d65b1316de3b6b342c5c3534ef7673513e1a825699",
+    "f07.log": "1faffffe426660d954908458898be92d1f27b43dac7eaa92c161dfe5abd69123",
+    "final.log": "c173a465ea94c2e02854ec230f051e426a700cfff87edf4e38557f3bc135050b",
+    "native-1.log": "5bbdaf123996328b02f2f497f913c437a40084c58b7b4b7c68c0f110cb72cf76",
+    "pilot-candidate.log": "fa0f4f39e2630734c4cca977b8d5beb26916fc0affbfd53a89812827fdb3773b",
+    "pilot-final.log": "64cc1c070d3af834fce66e4022f78e7927d9ec97a5cdaf78ef95457f42868269",
+    "pilot.log": "1c3a524359eae3c530b59373f30a818ae8bc30a31e050d4d64cc832a1c6442c9",
+    "projects-candidate.log": "3dfd187ac7aceaf9831d8f9e9477b7e596bb5f8a965e736401c6659ab1f2f0d0",
+    "projects-final.log": "4b6ed1420ac50a0b54d4fe4cb644559a4ca227891b01fc578846538f23814c3a",
+    "projects.log": "41057306a17a4bce6fbce56d555e5d7a91f2056773f71e9cf237ac71dc238a88",
+    "recheck.log": "690ef83db7d93e558b9c38d5eb6881e46d375fc5fc64bc19c790ffff94fcf227",
+    "release.log": "931a9f58d4a1470cb687cd2a290663bb7d4b19546a2e87743b1b5d999281ae8b",
+    "release2.log": "ef3a1b955292c41d2b4d490ac4e07240186f7db7013c54e010c0ad855a05a669",
+    "release3.log": "5359bffc5437ede3d896f8118eed35be3046a851e1f89088a6e552df1ed78862",
+    "verify-candidate.log": "9b82286f0e91f5b688dd4fbf5070c71e62962ff77223ac0a558472e87ce58d85",
+    "verify-final.log": "a9d5296c87ab9de2da014f39ea26b3f855888d57aae61687fab04927d9fec630",
+    "verify.log": "a29e4a4a2511323e8e8ff52f0267b9ceb0ddbe830dc19ac5e28a309d737eef90",
+    "verify2.log": "b362f2fc2e63e23b777db992febd7b83a56cf0f2335fe296320ac00eea79832f",
+    "verify3.log": "e6dea6828e6a601a1fb188e183555687bb93ebd0cc8ff9b8e44acb1459f5a194"
+  },
+  "retainedFailures": [
+    "Initial TS and subsequent Rust saturation barriers timed out. Isolated TS and both final suites passed unchanged.",
+    "Installed and checkout launcher digest differed on the first cross-layout check. Added a shared packaged representation and regression.",
+    "Two release attempts timed out during strategy and opportunity calibration. System sleep observed. Final release passed with temporary AC sleep prevention."
+  ],
+  "limitations": [
+    "Candidate rankings are static review order. No production ROI or performance evidence.",
+    "Nine TypeDoc components require manual checks. The upstream studies only exercised planning and audit.",
+    "Rehearsal used a controlled two-source application, verified local Rust addons and a trusted probe in a disposable copy. No live deployment or persistent data recovery.",
+    "Dedicated Linux qualification pending."
+  ]
+}

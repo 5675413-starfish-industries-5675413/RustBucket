@@ -40,7 +40,7 @@ def read(path):
 
 
 def packages(release):
-    pins = read(ROOT / 'docs/evidence/migration-repository-v1-gate.json')['artifacts']
+    pins = read(ROOT / 'docs/evidence/migration-sequence-v1-gate.json')['artifacts']
     package = read(ROOT / 'distribution/package.json')
     version = package['version']
     name = f'rustbucket-migration-{version}'
@@ -63,6 +63,12 @@ def packages(release):
             and q['baseline']['official'] == q['candidate']['official'] == 127
             and q['candidate']['comparison']['checked'] == q['candidate']['comparison']['nativeCalls'] == 10206
             and q['adoption']['rollback'] == 'passed', 'release qualification incomplete')
+    trial = check['sequence']
+    require(trial['builds'] == [238, 238] and trial['good']['status'] == 'passed'
+            and trial['good']['observations'] == 4
+            and trial['good']['restored'] == trial['mismatch']['restored'] == ['client/right.ts', 'core/left.ts']
+            and trial['mismatch']['status'] == trial['uncovered']['status'] == 'failed'
+            and trial['uncovered']['restored'] == ['core/left.ts'], 'sequence qualification incomplete')
     blob = (release / offline).read_bytes()
     with tarfile.open(fileobj=io.BytesIO(blob), mode='r:gz') as tgz:
         def member(path):
