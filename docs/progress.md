@@ -1,5 +1,53 @@
 # Verified progress
 
+## G6.20 — Large repository assessment, 2027-01-01 UTC
+
+**Passed locally on macOS arm64.** Private 0.15.0 adds
+[`rustbucket scope` and pinned replay](migration-repository-v1.md).
+Based on `206cc9d`. The [gate record](evidence/migration-repository-v1-gate.json)
+lists all 27 changed files, commands, tool versions, digests, limits and
+project results. No Git history change, public release or deployment.
+
+The repository scan shares the existing scope-aware parser. It measures
+individual source costs, follows literal dependencies, groups cycles, and
+records imports, consumers and blocked links across bounded components.
+The original discovery and G3 limits remain in force. Each selected source
+has exactly one owner. Missing commands leave a reviewable draft.
+
+| Project | Sources | Components | Import sites | Cross-component links | Automatic G3 audits |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| TypeDoc 0.28.20 | 638 | 17 | 1,465 | 126 | 8 |
+| SQL Formatter 15.10.1 | 170 | 17 | 788 | 216 | 17 |
+| Constructed large tree | 1,200 | 4 | 1,200 | 4 | 4 |
+
+**Coverage.** All three installed CLI runs passed pinned replay and separate
+Python reconciliation of the source inventory, ownership, budgets, recorded
+links and blocked decisions. All 29 generated G3 reports passed individual
+audit. TypeDoc exceeded the old inventory and aggregate parser budgets.
+Both of its cycles stayed intact, including one spanning 148 sources.
+Seven additional TypeDoc component assessments passed with explicitly
+reviewed root checks, test entry points or the library entry for ambient
+declarations. Two example components covering 12 files have no upstream test
+script. They retain static analysis and drafts. Four TypeDoc files require
+manual translation screening. No application scripts ran in the scope studies.
+The constructed 19,260,000-byte tree split a 501-file cycle explicitly.
+
+**Verification.** `make verify test-bench test-report test-migration-scope`
+passed 570 Node, 78 Python and 11 Rust checks. The services matched on
+193 requests per backend. `make migration-release` passed fresh regular
+and offline installs, JSON Server tests, 10,206 native comparisons and
+rollback. `make migration-pilot` passed 238 differential cases, 129 saved
+outputs, rollback and 16 negative checks. The initial clean npm pack was
+blocked from writing its cache. A fresh offline retry with cache access
+passed 37 targeted checks and reproduced both npm archives and the pilot
+ZIP exactly. The original G6.19 release records remain intact.
+
+**Next** review the local patch and run hosted CI after authorization.
+For a migration, inspect component entry points, unresolved imports and
+affected tests before any handoff. The controlled production study still
+requires dedicated hardware, consent, representative workloads and real
+cost inputs.
+
 ## G6.19 — Private offline pilot, 2027-01-01 UTC
 
 **Passed locally on macOS arm64. G6.18 remains blocked.** Based on

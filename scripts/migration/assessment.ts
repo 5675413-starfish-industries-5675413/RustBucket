@@ -176,7 +176,7 @@ export function validateAssessmentConfig(
     "Both original and replacement build/test commands required",
   );
 }
-async function engine() {
+export async function engine() {
   const supportSha256: Record<string, string> = {};
   for (const file of [
     "../../distribution/scope.js",
@@ -207,12 +207,129 @@ type Ast = Record<string, unknown>;
 function node(x: unknown): Ast | null {
   return x && typeof x === "object" && !Array.isArray(x) ? (x as Ast) : null;
 }
-function literal(x: unknown): string | null {
+export function literal(x: unknown): string | null {
   const n = node(x);
   return n?.type === "Literal" && typeof n.value === "string" ? n.value : null;
 }
 const builtins = new Set(builtinModules.map((s) => s.replace(/^node:/, "")));
 const syntaxFile = (p: string) => /\.[cm]?[jt]sx?$/.test(p);
+// Share the exact import, scope and host API walk with repository partitioning.
+// A caller can spend less than one file's budget but never more.
+export async function scanSource(
+  file: string,
+  source: string,
+  addImport: (
+    file: string,
+    n: Ast,
+    syntax: string,
+    value: unknown,
+    typeOnly?: boolean,
+  ) => void,
+  finding: (kind: string, detail: string, loc: Location) => void,
+  budget = 200000,
+) {
+  assert.ok(budget <= 200000);
+  let visited = 0;
+  let ast: unknown;
+  // The parser adapter needs filepath, not the printer-only options in the shared type.
+  try {
+    ast = await parsers.typescript!.parse(source, {
+      filepath: file,
+    } as ParserOptions);
+  } catch (e) {
+    throw new Error(
+      `Cannot assess ${file}: ${e instanceof Error ? e.message : String(e)}`,
+    );
+  }
+  const runtime = runtimeNames(ast);
+  const stack: unknown[] = [ast];
+  while (stack.length) {
+    assert.ok(++visited <= budget, "AST node limit");
+    const n = node(stack.pop());
+    if (!n) continue;
+    const t = n.type,
+      callee = node(n.callee),
+      name = runtime(callee),
+      property = node(callee?.property);
+    if (
+      [
+        "ImportDeclaration",
+        "ExportNamedDeclaration",
+        "ExportAllDeclaration",
+      ].includes(String(t)) &&
+      n.source
+    )
+      addImport(
+        file,
+        n,
+        String(t),
+        n.source,
+        n.importKind === "type" || n.exportKind === "type",
+      );
+    if (t === "ImportExpression") addImport(file, n, "import()", n.source);
+    if (t === "TSImportType") addImport(file, n, "import-type", n.source, true);
+    if (t === "TSImportEqualsDeclaration")
+      addImport(
+        file,
+        n,
+        "import-equals",
+        node(n.moduleReference)?.expression,
+        n.importKind === "type",
+      );
+    if (
+      t === "CallExpression" &&
+      (name === "require" ||
+        (callee?.computed ? literal(property) : property?.name) === "require")
+    )
+      addImport(file, n, "require()", (n.arguments as unknown[])?.[0]);
+    if (t === "NewExpression" && name === "URL")
+      addImport(file, n, "asset-url", (n.arguments as unknown[])?.[0]);
+    const loc = node(node(n.loc)?.start),
+      location = {
+        file,
+        line: Number(loc?.line ?? 0),
+        column: Number(loc?.column ?? 0) + 1,
+      };
+    if (
+      t === "MemberExpression" &&
+      [
+        "process",
+        "globalThis",
+        "window",
+        "document",
+        "navigator",
+        "localStorage",
+      ].includes(String(runtime(node(n.object))))
+    )
+      finding(
+        "host-api",
+        `${String(runtime(node(n.object)))}.${String(node(n.property)?.name ?? literal(n.property) ?? "[computed]")}`,
+        location,
+      );
+    if (
+      (t === "CallExpression" || t === "NewExpression") &&
+      ["eval", "Function", "Worker", "fetch", "WebSocket"].includes(
+        String(name),
+      )
+    )
+      finding("runtime-boundary", String(name), location);
+    if (typeof t === "string" && t.startsWith("JSX"))
+      finding(
+        "ui",
+        "JSX requires a separate UI/framework migration decision.",
+        { file, line: 0, column: 0 },
+      );
+    for (const [k, v] of Object.entries(n)) {
+      if (["loc", "range", "tokens", "comments", "parent"].includes(k))
+        continue;
+      if (Array.isArray(v)) stack.push(...v);
+      else if (v && typeof v === "object") stack.push(v);
+    }
+  }
+
+  return visited;
+}
+
 export async function analyze(
   config: AssessmentConfig,
   project: string,
@@ -253,6 +370,7 @@ export async function analyze(
     imports: [],
     findings: [],
   };
+  const findingIds = new Set<string>();
   const finding = (
     kind: string,
     detail: string,
@@ -266,7 +384,9 @@ export async function analyze(
         detail,
       },
       id = kind + "-" + digest(v).slice(0, 16);
-    if (!r.findings.some((f) => f.id === id)) r.findings.push({ id, ...v });
+    if (findingIds.has(id)) return;
+    findingIds.add(id);
+    r.findings.push({ id, ...v });
   };
   finding(
     "coverage",
@@ -392,103 +512,13 @@ export async function analyze(
   };
   let visited = 0;
   for (const file of config.sources.filter(syntaxFile).sort()) {
-    let ast: unknown;
-    // The parser adapter needs filepath, not the printer-only options in the shared type.
-    try {
-      ast = await parsers.typescript!.parse(contents.get(file)!, {
-        filepath: file,
-      } as ParserOptions);
-    } catch (e) {
-      throw new Error(
-        `Cannot assess ${file}: ${e instanceof Error ? e.message : String(e)}`,
-      );
-    }
-    const runtime = runtimeNames(ast);
-    const stack: unknown[] = [ast];
-    while (stack.length) {
-      assert.ok(++visited <= 200000, "AST node limit");
-      const n = node(stack.pop());
-      if (!n) continue;
-      const t = n.type,
-        callee = node(n.callee),
-        name = runtime(callee),
-        property = node(callee?.property);
-      if (
-        [
-          "ImportDeclaration",
-          "ExportNamedDeclaration",
-          "ExportAllDeclaration",
-        ].includes(String(t)) &&
-        n.source
-      )
-        addImport(
-          file,
-          n,
-          String(t),
-          n.source,
-          n.importKind === "type" || n.exportKind === "type",
-        );
-      if (t === "ImportExpression") addImport(file, n, "import()", n.source);
-      if (t === "TSImportType")
-        addImport(file, n, "import-type", n.source, true);
-      if (t === "TSImportEqualsDeclaration")
-        addImport(
-          file,
-          n,
-          "import-equals",
-          node(n.moduleReference)?.expression,
-          n.importKind === "type",
-        );
-      if (
-        t === "CallExpression" &&
-        (name === "require" ||
-          (callee?.computed ? literal(property) : property?.name) === "require")
-      )
-        addImport(file, n, "require()", (n.arguments as unknown[])?.[0]);
-      if (t === "NewExpression" && name === "URL")
-        addImport(file, n, "asset-url", (n.arguments as unknown[])?.[0]);
-      const loc = node(node(n.loc)?.start),
-        location = {
-          file,
-          line: Number(loc?.line ?? 0),
-          column: Number(loc?.column ?? 0) + 1,
-        };
-      if (
-        t === "MemberExpression" &&
-        [
-          "process",
-          "globalThis",
-          "window",
-          "document",
-          "navigator",
-          "localStorage",
-        ].includes(String(runtime(node(n.object))))
-      )
-        finding(
-          "host-api",
-          `${String(runtime(node(n.object)))}.${String(node(n.property)?.name ?? literal(n.property) ?? "[computed]")}`,
-          location,
-        );
-      if (
-        (t === "CallExpression" || t === "NewExpression") &&
-        ["eval", "Function", "Worker", "fetch", "WebSocket"].includes(
-          String(name),
-        )
-      )
-        finding("runtime-boundary", String(name), location);
-      if (typeof t === "string" && t.startsWith("JSX"))
-        finding(
-          "ui",
-          "JSX requires a separate UI/framework migration decision.",
-          { file, line: 0, column: 0 },
-        );
-      for (const [k, v] of Object.entries(n)) {
-        if (["loc", "range", "tokens", "comments", "parent"].includes(k))
-          continue;
-        if (Array.isArray(v)) stack.push(...v);
-        else if (v && typeof v === "object") stack.push(v);
-      }
-    }
+    visited += await scanSource(
+      file,
+      contents.get(file)!,
+      addImport,
+      finding,
+      200000 - visited,
+    );
   }
   const reached = new Set(config.entries);
   let changed = true;

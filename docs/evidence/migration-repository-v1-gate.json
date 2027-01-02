@@ -1,0 +1,442 @@
+{
+  "schema": "rustbucket/repository-gate-v1",
+  "dateUTC": "2027-01-01",
+  "base": "206cc9db2efa018c4911a93cc2a14b467daa1ad3",
+  "status": "Local static assessment and private release passed. No hosted run, publication or deployment.",
+  "changedFiles": [
+    "Makefile",
+    "README.md",
+    "distribution/README.md",
+    "distribution/cli/main.mjs",
+    "distribution/cli/onboard.mjs",
+    "distribution/cli/partition.mjs",
+    "distribution/cli/repository.mjs",
+    "distribution/pack.mjs",
+    "distribution/package-lock.json",
+    "distribution/package.json",
+    "docs/MIGRATION_PRODUCT_PLAN.md",
+    "docs/evidence/migration-repository-v1-gate.json",
+    "docs/migration-cli-v1.md",
+    "docs/migration-qualification-v1.md",
+    "docs/migration-repository-v1.md",
+    "docs/migration-strategy-v1.md",
+    "docs/progress.md",
+    "qualification/cli/installed.mjs",
+    "qualification/cli/repository.test.mjs",
+    "qualification/cli/verify-scope.py",
+    "qualification/pilot/README.md",
+    "qualification/pilot/pack.py",
+    "qualification/pilot/pilot.mjs",
+    "qualification/pilot/pilot.test.mjs",
+    "qualification/pilot/test_pack.py",
+    "scripts/migration/assessment.ts",
+    "scripts/migration/discovery.ts"
+  ],
+  "versions": {
+    "node": "v26.13.1",
+    "npm": "11.20.0",
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "python3": "Python 3.15.2"
+  },
+  "platform": "darwin-arm64",
+  "artifacts": {
+    "rustbucket-migration-0.15.0.tgz": "6a0c64c6375d66c70cff51478f15e7456b1b67c21c7b3be9e7d211599663bc35",
+    "rustbucket-migration-0.15.0-offline.tgz": "5531aa04769c8389fa5544172558d2eb5aad6d0ff51b88846dff6ad74526b8a2"
+  },
+  "kit": {
+    "archive": "rustbucket-pilot-v1.zip",
+    "files": 1105,
+    "manifest": "a011f27c518178c909992c8dd55d5220b507ede930a43a106ed1cc1c57089800",
+    "npm": 5,
+    "rust": 20,
+    "schema": "rustbucket/pilot-build-v1",
+    "sha256": "cdd35b2b5fb221d2f1c024f14639317fbef7b5b2da6f81eb3f109865e283fbda"
+  },
+  "pilot": {
+    "archive": "cdd35b2b5fb221d2f1c024f14639317fbef7b5b2da6f81eb3f109865e283fbda",
+    "independent": true,
+    "rejected": [
+      "manifest mismatch",
+      "install outside the kit",
+      "EEXIST",
+      "trial receipt mismatch",
+      "review drift",
+      "source differs",
+      "test drift",
+      "evidence drift",
+      "persisted output mismatch",
+      "native trace drift",
+      "native trace drift",
+      "native trace drift",
+      "binding drift: src/component.rs",
+      "binding drift",
+      "changed kit file",
+      "trace inventory drift"
+    ],
+    "schema": "rustbucket/pilot-check-v1",
+    "trial": {
+      "archive": "rustbucket-migration-0.15.0-offline.tgz",
+      "binary": "fbe4738bcfdbed5579854440f1a32c38fc15c0ad51f9e62ceeb56222390d0e64",
+      "bindingFiles": 13,
+      "commands": [
+        "rustbucket",
+        "rustbucket-command",
+        "rustbucket-http",
+        "rustbucket-assess",
+        "rustbucket-adopt",
+        "rustbucket-qualify",
+        "rustbucket-bind",
+        "rustbucket-decide",
+        "rustbucket-opportunities",
+        "rustbucket-migrate",
+        "rustbucket-implement"
+      ],
+      "differential": 238,
+      "doctor": true,
+      "evidence": "011b5130dc906cba54976ae9e16dbada9b6e71c704eec026d80fb002444db729",
+      "files": 1105,
+      "nativeValidation": 20,
+      "offline": true,
+      "outputs": 129,
+      "pin": "a011f27c518178c909992c8dd55d5220b507ede930a43a106ed1cc1c57089800",
+      "platform": [
+        "darwin",
+        "arm64"
+      ],
+      "receipt": "ada9b07f38bc2554b9b291442d68f9c08da18d11290b12ea18982d9cdf4a2508",
+      "restored": true,
+      "review": "8cc8c70ac2be0b6b68cd8a5510fca46cd0082db97a6e4045b1c3e2fb7242714b",
+      "schema": "rustbucket/pilot-trial-v1",
+      "selected": "original",
+      "source": "8e31d7d52bc0824380b8538d29541ece920ea47cc108a26127e85c7119d44d51",
+      "traces": 64,
+      "version": "0.15.0"
+    }
+  },
+  "tests": {
+    "node": 570,
+    "python": 78,
+    "rust": 11
+  },
+  "total": 659,
+  "verificationLogSha256": "6614ecefd2338ac209b464aba3e600379b4d2dc03180ad14f7e861f15851a993",
+  "differential": {
+    "differential": "passed",
+    "targets": 2,
+    "requestsPerTarget": 193,
+    "mismatches": 0,
+    "executionErrors": 0
+  },
+  "jsonServer": {
+    "revision": "89a34a44b7a6a5311dc84f3b8a1b8b45c0905aea",
+    "unchangedFiles": 33,
+    "baseline": {
+      "stage": "original",
+      "official": 127,
+      "nested": 2,
+      "calls": 0,
+      "comparison": null
+    },
+    "candidate": {
+      "stage": "replacement",
+      "official": 127,
+      "nested": 2,
+      "calls": 60,
+      "comparison": {
+        "checked": 10206,
+        "nativeCalls": 10206
+      }
+    },
+    "gate": "checked",
+    "adoption": {
+      "requests": 6,
+      "patches": 3,
+      "rows": 3,
+      "failedEnable": "gate-rejected",
+      "rollback": "passed",
+      "digest": "fd1c38e5e2ec5a850466a92c90425a2a9e0acf2b9cf546d9c368cafb7eba6902"
+    }
+  },
+  "projects": {
+    "typedoc": {
+      "pin": "02a4278be048ba2057200c3101f5e3337cfa9d507e155435ced286d1814cc037",
+      "totals": {
+        "sources": 638,
+        "testPaths": 399,
+        "ast": 265397,
+        "imports": 1465,
+        "components": 17,
+        "assessments": 8,
+        "links": 126,
+        "findings": 618,
+        "cycles": 2,
+        "splitCycles": 0,
+        "candidates": 2,
+        "uninspected": 4,
+        "skipped": 11
+      },
+      "inventory": 646,
+      "maxAst": 172415,
+      "maxBytes": 1680488,
+      "cycleSizes": [
+        148,
+        2
+      ],
+      "automaticAssessmentSources": 333,
+      "candidateExports": [
+        {
+          "file": "src/lib/utils-common/string.ts",
+          "component": "part-0005",
+          "name": "dedent",
+          "kind": "dedent"
+        },
+        {
+          "file": "src/lib/utils-common/string.ts",
+          "component": "part-0005",
+          "name": "editDistance",
+          "kind": "distance"
+        }
+      ],
+      "resolution": {
+        "builtin": 264,
+        "external": 66,
+        "local": 1097,
+        "ambiguous": 10,
+        "dynamic": 9,
+        "unresolved": 19
+      },
+      "incompleteScreens": [
+        "src/lib/utils/options/declaration.ts",
+        "src/test/converter/variables/array.ts",
+        "src/test/converter2/behavior/reexport.ts",
+        "src/test/converter2/issues/gh2844.ts"
+      ],
+      "drafts": [
+        "part-0002",
+        "part-0003",
+        "part-0010",
+        "part-0012",
+        "part-0013",
+        "part-0014",
+        "part-0015",
+        "part-0016",
+        "part-0017"
+      ],
+      "individualAudits": 8,
+      "independent": "verified",
+      "replay": "audited",
+      "name": "TypeDoc 0.28.20",
+      "archive": "80e7806164ff700a149ad910332abd64e7d40d242d8e803e63586079863480f4",
+      "revision": "6d8c856bbb46b089371952981f113c3e318818fd",
+      "manualComponentChecks": [
+        {
+          "component": "part-0010",
+          "entry": "src/lib/index.ts",
+          "owned": 2,
+          "status": "assessed",
+          "files": 9,
+          "imports": 22,
+          "findings": 40
+        },
+        {
+          "component": "part-0012",
+          "entry": "src/test/behavior.c2.test.ts",
+          "owned": 64,
+          "status": "assessed",
+          "files": 72,
+          "imports": 73,
+          "findings": 151
+        },
+        {
+          "component": "part-0013",
+          "entry": "src/test/behavior.c2.test.ts",
+          "owned": 1,
+          "status": "assessed",
+          "files": 10,
+          "imports": 13,
+          "findings": 30
+        },
+        {
+          "component": "part-0014",
+          "entry": "src/test/issues.c2.test.ts",
+          "owned": 201,
+          "status": "assessed",
+          "files": 209,
+          "imports": 38,
+          "findings": 243
+        },
+        {
+          "component": "part-0015",
+          "entry": "src/test/issues.c2.test.ts",
+          "owned": 1,
+          "status": "assessed",
+          "files": 10,
+          "imports": 15,
+          "findings": 32
+        },
+        {
+          "component": "part-0016",
+          "entry": "src/test/renderer/DefaultTheme.test.ts",
+          "owned": 7,
+          "status": "assessed",
+          "files": 15,
+          "imports": 18,
+          "findings": 35
+        },
+        {
+          "component": "part-0017",
+          "entry": "src/test/validation.test.ts",
+          "owned": 17,
+          "status": "assessed",
+          "files": 25,
+          "imports": 17,
+          "findings": 50
+        }
+      ],
+      "remainingDrafts": [
+        "part-0002",
+        "part-0003"
+      ]
+    },
+    "sql": {
+      "pin": "28a209217813a153d05b70b105d54b0c0098aacc4bf15e817b5a18adec521940",
+      "totals": {
+        "sources": 170,
+        "testPaths": 77,
+        "ast": 60830,
+        "imports": 788,
+        "components": 17,
+        "assessments": 17,
+        "links": 216,
+        "findings": 109,
+        "cycles": 1,
+        "splitCycles": 0,
+        "candidates": 2,
+        "uninspected": 0,
+        "skipped": 9
+      },
+      "inventory": 172,
+      "maxAst": 26089,
+      "maxBytes": 598851,
+      "cycleSizes": [
+        3
+      ],
+      "automaticAssessmentSources": 170,
+      "candidateExports": [
+        {
+          "file": "src/utils.ts",
+          "component": "part-0003",
+          "name": "equalizeWhitespace",
+          "kind": "text"
+        },
+        {
+          "file": "src/utils.ts",
+          "component": "part-0003",
+          "name": "isMultiline",
+          "kind": "line"
+        }
+      ],
+      "resolution": {
+        "builtin": 6,
+        "external": 72,
+        "unresolved": 3,
+        "local": 707
+      },
+      "incompleteScreens": [],
+      "drafts": [],
+      "individualAudits": 17,
+      "independent": "verified",
+      "replay": "audited",
+      "name": "SQL Formatter 15.10.1",
+      "archive": "3c381d4bc6fb2b48e224112dd2d5703596e89107abe2ecb257732424f34b8877",
+      "revision": "ccbe8345ce1316cf3fb03ae6c76e1a9bdbabddc9"
+    },
+    "large": {
+      "pin": "2d13309fd09da485dd85be6b1751817beaa37b0818ff8b2b6369320b0d261008",
+      "totals": {
+        "sources": 1200,
+        "testPaths": 0,
+        "ast": 8400,
+        "imports": 1200,
+        "components": 4,
+        "assessments": 4,
+        "links": 4,
+        "findings": 0,
+        "cycles": 1,
+        "splitCycles": 1,
+        "candidates": 0,
+        "uninspected": 0,
+        "skipped": 0
+      },
+      "inventory": 1202,
+      "maxAst": 3500,
+      "maxBytes": 8025066,
+      "cycleSizes": [
+        501
+      ],
+      "automaticAssessmentSources": 1200,
+      "candidateExports": [],
+      "resolution": {
+        "local": 1200
+      },
+      "incompleteScreens": [],
+      "drafts": [],
+      "individualAudits": 4,
+      "independent": "verified",
+      "replay": "audited",
+      "name": "Synthetic large project",
+      "entries": 10102,
+      "sourceBytes": 19260000
+    }
+  },
+  "cleanCopy": {
+    "cli": 23,
+    "pilot": 14,
+    "reproducedArchives": true,
+    "reproducedKit": true
+  },
+  "commands": [
+    "npm ci --prefix distribution --offline --ignore-scripts --no-audit --no-fund",
+    "npm run build",
+    "npm run lint",
+    "make test-migration-cli",
+    "shasum -a 256 work/g610/sql.tgz work/g610/typedoc.tgz",
+    "tar -xzf work/g610/$app.tgz -C \"$root/$app\" --strip-components=1",
+    "node distribution/cli/main.mjs init \"$root/typedoc\" \"$root/started\"",
+    "caffeinate -i make migration-release MIGRATION_PACKAGE=work/g620/release",
+    "python3 work/g620/stress.py",
+    "node distribution/cli/main.mjs init \"$root/large\" \"$root/small-fail\"",
+    "make migration-scope MIGRATION_PROJECT=\"$root/large\" MIGRATION_SCOPES=\"$root/large-1\"",
+    "make migration-scope-audit MIGRATION_PROJECT=\"$root/large\" MIGRATION_SCOPES=\"$root/large-1\" MIGRATION_SCOPE_PIN=\"$pin\"",
+    "npm install --offline --prefix \"$root/consumer\" --ignore-scripts --no-audit --no-fund --cache \"$root/empty-cache\" \"$PWD/work/g620/release/rustbucket-migration-0.15.0-offline.tgz\"",
+    "sh work/g620/apps.sh",
+    "rustbucket scope PROJECT OUT",
+    "rustbucket scope audit OUT PIN",
+    "python3 qualification/cli/verify-scope.py PROJECT OUT PIN",
+    "rustbucket assess audit COMPONENT",
+    "python3 work/g620/typedoc-review.py \"$root\" \"$typedoc_pin\"",
+    "caffeinate -i make verify test-bench test-report test-migration-scope",
+    "CARGO_NET_OFFLINE=true make migration-pilot MIGRATION_PACKAGE=work/g620/release MIGRATION_PILOT=work/g620/pilot",
+    "git diff --check",
+    "git archive HEAD | tar -xf - -C \"$clean\"",
+    "git apply --check --whitespace=error \"$patch\"",
+    "git apply --whitespace=error \"$patch\"",
+    "npm ci --offline --ignore-scripts --no-audit --no-fund",
+    "make test-migration-cli test-migration-pilot",
+    "node distribution/pack.mjs work/repack",
+    "node distribution/offline.mjs work/repack",
+    "node qualification/cli/offline.mjs work/repack",
+    "cmp work/repack/SHA256SUMS \"$repo/work/g620/release/SHA256SUMS\"",
+    "python3 qualification/pilot/pack.py \"$repo/work/g620/release\" work/rebuilt --offline",
+    "cmp work/rebuilt/rustbucket-pilot-v1.zip \"$repo/work/g620/pilot/rustbucket-pilot-v1.zip\""
+  ],
+  "context": "The local delivery contains the helper scripts for disposable trees. The clean kit rebuild used the original verified release receipts. Input roots and report digests are specific to this run.",
+  "limitations": [
+    "Original init rejected TypeDoc and the stress tree as expected. The new command preserves all individual assessment caps.",
+    "An initial budget test expected two components for four 100001-node files. The corrected test requires four and separately checks the exact two-file boundary.",
+    "A sandbox cache write blocked the first clean npm pack. A fresh retry with cache access succeeded offline.",
+    "Two TypeDoc example components have no upstream test command. Four TypeDoc sources could not be screened for translation. Static import analysis covered all 638 sources.",
+    "The TypeDoc and SQL Formatter checks are static. No project scripts ran in scope or replay. No migration was approved.",
+    "Dedicated Linux production economics remain unqualified."
+  ]
+}

@@ -20,7 +20,7 @@ import { inspectBoundaries } from "../implement/algorithms.mjs";
 import { digest as sha } from "../implement/profile.mjs";
 import { pinned } from "../implement/capture.mjs";
 
-function destination(root, out) {
+export function destination(root, out) {
   const path = resolve(out);
   const target = join(realpathSync(dirname(path)), basename(path));
   const rel = relative(root, target);
@@ -88,7 +88,7 @@ async function snapshot(root) {
     unresolved: hints.filter((h) => h.candidates.length !== 1).length,
   };
 }
-function propose(inv, pkg) {
+export function propose(inv, pkg) {
   const byLock = {
     "package-lock.json": "npm",
     "npm-shrinkwrap.json": "npm",
@@ -136,14 +136,14 @@ function propose(inv, pkg) {
   }
   return { checks, manager: resolved ? manager : null, problems };
 }
-const literal = (s) =>
+export const literal = (s) =>
   String(s).replace(/[^a-zA-Z0-9_./-]/gu, (c) =>
     encodeURIComponent(c).replace(
       /[!'()*]/g,
       (t) => "%" + t.codePointAt(0).toString(16),
     ),
   );
-function candidatesMarkdown(rows) {
+export function candidatesMarkdown(rows) {
   return rows.length
     ? [
         "| Source | Export | Pattern |",

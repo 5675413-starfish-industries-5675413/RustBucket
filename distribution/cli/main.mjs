@@ -32,6 +32,8 @@ const groups = {
 const builtins = {
   doctor:
     "[--native]   Check runtime and installation, optionally Rust and Cargo",
+  scope:
+    "PROJECT OUT | audit OUT PIN   Partition and assess a large repository",
   init: "PROJECT OUT   Discover a project and draft its assessment without running it",
   plan: "ONBOARDING_DIR PIN OUT   Check the draft and assess current sources",
   report:
@@ -129,6 +131,13 @@ async function main() {
     (!args.length || (args.length === 1 && args[0] === "--native"))
   )
     return doctor(args.length === 1);
+  if (name === "scope") {
+    const { scope, auditScope } = await import("./repository.mjs");
+    if (args.length === 3 && args[0] === "audit")
+      return auditScope(args[1], args[2]);
+    if (args.length === 2) return scope(...args);
+    throw Error(usage(name));
+  }
   if (name === "init" && args.length === 2)
     return (await import("./onboard.mjs")).initialize(...args);
   if (name === "plan" && args.length === 3)
@@ -141,6 +150,15 @@ try {
   if (value !== undefined)
     console.log(typeof value === "string" ? value : JSON.stringify(value));
 } catch (err) {
+  if (
+    process.argv[2] !== "scope" &&
+    /Inventory exceeds assessment limits|Discovery limit exceeded|AST node limit|Choose a component below/.test(
+      err.message,
+    )
+  )
+    console.error(
+      "Try rustbucket scope PROJECT OUT for automatic partitioning.",
+    );
   console.error(
     "rustbucket: " +
       String(err.message)

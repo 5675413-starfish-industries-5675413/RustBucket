@@ -46,8 +46,11 @@ include("dist/distribution/scope.js");
 include("dist/distribution/bind.js");
 include("distribution/native.mjs");
 include("distribution/cli/onboard.mjs");
+include("distribution/cli/repository.mjs");
+include("distribution/cli/partition.mjs");
 include("distribution/cli/report.mjs");
 include("docs/migration-cli-v1.md");
+include("docs/migration-repository-v1.md");
 for (const example of ["text-stats", "rustbucket"])
   include("examples/migration/" + example + "/migration.json");
 include("distribution/orchestration.mjs");

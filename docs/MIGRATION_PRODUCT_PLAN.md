@@ -53,6 +53,7 @@ every language parser, profiler or binding generator inside RustBucket.
 | G6.17 | [Developer onboarding and release checks](migration-cli-v1.md) | Keep ten existing commands, generate reviewable configuration without executing the project, replay evidence, test regular and offline installs, and prepare a local review patch. |
 | G6.18 | [Controlled production qualification](migration-production-v1.md) | Verify both pinned applications on dedicated Linux hardware, check representative opt-in workload windows and reviewed prices, and independently reproduce pilot or retain decisions. |
 | G6.19 | [Offline pilot kit](../qualification/pilot/README.md) | Verify private CLI installation and a native trial with fresh caches, check dispatch and persisted data independently, restore source and reject altered evidence. |
+| G6.20 | [Large repository assessment](migration-repository-v1.md) | Partition the repository from actual imports, identify cycles and component boundaries, preserve assessment limits and replay a pinned assessment across the complete inventory. |
 
 G6.19 is a parallel distribution check. It leaves the G6.18 hardware,
 representativeness, consent and economics requirements in force.

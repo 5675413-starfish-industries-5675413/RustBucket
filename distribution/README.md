@@ -1,8 +1,21 @@
-# RustBucket migration toolkit 0.14.0
+# RustBucket migration toolkit 0.15.0
 
 This local npm tarball provides versioned command and HTTP verification, assessment,
 incremental HTTP adoption, typed bindings and a reproducible JSON Server qualification. It ships
 the Rust source for the example. No native binary or install hook is included.
+
+## Assess a large project
+
+With the installed 0.15.0 CLI, run the following outside your project.
+
+```sh
+rustbucket scope /absolute/path/to/project scopes > scope-result.json
+rustbucket scope audit scopes "$(node -p 'require("./scope-result.json").pin')"
+```
+
+Open `scopes/review.md` to see dependencies, test paths and which components
+need explicit checks. The [large-project guide](docs/migration-repository-v1.md) explains
+coverage, limits and review steps. No project scripts run during assessment.
 
 ## Start with your project
 
@@ -11,7 +24,7 @@ Check the [CLI guide](docs/migration-cli-v1.md) for prerequisites and the
 [assessment guide](docs/migration-assessment-v1.md) for handoff steps.
 
 ```sh
-npm install --prefix ./tools --offline --ignore-scripts --no-audit --no-fund ./rustbucket-migration-0.14.0-offline.tgz
+npm install --prefix ./tools --offline --ignore-scripts --no-audit --no-fund ./rustbucket-migration-0.15.0-offline.tgz
 export PATH="$PWD/tools/node_modules/.bin:$PATH"
 rustbucket doctor
 rustbucket init /absolute/path/to/project onboarding > init.json
@@ -34,7 +47,7 @@ rustup with Rust 1.100.0, a native linker, curl, tar and network access.
 
 ```sh
 npm init -y
-npm install --ignore-scripts /absolute/path/rustbucket-migration-0.14.0.tgz pnpm@10.28.0
+npm install --ignore-scripts /absolute/path/rustbucket-migration-0.15.0.tgz pnpm@10.28.0
 export PATH="$PWD/node_modules/.bin:$PATH"
 rustbucket-qualify evidence
 rustbucket-assess discover evidence/app inventory
